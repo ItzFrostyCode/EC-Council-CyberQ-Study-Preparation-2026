@@ -96,10 +96,39 @@
     var body = C.md(text).replace(/^<p class="md-h">[^<]*<\/p>/, '');
     return body ? '<details class="explain-extra"><summary>' + C.OTHER_ANSWERS_HEADING + '</summary><p class="muted small">Based on the source’s original answer options.</p>' + body + '</details>' : '';
   }
+  // Older saved exams still carry the former filler sentence; treat it as empty.
+  function explanationText(q) { return q.explanation && q.explanation !== D.NO_EXPLANATION ? q.explanation : ''; }
+  function noteBody(note) {
+    return esc(note.text);
+  }
+  // Definition of the wrong choice the user picked.
+  function choiceNoteHtml(snap, choiceId) {
+    var note = D.choiceNote(snap.source_id, choiceText(snap, choiceId));
+    return note ? '<div class="choice-note"><p>' + noteBody(note) + '</p></div>' : '';
+  }
+  function noteList(sourceId, items) {
+    var h = items.map(function (it) {
+      var note = D.choiceNote(sourceId, it.text);
+      return note ? '<li><strong>' + esc((it.letter ? it.letter + '. ' : '') + it.text) + '</strong><br>' + noteBody(note) + '</li>' : '';
+    }).join('');
+    return h ? '<div class="choice-note"><p class="choice-note-title"><strong>Why the other options are incorrect?</strong></p><ul class="choice-notes">' + h + '</ul></div>' : '';
+  }
+  // Exam views: every wrong choice except the picked one, which is defined above it.
+  function otherNotesHtml(q, pickedId) {
+    var snap = q.snap;
+    return noteList(snap.source_id, q.order.filter(function (id) { return id !== snap.correct_choice_id && id !== pickedId; })
+      .map(function (id) { return { letter: letterOf(q, id), text: choiceText(snap, id) }; }));
+  }
+  // Reviewer Mode has no picked choice, so every wrong choice is defined.
+  function otherChoicesHtml(q) {
+    return noteList(q.source_id, (q.choices || []).filter(function (c) { return c.id !== q.correct_choice_id; }));
+  }
   function explanationHtml(q) {
-    var h = '<details class="explain"><summary>Explanation</summary><div class="explain-body">';
-    if (q.source_id === 'cyberq_github') h += C.md(q.explanation);
-    else h += '<p>' + esc(q.explanation) + '</p>';
+    var text = explanationText(q);
+    var others = otherChoicesHtml(q);
+    var h = '<details class="explain"><summary>' + (text || others ? 'Explanation' : 'Details') + '</summary><div class="explain-body">';
+    if (text) h += q.source_id === 'cyberq_github' ? C.md(text) : '<p>' + esc(text) + '</p>';
+    h += others;
     if (q.explanation_basis) h += '<p class="muted small">' + esc(q.explanation_basis) + '</p>';
     if (q.source_note) h += '<p class="muted small">Source note: ' + esc(q.source_note) + '</p>';
     if (q.verify_note) h += '<p class="notice notice-warn small">' + esc(q.verify_note) + '</p>';
@@ -153,7 +182,7 @@
   function groupLabel(gk) { var p = gk.split('::'); return (D.sources[p[0]] ? D.sources[p[0]].code : p[0]) + ' ' + p[1]; }
   function catLabel(ck) { var p = ck.split('::'); return (D.sources[p[0]] ? D.sources[p[0]].code : p[0]) + ' ' + p[1] + ' · ' + p.slice(2).join('::'); }
   function badgeFor(snap) {
-    return A.sourceBadge(snap.source_id) + '<span class="tag">' + esc(D.numberLabel(snap.source_id, snap.source_number)) + '</span><span class="tag">' + esc(snap.category) + '</span>' + (snap.term ? '<span class="term-chip">' + esc(snap.term) + '</span>' : '');
+    return A.sourceBadge(snap.source_id) + '<span class="tag">' + esc(D.numberLabel(snap.source_id, snap.source_number)) + '</span><span class="tag">' + esc(snap.category) + '</span>' + (String(snap.id).indexOf('cqpdfx-') === 0 ? '<span class="tag">Extended</span>' : '') + (snap.term ? '<span class="term-chip">' + esc(snap.term) + '</span>' : '');
   }
   function questionHtml(snap) {
     var h = '';
@@ -163,9 +192,10 @@
     return h;
   }
   function explanationBlock(snap, open) {
-    var body = snap.source_id === 'cyberq_github' ? C.md(snap.explanation) : '<p>' + esc(snap.explanation) + '</p>';
+    var text = explanationText(snap);
+    var body = !text ? '' : snap.source_id === 'cyberq_github' ? C.md(text) : '<p>' + esc(text) + '</p>';
     var extra = snap.explanation_extra ? otherAnswersHtml(snap.explanation_extra) : '';
-    return '<details class="explain"' + (open ? ' open' : '') + '><summary>Explanation</summary><div class="explain-body">' + body +
+    return '<details class="explain"' + (open && text ? ' open' : '') + '><summary>' + (text ? 'Explanation' : 'Details') + '</summary><div class="explain-body">' + body +
       (snap.choice_provenance ? '<p class="muted small">Choices: ' + esc(snap.choice_provenance) + '</p>' : '') +
       '<p class="muted small">' + esc(snap.source_reference || '') + '</p>' + extra + '</div></details>';
   }
@@ -175,5 +205,5 @@
   }
   function letterOf(q, choiceId) { var i = q.order.indexOf(choiceId); return i === -1 ? '?' : LETTERS[i]; }
 
-  Object.assign(A, { LETTERS: LETTERS, timerState: timerState, accuracyCell: accuracyCell, answerHtml: answerHtml, badgeFor: badgeFor, bar: bar, byId: byId, catLabel: catLabel, catName: catName, choiceText: choiceText, explanationBlock: explanationBlock, explanationHtml: explanationHtml, groupLabel: groupLabel, letterOf: letterOf, modal: modal, numberLabel: numberLabel, questionHtml: questionHtml, reviewSummaryHtml: reviewSummaryHtml, reviewSummaryModal: reviewSummaryModal, scopeDetails: scopeDetails, snapDesc: snapDesc, sourceBadge: sourceBadge, statTile: statTile, toast: toast, root: root, viewTimers: viewTimers, viewCleanups: viewCleanups });
+  Object.assign(A, { LETTERS: LETTERS, timerState: timerState, accuracyCell: accuracyCell, answerHtml: answerHtml, badgeFor: badgeFor, bar: bar, byId: byId, catLabel: catLabel, catName: catName, choiceText: choiceText, choiceNoteHtml: choiceNoteHtml, otherNotesHtml: otherNotesHtml, explanationBlock: explanationBlock, explanationHtml: explanationHtml, groupLabel: groupLabel, letterOf: letterOf, modal: modal, numberLabel: numberLabel, questionHtml: questionHtml, reviewSummaryHtml: reviewSummaryHtml, reviewSummaryModal: reviewSummaryModal, scopeDetails: scopeDetails, snapDesc: snapDesc, sourceBadge: sourceBadge, statTile: statTile, toast: toast, root: root, viewTimers: viewTimers, viewCleanups: viewCleanups });
 })();

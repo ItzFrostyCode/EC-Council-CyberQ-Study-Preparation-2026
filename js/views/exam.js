@@ -87,8 +87,8 @@
         if (ans) {
           h += '<div class="feedback ' + (ans.correct ? 'ok' : 'bad') + '" role="status" tabindex="-1" id="exFeedback">' +
             '<div class="feedback-head">' + (ans.correct ? '✓ Correct' : '✕ Incorrect') + '</div>' +
-            (ans.correct ? '' : '<p>Your answer: <strong>' + letterOf(q, ans.choiceId) + '. ' + esc(choiceText(snap, ans.choiceId)) + '</strong></p>') +
-            '<p>Correct answer: <strong>' + letterOf(q, snap.correct_choice_id) + '. ' + esc(choiceText(snap, snap.correct_choice_id)) + '</strong></p>' +
+            (ans.correct ? '' : '<p>Your answer: <strong>' + letterOf(q, ans.choiceId) + '. ' + esc(choiceText(snap, ans.choiceId)) + '</strong></p>' + A.choiceNoteHtml(snap, ans.choiceId)) +
+            A.otherNotesHtml(q, ans.choiceId) +
             explanationBlock(snap, true) + '</div>';
         }
         h += '</article>';

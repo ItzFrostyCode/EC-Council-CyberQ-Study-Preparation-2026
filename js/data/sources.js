@@ -142,7 +142,7 @@
         rec.question_type = 'concept';
         rec.question = it.q;
         rec.answer = it.a;
-        rec.explanation = it.x || NO_EXPLANATION;
+        rec.explanation = it.x || '';
         rec.explanation_basis = it.x ? 'Supporting statement from the handout (p. ' + it.p + ').' : '';
         if (it.ch && it.ch.length === 3) {
           var cc = buildChoices(id, it.a, it.ch);
@@ -185,7 +185,7 @@
         question: q.stem[q.stem.length - 1],
         question_parts: q.stem,
         answer: q.options[q.correct_index],
-        explanation: NO_EXPLANATION,
+        explanation: '',
         explanation_basis: '',
         choices: choices,
         correct_choice_id: choices[q.correct_index].id,
@@ -199,12 +199,59 @@
         original_metadata: { pdf_order: q.pdf_order, options: q.options, correct_index: q.correct_index }
       };
     });
+    records = records.concat(extendCyberQPdf(src));
     var nums = {};
     src.questions.forEach(function (q) { nums[q.number] = true; });
     var numbers = Object.keys(nums).sort().map(function (n) {
       return { num: n, title: null, term: null };
     });
     return { records: records, numbers: numbers };
+  }
+
+  // Study extension of source 02 (data/cyberq-pdf-ext-*.js): a practice question for
+  // each choice that is never a correct answer in the PDF. The original option set of
+  // the question where it appears supplies the other three choices.
+  function extendCyberQPdf(src) {
+    var ext = window.CYBERQ_PDF_EXT || {};
+    var out = [], seen = {};
+    src.questions.forEach(function (q) { seen[norm(q.options[q.correct_index])] = true; });
+    Object.keys(ext).sort(function (a, b) { return parseFloat(a) - parseFloat(b) || a.localeCompare(b); }).forEach(function (key) {
+      var text = ext[key];
+      if (text.charAt(0) === '@') return;
+      var p = key.split('.');
+      var q = src.questions[p[0] - 1];
+      var answer = q && q.options[p[1]];
+      if (!answer || seen[norm(answer)]) return;
+      var used = {};
+      used[norm(answer)] = true;
+      var others = q.options.filter(function (o) { var n = norm(o); if (used[n]) return false; used[n] = true; return true; });
+      // Fill from the same category when the original option set repeats a choice.
+      src.questions.forEach(function (o) {
+        if (o.category !== q.category) return;
+        o.options.forEach(function (t) { var n = norm(t); if (others.length < 3 && !used[n]) { used[n] = true; others.push(t); } });
+      });
+      if (others.length < 3) return;
+      seen[norm(answer)] = true;
+      var id = 'cqpdfx-' + hash(norm(answer));
+      var c = buildChoices(id, answer, others.slice(0, 3));
+      out.push({
+        id: id, source_id: 'cyberq_pdf', extended: true,
+        original_question_id: null, original_question_number: null,
+        source_document_id: 'CYBERQ-PDF-EXT', source_document_name: 'CyberQ PDF study extension',
+        source_number: q.number, term: null, category: q.category, topic: q.category,
+        question_type: 'multiple_choice', question: text, answer: answer,
+        explanation: '', explanation_basis: '',
+        choices: c.choices, correct_choice_id: c.correct_choice_id,
+        exam_eligible: true,
+        choice_provenance: 'Extended practice question (not in the original PDF); other choices based on PDF order #' + q.pdf_order + '.',
+        source_page: null,
+        source_reference: 'Study extension · based on a choice in PDF order #' + q.pdf_order,
+        verify_note: null,
+        source_note: 'Extended practice question written for study; it is not part of the original PDF.',
+        original_metadata: { extension_key: key }
+      });
+    });
+    return out;
   }
 
   // ---------------------------------------------- SOURCE 03 — GitHub bank
@@ -244,7 +291,7 @@
         question_type: 'identification',
         question: q.question,
         answer: q.answer,
-        explanation: ex.main || NO_EXPLANATION,
+        explanation: ex.main || '',
         explanation_extra: ex.extra || '',
         explanation_basis: 'Existing explanation field of the GitHub dataset.',
         source_page: null,
@@ -353,7 +400,7 @@
           question: q.stem.join(' '),
           question_parts: q.stem,
           answer: q.options[q.correct_index],
-          explanation: q.answer_note ? 'Answer as written in the notes: ' + q.answer_note : NO_EXPLANATION,
+          explanation: q.answer_note ? 'Answer as written in the notes: ' + q.answer_note : '',
           explanation_basis: '',
           choices: choices,
           correct_choice_id: choices[q.correct_index].id,
@@ -377,7 +424,7 @@
     ias_handouts: { id: 'ias_handouts', order: 1, title: 'IAS School Handout Exam', short: 'IAS Handouts', code: 'IAS', hasTerms: true,
       description: 'Information Assurance and Security (IT2511) — six school handout PDFs. Questions authored strictly from the handouts with page references.' },
     cyberq_pdf: { id: 'cyberq_pdf', order: 2, title: 'CyberQ Questions PDF', short: 'CyberQ PDF', code: 'PDF', hasTerms: false,
-      description: 'Certification exam preparation Q&A. Original questions, options and bold answers extracted from the PDF.' },
+      description: 'Certification exam preparation Q&A. Original questions, options and bold answers extracted from the PDF, plus clearly marked extended practice questions.' },
     cyberq_github: { id: 'cyberq_github', order: 3, title: 'CyberQ GitHub Question Bank', short: 'GitHub Bank', code: 'GH', hasTerms: false,
       description: 'Existing GitHub-derived question bank (questions-data.js / questions.json) with its reference datasets.' },
     cyberquotient: { id: 'cyberquotient', order: 4, title: 'CyberQuotientExamPrep', short: 'CyberQuotient', code: 'CQX', hasTerms: false, unit: 'Module',
@@ -438,6 +485,73 @@
     byId[r.id] = r;
   });
 
+  // ---------------------------------------------- definitions of wrong choices
+  // answered[source][choice text] = the question that choice is the correct answer to.
+  var NEGATIVE = /\bNOT\b|\bnot an?\b|vulnerable to/i;
+  var answered = {};
+  function rank(r) { return (r.extended ? 1e6 : 0) + (NEGATIVE.test(r.question) ? 1e5 : 0) + fullQuestion(r).length; }
+  function fullQuestion(r) { return r.question_parts ? r.question_parts.join(' ') : r.question; }
+  all.forEach(function (r) {
+    if (r.answer_list) return;
+    var map = answered[r.source_id] = answered[r.source_id] || {};
+    var k = norm(r.answer);
+    if (!map[k] || rank(r) < rank(map[k])) map[k] = r;
+  });
+  var extNotes = {}; // choice text → raw extension value
+  (function () {
+    var src = window.CYBERQ_PDF_SOURCE, ext = window.CYBERQ_PDF_EXT || {};
+    if (!src) return;
+    function resolve(v) {
+      if (v.charAt(0) !== '@') return v;
+      var ref = v.slice(1);
+      if (ref.indexOf('.') !== -1) return resolve(ext[ref] || '');
+      var q = src.questions[ref - 1];
+      return q ? q.stem.join(' ') : '';
+    }
+    Object.keys(ext).forEach(function (key) {
+      var p = key.split('.'), q = src.questions[p[0] - 1];
+      if (q && q.options[p[1]]) extNotes[norm(q.options[p[1]])] = resolve(ext[key]);
+    });
+  })();
+  function fromRecord(r) {
+    // A handout definition reads better than the "identify the term" question built from it.
+    if (r.source_id === 'ias_handouts' && r.question_type === 'identification') return { kind: 'about', text: r.explanation };
+    var quote = r.question_quote ? ' “' + r.question_quote + '”' : '';
+    return { kind: 'refers', text: fullQuestion(r) + quote };
+  }
+  function fromExtension(k) {
+    var v = extNotes[k];
+    if (!v) return null;
+    return { kind: 'refers', text: v };
+  }
+  // Hand-written definitions for choices no question answers (data/choice-definitions.js).
+  var written = {};
+  Object.keys(window.CHOICE_DEFINITIONS || {}).forEach(function (t) { written[defKey(t)] = window.CHOICE_DEFINITIONS[t]; });
+  // norm() drops symbols, which would blur sequences and parameters ("-a", "cache:").
+  function defKey(s) { return String(s).toLowerCase().trim(); }
+  // Question-only replacements for long scenario descriptions (data/cyberq-pdf-short.js).
+  var brief = {};
+  Object.keys(window.CYBERQ_PDF_SHORT || {}).forEach(function (t) { brief[defKey(t)] = window.CYBERQ_PDF_SHORT[t]; });
+  function choiceNote(sourceId, text) {
+    var note = fullNote(sourceId, text), s = brief[defKey(text)];
+    return note && s && note.kind === 'refers' && note.text.length > 150 ? { kind: 'refers', text: s } : note;
+  }
+  // What a choice actually means: {kind: 'refers' | 'about', text}, or null when unknown.
+  function fullNote(sourceId, text) {
+    var k = norm(text);
+    if (sourceId === 'cyberq_pdf') {
+      var own = answered.cyberq_pdf && answered.cyberq_pdf[k];
+      if (own && !own.extended && !NEGATIVE.test(own.question)) return fromRecord(own);
+      return fromExtension(k) || (own ? fromRecord(own) : null);
+    }
+    if (answered[sourceId] && answered[sourceId][k]) return fromRecord(answered[sourceId][k]);
+    if (sourceId !== 'cyberq_github' && written[defKey(text)]) return { kind: 'about', text: written[defKey(text)] };
+    // Borrow from another source only for real terms (not bare numbers or very short words).
+    if (k.length < 4 || !/[a-z]{3}/.test(k)) return null;
+    var other = ['ias_handouts', 'cyberq_pdf', 'cyberquotient', 'cyberq_github'].filter(function (s) { return answered[s] && answered[s][k]; })[0];
+    return other ? fromRecord(answered[other][k]) : fromExtension(k);
+  }
+
   // Ordered list (source order → number → category order → position)
   var ORDER = ['ias_handouts', 'cyberq_pdf', 'cyberq_github', 'cyberquotient'];
 
@@ -449,6 +563,7 @@
 
   window.CQData = {
     NO_EXPLANATION: NO_EXPLANATION,
+    choiceNote: choiceNote,
     TERMS: TERMS,
     ORDER: ORDER,
     sources: sources,
