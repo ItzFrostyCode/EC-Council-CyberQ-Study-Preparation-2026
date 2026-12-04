@@ -102,16 +102,17 @@
     return esc(note.text);
   }
   // Definition of the wrong choice the user picked.
-  function choiceNoteHtml(snap, choiceId) {
-    var note = D.choiceNote(snap.source_id, choiceText(snap, choiceId));
-    return note ? '<div class="choice-note"><p>' + noteBody(note) + '</p></div>' : '';
+  function choiceNoteHtml(snap, choiceId, letter) {
+    var text = choiceText(snap, choiceId);
+    var note = D.choiceNote(snap.source_id, text);
+    return note ? '<div class="choice-note">' + (letter ? '<p><strong>' + esc(letter + '. ' + text) + '</strong></p>' : '') + '<p>' + noteBody(note) + '</p></div>' : '';
   }
   function noteList(sourceId, items) {
     var h = items.map(function (it) {
       var note = D.choiceNote(sourceId, it.text);
       return note ? '<li><strong>' + esc((it.letter ? it.letter + '. ' : '') + it.text) + '</strong><br>' + noteBody(note) + '</li>' : '';
     }).join('');
-    return h ? '<div class="choice-note"><p class="choice-note-title"><strong>Why the other options are incorrect?</strong></p><ul class="choice-notes">' + h + '</ul></div>' : '';
+    return h ? '<div class="choice-note"><p class="choice-note-title"><strong>Other options are incorrect?</strong></p><ul class="choice-notes">' + h + '</ul></div>' : '';
   }
   // Exam views: every wrong choice except the picked one, which is defined above it.
   function otherNotesHtml(q, pickedId) {
@@ -126,7 +127,7 @@
   function explanationHtml(q) {
     var text = explanationText(q);
     var others = otherChoicesHtml(q);
-    var h = '<details class="explain"><summary>' + (text || others ? 'Explanation' : 'Details') + '</summary><div class="explain-body">';
+    var h = '<details class="explain" open><summary>' + (text || others ? 'Explanation' : 'Details') + '</summary><div class="explain-body">';
     if (text) h += q.source_id === 'cyberq_github' ? C.md(text) : '<p>' + esc(text) + '</p>';
     h += others;
     if (q.explanation_basis) h += '<p class="muted small">' + esc(q.explanation_basis) + '</p>';
@@ -182,7 +183,7 @@
   function groupLabel(gk) { var p = gk.split('::'); return (D.sources[p[0]] ? D.sources[p[0]].code : p[0]) + ' ' + p[1]; }
   function catLabel(ck) { var p = ck.split('::'); return (D.sources[p[0]] ? D.sources[p[0]].code : p[0]) + ' ' + p[1] + ' · ' + p.slice(2).join('::'); }
   function badgeFor(snap) {
-    return A.sourceBadge(snap.source_id) + '<span class="tag">' + esc(D.numberLabel(snap.source_id, snap.source_number)) + '</span><span class="tag">' + esc(snap.category) + '</span>' + (String(snap.id).indexOf('cqpdfx-') === 0 ? '<span class="tag">Extended</span>' : '') + (snap.term ? '<span class="term-chip">' + esc(snap.term) + '</span>' : '');
+    return A.sourceBadge(snap.source_id) + '<span class="tag">' + esc(D.numberLabel(snap.source_id, snap.source_number)) + '</span><span class="tag tag-cat" title="' + esc(snap.category) + '">' + esc(snap.category) + '</span>' + (String(snap.id).indexOf('cqpdfx-') === 0 ? '<span class="tag">Extended</span>' : '') + (snap.term ? '<span class="term-chip">' + esc(snap.term) + '</span>' : '');
   }
   function questionHtml(snap) {
     var h = '';

@@ -67,7 +67,7 @@
         h += '<div class="pause-card panel"><h2 class="section-title">Exam paused</h2><p class="muted">The timer is stopped and the question is hidden. Paused at ' + esc(C.fmtTime(e.timer.pausedAt)) + '.</p>' +
           '<button type="button" class="btn btn-primary btn-lg" id="exResume">Resume exam</button></div>';
       } else {
-        h += '<article class="ex-card panel" aria-labelledby="exQ"><div class="ex-meta">' + badgeFor(snap) + '</div><div id="exQ" class="ex-question">' + questionHtml(snap) + '</div>';
+        h += '<article class="ex-card panel" aria-labelledby="exQ"><div class="ex-meta"><span class="ex-num" aria-label="Question ' + (e.current + 1) + '">' + (e.current + 1) + '.</span>' + badgeFor(snap) + '</div><div id="exQ" class="ex-question">' + questionHtml(snap) + '</div>';
         h += '<div class="choices" role="radiogroup" aria-label="Answer choices">';
         q.order.forEach(function (cid, i) {
           var txt = choiceText(snap, cid);
@@ -80,14 +80,13 @@
           } else if (isSel) cls += ' selected';
           h += '<button type="button" class="' + cls + '" role="radio" aria-checked="' + isSel + '" data-choice="' + esc(cid) + '"' + (ans ? ' aria-disabled="true"' : '') + '>' +
             '<span class="choice-letter">' + LETTERS[i] + '</span><span class="choice-text">' + esc(txt) + '</span>' +
-            (ans && cid === snap.correct_choice_id ? '<span class="choice-tag ok">✓ Correct answer</span>' : '') +
-            (ans && cid === ans.choiceId && !ans.correct ? '<span class="choice-tag bad">✕ Your answer</span>' : '') + '</button>';
+            (ans && cid === snap.correct_choice_id ? '<span class="choice-tag ok">✓ Correct answer</span>' : '') + '</button>';
         });
         h += '</div>';
         if (ans) {
           h += '<div class="feedback ' + (ans.correct ? 'ok' : 'bad') + '" role="status" tabindex="-1" id="exFeedback">' +
             '<div class="feedback-head">' + (ans.correct ? '✓ Correct' : '✕ Incorrect') + '</div>' +
-            (ans.correct ? '' : '<p>Your answer: <strong>' + letterOf(q, ans.choiceId) + '. ' + esc(choiceText(snap, ans.choiceId)) + '</strong></p>' + A.choiceNoteHtml(snap, ans.choiceId)) +
+            (ans.correct ? '' : A.choiceNoteHtml(snap, ans.choiceId, letterOf(q, ans.choiceId))) +
             A.otherNotesHtml(q, ans.choiceId) +
             explanationBlock(snap, true) + '</div>';
         }
@@ -113,7 +112,7 @@
         '<p class="muted small">Started ' + esc(C.fmtDateTime(e.startedAt)) + '<br>' + (e.settings.mode === 'countdown' ? 'Time limit ' + C.humanDuration(e.settings.limitMs) : 'No time limit (elapsed)') + '</p></aside></div></div>';
       root.innerHTML = h;
       bind();
-      if (focusSel) { var f = root.querySelector(focusSel); if (f) f.focus(); }
+      if (focusSel) { var f = root.querySelector(focusSel); if (f) f.focus({ preventScroll: true }); }
     }
 
     function fresh() { // re-read in case another tab changed the attempt

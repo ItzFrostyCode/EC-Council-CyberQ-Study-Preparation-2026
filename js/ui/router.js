@@ -86,6 +86,7 @@
     current = parseHash();
     A.closeMenu();
     highlightNav(current.name);
+    document.body.setAttribute('data-route', current.name);
     var isLib = current.name === 'library';
     libraryView.hidden = !isLib;
     root.hidden = isLib;

@@ -26,6 +26,7 @@
   function toast() { return A.toast.apply(this, arguments); }
   function weak() { return A.weak.apply(this, arguments); }
   // ============================================================ REVIEWER
+  var FILTER_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   function sameScope(a, b) { return JSON.stringify(a.questionIds) === JSON.stringify(b.questionIds) && !!a.custom === !!b.custom; }
   function beginReview(snapshot) {
     if (!snapshot.questionIds.length) { toast('No questions match this selection.', 'warn'); return; }
@@ -83,6 +84,10 @@
     var shown = {}; r.reviewed.forEach(function (id) { shown[id] = true; });
     var segs = segmentsOf(ids);
 
+    var collapsed = {}; // explanations the user closed (they are open by default)
+    var filterOpen = window.innerWidth >= 1024, query = '';
+    var jumpOpen = false; // phone layout: category/number jump buttons
+
     function curSegIndex() { var id = ids[r.position]; for (var i = 0; i < segs.length; i++) if (segs[i].ids.indexOf(id) !== -1) return i; return 0; }
 
     function markCurrent() {
@@ -104,12 +109,18 @@
       var prog = C.getProgress();
       var h = '<div class="page page-review">';
       h += '<div class="rv-bar">' +
-        '<button type="button" class="btn btn-ghost btn-sm" id="rvBack">← Back</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" id="rvBack" aria-label="Back">←<span class="wide"> Back</span></button>' +
         '<div class="rv-bar-mid"><span class="rv-timer" id="rvTimer" title="Active study time in this session">' + C.hms(r.activeMs) + '</span><span class="rv-idle" id="rvIdle" hidden>idle — paused</span>' +
         '<span class="rv-count">' + st.reviewed + ' / ' + st.total + ' reviewed</span></div>' +
-        '<div class="btn-row"><button type="button" class="btn btn-secondary btn-sm" id="rvExam">Take exam</button><button type="button" class="btn btn-ghost btn-sm" id="rvEnd">End session</button></div></div>';
+        '<div class="btn-row"><button type="button" class="btn btn-secondary btn-sm" id="rvExam"><span class="wide">Take </span><span class="cap">exam</span></button><button type="button" class="btn btn-ghost btn-sm" id="rvEnd">End<span class="wide"> session</span></button></div></div>';
       h += bar(C.pct(st.reviewed, st.total), 'bar-thin');
-      h += '<div class="rv-layout"><aside class="rv-outline" aria-label="Scope outline"><details' + (window.innerWidth >= 1024 ? ' open' : '') + '><summary>Outline · ' + segs.length + ' categor' + (segs.length === 1 ? 'y' : 'ies') + '</summary><ol class="outline-list">';
+      h += '<div class="rv-layout"><aside class="rv-outline" aria-label="Search and filter">' +
+        '<div class="rv-find"><input type="search" id="rvSearch" class="rv-search" placeholder="Search questions" aria-label="Search the questions in this review" autocomplete="off" value="' + esc(query) + '">' +
+        '<button type="button" class="btn btn-ghost rv-filter" id="rvFilter" aria-expanded="' + filterOpen + '" aria-controls="rvPanel" aria-label="Show answers and categories" title="Show answers and categories">' + FILTER_ICON + '</button></div>' +
+        '<ul class="rv-results" id="rvResults" hidden></ul>' +
+        '<div class="rv-panel" id="rvPanel"' + (filterOpen ? '' : ' hidden') + '>' +
+        '<label class="switch"><input type="checkbox" id="rvShowAll"' + (showAll ? ' checked' : '') + '> <span>Show all answers</span></label>' +
+        '<h2 class="rv-panel-title">' + segs.length + ' categor' + (segs.length === 1 ? 'y' : 'ies') + '</h2><ol class="outline-list">';
       var lastGroup = null;
       segs.forEach(function (sg, i) {
         if (sg.group_key !== lastGroup) {
@@ -120,13 +131,12 @@
         var cnt = sg.ids.filter(function (id) { return r.reviewed.indexOf(id) !== -1; }).length;
         h += '<li><button type="button" class="outline-cat' + (i === si ? ' current' : '') + (done ? ' done' : '') + '" data-seg="' + i + '">' + esc(catName(sg.category_key)) + ' <span class="muted">' + cnt + '/' + sg.ids.length + '</span></button></li>';
       });
-      h += '</ol></details></aside><section class="rv-main">';
+      h += '</ol></div></aside><section class="rv-main">';
       h += '<header class="rv-head"><div class="rv-crumbs">' + sourceBadge(first.source_id) + '<span class="rv-number">' + esc(D.numberLabel(first.source_id, first.source_number).toUpperCase()) + '</span>' +
         (D.sources[first.source_id].numbers.filter(function (n) { return n.key === first.group_key; })[0].title ? '<span class="muted">' + esc(D.sources[first.source_id].numbers.filter(function (n) { return n.key === first.group_key; })[0].title) + '</span>' : '') +
         (first.term ? '<span class="term-chip">' + esc(first.term) + '</span>' : '') + '</div>' +
         '<h1 class="rv-cat"><span class="muted">CATEGORY:</span> ' + esc(first.category) + '</h1>' +
-        '<div class="rv-tools"><label class="switch"><input type="checkbox" id="rvShowAll"' + (showAll ? ' checked' : '') + '> <span>Show all answers</span></label>' +
-        '<span class="muted small">Category ' + (si + 1) + ' of ' + segs.length + ' · ' + seg.ids.length + ' questions</span></div></header>';
+        '<p class="muted small">Category ' + (si + 1) + ' of ' + segs.length + ' · ' + seg.ids.length + ' questions</p></header>';
       h += '<ol class="rv-list">';
       seg.ids.forEach(function (id, n) {
         var q = D.byId[id];
@@ -135,23 +145,26 @@
         var p = prog[id] || {};
         var topicLine = (q.source_id === 'ias_handouts' && q.topic && q.topic !== q.category) ? '<div class="rv-topic">' + esc(q.topic) + '</div>' : '';
         h += '<li class="rv-q' + (isCur ? ' current' : '') + '" id="rq-' + esc(id) + '" data-qid="' + esc(id) + '">' +
-          '<div class="rv-num">' + (n + 1) + '.</div><div class="rv-body">' + topicLine + questionHtml(q) +
-          (vis ? answerHtml(q, true) : '<button type="button" class="btn btn-ghost btn-sm rv-reveal" data-reveal="' + esc(id) + '">Show answer</button>') +
-          '<div class="rv-meta"><span class="ref">' + esc(q.source_reference) + '</span>' +
-          (q.exam_eligible ? '<span class="tag tag-ok">Exam-eligible</span>' : '<span class="tag tag-muted" title="' + esc(q.reviewer_only_reason || '') + '">Reviewer-only</span>') +
+          '<div class="rv-top"><span class="rv-num">' + (n + 1) + '.</span>' +
+          (!vis ? '<button type="button" class="btn btn-sm rv-reveal" data-reveal="' + esc(id) + '">Show answer</button>' :
+            showAll ? '' : '<button type="button" class="btn btn-sm rv-reveal on" data-hide="' + esc(id) + '">Hide answer</button>') +
+          '</div><div class="rv-body">' + topicLine + questionHtml(q) +
+          (vis ? (collapsed[id] ? answerHtml(q, true).replace('<details class="explain" open>', '<details class="explain">') : answerHtml(q, true)) : '') +
+          '<div class="rv-meta">' +
+          (q.exam_eligible ? '' : '<span class="tag tag-muted" title="' + esc(q.reviewer_only_reason || '') + '">Reviewer-only</span>') +
           (q.verify_note ? '<span class="tag tag-warn" title="' + esc(q.verify_note) + '">Requires verification</span>' : '') + '</div>' +
           '<div class="rv-actions">' +
-          (vis && !showAll ? '<button type="button" class="btn btn-ghost btn-sm" data-hide="' + esc(id) + '">Hide answer</button>' : '') +
-          '<button type="button" class="btn btn-sm toggle' + (p.m ? ' on-ok' : '') + '" data-master="' + esc(id) + '" aria-pressed="' + !!p.m + '">' + (p.m ? '✓ Mastered' : 'Mark mastered') + '</button>' +
-          '<button type="button" class="btn btn-sm toggle' + (p.d ? ' on-warn' : '') + '" data-diff="' + esc(id) + '" aria-pressed="' + !!p.d + '">' + (p.d ? '! Difficult' : 'Mark difficult') + '</button>' +
+          '<button type="button" class="btn btn-sm toggle mark-ok' + (p.m ? ' on-ok' : '') + '" data-master="' + esc(id) + '" aria-pressed="' + !!p.m + '">' + (p.m ? '✓ Mastered' : 'Mark mastered') + '</button>' +
+          '<button type="button" class="btn btn-sm toggle mark-warn' + (p.d ? ' on-warn' : '') + '" data-diff="' + esc(id) + '" aria-pressed="' + !!p.d + '">' + (p.d ? '! Difficult' : 'Mark difficult') + '</button>' +
           '</div></div></li>';
       });
       h += '</ol>';
       h += '<nav class="rv-nav" aria-label="Reviewer navigation">' +
-        '<div class="rv-nav-row"><button type="button" class="btn btn-ghost" id="prevQ"' + (r.position === 0 ? ' disabled' : '') + '>← Previous question</button>' +
+        '<div class="rv-nav-row"><button type="button" class="btn btn-ghost" id="prevQ"' + (r.position === 0 ? ' disabled' : '') + '>← Prev<span class="wide">ious question</span></button>' +
         '<span class="rv-pos">Question ' + (r.position + 1) + ' of ' + ids.length + '</span>' +
-        '<button type="button" class="btn btn-primary" id="nextQ"' + (r.position >= ids.length - 1 ? ' disabled' : '') + '>Next question →</button></div>' +
-        '<div class="rv-nav-row secondary"><button type="button" class="btn btn-ghost btn-sm" id="prevNum">« Prev number</button>' +
+        '<button type="button" class="btn btn-ghost rv-jump" id="rvJump" aria-expanded="' + jumpOpen + '" aria-controls="rvJumpRow" aria-label="Question ' + (r.position + 1) + ' of ' + ids.length + '. Jump by category or number">' + (r.position + 1) + '/' + ids.length + ' <span class="chev" aria-hidden="true"></span></button>' +
+        '<button type="button" class="btn btn-primary" id="nextQ"' + (r.position >= ids.length - 1 ? ' disabled' : '') + '>Next<span class="wide"> question</span> →</button></div>' +
+        '<div class="rv-nav-row secondary' + (jumpOpen ? ' open' : '') + '" id="rvJumpRow"><button type="button" class="btn btn-ghost btn-sm" id="prevNum">« Prev number</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" id="prevCat">‹ Prev category</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" id="nextCat">Next category ›</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" id="nextNum">Next number »</button></div></nav>';
@@ -160,8 +173,29 @@
       bind();
       if (scrollToCurrent) {
         var el = document.getElementById('rq-' + ids[r.position]);
-        if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        var phone = window.matchMedia('(max-width: 767px)').matches;
+        if (phone && r.position === 0) window.scrollTo(0, 0);
+        else if (el && el.scrollIntoView) el.scrollIntoView({ block: phone ? 'start' : 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       }
+    }
+
+    // Search within this review; picking a result jumps to that question.
+    function showResults() {
+      var box = document.getElementById('rvResults'), term = query.trim().toLowerCase();
+      box.hidden = !term;
+      if (!term) { box.innerHTML = ''; return; }
+      var hits = ids.filter(function (id) {
+        var q = D.byId[id];
+        return [q.question, (q.question_parts || []).join(' '), q.answer, (q.answer_list || []).join(' '), q.category].join(' ').toLowerCase().indexOf(term) !== -1;
+      });
+      var max = 20;
+      box.innerHTML = hits.slice(0, max).map(function (id) {
+        var q = D.byId[id], parts = q.question_parts;
+        return '<li><button type="button" class="rv-hit" data-hit="' + esc(id) + '"><span class="rv-hit-q">' + esc(parts && parts.length ? parts[parts.length - 1] : q.question) + '</span><span class="muted small">#' + (ids.indexOf(id) + 1) + ' · ' + esc(q.category) + '</span></button></li>';
+      }).join('') + '<li class="muted small rv-hit-count">' + (!hits.length ? 'No matching questions.' : hits.length > max ? 'Showing ' + max + ' of ' + hits.length + ' matches.' : hits.length + ' match' + (hits.length === 1 ? '' : 'es') + '.') + '</li>';
+      Array.prototype.forEach.call(box.querySelectorAll('[data-hit]'), function (b) {
+        b.onclick = function () { query = ''; if (window.innerWidth < 1024) filterOpen = false; setPos(ids.indexOf(b.getAttribute('data-hit'))); };
+      });
     }
 
     function setPos(p, scroll) {
@@ -191,12 +225,21 @@
       document.getElementById('nextCat').disabled = si === segs.length - 1;
       document.getElementById('prevNum').disabled = !segs.slice(0, si).some(function (s) { return s.group_key !== gk; });
       document.getElementById('nextNum').disabled = !segs.slice(si + 1).some(function (s) { return s.group_key !== gk; });
+      document.getElementById('rvJump').onclick = function () {
+        jumpOpen = !jumpOpen; this.setAttribute('aria-expanded', jumpOpen);
+        document.getElementById('rvJumpRow').classList.toggle('open', jumpOpen);
+      };
       document.getElementById('prevQ').onclick = function () { setPos(r.position - 1); };
       document.getElementById('nextQ').onclick = function () { setPos(r.position + 1); };
       document.getElementById('prevCat').onclick = function () { jumpSeg(-1); };
       document.getElementById('nextCat').onclick = function () { jumpSeg(1); };
       document.getElementById('prevNum').onclick = function () { jumpNum(-1); };
       document.getElementById('nextNum').onclick = function () { jumpNum(1); };
+      document.getElementById('rvSearch').oninput = function () { query = this.value; showResults(); };
+      showResults();
+      document.getElementById('rvFilter').onclick = function () {
+        filterOpen = !filterOpen; this.setAttribute('aria-expanded', filterOpen); document.getElementById('rvPanel').hidden = !filterOpen;
+      };
       document.getElementById('rvShowAll').onchange = function () {
         var p = S.get('prefs'); p.reviewer.showAllAnswers = this.checked; S.set('prefs', p);
         showAll = this.checked; if (showAll) markReviewed(ids[r.position]); C.saveReview(r); draw(false);
@@ -205,7 +248,7 @@
       document.getElementById('rvExam').onclick = function () { finishReview('exam'); };
       document.getElementById('rvEnd').onclick = function () { finishReview('end'); };
       Array.prototype.forEach.call(root.querySelectorAll('[data-seg]'), function (b) {
-        b.onclick = function () { setPos(ids.indexOf(segs[+b.getAttribute('data-seg')].ids[0])); };
+        b.onclick = function () { if (window.innerWidth < 1024) filterOpen = false; setPos(ids.indexOf(segs[+b.getAttribute('data-seg')].ids[0])); };
       });
       Array.prototype.forEach.call(root.querySelectorAll('.rv-q'), function (li) {
         li.addEventListener('click', function (e) {
@@ -213,6 +256,9 @@
           var p = ids.indexOf(li.getAttribute('data-qid'));
           if (p !== r.position) setPos(p, false);
         });
+      });
+      Array.prototype.forEach.call(root.querySelectorAll('.rv-q details.explain'), function (d) {
+        d.addEventListener('toggle', function () { collapsed[d.closest('.rv-q').getAttribute('data-qid')] = !d.open; });
       });
       Array.prototype.forEach.call(root.querySelectorAll('[data-reveal]'), function (b) {
         b.onclick = function () { var id = b.getAttribute('data-reveal'); shown[id] = true; r.position = ids.indexOf(id); C.addUnique(r.viewed, id); markReviewed(id); C.saveReview(r); draw(false); };

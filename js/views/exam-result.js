@@ -68,7 +68,7 @@
         h += '<li class="result-item ' + st + '"><div class="result-num">' + (i + 1) + '</div><div class="result-body"><div class="ex-meta">' + badgeFor(snap) +
           '<span class="tag tag-' + (st === 'correct' ? 'ok' : st === 'incorrect' ? 'bad' : 'muted') + '">' + st + '</span>' +
           (e.qtime && e.qtime[q.id] ? '<span class="muted small">' + esc(C.hms(e.qtime[q.id])) + ' on question</span>' : '') + '</div>' + questionHtml(snap) +
-          (a ? '<p class="your-ans">Your answer: <strong>' + letterOf(q, a.choiceId) + '. ' + esc(choiceText(snap, a.choiceId)) + '</strong></p>' + (a.correct ? '' : A.choiceNoteHtml(snap, a.choiceId)) : '<p class="your-ans muted">Not answered</p>') +
+          (!a ? '<p class="your-ans muted">Not answered</p>' : a.correct ? '' : '<p class="your-ans wrong-pick"><strong>' + letterOf(q, a.choiceId) + '. ' + esc(choiceText(snap, a.choiceId)) + '</strong></p>' + A.choiceNoteHtml(snap, a.choiceId)) +
           '<p class="correct-ans">Correct answer: <strong>' + letterOf(q, snap.correct_choice_id) + '. ' + esc(choiceText(snap, snap.correct_choice_id)) + '</strong></p>' +
           A.otherNotesHtml(q, a ? a.choiceId : null) +
           explanationBlock(snap, false) + '</div></li>';
