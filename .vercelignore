@@ -1,0 +1,8 @@
+# Source material and tooling: not needed by the static site at runtime.
+# (Files stay in the project; they are only left out of the Vercel upload.)
+Prompt.md
+*.docx
+*.pdf
+Information Assurance and Security - School Handouts/
+tools/
+.DS_Store

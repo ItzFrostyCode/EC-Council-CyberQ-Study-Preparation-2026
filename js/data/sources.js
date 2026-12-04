@@ -1,0 +1,410 @@
+/**
+ * CyberQ Study Preparation 2026 — Source-aware question access layer.
+ *
+ * Builds ONE logical, read-only record per original question for each of the
+ * three independent sources, using adapters. Original datasets are never
+ * modified:
+ *   - ias_handouts  ← window.IAS_HANDOUTS_SOURCE   (data/ias-handouts-data.js)
+ *   - cyberq_pdf    ← window.CYBERQ_PDF_SOURCE     (data/cyberq-pdf-data.js)
+ *   - cyberq_github ← window.CYBERQ_QUESTIONS      (questions-data.js, unchanged)
+ *                     window.CYBERQ_REFERENCE      (reference-data.js, unchanged)
+ *
+ * Reviewer and Examination modes both read these same records, so the reviewer
+ * answer and the exam's correct choice always come from the same field.
+ */
+(function () {
+  'use strict';
+
+  var NO_EXPLANATION = 'The source does not provide additional explanatory detail.';
+
+  // ---------------------------------------------------------------- helpers
+  function hash(str) { // FNV-1a 32-bit → 8 hex chars (stable IDs)
+    var h = 0x811c9dc5;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return ('0000000' + h.toString(16)).slice(-8);
+  }
+  function seeded(seedStr) { // deterministic PRNG (mulberry32)
+    var a = parseInt(hash(seedStr), 16);
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(arr, rnd) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  // Blank the term (and aliases) out of a definition so the identification
+  // question does not reveal its own answer. Only the term is replaced.
+  function redact(text, term, aliases) {
+    var names = [term];
+    var m = term.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+    if (m) { names.push(m[1]); names.push(m[2]); }
+    (aliases || []).forEach(function (a) { names.push(a); });
+    names = names.filter(function (n) { return n && n.trim().length > 1; })
+      .sort(function (a, b) { return b.length - a.length; });
+    var out = text;
+    names.forEach(function (n) {
+      var re = new RegExp('(^|[^\\w-])' + escRe(n) + '(?![\\w]|\\.\\w)', 'gi');
+      out = out.replace(re, function (all, pre) { return pre + ' ____ '; });
+    });
+    return out;
+  }
+
+  function choiceObj(qid, text) { return { id: 'c' + hash(qid + '|' + text), text: text }; }
+
+  // Build choices: correct + 3 distractors, stable order seeded by question id.
+  function buildChoices(qid, correct, distractors) {
+    var list = [correct].concat(distractors).map(function (t) { return choiceObj(qid, t); });
+    var correctId = list[0].id;
+    return { choices: shuffle(list, seeded(qid + '#order')), correct_choice_id: correctId };
+  }
+
+  // ------------------------------------------------------- SOURCE 01 — IAS
+  function adaptIAS(src) {
+    var docs = {};
+    src.documents.forEach(function (d) { docs[d.number] = d; });
+    var records = [];
+    var defsByGroup = {};
+    src.items.forEach(function (it) {
+      if (it.k === 'def') (defsByGroup[it.g] = defsByGroup[it.g] || []).push(it);
+    });
+    var seen = {};
+    src.items.forEach(function (it) {
+      var doc = docs[it.n];
+      var basis = it.n + '|' + it.k + '|' + (it.term || it.q);
+      var id = 'ias-' + it.n + '-' + hash(basis);
+      if (seen[id]) id += '-' + (++seen[id]); else seen[id] = 1;
+      var rec = {
+        id: id,
+        source_id: 'ias_handouts',
+        original_question_id: null,
+        original_question_number: null,
+        source_document_id: 'IAS-' + it.n,
+        source_document_name: doc.file,
+        source_number: it.n,
+        term: doc.term,
+        category: it.c,
+        topic: it.t,
+        source_page: String(it.p),
+        source_reference: doc.file + ' · p. ' + it.p,
+        verify_note: it.verify || null,
+        source_note: it.note || null,
+        original_metadata: { kind: it.k, group: it.g || null }
+      };
+      if (it.k === 'def') {
+        var noun = it.noun || 'term';
+        rec.question_type = 'identification';
+        rec.question = 'Identify the ' + noun + ' described below.';
+        rec.question_quote = redact(it.d, it.term, it.r);
+        rec.answer = it.term;
+        rec.explanation = it.term + ': ' + it.d;
+        rec.explanation_basis = 'Definition quoted from the handout (p. ' + it.p + ').';
+        // distractors: other terms from the same group in this source; prefer same topic
+        var pool = (defsByGroup[it.g] || []).filter(function (o) { return o !== it && norm(o.term) !== norm(it.term); });
+        var rnd = seeded(id + '#d');
+        var same = shuffle(pool.filter(function (o) { return o.t === it.t; }), rnd);
+        var other = shuffle(pool.filter(function (o) { return o.t !== it.t; }), rnd);
+        var pick = same.concat(other).slice(0, 3).map(function (o) { return o.term; });
+        if (pick.length === 3) {
+          var c = buildChoices(id, it.term, pick);
+          rec.choices = c.choices; rec.correct_choice_id = c.correct_choice_id;
+          rec.exam_eligible = true;
+          rec.choice_provenance = 'Choices are terms defined in the same IAS handout section group (“' + noun + '”).';
+        } else {
+          rec.exam_eligible = false;
+          rec.reviewer_only_reason = 'Fewer than three other source terms of the same kind are available as distractors.';
+        }
+      } else if (it.k === 'enum') {
+        rec.question_type = 'enumeration';
+        rec.question = it.q;
+        rec.answer_list = it.a.slice();
+        rec.answer = it.a.join('; ');
+        rec.explanation = 'Listed in the handout under “' + it.t + '” (' + doc.file + ', p. ' + it.p + ').';
+        rec.explanation_basis = 'Enumeration taken verbatim from the handout.';
+        rec.exam_eligible = false;
+        rec.reviewer_only_reason = 'Enumeration answer — kept in Reviewer Mode (cannot be evaluated reliably as a single-choice item).';
+      } else {
+        rec.question_type = 'concept';
+        rec.question = it.q;
+        rec.answer = it.a;
+        rec.explanation = it.x || NO_EXPLANATION;
+        rec.explanation_basis = it.x ? 'Supporting statement from the handout (p. ' + it.p + ').' : '';
+        if (it.ch && it.ch.length === 3) {
+          var cc = buildChoices(id, it.a, it.ch);
+          rec.choices = cc.choices; rec.correct_choice_id = cc.correct_choice_id;
+          rec.exam_eligible = true;
+          rec.choice_provenance = 'Distractors are terms/values that appear in the IAS handouts.';
+        } else {
+          rec.exam_eligible = false;
+          rec.reviewer_only_reason = 'No set of source-supported distractors was defined for this fact.';
+        }
+      }
+      records.push(rec);
+    });
+    var numbers = src.documents.map(function (d) {
+      return { num: d.number, title: d.title, term: d.term, file: d.file, pages: d.pages };
+    });
+    return { records: records, numbers: numbers };
+  }
+
+  // -------------------------------------------------- SOURCE 02 — CyberQ PDF
+  function adaptCyberQPdf(src) {
+    var records = src.questions.map(function (q) {
+      var id = 'cqpdf-' + String(q.pdf_order).padStart(3, '0');
+      var choices = q.options.map(function (t) { return choiceObj(id, t); });
+      var pageLabel = q.pages.join('–');
+      return {
+        id: id,
+        source_id: 'cyberq_pdf',
+        original_question_id: null,
+        original_question_number: null, // the PDF does not number individual questions
+        pdf_order: q.pdf_order,
+        position_in_category: q.position_in_category,
+        source_document_id: 'CYBERQ-PDF',
+        source_document_name: src.file,
+        source_number: q.number,
+        term: null,
+        category: q.category,
+        topic: q.category,
+        question_type: 'multiple_choice',
+        question: q.stem[q.stem.length - 1],
+        question_parts: q.stem,
+        answer: q.options[q.correct_index],
+        explanation: NO_EXPLANATION,
+        explanation_basis: '',
+        choices: choices,
+        correct_choice_id: choices[q.correct_index].id,
+        original_choice_order: true,
+        exam_eligible: true,
+        choice_provenance: 'Original A–D options from the CyberQ PDF; the bold option is the correct answer.',
+        source_page: pageLabel,
+        source_reference: src.file + ' · p. ' + pageLabel + ' · PDF order #' + q.pdf_order,
+        verify_note: null,
+        source_note: q.flags && q.flags.length ? q.flags.join(' ') : null,
+        original_metadata: { pdf_order: q.pdf_order, options: q.options, correct_index: q.correct_index }
+      };
+    });
+    var nums = {};
+    src.questions.forEach(function (q) { nums[q.number] = true; });
+    var numbers = Object.keys(nums).sort().map(function (n) {
+      return { num: n, title: null, term: null };
+    });
+    return { records: records, numbers: numbers };
+  }
+
+  // ---------------------------------------------- SOURCE 03 — GitHub bank
+  function splitExplanation(text) {
+    var t = String(text || '');
+    var idx = t.search(/\n#{2,4}\s*[^\n]*Distractor Analysis/i);
+    if (idx === -1) return { main: t.trim(), extra: '' };
+    return { main: t.slice(0, idx).trim(), extra: t.slice(idx).trim() };
+  }
+  function answerShape(a) {
+    var s = String(a).trim();
+    if (/^[$€£]?[\d.,\s%$€£]+$/.test(s)) return 'numeric';
+    if (/^(port|ports)\b|^\d+\/(tcp|udp)/i.test(s)) return 'port';
+    return 'text';
+  }
+  function adaptGitHub(questions) {
+    var byCat = {}, bySub = {};
+    questions.forEach(function (q) {
+      (byCat[q.category_id] = byCat[q.category_id] || []).push(q);
+      (bySub[q.category_id + '|' + q.subcategory] = bySub[q.category_id + '|' + q.subcategory] || []).push(q);
+    });
+    var MAX_LEN = 110;
+    var records = questions.map(function (q) {
+      var id = 'gh-' + q.id;
+      var ex = splitExplanation(q.explanation);
+      var rec = {
+        id: id,
+        source_id: 'cyberq_github',
+        original_question_id: q.id,
+        original_question_number: q.id,
+        source_document_id: 'questions-data.js',
+        source_document_name: 'questions-data.js / questions.json',
+        source_number: pad2(q.category_id),
+        term: null,
+        category: q.subcategory || q.category,
+        topic: q.vendor_technology || null,
+        question_type: 'identification',
+        question: q.question,
+        answer: q.answer,
+        explanation: ex.main || NO_EXPLANATION,
+        explanation_extra: ex.extra || '',
+        explanation_basis: 'Existing explanation field of the GitHub dataset.',
+        source_page: null,
+        source_reference: 'Entry #' + q.id + ' · ' + (q.source || 'source not recorded'),
+        verify_note: null,
+        source_note: null,
+        original_metadata: q // original record object, unmodified
+      };
+      // MCQ eligibility: short answer + three distinct same-category answers of a similar shape.
+      var ans = String(q.answer).trim();
+      if (ans.length > MAX_LEN) {
+        rec.exam_eligible = false;
+        rec.reviewer_only_reason = 'Answer is a long explanation (> ' + MAX_LEN + ' characters); not converted to multiple choice.';
+        return rec;
+      }
+      var shape = answerShape(ans), na = norm(ans), L = ans.length;
+      function ok(o) {
+        if (o === q) return false;
+        var t = String(o.answer).trim(), nt = norm(t);
+        if (!nt || nt === na) return false;
+        if (nt.indexOf(na) !== -1 || na.indexOf(nt) !== -1) return false;
+        if (t.length > MAX_LEN) return false;
+        if (answerShape(t) !== shape) return false;
+        var ratio = t.length / Math.max(1, L);
+        return ratio >= 0.35 && ratio <= 2.8;
+      }
+      // Rank same-category answers by similarity so distractors are of the same kind
+      // (e.g. "Stage N: …" with "Stage N: …", "… IoC" with "… IoC", "$…" with "$…").
+      var prefixRe = /^([A-Za-z]+\s+\d+[a-z]?\s*[:.\-])/;
+      var corrPrefix = (ans.match(prefixRe) || [])[1];
+      var currency = (ans.match(/^[$€£]/) || [])[0];
+      var STOP = { the: 1, and: 1, of: 1, a: 1, an: 1, to: 1, in: 1, for: 1, on: 1, with: 1, or: 1, by: 1, is: 1 };
+      var toks = {};
+      na.split(' ').forEach(function (w) { if (w.length > 2 && !STOP[w]) toks[w] = 1; });
+      var rnd = seeded(id + '#d');
+      var cands = (byCat[q.category_id] || []).filter(ok).filter(function (o) {
+        if (shape === 'numeric' && currency) return String(o.answer).trim().charAt(0) === currency;
+        return true;
+      }).map(function (o) {
+        var t = String(o.answer).trim();
+        var score = 0;
+        if (o.subcategory === q.subcategory) score += 1;
+        var p = (t.match(prefixRe) || [])[1];
+        if (corrPrefix && p && p.split(/\s+/)[0].toLowerCase() === corrPrefix.split(/\s+/)[0].toLowerCase()) score += 4;
+        // Avoid near-synonyms that could also be correct: penalise shared acronyms
+        // (e.g. "AES" vs "AES-GCM") or two or more shared content words.
+        var shared = 0;
+        norm(t).split(' ').forEach(function (w) { if (toks[w]) shared++; });
+        var sharedAcronym = (ans.match(/\b[A-Z][A-Z0-9]{1,}\b/g) || []).some(function (ac) {
+          return new RegExp('\\b' + ac + '\\b').test(t);
+        });
+        if (!(corrPrefix && p) && (sharedAcronym || shared >= 2)) score -= 6;
+        score -= Math.abs(Math.log(t.length / Math.max(1, L)));
+        return { o: o, score: score + rnd() * 0.5 };
+      }).sort(function (a, b) { return b.score - a.score; }).map(function (x) { return x.o; });
+      var picked = [], seenN = {};
+      seenN[na] = 1;
+      for (var i = 0; i < cands.length && picked.length < 3; i++) {
+        var n = norm(cands[i].answer);
+        if (seenN[n]) continue;
+        seenN[n] = 1; picked.push(String(cands[i].answer).trim());
+      }
+      if (picked.length === 3) {
+        var c = buildChoices(id, ans, picked);
+        rec.choices = c.choices; rec.correct_choice_id = c.correct_choice_id;
+        rec.exam_eligible = true;
+        rec.choice_provenance = 'Distractors are answers to other questions in the same GitHub dataset category.';
+      } else {
+        rec.exam_eligible = false;
+        rec.reviewer_only_reason = 'Fewer than three comparable answers exist in the same category to use as distractors.';
+      }
+      return rec;
+    });
+    var nums = {};
+    questions.forEach(function (q) { nums[pad2(q.category_id)] = q.category; });
+    var numbers = Object.keys(nums).sort().map(function (n) { return { num: n, title: nums[n], term: null }; });
+    return { records: records, numbers: numbers };
+  }
+
+  // ------------------------------------------------------------- assemble
+  var SOURCE_META = {
+    ias_handouts: { id: 'ias_handouts', order: 1, title: 'IAS School Handout Exam', short: 'IAS Handouts', code: 'IAS', hasTerms: true,
+      description: 'Information Assurance and Security (IT2511) — six school handout PDFs. Questions authored strictly from the handouts with page references.' },
+    cyberq_pdf: { id: 'cyberq_pdf', order: 2, title: 'CyberQ Questions PDF', short: 'CyberQ PDF', code: 'PDF', hasTerms: false,
+      description: 'Certification exam preparation Q&A. Original questions, options and bold answers extracted from the PDF.' },
+    cyberq_github: { id: 'cyberq_github', order: 3, title: 'CyberQ GitHub Question Bank', short: 'GitHub Bank', code: 'GH', hasTerms: false,
+      description: 'Existing GitHub-derived question bank (questions-data.js / questions.json) with its reference datasets.' }
+  };
+  var TERMS = ['Prelim', 'Midterm', 'Prefinal', 'Final'];
+
+  var errors = [];
+  var all = [];
+  var sources = {};
+  function register(meta, adapted, extra) {
+    var s = Object.assign({}, meta, extra || {});
+    s.available = true;
+    s.numbers = adapted.numbers.map(function (n) {
+      return { key: meta.id + '::' + n.num, num: n.num, title: n.title, term: n.term, file: n.file, pages: n.pages, categories: [], count: 0, eligible: 0 };
+    });
+    var numIdx = {};
+    s.numbers.forEach(function (n) { numIdx[n.num] = n; });
+    adapted.records.forEach(function (r) {
+      var g = numIdx[r.source_number];
+      r.group_key = g.key;
+      r.category_key = g.key + '::' + r.category;
+      var cat = g.categories.filter(function (c) { return c.key === r.category_key; })[0];
+      if (!cat) { cat = { key: r.category_key, name: r.category, count: 0, eligible: 0, ids: [] }; g.categories.push(cat); }
+      cat.count++; g.count++;
+      if (r.exam_eligible) { cat.eligible++; g.eligible++; }
+      cat.ids.push(r.id);
+      r.position_in_category_display = cat.ids.length;
+      all.push(r);
+    });
+    s.count = adapted.records.length;
+    s.eligible = adapted.records.filter(function (r) { return r.exam_eligible; }).length;
+    s.categoryCount = s.numbers.reduce(function (a, n) { return a + n.categories.length; }, 0);
+    sources[meta.id] = s;
+  }
+
+  try {
+    if (!window.IAS_HANDOUTS_SOURCE) throw new Error('data/ias-handouts-data.js did not load');
+    register(SOURCE_META.ias_handouts, adaptIAS(window.IAS_HANDOUTS_SOURCE), { documents: window.IAS_HANDOUTS_SOURCE.documents });
+  } catch (e) { errors.push('IAS handouts: ' + e.message); sources.ias_handouts = Object.assign({}, SOURCE_META.ias_handouts, { available: false, numbers: [], count: 0, eligible: 0, categoryCount: 0 }); }
+  try {
+    if (!window.CYBERQ_PDF_SOURCE) throw new Error('data/cyberq-pdf-data.js did not load');
+    register(SOURCE_META.cyberq_pdf, adaptCyberQPdf(window.CYBERQ_PDF_SOURCE), { file: window.CYBERQ_PDF_SOURCE.file, pages: window.CYBERQ_PDF_SOURCE.total_pages });
+  } catch (e) { errors.push('CyberQ PDF: ' + e.message); sources.cyberq_pdf = Object.assign({}, SOURCE_META.cyberq_pdf, { available: false, numbers: [], count: 0, eligible: 0, categoryCount: 0 }); }
+  try {
+    if (!Array.isArray(window.CYBERQ_QUESTIONS)) throw new Error('questions-data.js did not load');
+    register(SOURCE_META.cyberq_github, adaptGitHub(window.CYBERQ_QUESTIONS), { reference: window.CYBERQ_REFERENCE || null });
+  } catch (e) { errors.push('GitHub bank: ' + e.message); sources.cyberq_github = Object.assign({}, SOURCE_META.cyberq_github, { available: false, numbers: [], count: 0, eligible: 0, categoryCount: 0 }); }
+
+  var byId = {};
+  all.forEach(function (r) {
+    if (byId[r.id]) errors.push('Duplicate internal question id ' + r.id);
+    byId[r.id] = r;
+  });
+
+  // Ordered list (source order → number → category order → position)
+  var ORDER = ['ias_handouts', 'cyberq_pdf', 'cyberq_github'];
+
+  function numberLabel(src, n) {
+    return 'Number ' + n.num;
+  }
+
+  window.CQData = {
+    NO_EXPLANATION: NO_EXPLANATION,
+    TERMS: TERMS,
+    ORDER: ORDER,
+    sources: sources,
+    all: all,
+    byId: byId,
+    errors: errors,
+    numberLabel: numberLabel,
+    hash: hash,
+    seeded: seeded,
+    shuffle: shuffle,
+    getNumber: function (key) {
+      var sid = key.split('::')[0];
+      var s = sources[sid];
+      return s ? s.numbers.filter(function (n) { return n.key === key; })[0] || null : null;
+    }
+  };
+})();

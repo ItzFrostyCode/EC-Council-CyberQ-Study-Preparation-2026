@@ -1,0 +1,10 @@
+# Source material: kept locally, not published. The site never loads these files;
+# the question data it needs is already in data/ and questions-data.js.
+Information Assurance and Security - School Handouts/
+*.pdf
+*.docx
+Prompt.md
+
+# Local tooling / OS files
+.deep-copilot/
+.DS_Store
