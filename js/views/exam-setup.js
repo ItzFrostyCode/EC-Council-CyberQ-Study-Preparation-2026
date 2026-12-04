@@ -78,7 +78,12 @@
     bindSubmitCurrent();
 
     var countEl = byId('exCount'), minEl = byId('exMinutes');
-    each('[data-count]', function (b) { b.onclick = function () { countEl.value = b.getAttribute('data-count'); }; });
+    function markCount() { // highlight the preset that matches the typed number
+      each('[data-count]', function (b) { var on = b.getAttribute('data-count') === String(countEl.value); b.classList.toggle('selected', on); b.setAttribute('aria-pressed', on); });
+    }
+    each('[data-count]', function (b) { b.onclick = function () { countEl.value = b.getAttribute('data-count'); countEl.dispatchEvent(new Event('input', { bubbles: true })); markCount(); }; });
+    countEl.addEventListener('input', markCount);
+    markCount();
     function syncMode() { minEl.disabled = root.querySelector('input[name="exMode"]:checked').value !== 'countdown'; }
     each('input[name="exMode"]', function (r) { r.onchange = syncMode; });
     syncMode();

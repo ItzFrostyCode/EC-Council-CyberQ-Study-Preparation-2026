@@ -8,3 +8,6 @@ Prompt.md
 # Local tooling / OS files
 .deep-copilot/
 .DS_Store
+
+# Raw study notes: kept locally. The cleaned copy lives in content/.
+CyberquotientexamPrep.md

@@ -69,7 +69,7 @@
   function bar(p, cls) { return '<div class="bar ' + (cls || '') + '" role="img" aria-label="' + p + '%"><span style="width:' + Math.min(100, Math.max(0, p)) + '%"></span></div>'; }
   function numberLabel(groupKey) {
     var p = groupKey.split('::');
-    return 'Number ' + p[1];
+    return D.numberLabel(p[0], p[1]);
   }
   function catName(categoryKey) { return categoryKey.split('::').slice(2).join('::'); }
   function accuracyCell(a) { return a.answered ? a.accuracy + '%' : '—'; }
@@ -153,7 +153,7 @@
   function groupLabel(gk) { var p = gk.split('::'); return (D.sources[p[0]] ? D.sources[p[0]].code : p[0]) + ' ' + p[1]; }
   function catLabel(ck) { var p = ck.split('::'); return (D.sources[p[0]] ? D.sources[p[0]].code : p[0]) + ' ' + p[1] + ' · ' + p.slice(2).join('::'); }
   function badgeFor(snap) {
-    return A.sourceBadge(snap.source_id) + '<span class="tag">Number ' + esc(snap.source_number) + '</span><span class="tag">' + esc(snap.category) + '</span>' + (snap.term ? '<span class="term-chip">' + esc(snap.term) + '</span>' : '');
+    return A.sourceBadge(snap.source_id) + '<span class="tag">' + esc(D.numberLabel(snap.source_id, snap.source_number)) + '</span><span class="tag">' + esc(snap.category) + '</span>' + (snap.term ? '<span class="term-chip">' + esc(snap.term) + '</span>' : '');
   }
   function questionHtml(snap) {
     var h = '';

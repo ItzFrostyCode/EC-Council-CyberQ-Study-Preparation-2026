@@ -90,7 +90,7 @@
         '<div class="btn-row"><button type="button" class="btn btn-ghost btn-sm" id="catsAll">Select all</button><button type="button" class="btn btn-ghost btn-sm" id="catsNone">Clear</button></div></div>';
       if (!selNums.length) h += '<p class="muted">Select a number group to see its categories. All categories of a selected number are included by default.</p>';
       selNums.forEach(function (v) {
-        h += '<fieldset class="cat-fieldset"><legend>' + sourceBadge(v.source.id) + ' <strong>Number ' + esc(v.number.num) + '</strong>' + (v.number.title ? ' · ' + esc(v.number.title) : '') + '</legend><div class="cat-list">';
+        h += '<fieldset class="cat-fieldset"><legend>' + sourceBadge(v.source.id) + ' <strong>' + esc(D.numberLabel(v.source.id, v.number.num)) + '</strong>' + (v.number.title ? ' · ' + esc(v.number.title) : '') + '</legend><div class="cat-list">';
         v.number.categories.forEach(function (c) {
           var on = sel.excluded.indexOf(c.key) === -1;
           h += '<label class="cat-item' + (on ? ' selected' : '') + '"><input type="checkbox" data-cat="' + esc(c.key) + '"' + (on ? ' checked' : '') + '>' +

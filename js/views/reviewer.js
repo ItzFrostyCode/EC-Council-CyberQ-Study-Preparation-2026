@@ -121,7 +121,7 @@
         h += '<li><button type="button" class="outline-cat' + (i === si ? ' current' : '') + (done ? ' done' : '') + '" data-seg="' + i + '">' + esc(catName(sg.category_key)) + ' <span class="muted">' + cnt + '/' + sg.ids.length + '</span></button></li>';
       });
       h += '</ol></details></aside><section class="rv-main">';
-      h += '<header class="rv-head"><div class="rv-crumbs">' + sourceBadge(first.source_id) + '<span class="rv-number">NUMBER ' + esc(first.source_number) + '</span>' +
+      h += '<header class="rv-head"><div class="rv-crumbs">' + sourceBadge(first.source_id) + '<span class="rv-number">' + esc(D.numberLabel(first.source_id, first.source_number).toUpperCase()) + '</span>' +
         (D.sources[first.source_id].numbers.filter(function (n) { return n.key === first.group_key; })[0].title ? '<span class="muted">' + esc(D.sources[first.source_id].numbers.filter(function (n) { return n.key === first.group_key; })[0].title) + '</span>' : '') +
         (first.term ? '<span class="term-chip">' + esc(first.term) + '</span>' : '') + '</div>' +
         '<h1 class="rv-cat"><span class="muted">CATEGORY:</span> ' + esc(first.category) + '</h1>' +

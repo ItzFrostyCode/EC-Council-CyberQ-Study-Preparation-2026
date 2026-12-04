@@ -52,7 +52,7 @@
     var activeReview = C.getActiveReview(), activeExam = C.getActiveExam();
     var h = '<div class="page">';
     h += '<div class="page-head"><div><p class="eyebrow">Dashboard</p><h1 class="page-title">CyberQ Study Preparation 2026</h1>' +
-      '<p class="muted">Three independent question sources. Open one source, or select several for a combined practice session.</p></div></div>';
+      '<p class="muted">' + D.ORDER.length + ' independent question sources. Open one source, or select several for a combined practice session.</p></div></div>';
 
     // notices
     D.errors.forEach(function (e) { h += '<div class="notice notice-error">Data problem: ' + esc(e) + '</div>'; });
@@ -85,7 +85,7 @@
       } else {
         h += '<dl class="source-facts">' +
           '<div><dt>Questions</dt><dd>' + s.count.toLocaleString() + '</dd></div>' +
-          '<div><dt>Number groups</dt><dd>' + s.numbers.length + '</dd></div>' +
+          '<div><dt>' + (s.unit ? s.unit + 's' : 'Number groups') + '</dt><dd>' + s.numbers.length + '</dd></div>' +
           '<div><dt>Categories</dt><dd>' + s.categoryCount + '</dd></div>' +
           '<div><dt>Exam-eligible</dt><dd>' + s.eligible.toLocaleString() + '</dd></div></dl>' +
           '<div class="progress-line"><span>Reviewed ' + sp.reviewed + ' / ' + sp.total + '</span><span>' + pr + '%</span></div>' + bar(pr) +
