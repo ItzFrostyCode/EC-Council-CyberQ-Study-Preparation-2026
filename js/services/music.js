@@ -6,7 +6,7 @@
  * track keeps playing across every screen (dashboard, selection, reviewer,
  * exam, results, history).
  *
- * The original file "Minecraft BG Music.m4a" in the project root is used
+ * The original file "bass bg for study.m4a" in the project root is used
  * directly (read-only; it is never moved, copied over or modified).
  *
  * Browser autoplay rules are respected: playback starts only after the user
@@ -17,7 +17,7 @@
 (function () {
   'use strict';
 
-  var SRC = 'Minecraft%20BG%20Music.m4a';
+  var SRC = 'bass%20bg%20for%20study.m4a';
   var listeners = [];
   var state = { status: 'off', error: null, volume: 0.35, enabled: false };
   // status: off | loading | playing | blocked | error | unsupported

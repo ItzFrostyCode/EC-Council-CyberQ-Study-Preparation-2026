@@ -52,7 +52,7 @@
     var st = M.state;
     var label = { off: 'Off', loading: 'Loading…', playing: 'Playing', blocked: 'Blocked by the browser — press Play to start', error: 'Error', unsupported: 'Not supported in this browser' }[st.status];
     el.innerHTML = '<p>Status: <strong class="music-status st-' + st.status + '">' + esc(label) + '</strong></p>' + (st.error ? '<p class="muted small">' + esc(st.error) + '</p>' : '') +
-      '<p class="muted small">Track: “Minecraft BG Music.m4a” from the project folder, looped. The speaker button in the header controls it on every screen; your choice is remembered.</p>' +
+      '<p class="muted small">Track: “bass bg for study.m4a” from the project folder, looped. The speaker button in the header controls it on every screen; your choice is remembered.</p>' +
       '<div class="field-row"><label for="stVol">Volume</label><input type="range" id="stVol" min="0" max="100" step="5" value="' + Math.round(st.volume * 100) + '"><span id="stVolVal" class="num">' + Math.round(st.volume * 100) + '%</span></div>' +
       '<div class="btn-row"><button type="button" class="btn btn-primary" id="stMusic"' + (st.status === 'unsupported' ? ' disabled' : '') + '>' + (st.status === 'playing' || st.status === 'loading' ? 'Pause music' : 'Play music') + '</button>' +
       (st.status === 'error' ? '<button type="button" class="btn btn-ghost" id="stRetry">Retry</button>' : '') + '</div>';
