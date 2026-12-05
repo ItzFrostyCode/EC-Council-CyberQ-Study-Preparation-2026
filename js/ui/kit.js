@@ -83,13 +83,9 @@
     if (q.question_quote) h += '<blockquote class="question-quote">“' + esc(q.question_quote) + '”</blockquote>';
     return h;
   }
-  function answerHtml(q, withExplanation) {
-    var h = '<div class="answer-block"><span class="answer-label">Answer</span>';
-    if (q.answer_list) h += '<ol class="answer-list">' + q.answer_list.map(function (a) { return '<li><strong>' + esc(a) + '</strong></li>'; }).join('') + '</ol>';
-    else h += '<p class="answer-text"><strong>' + esc(q.answer) + '</strong></p>';
-    h += '</div>';
-    if (withExplanation) h += explanationHtml(q);
-    return h;
+  function answerHtml(q) {
+    if (q.answer_list) return '<ol class="rv-answer">' + q.answer_list.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ol>';
+    return '<p class="rv-answer">' + esc(q.answer) + '</p>';
   }
   // The dataset's notes on wrong answers (its own original options, which can differ from the choices shown here).
   function otherAnswersHtml(text) {
@@ -124,18 +120,16 @@
   function otherChoicesHtml(q) {
     return noteList(q.source_id, (q.choices || []).filter(function (c) { return c.id !== q.correct_choice_id; }));
   }
-  function explanationHtml(q) {
-    var text = explanationText(q);
-    var others = otherChoicesHtml(q);
-    var h = '<details class="explain" open><summary>' + (text || others ? 'Explanation' : 'Details') + '</summary><div class="explain-body">';
+  // Reviewer: the explanation reads inline; notes on the wrong choices are opt-in.
+  function readingNotesHtml(q, withOthers) {
+    var text = explanationText(q), h = '';
     if (text) h += q.source_id === 'cyberq_github' ? C.md(text) : '<p>' + esc(text) + '</p>';
-    h += others;
-    if (q.explanation_basis) h += '<p class="muted small">' + esc(q.explanation_basis) + '</p>';
-    if (q.source_note) h += '<p class="muted small">Source note: ' + esc(q.source_note) + '</p>';
+    if (withOthers) {
+      h += otherChoicesHtml(q);
+      if (q.explanation_extra) h += otherAnswersHtml(q.explanation_extra);
+    }
     if (q.verify_note) h += '<p class="notice notice-warn small">' + esc(q.verify_note) + '</p>';
-    if (q.explanation_extra) h += otherAnswersHtml(q.explanation_extra);
-    h += '</div></details>';
-    return h;
+    return h ? '<div class="explain-body rv-notes">' + h + '</div>' : '';
   }
 
   function reviewSummaryHtml(r) {
@@ -206,5 +200,5 @@
   }
   function letterOf(q, choiceId) { var i = q.order.indexOf(choiceId); return i === -1 ? '?' : LETTERS[i]; }
 
-  Object.assign(A, { LETTERS: LETTERS, timerState: timerState, accuracyCell: accuracyCell, answerHtml: answerHtml, badgeFor: badgeFor, bar: bar, byId: byId, catLabel: catLabel, catName: catName, choiceText: choiceText, choiceNoteHtml: choiceNoteHtml, otherNotesHtml: otherNotesHtml, explanationBlock: explanationBlock, explanationHtml: explanationHtml, groupLabel: groupLabel, letterOf: letterOf, modal: modal, numberLabel: numberLabel, questionHtml: questionHtml, reviewSummaryHtml: reviewSummaryHtml, reviewSummaryModal: reviewSummaryModal, scopeDetails: scopeDetails, snapDesc: snapDesc, sourceBadge: sourceBadge, statTile: statTile, toast: toast, root: root, viewTimers: viewTimers, viewCleanups: viewCleanups });
+  Object.assign(A, { LETTERS: LETTERS, timerState: timerState, accuracyCell: accuracyCell, answerHtml: answerHtml, badgeFor: badgeFor, bar: bar, byId: byId, catLabel: catLabel, catName: catName, choiceText: choiceText, choiceNoteHtml: choiceNoteHtml, otherNotesHtml: otherNotesHtml, explanationBlock: explanationBlock, readingNotesHtml: readingNotesHtml, groupLabel: groupLabel, letterOf: letterOf, modal: modal, numberLabel: numberLabel, questionHtml: questionHtml, reviewSummaryHtml: reviewSummaryHtml, reviewSummaryModal: reviewSummaryModal, scopeDetails: scopeDetails, snapDesc: snapDesc, sourceBadge: sourceBadge, statTile: statTile, toast: toast, root: root, viewTimers: viewTimers, viewCleanups: viewCleanups });
 })();

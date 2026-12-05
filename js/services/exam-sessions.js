@@ -53,7 +53,7 @@
       },
       questions: questions, answers: {}, qtime: {},
       timer: { startedAt: now, pausedAt: null, pausedMs: 0, pauses: [] },
-      current: 0, cur: { idx: 0, since: now },
+      current: 0, cur: { idx: 0, since: now }, lastSeenAt: now,
       startedAt: now, endedAt: null, tz: timeZoneName(), warned: {}
     };
     S.upsert('exams', e);
@@ -105,6 +105,7 @@
   function pauseExam(e) {
     if (e.status !== 'active' || e.timer.pausedAt) return e;
     flushQuestionTime(e);
+    e.autoPaused = false;
     e.timer.pausedAt = Date.now();
     saveExam(e); return e;
   }
@@ -114,15 +115,35 @@
     e.timer.pausedMs += now - e.timer.pausedAt;
     e.timer.pauses.push({ from: e.timer.pausedAt, to: now });
     e.timer.pausedAt = null;
+    e.autoPaused = false; e.lastSeenAt = now;
     e.cur = { idx: e.current, since: now };
     saveExam(e); return e;
   }
+  // The clock only runs while the exam screen is open. Leaving pauses it automatically; coming back resumes it.
+  // A manual pause is left alone.
+  var AWAY_MS = 20000; // no heartbeat for this long: the screen was closed without a chance to pause
+  function lastSeen(e) {
+    if (e.lastSeenAt) return e.lastSeenAt;
+    // attempts saved before the heartbeat existed: the last thing the user did
+    return Object.keys(e.answers).reduce(function (t, k) { return Math.max(t, e.answers[k].submittedAt || 0); }, Math.max(e.startedAt, (e.cur && e.cur.since) || 0));
+  }
+  function suspendExam(e, at) {
+    if (!e || e.status !== 'active' || e.timer.pausedAt) return e;
+    at = Math.min(at || Date.now(), Date.now());
+    flushQuestionTime(e, at);
+    e.timer.pausedAt = at; e.autoPaused = true;
+    saveExam(e); return e;
+  }
+  function recoverExam(e) { return e && !e.timer.pausedAt && Date.now() - lastSeen(e) > AWAY_MS ? suspendExam(e, lastSeen(e)) : e; }
+  function wakeExam(e) { return e && e.autoPaused && e.timer.pausedAt ? resumeExam(e) : e; }
+  function touchExam(e) { if (e.status === 'active' && !e.timer.pausedAt) { e.lastSeenAt = Date.now(); saveExam(e); } }
   // Idempotent submission: re-reads the stored attempt so a second trigger
   // (double click, timer + click, another tab) cannot submit twice.
   function submitExam(examId, reason) {
     var e = S.findById('exams', examId);
     if (!e || e.status !== 'active') return e;
     var now = Date.now();
+    if (e.autoPaused && e.timer.pausedAt && !reason) now = e.timer.pausedAt; // time away is not exam time
     flushQuestionTime(e, now);
     if (e.timer.pausedAt) { e.timer.pausedMs += now - e.timer.pausedAt; e.timer.pauses.push({ from: e.timer.pausedAt, to: now }); e.timer.pausedAt = null; }
     var endAt = now;
@@ -158,5 +179,5 @@
     return null;
   }
 
-  Object.assign(C, { answerQuestion: answerQuestion, checkAutoSubmit: checkAutoSubmit, createExam: createExam, eligibleIds: eligibleIds, examElapsed: examElapsed, examRemaining: examRemaining, examResult: examResult, flushQuestionTime: flushQuestionTime, getActiveExam: getActiveExam, goTo: goTo, pauseExam: pauseExam, qSnapshot: qSnapshot, resumeExam: resumeExam, saveExam: saveExam, submitExam: submitExam });
+  Object.assign(C, { recoverExam: recoverExam, suspendExam: suspendExam, wakeExam: wakeExam, touchExam: touchExam, answerQuestion: answerQuestion, checkAutoSubmit: checkAutoSubmit, createExam: createExam, eligibleIds: eligibleIds, examElapsed: examElapsed, examRemaining: examRemaining, examResult: examResult, flushQuestionTime: flushQuestionTime, getActiveExam: getActiveExam, goTo: goTo, pauseExam: pauseExam, qSnapshot: qSnapshot, resumeExam: resumeExam, saveExam: saveExam, submitExam: submitExam });
 })();

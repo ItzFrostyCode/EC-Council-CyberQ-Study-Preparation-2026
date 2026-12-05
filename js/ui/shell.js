@@ -32,6 +32,16 @@
   var onMq = function (e) { if (e.matches && !mobileNav.hidden) closeMenu(); };
   if (desktopMq.addEventListener) desktopMq.addEventListener('change', onMq); else if (desktopMq.addListener) desktopMq.addListener(onMq);
 
+  // Light / dark mode (header, reviewer toolbar and exam toolbar share this handler)
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('[data-theme-toggle]')) return;
+    var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    document.querySelector('meta[name="theme-color"]').content = next === 'light' ? '#F8F9FA' : '#0B1118';
+    document.querySelector('meta[name="color-scheme"]').content = next;
+    try { localStorage.setItem('cyberq_theme_pref', next); } catch (err) {}
+  });
+
   // Music button (persistent, shell-level)
   var ICON_ON = '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   var ICON_OFF = '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -66,6 +76,7 @@
   function updateExamChip() {
     var e = C.getActiveExam();
     if (!e) { examChip.hidden = true; return; }
+    if (route().name !== 'exam') e = C.recoverExam(e);
     var auto = C.checkAutoSubmit(e);
     if (auto) { onAutoSubmitted(auto); return; }
     examChip.hidden = route().name === 'exam';

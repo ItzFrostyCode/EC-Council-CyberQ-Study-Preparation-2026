@@ -80,5 +80,15 @@
     return r;
   }
 
-  Object.assign(C, { addUnique: addUnique, finalizeReview: finalizeReview, getActiveReview: getActiveReview, removeVal: removeVal, reviewStats: reviewStats, saveReview: saveReview, startReview: startReview, IDLE_LIMIT_MS: IDLE_LIMIT_MS, STALE_MS: STALE_MS });
+  // Continue a session that was ended: same place, marks and accumulated study time.
+  function reopenReview(r) {
+    var current = getActiveReview();
+    if (current && current.id !== r.id) finalizeReview(current, 'completed', 'Ended when an earlier session was continued.');
+    r.status = 'active'; r.endedAt = null; r.endNote = null; delete r.summary; r.lastActiveAt = Date.now();
+    saveReview(r);
+    var a = S.get('active'); a.reviewId = r.id; S.set('active', a);
+    return r;
+  }
+
+  Object.assign(C, { reopenReview: reopenReview, addUnique: addUnique, finalizeReview: finalizeReview, getActiveReview: getActiveReview, removeVal: removeVal, reviewStats: reviewStats, saveReview: saveReview, startReview: startReview, IDLE_LIMIT_MS: IDLE_LIMIT_MS, STALE_MS: STALE_MS });
 })();

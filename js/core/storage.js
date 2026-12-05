@@ -43,7 +43,7 @@
   }
 
   var DEFAULTS = {
-    prefs: function () { return { music: { enabled: false, volume: 0.35 }, reviewer: { showAllAnswers: false }, exam: { mode: 'countdown', minutes: 30, count: 20, randomizeQuestions: true, randomizeChoices: true } }; },
+    prefs: function () { return { music: { enabled: false, volume: 0.35 }, reviewer: { hideAnswers: false, showOtherChoices: false, showHints: true, order: 'original' }, exam: { mode: 'countdown', minutes: 30, count: 20, randomizeQuestions: true, randomizeChoices: true } }; },
     selection: function () { return null; },
     progress: function () { return {}; },
     reviews: function () { return []; },

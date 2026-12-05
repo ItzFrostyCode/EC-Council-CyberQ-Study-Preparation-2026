@@ -35,9 +35,11 @@
         (last ? '<a class="btn btn-ghost" href="#/exam/result/' + encodeURIComponent(last.id) + '">Latest result (' + last.result.percentage + '%)</a>' : '') + '</div></div></div>';
       return;
     }
+    e = C.wakeExam(C.recoverExam(e));
     var auto = C.checkAutoSubmit(e);
     if (auto) { done(auto); return; }
     var selected = {}; // unsubmitted choice per question (memory only)
+    var NAV_PAGE = 40, navPage = null; // navigator page; null follows the current question
 
     function done(fin) {
       if (fin.submitReason === 'time-expired') A.toast('Time is up. Your examination was submitted automatically.', 'warn');
@@ -102,14 +104,21 @@
         }
         h += '</div>';
       }
-      h += '</section><aside class="ex-side panel" aria-label="Question navigator"><h2 class="section-title">Questions</h2><div class="navgrid">';
-      e.questions.forEach(function (qq, i) {
-        var a = e.answers[qq.id];
+      var pages = Math.ceil(n / NAV_PAGE), page = navPage === null ? Math.floor(e.current / NAV_PAGE) : navPage;
+      var from = page * NAV_PAGE, to = Math.min(n, from + NAV_PAGE);
+      var right = e.questions.filter(function (qq) { var a = e.answers[qq.id]; return a && a.correct; }).length;
+      h += '</section><aside class="ex-side panel" aria-label="Question navigator">';
+      if (pages > 1) h += '<div class="nav-pager"><button type="button" class="nav-step" data-page="' + (page - 1) + '" aria-label="Previous set of questions"' + (page === 0 ? ' disabled' : '') + '>‹</button>' +
+        '<span class="num">' + (from + 1) + '–' + to + ' of ' + n + '</span>' +
+        '<button type="button" class="nav-step" data-page="' + (page + 1) + '" aria-label="Next set of questions"' + (page === pages - 1 ? ' disabled' : '') + '>›</button></div>';
+      h += '<div class="navgrid">';
+      e.questions.slice(from, to).forEach(function (qq, k) {
+        var i = from + k, a = e.answers[qq.id];
         var st = a ? (a.correct ? 'ok' : 'bad') : 'open';
         h += '<button type="button" class="nav-cell ' + st + (i === e.current ? ' current' : '') + '" data-go="' + i + '" aria-label="Question ' + (i + 1) + ', ' + (a ? (a.correct ? 'correct' : 'incorrect') : 'unanswered') + '"' + (paused ? ' disabled' : '') + '>' + (i + 1) + '</button>';
       });
-      h += '</div><ul class="legend"><li><span class="nav-cell ok mini"></span>Correct</li><li><span class="nav-cell bad mini"></span>Incorrect</li><li><span class="nav-cell open mini"></span>Unanswered</li></ul>' +
-        '<p class="muted small">Started ' + esc(C.fmtDateTime(e.startedAt)) + '<br>' + (e.settings.mode === 'countdown' ? 'Time limit ' + C.humanDuration(e.settings.limitMs) : 'No time limit (elapsed)') + '</p></aside></div></div>';
+      h += '</div><ul class="legend"><li><span class="nav-cell ok mini"></span>Correct ' + right + '</li><li><span class="nav-cell bad mini"></span>Incorrect ' + (answeredCount() - right) + '</li><li><span class="nav-cell open mini"></span>Left ' + (n - answeredCount()) + '</li></ul>' +
+        '<p class="muted small">' + (e.settings.mode === 'countdown' ? 'Time limit ' + C.humanDuration(e.settings.limitMs) : 'No time limit') + ' · started ' + esc(C.fmtTime(e.startedAt)) + '</p></aside></div></div>';
       root.innerHTML = h;
       bind();
       if (focusSel) { var f = root.querySelector(focusSel); if (f) f.focus({ preventScroll: true }); }
@@ -134,13 +143,14 @@
       if (!res.ok && res.reason !== 'already-answered') { A.toast(res.reason, 'warn'); return; }
       draw('#exFeedback');
     }
-    function move(i) { if (!fresh()) return; if (i < 0 || i >= e.questions.length) return; C.goTo(e, i); draw(); window.scrollTo(0, 0); }
+    function move(i) { if (!fresh()) return; if (i < 0 || i >= e.questions.length) return; C.goTo(e, i); navPage = null; draw(); window.scrollTo(0, 0); }
 
     function bind() {
       byId('exPause').onclick = function () { if (!fresh()) return; if (e.timer.pausedAt) C.resumeExam(e); else C.pauseExam(e); draw(); };
       byId('exSubmit').onclick = function () { if (!fresh()) return; confirmSubmit(e, function (fin) { if (fin) done(fin); }); };
       var r = byId('exResume'); if (r) r.onclick = function () { if (!fresh()) return; C.resumeExam(e); draw(); };
       each('[data-choice]', function (b) { b.onclick = function () { selectChoice(b.getAttribute('data-choice')); }; });
+      each('[data-page]', function (b) { b.onclick = function () { navPage = +b.getAttribute('data-page'); draw(); }; });
       each('[data-go]', function (b) { b.onclick = function () { move(+b.getAttribute('data-go')); }; });
       var el;
       if ((el = byId('exPrev'))) el.onclick = function () { move(e.current - 1); };
@@ -162,9 +172,27 @@
       };
     }
 
+    // The clock stops whenever this screen is left, hidden or closed.
+    var away = function () { var x = C.getActiveExam(); if (x && x.id === e.id) e = C.suspendExam(x); };
+    var back = function () { var x = C.getActiveExam(); if (x && x.id === e.id) { e = C.wakeExam(x); draw(); } };
+    var onVisibility = function () { if (document.visibilityState === 'hidden') away(); else back(); };
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('pagehide', away);
+    window.addEventListener('pageshow', back);
+    A.viewCleanups.push(function () { document.removeEventListener('visibilitychange', onVisibility); window.removeEventListener('pagehide', away); window.removeEventListener('pageshow', back); away(); });
+    var ticks = 0;
+    // Focused exam: the header keeps only Back, light/dark and music, so there is no shortcut to the answers.
+    document.body.classList.add('in-exam'); A.closeMenu();
+    byId('examBack').onclick = function () {
+      A.modal({ title: 'Leave the exam?', html: '<p>Your answers are saved and the timer pauses until you return.</p>',
+        actions: [{ label: 'Stay in exam' }, { label: 'Leave', cls: 'btn-primary', fn: function () { A.go('#/'); } }] });
+    };
+    A.viewCleanups.push(function () { document.body.classList.remove('in-exam'); });
+
     // Display ticker. The timer value is always derived from stored timestamps.
     A.viewTimers.push(setInterval(function () {
       if (e.status !== 'active') return;
+      if (++ticks % 20 === 0 && document.visibilityState === 'visible') { var x = C.getActiveExam(); if (x && x.id === e.id) { e = x; C.touchExam(e); } }
       var fin = C.checkAutoSubmit(e);
       if (fin) { done(fin); return; }
       var t = byId('exTimer'); if (t) t.textContent = timerText();

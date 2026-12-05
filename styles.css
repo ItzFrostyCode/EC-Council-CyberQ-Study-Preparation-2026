@@ -1,8 +1,7 @@
 /* ==========================================================================
    EC-Council CyberQ Study Preparation 2026
-   DESIGN SYSTEM — DARK MODE (primary and only theme)
-   The original light palette was replaced by the dark design system
-   (see IMPLEMENTATION_PROGRESS.md). Variable names are kept so the
+   DESIGN SYSTEM — DARK MODE (default) AND SOFT CLOUD LIGHT MODE
+   Both themes define the same tokens. Variable names are kept so the
    original library/browse view keeps working unchanged.
    ========================================================================== */
 
@@ -95,6 +94,8 @@
   --btn-primary: #4C7393; --btn-primary-hover: #44698A; --btn-primary-active: #3E6382;
   --btn-secondary: #263342; --btn-secondary-hover: #304052; --btn-secondary-text: #CED8E2; --btn-outline-text: #B9C8D5;
   /* Elevation */
+  /* Recognition cues (reviewer hints) */
+  --cue-bg: #24405A; --cue-text: #BFDDF3;
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.12);
   --shadow-modal: 0 8px 28px rgba(0, 0, 0, 0.24);
   --overlay: rgba(5, 9, 14, 0.72);
@@ -144,6 +145,32 @@
   --pill-inactive-text: var(--text-secondary);
   --progress-gradient: var(--accent-blue-muted); /* name kept for compatibility; solid colour, no gradient */
 }
+
+/* ==== SOFT CLOUD (light) — warm-neutral surfaces, muted slate blue, charcoal text ==== */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg-primary: #F2F4F6; --bg-secondary: #F6F7F8; --bg-content: #F3F5F7; --bg-sidebar: #EBEFF3; --bg-topnav: #F8F9FA;
+  --surface-primary: #FCFCFD; --surface-secondary: #EDF1F5; --surface-elevated: #E2E8EF; --surface-interactive: #E4EBF2;
+  --surface-hover: #EAF0F5; --surface-selected: #E7EFF6; --surface-popover: #FFFFFF; --surface-modal: #FFFFFF;
+  --surface-input: #F8FAFC; --surface-input-focus: #FFFFFF; --surface-disabled: #F5F6F7; --surface-unanswered: #F0F3F6;
+  --surface-row-alt: #F8FAFB; --nav-hover: #E1E7ED;
+  --border-primary: #DCE2E8; --border-secondary: #DDE3E9; --border-divider: #E9EDF1; --border-input: #7F8C9A;
+  --border-focus: #4F7FA6; --border-selected: #5F87AB; --border-outline-btn: #CBD4DE; --border-unanswered: #DCE2E8;
+  --accent-blue: #426B8C; --accent-blue-interactive: #476F91; --accent-blue-muted: #557C9E; --accent-blue-deep: #3E607F;
+  --accent-blue-hover: #355873; --accent-teal: #416D66; --accent-teal-soft: #416D66; --accent-teal-deep: #416D66; --accent-teal-bg: #E9F2EF;
+  --text-primary: #273444; --text-secondary: #4A596A; --text-tertiary: #5C6978; --text-muted-ui: #637080;
+  --text-placeholder: #667383; --text-disabled: #8C97A2; --text-nav: #4A596A; --text-on-primary: #FFFFFF; --text-table: #273444; --text-timer: #405268;
+  --success: #36745A; --success-text: #2F684F; --success-bg: #EAF4EE; --success-border: #5E977B;
+  --warning: #916A2F; --warning-text: #7D5A25; --warning-bg: #F8F1E4; --warning-border: #B08C52;
+  --danger: #A65353; --danger-text: #9A4949; --danger-bg: #F9ECEB; --danger-border: #BE7A78;
+  --info: #436F92; --info-text: #3B6485; --info-bg: #EAF1F7; --info-border: #D2E0EC;
+  --answer-correct-border: #5E977B; --answer-correct-text: #2F684F; --answer-incorrect-border: #BE7A78;
+  --btn-primary: #4A7092; --btn-primary-hover: #426685; --btn-primary-active: #3E607F;
+  --btn-secondary: #E6ECF2; --btn-secondary-hover: #DCE4EC; --btn-secondary-text: #364960; --btn-outline-text: #4A596A;
+  --cue-bg: #C6DBEE; --cue-text: #173F5F;
+  --shadow-sm: 0 2px 8px rgba(25, 40, 55, 0.05); --shadow-modal: 0 8px 24px rgba(25, 40, 55, 0.12); --overlay: rgba(30, 42, 56, 0.4);
+}
+
 
 /* --------------------------------------------------------------------------
    GLOBAL RESET & FOUNDATION

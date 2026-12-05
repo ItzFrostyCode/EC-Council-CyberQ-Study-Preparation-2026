@@ -67,7 +67,7 @@
       '<p class="muted">' + esc(snapDesc(r.snapshot)) + ' · <span class="status-pill st-' + r.status + '">' + r.status + '</span></p></div><a class="btn btn-ghost btn-sm" href="#/history/reviews">All sessions</a></div>';
     if (r.status === 'interrupted') h += '<div class="notice notice-warn">This session was not ended normally. Its end time is its last recorded activity. ' + esc(r.endNote || '') + '</div>';
     h += '<section class="grid-2"><div class="panel"><h2 class="section-title">Summary</h2>' + A.reviewSummaryHtml(r) + '</div><div class="panel"><h2 class="section-title">Scope</h2>' + scopeDetails(r.snapshot) +
-      '<div class="btn-row"><button type="button" class="btn btn-primary" id="rdAgain">Review this scope again</button><button type="button" class="btn btn-secondary" id="rdExam">Take exam on this scope</button></div></div></section>';
+      '<div class="btn-row"><button type="button" class="btn btn-primary" id="rdContinue">Continue this session</button><button type="button" class="btn btn-secondary" id="rdAgain">Review this scope again</button><button type="button" class="btn btn-secondary" id="rdExam">Take exam on this scope</button></div></div></section>';
     function listOf(title, ids) {
       if (!ids.length) return '';
       return '<section class="panel"><h2 class="section-title">' + esc(title) + ' (' + ids.length + ')</h2><ol class="mini-qa">' + ids.map(function (qid) {
@@ -80,6 +80,7 @@
     h += '<details class="panel"><summary class="section-title">Reviewed questions (' + r.reviewed.length + ')</summary>' + listOf('Reviewed', r.reviewed) + '</details>';
     root.innerHTML = h + '</div>';
     function fresh() { var s = JSON.parse(JSON.stringify(r.snapshot)); if (s.custom) return C.customSnapshot(s.label || (s.description && s.description.label) || 'Custom set', s.questionIds.filter(function (q) { return D.byId[q]; })); delete s.questionIds; delete s.createdAt; delete s.description; return C.makeSnapshot(s); }
+    byId('rdContinue').onclick = function () { C.reopenReview(r); A.go('#/review'); };
     byId('rdAgain').onclick = function () { A.beginReview(fresh()); };
     byId('rdExam').onclick = function () { S.set('pending', { snapshot: fresh(), origin: 'selection' }); A.go('#/exam/setup'); };
   }

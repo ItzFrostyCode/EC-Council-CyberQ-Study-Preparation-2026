@@ -1,5 +1,5 @@
 /**
- * CyberQ Study Preparation 2026 — Reviewer view: PDF-style Q&A reading mode with reveal, mastery marks, navigation and active-time tracking.
+ * CyberQ Study Preparation 2026 — Reviewer view: compact reading mode with search, categories, mastery marks, scroll tracking and active-time tracking.
  */
 (function () {
   'use strict';
@@ -12,6 +12,7 @@
   function byId(id) { return document.getElementById(id); }
   // Cross-module helpers (resolved at call time, so load order only matters for top-level code)
   function answerHtml() { return A.answerHtml.apply(this, arguments); }
+  function readingNotesHtml() { return A.readingNotesHtml.apply(this, arguments); }
   function bar() { return A.bar.apply(this, arguments); }
   function catName() { return A.catName.apply(this, arguments); }
   function esc() { return C.esc.apply(this, arguments); }
@@ -22,11 +23,11 @@
   function questionHtml() { return A.questionHtml.apply(this, arguments); }
   function reviewSummaryModal() { return A.reviewSummaryModal.apply(this, arguments); }
   function settings() { return A.settings.apply(this, arguments); }
-  function sourceBadge() { return A.sourceBadge.apply(this, arguments); }
   function toast() { return A.toast.apply(this, arguments); }
   function weak() { return A.weak.apply(this, arguments); }
   // ============================================================ REVIEWER
-  var FILTER_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  function icon(path) { return '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="' + path + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
+  var ICON_BACK = icon('M15 5l-7 7 7 7'), ICON_FILTER = icon('M4 6h16M7 12h10M10 18h4'), ICON_MORE = icon('M5 12h.01M12 12h.01M19 12h.01');
   function sameScope(a, b) { return JSON.stringify(a.questionIds) === JSON.stringify(b.questionIds) && !!a.custom === !!b.custom; }
   function beginReview(snapshot) {
     if (!snapshot.questionIds.length) { toast('No questions match this selection.', 'warn'); return; }
@@ -80,108 +81,143 @@
     C.saveReview(r);
 
     var prefs = S.get('prefs');
-    var showAll = !!prefs.reviewer.showAllAnswers;
-    var shown = {}; r.reviewed.forEach(function (id) { shown[id] = true; });
-    var segs = segmentsOf(ids);
+    var hideAnswers = !!prefs.reviewer.hideAnswers, showOthers = !!prefs.reviewer.showOtherChoices, showHints = !!prefs.reviewer.showHints;
+    var shown = {}; // answers revealed by tapping, while "Hide answers" is on
+    var scopeIds = ids, order = prefs.reviewer.order, segs;
+    // Ordering only rearranges what is shown; the session's question set is unchanged.
+    function categorySegments() {
+      var lastGroup = null;
+      return segmentsOf(scopeIds).map(function (sg, i, all) {
+        var q = D.byId[sg.ids[0]], heading = null;
+        if (sg.group_key !== lastGroup) { lastGroup = sg.group_key; heading = D.sources[q.source_id].code + ' · ' + numberLabel(sg.group_key); }
+        return { title: q.category, sub: D.sources[q.source_id].short + ' · ' + D.numberLabel(q.source_id, q.source_number) + (q.term ? ' · ' + q.term : '') + ' · Category ' + (i + 1) + ' of ' + all.length, heading: heading, ids: sg.ids };
+      });
+    }
+    function applyOrder() {
+      var keep = r.currentId;
+      if (order === 'connected') segs = C.connectedSegments(scopeIds);
+      else if (order === 'random') { r.randomSeed = r.randomSeed || (Date.now() % 2147483647) || 1; segs = C.randomSegments(scopeIds, r.randomSeed); }
+      else { order = 'original'; segs = categorySegments(); }
+      ids = segs.reduce(function (all, sg) { return all.concat(sg.ids); }, []);
+      r.position = keep && ids.indexOf(keep) !== -1 ? ids.indexOf(keep) : Math.min(r.position, ids.length - 1);
+    }
+    function sourceLine(q) { return D.sources[q.source_id].code + ' ' + D.numberLabel(q.source_id, q.source_number) + ' · ' + q.category + (q.source_reference ? ' · ' + q.source_reference : ''); }
+    applyOrder();
 
     var collapsed = {}; // explanations the user closed (they are open by default)
-    var filterOpen = window.innerWidth >= 1024, query = '';
-    var jumpOpen = false; // phone layout: category/number jump buttons
+    var open = '', query = ''; // open toolbar sheet: '' | 'filter' | 'menu'
+    var settleTimer = null;
 
     function curSegIndex() { var id = ids[r.position]; for (var i = 0; i < segs.length; i++) if (segs[i].ids.indexOf(id) !== -1) return i; return 0; }
+    function isVisible(id) { return !hideAnswers || !!shown[id]; }
 
-    function markCurrent() {
-      var id = ids[r.position];
+    function markSeen(id) {
       C.addUnique(r.viewed, id);
       C.updateProgress(id, function (p) { p.v = 1; p.lv = Date.now(); });
-      if (showAll || shown[id]) markReviewed(id);
-      C.saveReview(r);
+      if (isVisible(id)) markReviewed(id);
     }
+    function markCurrent() { r.currentId = ids[r.position]; markSeen(r.currentId); C.saveReview(r); }
     function markReviewed(id) {
-      if (r.reviewed.indexOf(id) === -1) r.reviewed.push(id);
+      if (r.reviewed.indexOf(id) !== -1) return;
+      r.reviewed.push(id);
       C.updateProgress(id, function (p) { p.r = 1; p.lr = Date.now(); });
     }
+    function segCount(sg) { return sg.ids.filter(function (id) { return r.reviewed.indexOf(id) !== -1; }).length; }
+    function countText() { var st = C.reviewStats(r); return st.reviewed + ' / ' + st.total + ' reviewed'; }
+
+    // Reading position follows the scroll: whatever stays on screen for a moment counts as read.
+    function settle() {
+      if (r.status !== 'active' || document.visibilityState !== 'visible') return;
+      var line = window.innerHeight * 0.4, seen = [], current = null;
+      Array.prototype.forEach.call(root.querySelectorAll('.rv-q'), function (li) {
+        var b = li.getBoundingClientRect(), onLine = b.top <= line && b.bottom > line;
+        if (onLine) current = li.getAttribute('data-qid');
+        if (onLine || (b.top >= 0 && b.bottom <= window.innerHeight)) seen.push(li.getAttribute('data-qid'));
+      });
+      if (!seen.length) return;
+      r.position = ids.indexOf(current || seen[0]); r.currentId = ids[r.position];
+      seen.forEach(markSeen);
+      C.saveReview(r);
+      var el = byId('rvCount'); if (el) el.textContent = countText();
+      var st = C.reviewStats(r), fill = root.querySelector('.rv-bar .bar span'); if (fill) fill.style.width = C.pct(st.reviewed, st.total) + '%';
+      segs.forEach(function (sg, i) {
+        var n = root.querySelector('[data-seg="' + i + '"] .muted'); if (n) n.textContent = segCount(sg) + '/' + sg.ids.length;
+      });
+    }
+    function queueSettle() { clearTimeout(settleTimer); settleTimer = setTimeout(settle, 800); }
 
     function draw(scrollToCurrent) {
       var si = curSegIndex(), seg = segs[si];
-      var first = D.byId[seg.ids[0]];
       var st = C.reviewStats(r);
       var prog = C.getProgress();
       var h = '<div class="page page-review">';
-      h += '<div class="rv-bar">' +
-        '<button type="button" class="btn btn-ghost btn-sm" id="rvBack" aria-label="Back">←<span class="wide"> Back</span></button>' +
-        '<div class="rv-bar-mid"><span class="rv-timer" id="rvTimer" title="Active study time in this session">' + C.hms(r.activeMs) + '</span><span class="rv-idle" id="rvIdle" hidden>idle — paused</span>' +
-        '<span class="rv-count">' + st.reviewed + ' / ' + st.total + ' reviewed</span></div>' +
-        '<div class="btn-row"><button type="button" class="btn btn-secondary btn-sm" id="rvExam"><span class="wide">Take </span><span class="cap">exam</span></button><button type="button" class="btn btn-ghost btn-sm" id="rvEnd">End<span class="wide"> session</span></button></div></div>';
-      h += bar(C.pct(st.reviewed, st.total), 'bar-thin');
-      h += '<div class="rv-layout"><aside class="rv-outline" aria-label="Search and filter">' +
-        '<div class="rv-find"><input type="search" id="rvSearch" class="rv-search" placeholder="Search questions" aria-label="Search the questions in this review" autocomplete="off" value="' + esc(query) + '">' +
-        '<button type="button" class="btn btn-ghost rv-filter" id="rvFilter" aria-expanded="' + filterOpen + '" aria-controls="rvPanel" aria-label="Show answers and categories" title="Show answers and categories">' + FILTER_ICON + '</button></div>' +
-        '<ul class="rv-results" id="rvResults" hidden></ul>' +
-        '<div class="rv-panel" id="rvPanel"' + (filterOpen ? '' : ' hidden') + '>' +
-        '<label class="switch"><input type="checkbox" id="rvShowAll"' + (showAll ? ' checked' : '') + '> <span>Show all answers</span></label>' +
-        '<h2 class="rv-panel-title">' + segs.length + ' categor' + (segs.length === 1 ? 'y' : 'ies') + '</h2><ol class="outline-list">';
-      var lastGroup = null;
+      h += '<div class="rv-bar" id="rvBar"><div class="rv-row">' +
+        '<button type="button" class="rv-icon" id="rvBack" aria-label="Back">' + ICON_BACK + '</button>' +
+        '<input type="search" id="rvSearch" class="rv-search" placeholder="Search" aria-label="Search the questions in this review" autocomplete="off" value="' + esc(query) + '">' +
+        '<button type="button" class="rv-icon bar-theme" data-theme-toggle aria-label="Switch between light and dark mode" title="Light / dark mode"><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>' +
+        '<button type="button" class="rv-icon" id="rvFilter" aria-expanded="' + (open === 'filter') + '" aria-controls="rvPanel" aria-label="Categories and display options" title="Categories and display options">' + ICON_FILTER + '</button>' +
+        '<button type="button" class="rv-icon" id="rvMore" aria-expanded="' + (open === 'menu') + '" aria-controls="rvMenu" aria-label="Session actions" title="Session actions">' + ICON_MORE + '</button></div>' +
+        bar(C.pct(st.reviewed, st.total), 'bar-thin') +
+        '<ul class="rv-sheet rv-results" id="rvResults" hidden></ul>' +
+        '<div class="rv-sheet rv-menu" id="rvMenu"' + (open === 'menu' ? '' : ' hidden') + '><button type="button" class="rv-item" id="rvExam">Take exam</button><button type="button" class="rv-item" id="rvEnd">End session</button></div>' +
+        '<div class="rv-sheet" id="rvPanel"' + (open === 'filter' ? '' : ' hidden') + '>' +
+        '<label class="switch"><input type="checkbox" id="rvHints"' + (showHints ? ' checked' : '') + '> <span>Show hints (highlighted clues)</span></label>' +
+        '<label class="switch"><input type="checkbox" id="rvHide"' + (hideAnswers ? ' checked' : '') + '> <span>Hide answers</span></label>' +
+        '<label class="switch"><input type="checkbox" id="rvOthers"' + (showOthers ? ' checked' : '') + '> <span>Explain other choices</span></label>' +
+        '<div class="rv-order" role="group" aria-label="Review order">' + [['original', 'Original'], ['connected', 'Connected'], ['random', 'Random']].map(function (o) {
+          return '<button type="button" data-order="' + o[0] + '" aria-pressed="' + (order === o[0]) + '">' + o[1] + '</button>';
+        }).join('') + '</div>' +
+        '<h2 class="rv-panel-title">' + segs.length + (order === 'original' ? ' categor' + (segs.length === 1 ? 'y' : 'ies') : order === 'connected' ? ' groups' : ' sets') + '</h2><ol class="outline-list">';
       segs.forEach(function (sg, i) {
-        if (sg.group_key !== lastGroup) {
-          lastGroup = sg.group_key;
-          h += '<li class="outline-num">' + esc(D.sources[sg.group_key.split('::')[0]].code) + ' · ' + esc(numberLabel(sg.group_key)) + '</li>';
-        }
-        var done = sg.ids.every(function (id) { return r.reviewed.indexOf(id) !== -1; });
-        var cnt = sg.ids.filter(function (id) { return r.reviewed.indexOf(id) !== -1; }).length;
-        h += '<li><button type="button" class="outline-cat' + (i === si ? ' current' : '') + (done ? ' done' : '') + '" data-seg="' + i + '">' + esc(catName(sg.category_key)) + ' <span class="muted">' + cnt + '/' + sg.ids.length + '</span></button></li>';
+        if (sg.heading) h += '<li class="outline-num">' + esc(sg.heading) + '</li>';
+        var cnt = segCount(sg);
+        h += '<li><button type="button" class="outline-cat' + (i === si ? ' current' : '') + (cnt === sg.ids.length ? ' done' : '') + '" data-seg="' + i + '">' + esc(sg.title) + ' <span class="muted">' + cnt + '/' + sg.ids.length + '</span></button></li>';
       });
-      h += '</ol></div></aside><section class="rv-main">';
-      h += '<header class="rv-head"><div class="rv-crumbs">' + sourceBadge(first.source_id) + '<span class="rv-number">' + esc(D.numberLabel(first.source_id, first.source_number).toUpperCase()) + '</span>' +
-        (D.sources[first.source_id].numbers.filter(function (n) { return n.key === first.group_key; })[0].title ? '<span class="muted">' + esc(D.sources[first.source_id].numbers.filter(function (n) { return n.key === first.group_key; })[0].title) + '</span>' : '') +
-        (first.term ? '<span class="term-chip">' + esc(first.term) + '</span>' : '') + '</div>' +
-        '<h1 class="rv-cat"><span class="muted">CATEGORY:</span> ' + esc(first.category) + '</h1>' +
-        '<p class="muted small">Category ' + (si + 1) + ' of ' + segs.length + ' · ' + seg.ids.length + ' questions</p></header>';
+      h += '</ol></div></div>';
+      h += '<section class="rv-main"><header class="rv-head"><h1 class="rv-cat">' + esc(seg.title) + '</h1>' +
+        '<p class="rv-sub">' + esc(seg.sub) + ' · ' + seg.ids.length + ' question' + (seg.ids.length === 1 ? '' : 's') + '</p>' +
+        '<p class="rv-sub"><span id="rvCount">' + countText() + '</span> · <span class="num" id="rvTimer" title="Active study time in this session">' + C.hms(r.activeMs) + '</span><span class="rv-idle" id="rvIdle" hidden> idle — paused</span></p></header>';
       h += '<ol class="rv-list">';
       seg.ids.forEach(function (id, n) {
-        var q = D.byId[id];
-        var isCur = ids[r.position] === id;
-        var vis = showAll || shown[id];
-        var p = prog[id] || {};
+        var q = D.byId[id], p = prog[id] || {};
         var topicLine = (q.source_id === 'ias_handouts' && q.topic && q.topic !== q.category) ? '<div class="rv-topic">' + esc(q.topic) + '</div>' : '';
-        h += '<li class="rv-q' + (isCur ? ' current' : '') + '" id="rq-' + esc(id) + '" data-qid="' + esc(id) + '">' +
-          '<div class="rv-top"><span class="rv-num">' + (n + 1) + '.</span>' +
-          (!vis ? '<button type="button" class="btn btn-sm rv-reveal" data-reveal="' + esc(id) + '">Show answer</button>' :
-            showAll ? '' : '<button type="button" class="btn btn-sm rv-reveal on" data-hide="' + esc(id) + '">Hide answer</button>') +
-          '</div><div class="rv-body">' + topicLine + questionHtml(q) +
-          (vis ? (collapsed[id] ? answerHtml(q, true).replace('<details class="explain" open>', '<details class="explain">') : answerHtml(q, true)) : '') +
-          '<div class="rv-meta">' +
-          (q.exam_eligible ? '' : '<span class="tag tag-muted" title="' + esc(q.reviewer_only_reason || '') + '">Reviewer-only</span>') +
-          (q.verify_note ? '<span class="tag tag-warn" title="' + esc(q.verify_note) + '">Requires verification</span>' : '') + '</div>' +
-          '<div class="rv-actions">' +
-          '<button type="button" class="btn btn-sm toggle mark-ok' + (p.m ? ' on-ok' : '') + '" data-master="' + esc(id) + '" aria-pressed="' + !!p.m + '">' + (p.m ? '✓ Mastered' : 'Mark mastered') + '</button>' +
-          '<button type="button" class="btn btn-sm toggle mark-warn' + (p.d ? ' on-warn' : '') + '" data-diff="' + esc(id) + '" aria-pressed="' + !!p.d + '">' + (p.d ? '! Difficult' : 'Mark difficult') + '</button>' +
-          '</div></div></li>';
+        h += '<li class="rv-q" id="rq-' + esc(id) + '" data-qid="' + esc(id) + '">' + topicLine +
+          // answer (or reveal) beside the number, the description on the lines below
+          '<div class="rv-lead"><span class="rv-num">' + (n + 1) + '.</span><div class="rv-reply">' +
+          (isVisible(id) ? answerHtml(q) : '<button type="button" class="rv-reveal" data-reveal="' + esc(id) + '">Show answer</button>') + '</div>' +
+          '<button type="button" class="rv-mark ok" data-master="' + esc(id) + '" aria-pressed="' + !!p.m + '" aria-label="Mastered" title="Mastered">✓</button>' +
+          '<button type="button" class="rv-mark warn" data-diff="' + esc(id) + '" aria-pressed="' + !!p.d + '" aria-label="Difficult" title="Difficult">!</button></div>' +
+          questionHtml(q) +
+          (order === 'original' ? '' : '<p class="rv-src"' + (seg.meta ? ' title="' + esc(seg.meta[n].grouping_evidence) + '"' : '') + '>' + esc(sourceLine(q)) + '</p>') +
+          (isVisible(id) ? readingNotesHtml(q, showOthers) : '') + '</li>';
       });
       h += '</ol>';
-      h += '<nav class="rv-nav" aria-label="Reviewer navigation">' +
-        '<div class="rv-nav-row"><button type="button" class="btn btn-ghost" id="prevQ"' + (r.position === 0 ? ' disabled' : '') + '>← Prev<span class="wide">ious question</span></button>' +
-        '<span class="rv-pos">Question ' + (r.position + 1) + ' of ' + ids.length + '</span>' +
-        '<button type="button" class="btn btn-ghost rv-jump" id="rvJump" aria-expanded="' + jumpOpen + '" aria-controls="rvJumpRow" aria-label="Question ' + (r.position + 1) + ' of ' + ids.length + '. Jump by category or number">' + (r.position + 1) + '/' + ids.length + ' <span class="chev" aria-hidden="true"></span></button>' +
-        '<button type="button" class="btn btn-primary" id="nextQ"' + (r.position >= ids.length - 1 ? ' disabled' : '') + '>Next<span class="wide"> question</span> →</button></div>' +
-        '<div class="rv-nav-row secondary' + (jumpOpen ? ' open' : '') + '" id="rvJumpRow"><button type="button" class="btn btn-ghost btn-sm" id="prevNum">« Prev number</button>' +
-        '<button type="button" class="btn btn-ghost btn-sm" id="prevCat">‹ Prev category</button>' +
-        '<button type="button" class="btn btn-ghost btn-sm" id="nextCat">Next category ›</button>' +
-        '<button type="button" class="btn btn-ghost btn-sm" id="nextNum">Next number »</button></div></nav>';
-      h += '</section></div></div>';
+      h += '<nav class="rv-next" aria-label="Category navigation">' +
+        (si > 0 ? '<button type="button" class="btn btn-ghost" id="prevCat">‹ Previous</button>' : '') +
+        (si < segs.length - 1 ? '<button type="button" class="btn btn-primary" id="nextCat">Next: ' + esc(segs[si + 1].title) + ' ›</button>'
+          : '<button type="button" class="btn btn-primary" id="doneBtn">Finish review</button>') + '</nav>';
+      h += '</section><div class="rv-step" id="rvStep"><button type="button" id="prevQ" aria-label="Previous question">↑</button><button type="button" id="nextQ" aria-label="Next question">↓</button></div></div>';
       root.innerHTML = h;
+      if (showHints) seg.ids.forEach(function (id) { C.markCues(byId('rq-' + id), D.byId[id]); });
       bind();
       if (scrollToCurrent) {
-        var el = document.getElementById('rq-' + ids[r.position]);
-        var phone = window.matchMedia('(max-width: 767px)').matches;
-        if (phone && r.position === 0) window.scrollTo(0, 0);
-        else if (el && el.scrollIntoView) el.scrollIntoView({ block: phone ? 'start' : 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        var el = byId('rq-' + ids[r.position]);
+        if (!el || seg.ids[0] === ids[r.position]) window.scrollTo(0, 0);
+        else el.scrollIntoView({ block: 'start' });
       }
+      queueSettle();
+    }
+
+    function setOpen(name) {
+      open = name;
+      byId('rvPanel').hidden = open !== 'filter'; byId('rvMenu').hidden = open !== 'menu';
+      byId('rvFilter').setAttribute('aria-expanded', open === 'filter'); byId('rvMore').setAttribute('aria-expanded', open === 'menu');
+      if (open) { query = ''; byId('rvSearch').value = ''; showResults(); }
     }
 
     // Search within this review; picking a result jumps to that question.
     function showResults() {
-      var box = document.getElementById('rvResults'), term = query.trim().toLowerCase();
+      var box = byId('rvResults'), term = query.trim().toLowerCase();
       box.hidden = !term;
       if (!term) { box.innerHTML = ''; return; }
       var hits = ids.filter(function (id) {
@@ -194,7 +230,7 @@
         return '<li><button type="button" class="rv-hit" data-hit="' + esc(id) + '"><span class="rv-hit-q">' + esc(parts && parts.length ? parts[parts.length - 1] : q.question) + '</span><span class="muted small">#' + (ids.indexOf(id) + 1) + ' · ' + esc(q.category) + '</span></button></li>';
       }).join('') + '<li class="muted small rv-hit-count">' + (!hits.length ? 'No matching questions.' : hits.length > max ? 'Showing ' + max + ' of ' + hits.length + ' matches.' : hits.length + ' match' + (hits.length === 1 ? '' : 'es') + '.') + '</li>';
       Array.prototype.forEach.call(box.querySelectorAll('[data-hit]'), function (b) {
-        b.onclick = function () { query = ''; if (window.innerWidth < 1024) filterOpen = false; setPos(ids.indexOf(b.getAttribute('data-hit'))); };
+        b.onclick = function () { query = ''; setPos(ids.indexOf(b.getAttribute('data-hit'))); };
       });
     }
 
@@ -207,71 +243,43 @@
       if (si < 0 || si >= segs.length) return;
       setPos(ids.indexOf(segs[si].ids[0]));
     }
-    function jumpNum(delta) {
-      var si = curSegIndex(), g = segs[si].group_key, i = si;
-      if (delta > 0) { while (i < segs.length && segs[i].group_key === g) i++; if (i >= segs.length) return; }
-      else {
-        while (i >= 0 && segs[i].group_key === g) i--;
-        if (i < 0) return;
-        var g2 = segs[i].group_key; while (i > 0 && segs[i - 1].group_key === g2) i--;
-      }
-      setPos(ids.indexOf(segs[i].ids[0]));
-    }
-
     function bind() {
-      var si = curSegIndex();
-      var gk = segs[si].group_key;
-      document.getElementById('prevCat').disabled = si === 0;
-      document.getElementById('nextCat').disabled = si === segs.length - 1;
-      document.getElementById('prevNum').disabled = !segs.slice(0, si).some(function (s) { return s.group_key !== gk; });
-      document.getElementById('nextNum').disabled = !segs.slice(si + 1).some(function (s) { return s.group_key !== gk; });
-      document.getElementById('rvJump').onclick = function () {
-        jumpOpen = !jumpOpen; this.setAttribute('aria-expanded', jumpOpen);
-        document.getElementById('rvJumpRow').classList.toggle('open', jumpOpen);
-      };
-      document.getElementById('prevQ').onclick = function () { setPos(r.position - 1); };
-      document.getElementById('nextQ').onclick = function () { setPos(r.position + 1); };
-      document.getElementById('prevCat').onclick = function () { jumpSeg(-1); };
-      document.getElementById('nextCat').onclick = function () { jumpSeg(1); };
-      document.getElementById('prevNum').onclick = function () { jumpNum(-1); };
-      document.getElementById('nextNum').onclick = function () { jumpNum(1); };
-      document.getElementById('rvSearch').oninput = function () { query = this.value; showResults(); };
+      var prev = byId('prevCat'), next = byId('nextCat'), fin = byId('doneBtn');
+      if (prev) prev.onclick = function () { jumpSeg(-1); };
+      if (next) next.onclick = function () { jumpSeg(1); };
+      if (fin) fin.onclick = function () { confirmEnd('end'); };
+      byId('rvSearch').oninput = function () { query = this.value; if (open) { var q = query; setOpen(''); query = this.value = q; } showResults(); };
       showResults();
-      document.getElementById('rvFilter').onclick = function () {
-        filterOpen = !filterOpen; this.setAttribute('aria-expanded', filterOpen); document.getElementById('rvPanel').hidden = !filterOpen;
-      };
-      document.getElementById('rvShowAll').onchange = function () {
-        var p = S.get('prefs'); p.reviewer.showAllAnswers = this.checked; S.set('prefs', p);
-        showAll = this.checked; if (showAll) markReviewed(ids[r.position]); C.saveReview(r); draw(false);
-      };
-      document.getElementById('rvBack').onclick = function () { finishReview('back'); };
-      document.getElementById('rvExam').onclick = function () { finishReview('exam'); };
-      document.getElementById('rvEnd').onclick = function () { finishReview('end'); };
+      byId('rvFilter').onclick = function () { setOpen(open === 'filter' ? '' : 'filter'); };
+      byId('rvMore').onclick = function () { setOpen(open === 'menu' ? '' : 'menu'); };
+      function setPref(key, value) { var p = S.get('prefs'); p.reviewer[key] = value; S.set('prefs', p); }
+      byId('rvHide').onchange = function () { hideAnswers = this.checked; setPref('hideAnswers', hideAnswers); shown = {}; draw(false); };
+      byId('prevQ').onclick = function () { setPos(r.position - 1); };
+      byId('nextQ').onclick = function () { setPos(r.position + 1); };
+      Array.prototype.forEach.call(root.querySelectorAll('[data-order]'), function (b) {
+        b.onclick = function () {
+          order = b.getAttribute('data-order'); setPref('order', order);
+          if (order === 'random') r.randomSeed = 0; // a fresh shuffle each time Random is chosen
+          r.currentId = null; r.position = 0; applyOrder(); markCurrent(); draw(true);
+        };
+      });
+      byId('rvHints').onchange = function () { showHints = this.checked; setPref('showHints', showHints); draw(false); };
+      byId('rvOthers').onchange = function () { showOthers = this.checked; setPref('showOtherChoices', showOthers); draw(false); };
+      byId('rvBack').onclick = leaveReview;
+      byId('rvExam').onclick = function () { confirmEnd('exam'); };
+      byId('rvEnd').onclick = function () { confirmEnd('end'); };
       Array.prototype.forEach.call(root.querySelectorAll('[data-seg]'), function (b) {
-        b.onclick = function () { if (window.innerWidth < 1024) filterOpen = false; setPos(ids.indexOf(segs[+b.getAttribute('data-seg')].ids[0])); };
-      });
-      Array.prototype.forEach.call(root.querySelectorAll('.rv-q'), function (li) {
-        li.addEventListener('click', function (e) {
-          if (e.target.closest('button, a, summary, details')) return;
-          var p = ids.indexOf(li.getAttribute('data-qid'));
-          if (p !== r.position) setPos(p, false);
-        });
-      });
-      Array.prototype.forEach.call(root.querySelectorAll('.rv-q details.explain'), function (d) {
-        d.addEventListener('toggle', function () { collapsed[d.closest('.rv-q').getAttribute('data-qid')] = !d.open; });
+        b.onclick = function () { open = ''; setPos(ids.indexOf(segs[+b.getAttribute('data-seg')].ids[0])); };
       });
       Array.prototype.forEach.call(root.querySelectorAll('[data-reveal]'), function (b) {
-        b.onclick = function () { var id = b.getAttribute('data-reveal'); shown[id] = true; r.position = ids.indexOf(id); C.addUnique(r.viewed, id); markReviewed(id); C.saveReview(r); draw(false); };
-      });
-      Array.prototype.forEach.call(root.querySelectorAll('[data-hide]'), function (b) {
-        b.onclick = function () { delete shown[b.getAttribute('data-hide')]; draw(false); };
+        b.onclick = function () { var id = b.getAttribute('data-reveal'); shown[id] = true; r.position = ids.indexOf(id); markCurrent(); draw(false); };
       });
       Array.prototype.forEach.call(root.querySelectorAll('[data-master]'), function (b) {
         b.onclick = function () {
           var id = b.getAttribute('data-master');
           var e = C.updateProgress(id, function (p) { p.m = p.m ? 0 : 1; if (p.m) { p.r = 1; p.lr = Date.now(); } });
           if (e.m) { C.addUnique(r.mastered, id); C.addUnique(r.reviewed, id); } else C.removeVal(r.mastered, id);
-          C.saveReview(r); draw(false);
+          C.saveReview(r); b.setAttribute('aria-pressed', !!e.m); queueSettle();
         };
       });
       Array.prototype.forEach.call(root.querySelectorAll('[data-diff]'), function (b) {
@@ -279,32 +287,42 @@
           var id = b.getAttribute('data-diff');
           var e = C.updateProgress(id, function (p) { p.d = p.d ? 0 : 1; });
           if (e.d) C.addUnique(r.difficult, id); else C.removeVal(r.difficult, id);
-          C.saveReview(r); draw(false);
+          C.saveReview(r); b.setAttribute('aria-pressed', !!e.d);
         };
       });
       document.onkeydown = function (e) {
+        if (e.key === 'Escape' && open) { setOpen(''); return; }
         if (e.target.closest && e.target.closest('input, textarea, select')) return;
-        if (document.getElementById('modalRoot').innerHTML) return;
+        if (byId('modalRoot').innerHTML) return;
         if (e.key === 'ArrowRight') { e.preventDefault(); setPos(r.position + 1); }
         if (e.key === 'ArrowLeft') { e.preventDefault(); setPos(r.position - 1); }
       };
     }
 
+    // Back only leaves the screen: the session, its place and its study time stay saved.
+    function leaveReview() {
+      r.lastActiveAt = Date.now(); C.saveReview(r);
+      if (!r.snapshot.custom) {
+        var sel = JSON.parse(JSON.stringify(r.snapshot));
+        delete sel.questionIds; delete sel.createdAt; delete sel.description;
+        C.saveSelection(sel);
+      }
+      go(r.snapshot.custom ? '#/weak' : '#/sources');
+      toast('Review saved (' + C.hms(r.activeMs) + ').', 'success', { label: 'Resume', fn: function () { go('#/review'); } });
+    }
+    // Ending a session is deliberate, so it asks first.
+    function confirmEnd(kind) {
+      setOpen('');
+      modal({
+        title: kind === 'exam' ? 'End review and take the exam?' : 'End this review session?',
+        html: '<p>Study time so far: <strong>' + C.hms(r.activeMs) + '</strong> · ' + esc(countText()) + '. It will be saved to Review History.</p>',
+        actions: [{ label: 'Keep reviewing' }, { label: kind === 'exam' ? 'End & take exam' : 'End session', cls: 'btn-primary', fn: function () { finishReview(kind); } }]
+      });
+    }
     function finishReview(kind) {
-      var fin = C.finalizeReview(r, 'completed', kind === 'exam' ? 'Ended to start an examination.' : kind === 'back' ? 'Ended with Back (returned to selection).' : 'Ended by the user.');
-      var after = function () {
-        if (kind === 'exam') { S.set('pending', { snapshot: fin.snapshot, origin: 'review', reviewId: fin.id }); go('#/exam/setup'); }
-        else if (kind === 'back') {
-          if (!fin.snapshot.custom) {
-            var sel = JSON.parse(JSON.stringify(fin.snapshot));
-            delete sel.questionIds; delete sel.createdAt; delete sel.description;
-            C.saveSelection(sel);
-          }
-          go(fin.snapshot.custom ? '#/weak' : '#/sources');
-        } else go('#/history/review/' + encodeURIComponent(fin.id));
-      };
-      if (kind === 'end') { after(); return; }
-      reviewSummaryModal(fin, kind === 'exam' ? 'Continue to exam settings' : 'Back to selection', after);
+      var fin = C.finalizeReview(r, 'completed', kind === 'exam' ? 'Ended to start an examination.' : 'Ended by the user.');
+      if (kind !== 'exam') { go('#/history/review/' + encodeURIComponent(fin.id)); return; }
+      reviewSummaryModal(fin, 'Continue to exam settings', function () { S.set('pending', { snapshot: fin.snapshot, origin: 'review', reviewId: fin.id }); go('#/exam/setup'); });
     }
 
     // Active-time ticker: counts only while this screen is visible and the user is not idle.
@@ -329,6 +347,19 @@
       document.removeEventListener('visibilitychange', saveOnHide); window.removeEventListener('pagehide', saveOnHide);
       if (r.status === 'active') C.saveReview(r); // persist the latest active time when leaving the reviewer
     });
+
+    // The toolbar hides while reading down and returns on any scroll up.
+    var lastY = window.scrollY;
+    var onScroll = function () {
+      var y = Math.max(0, window.scrollY), el = byId('rvBar');
+      queueSettle();
+      if (!el || Math.abs(y - lastY) < 8) return;
+      var busy = open || query || document.activeElement === byId('rvSearch');
+      el.classList.toggle('away', y > lastY && y > 90 && !busy);
+      lastY = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    viewCleanups.push(function () { window.removeEventListener('scroll', onScroll); clearTimeout(settleTimer); });
 
     markCurrent();
     draw(true);

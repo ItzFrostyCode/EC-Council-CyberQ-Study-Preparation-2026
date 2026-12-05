@@ -18,7 +18,7 @@
     var prefs = S.get('prefs');
     var h = '<div class="page narrow"><div class="page-head"><div><p class="eyebrow">Settings</p><h1 class="page-title">Preferences &amp; data</h1></div></div>';
     h += '<section class="panel"><h2 class="section-title">Background music</h2><div id="musicPanel"></div></section>';
-    h += '<section class="panel"><h2 class="section-title">Reviewer</h2><label class="switch"><input type="checkbox" id="stShowAll"' + (prefs.reviewer.showAllAnswers ? ' checked' : '') + '> <span>Show all answers by default</span></label></section>';
+    h += '<section class="panel"><h2 class="section-title">Reviewer</h2><label class="switch"><input type="checkbox" id="stHide"' + (prefs.reviewer.hideAnswers ? ' checked' : '') + '> <span>Hide answers in the reviewer (tap to reveal)</span></label></section>';
     h += '<section class="panel"><h2 class="section-title">Exam defaults</h2><p class="muted small">Used to pre-fill the exam settings screen: ' + prefs.exam.count + ' questions · ' +
       (prefs.exam.mode === 'countdown' ? prefs.exam.minutes + '-minute countdown' : 'elapsed timer') + ' · questions ' + (prefs.exam.randomizeQuestions ? 'randomized' : 'in order') + ' · choices ' + (prefs.exam.randomizeChoices ? 'randomized' : 'fixed') + '. They update whenever you start an exam.</p></section>';
     h += '<section class="panel"><h2 class="section-title">Your data</h2><p class="muted small">Progress, review sessions and exam attempts are stored in this browser only (localStorage), separately from the question datasets.</p>' +
@@ -34,7 +34,7 @@
     root.innerHTML = h + '</div>';
     drawMusic();
     A.onMusicChange = drawMusic;
-    byId('stShowAll').onchange = function () { var p = S.get('prefs'); p.reviewer.showAllAnswers = this.checked; S.set('prefs', p); A.toast('Saved.', 'info'); };
+    byId('stHide').onchange = function () { var p = S.get('prefs'); p.reviewer.hideAnswers = this.checked; S.set('prefs', p); A.toast('Saved.', 'info'); };
     byId('stExport').onclick = function () {
       try {
         var blob = new Blob([JSON.stringify(S.exportAll(), null, 2)], { type: 'application/json' });
