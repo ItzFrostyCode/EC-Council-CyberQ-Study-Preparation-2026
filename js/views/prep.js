@@ -70,7 +70,7 @@
     C.createExam(snapshot, { count: Math.min(QUESTIONS, snapshot.questionIds.length), randomizeQuestions: true, randomizeChoices: true, mode: 'elapsed' }, null);
     A.go('#/exam');
   }
-  function review(topics) { A.beginReview(snapshotOf(topics)); }
+  function review(topics) { A.memorize(snapshotOf(topics)); }
 
   // ------------------------------------------------------------ page
   function topicsPage() {

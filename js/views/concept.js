@@ -31,10 +31,10 @@
   function memorize(snapshot) {
     var ids = C.deck.forQuestions(snapshot.questionIds);
     if (!ids.length) { A.toast('No questions match this selection.', 'warn'); return; }
-    open(A.snapDesc(snapshot), ids);
+    open(A.snapDesc(snapshot), ids, snapshot.returnTo, snapshot);
   }
-  function open(label, ids) {
-    S.set('conceptPending', { custom: true, label: label, conceptIds: ids });
+  function open(label, ids, returnTo, list) {
+    S.set('conceptPending', { custom: true, label: label, conceptIds: ids, returnTo: returnTo || null, list: list || null });
     A.go('#/concept');
   }
   function idsOf(category) { return category.families.reduce(function (a, f) { return a.concat(f.concepts.map(function (c) { return c.id; })); }, []); }
@@ -86,9 +86,11 @@
       radio('custom', 'Custom', custom) + '<div class="field-row indent"><input type="number" id="cmCustom" min="5" max="600" inputmode="numeric" aria-label="Custom seconds" value="' + (custom ? pref.duration : 60) + '"><span class="muted">seconds (5–600)</span></div>' +
       radio(0, 'No timer (manual review)', pref.duration === 0) + '</fieldset>' +
       '<div class="field"><label class="switch"><input type="checkbox" id="cmAuto"' + (pref.autoNext === false ? '' : ' checked') + '> <span>Auto next when the time is up</span></label></div>' +
-      '<div class="btn-row"><button type="submit" class="btn btn-primary btn-lg">Start</button><button type="button" class="btn btn-ghost" id="cmCancel">Change selection</button></div></form></div>';
+      '<div class="btn-row"><button type="submit" class="btn btn-primary btn-lg">Start</button><button type="button" class="btn btn-ghost" id="cmCancel">Back</button>' +
+      (snapshot.list ? '<button type="button" class="btn btn-ghost" id="cmList">View as list</button>' : '') + '</div></form></div>';
+    if (byId('cmList')) byId('cmList').onclick = function () { S.set('conceptPending', null); A.beginReview(snapshot.list); };
     if (old) byId('cmOld').onclick = function () { S.set('conceptPending', null); A.render(); };
-    byId('cmCancel').onclick = function () { S.set('conceptPending', null); A.render(); };
+    byId('cmCancel').onclick = function () { S.set('conceptPending', null); if (snapshot.returnTo) A.go(snapshot.returnTo); else A.render(); };
     byId('cmForm').onsubmit = function (e) {
       e.preventDefault();
       var value = root.querySelector('input[name="cmDur"]:checked').value;
@@ -97,7 +99,7 @@
       var autoNext = byId('cmAuto').checked;
       var p = S.get('prefs'); p.concept = { duration: duration, autoNext: autoNext }; S.set('prefs', p);
       S.set('conceptPending', null);
-      run(K.start({ custom: true, label: snapshot.label }, ids, duration, Date.now(), autoNext));
+      run(K.start({ custom: true, label: snapshot.label, returnTo: snapshot.returnTo }, ids, duration, Date.now(), autoNext));
     };
   }
 
@@ -115,7 +117,7 @@
       (s.duration ? '<div><dt>Time remaining</dt><dd>' + Math.ceil(s.remainingMs / 1000) + ' seconds</dd></div>' : '') + '</dl>' +
       '<div class="btn-row"><button type="button" class="btn btn-primary" id="cmResume">Resume previous session</button><button type="button" class="btn btn-secondary" id="cmNew">Start new session</button><button type="button" class="btn btn-ghost" id="cmDiscard">Discard session</button></div></section></div>';
     byId('cmResume').onclick = function () { run(K.reopen(s)); };
-    byId('cmNew').onclick = function () { var label = s.snapshot.label, ids = s.ids; K.close(s, s.status); open(label, ids); };
+    byId('cmNew').onclick = function () { var label = s.snapshot.label, ids = s.ids, to = s.snapshot.returnTo; K.close(s, s.status); open(label, ids, to); };
     byId('cmDiscard').onclick = function () { K.close(s, 'abandoned'); A.render(); };
   }
 
@@ -141,8 +143,8 @@
         (s.duration ? '<button type="button" class="btn btn-ghost" id="cmRestart">Restart</button>' : '') +
         '<button type="button" class="btn btn-primary" id="cmNext">' + (s.index === s.ids.length - 1 ? 'Finish' : 'Next ›') + '</button></div>' +
         '<p class="muted small cm-stats" id="cmStats"></p></div></div>';
-      byId('cmBack').onclick = function () { exitReason = 'Back button'; A.go('#/sources'); };
-      byId('cmExit').onclick = function () { exitReason = 'Exit button'; A.go('#/sources'); };
+      byId('cmBack').onclick = function () { exitReason = 'Back button'; A.go(s.snapshot.returnTo || '#/sources'); };
+      byId('cmExit').onclick = function () { exitReason = 'Exit button'; A.go(s.snapshot.returnTo || '#/sources'); };
       byId('cmPrev').onclick = function () { move('prev'); };
       byId('cmNext').onclick = function () { move('next'); };
       byId('cmPause').onclick = toggle;
@@ -176,7 +178,7 @@
         html: '<p>You were away from the reviewer for <strong>' + esc(C.humanDuration(ms)) + '</strong>.</p><p>Current concept: <strong>' + esc(q.name) + '</strong></p>' +
           (s.duration ? '<p>Time remaining: <strong>' + Math.ceil(s.remainingMs / 1000) + ' seconds</strong></p>' : ''),
         actions: [
-          { label: 'Exit session', fn: function () { asking = false; exitReason = 'Exit after returning'; A.go('#/sources'); } },
+          { label: 'Exit session', fn: function () { asking = false; exitReason = 'Exit after returning'; A.go(s.snapshot.returnTo || '#/sources'); } },
           { label: 'Keep paused', fn: function () { asking = false; s.userPaused = true; K.save(s); } },
           { label: 'Resume review', cls: 'btn-primary', fn: function () { asking = false; K.resume(s); draw(); } }
         ]
@@ -254,7 +256,8 @@
       row('Concepts viewed', sum.viewed) + row('Concepts completed', sum.completed) + row('Concepts revisited', sum.revisited) + row('Concepts skipped', sum.skipped) +
       row('Timer setting', durationLabel(s.duration) + (s.duration ? (s.autoNext === false ? ' · manual next' : ' · auto next') : '')) + row('Session status', STATUS[s.status]) +
       '</dl><p class="muted small">Active time means this screen was visible, focused and not paused. It cannot tell whether you were concentrating.</p>' +
-      (open && K.get() && K.get().id === s.id ? '<div class="btn-row"><a class="btn btn-primary" href="#/concept">Resume this session</a></div>' : '') + '</section>' +
+      (open && K.get() && K.get().id === s.id ? '<div class="btn-row"><a class="btn btn-primary" href="#/concept">Resume this session</a></div>' : '') +
+      (s.snapshot.returnTo ? '<div class="btn-row"><a class="btn btn-primary" href="' + esc(s.snapshot.returnTo) + '">Back to modules</a></div>' : '') + '</section>' +
       '<section class="panel"><h2 class="section-title">Activity timeline</h2><ol class="mini-qa">' + s.events.map(function (e) {
         return '<li><span class="num muted small">' + esc(new Date(e.t).toLocaleTimeString()) + '</span> · <strong>' + esc(e.type) + '</strong>' + (e.detail ? ' <span class="muted small">' + esc(e.detail) + '</span>' : '') + '</li>';
       }).join('') + '</ol></section></div>';

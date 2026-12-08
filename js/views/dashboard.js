@@ -69,40 +69,13 @@
         '<div class="btn-row"><a class="btn btn-primary btn-sm" href="#/review">Resume review</a><button type="button" class="btn btn-ghost btn-sm" id="endStaleReview">End session</button></div></div>';
     }
 
-    // Source cards
-    h += '<section aria-labelledby="srcHead"><div class="section-head"><h2 id="srcHead" class="section-title">Study sources</h2>' +
-      '<a class="btn btn-ghost btn-sm" href="#/sources">Combine sources…</a></div><div class="source-grid">';
-    D.ORDER.forEach(function (sid) {
+    // Source cards: the same simple cards as Study Sources
+    h += '<section aria-labelledby="srcHead" class="prep dash-src"><div class="section-head"><h2 id="srcHead" class="section-title">Study sources</h2>' +
+      '<a class="btn btn-ghost btn-sm" href="#/sources">Combine sources…</a></div><div class="src-grid">';
+    ['cyberq_desc'].concat(D.ORDER.filter(function (x) { return x !== 'cyberq_desc'; })).forEach(function (sid) {
       var s = D.sources[sid];
-      var sp = sourceProgress(sid);
-      var pr = C.pct(sp.reviewed, sp.total);
-      h += '<article class="source-card src-card-' + sid + '">' +
-        '<div class="source-card-top"><span class="src-index">0' + s.order + '</span>' + sourceBadge(sid) + '</div>' +
-        '<h3 class="source-title">' + esc(s.title) + '</h3>' +
-        '<p class="source-desc">' + esc(s.description) + '</p>';
-      if (!s.available) {
-        h += '<div class="notice notice-error">This source could not be loaded.</div>';
-      } else {
-        h += '<dl class="source-facts">' +
-          '<div><dt>Questions</dt><dd>' + s.count.toLocaleString() + '</dd></div>' +
-          '<div><dt>' + (s.unit || 'Module') + 's' + '</dt><dd>' + s.numbers.length + '</dd></div>' +
-          '<div><dt>Categories</dt><dd>' + s.categoryCount + '</dd></div>' +
-          '<div><dt>Exam-eligible</dt><dd>' + s.eligible.toLocaleString() + '</dd></div></dl>' +
-          '<div class="progress-line"><span>Reviewed ' + sp.reviewed + ' / ' + sp.total + '</span><span>' + pr + '%</span></div>' + bar(pr) +
-          '<p class="source-activity">' + esc(lastActivityFor(sid)) + '</p>';
-        if (sid === 'ias_handouts') {
-          h += '<div class="term-progress">';
-          D.TERMS.forEach(function (t) {
-            var ids = D.all.filter(function (r) { return r.source_id === sid && r.term === t; });
-            var rv = ids.filter(function (r) { return prog[r.id] && prog[r.id].r; }).length;
-            h += '<div class="term-row"><span>' + t + '</span>' + bar(C.pct(rv, ids.length), 'bar-sm') + '<span class="num">' + rv + '/' + ids.length + '</span></div>';
-          });
-          h += '</div>';
-        }
-        h += '<div class="btn-row"><a class="btn btn-primary" href="#/select/' + sid + '">Open source</a>' +
-          '<button type="button" class="btn btn-ghost" data-quick-exam="' + sid + '">Take exam</button></div>';
-      }
-      h += '</article>';
+      h += '<article class="prep-card src-card"><h2>' + esc(s.title) + '</h2><p>' + s.count.toLocaleString() + ' questions · ' + s.numbers.length + ' ' + (s.unit || 'Module').toLowerCase() + 's</p>' +
+        (s.available ? '<div class="prep-actions"><a class="prep-btn" href="#/select/' + sid + '">Open</a></div>' : '<div class="notice notice-error">This source could not be loaded.</div>') + '</article>';
     });
     h += '</div></section>';
     h += '<section aria-labelledby="progHead"><h2 id="progHead" class="section-title">Study progress</h2><div class="stats-row">' +

@@ -100,7 +100,6 @@
       h += '<div class="prep-bulk"><span>' + checked.length + ' of ' + cats.length + ' categories · ' + sc.ids.length + ' questions</span>' +
         '<div class="prep-tools"><button type="button" id="catAll">Select all</button><button type="button" id="catNone"' + (checked.length ? '' : ' disabled') + '>Clear</button></div>' +
         '<div class="prep-bulk-actions"><button type="button" class="prep-btn ghost" id="reviewSelected"' + (sc.ids.length ? '' : ' disabled') + '>Review</button>' +
-        '<button type="button" class="prep-btn ghost" id="memorizeSelected"' + (sc.ids.length ? '' : ' disabled') + '>Memorize (timed)</button>' +
         '<button type="button" class="prep-btn" id="examSelected"' + (sc.eligible.length ? '' : ' disabled') + '>Take exam</button></div></div>';
       var last = '';
       cats.forEach(function (x, i) {
@@ -153,10 +152,9 @@
     on('modNone', function () { update(function () { visible.forEach(function (v) { C.removeVal(sel.numbers, v.number.key); }); }); });
     on('catAll', function () { update(function () { cats.forEach(function (x) { C.removeVal(sel.excluded, x.category.key); }); }); });
     on('catNone', function () { update(function () { cats.forEach(function (x) { C.addUnique(sel.excluded, x.category.key); }); }); });
-    on('reviewSelected', function () { A.beginReview(from(C.makeSnapshot(sel))); });
-    on('memorizeSelected', function () { A.memorize(C.makeSnapshot(sel)); });
+    on('reviewSelected', function () { A.memorize(from(C.makeSnapshot(sel))); });
     on('examSelected', function () { exam(from(C.makeSnapshot(sel))); });
-    each('[data-review]', function (b) { b.onclick = function () { A.beginReview(from(only(cats[+b.getAttribute('data-review')]))); }; });
+    each('[data-review]', function (b) { b.onclick = function () { A.memorize(from(only(cats[+b.getAttribute('data-review')]))); }; });
     each('[data-exam]', function (b) { b.onclick = function () { exam(from(only(cats[+b.getAttribute('data-exam')]))); }; });
   }
 

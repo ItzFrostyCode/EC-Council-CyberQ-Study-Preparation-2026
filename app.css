@@ -895,3 +895,6 @@ html { scrollbar-gutter: stable; } /* a scrollbar appearing must not shift the p
 .page-review .rv-study .cm-keys { gap: 8px; }
 .page-review .rv-study .cm-keys span { padding: 3px 12px; }
 @media (max-width: 767px) { .page-review .rv-q { padding: 14px; } .page-review .rv-list { gap: 14px; } }
+
+.dash-src { margin: 0; max-width: none; display: flex; flex-direction: column; gap: 12px; }
+.prep a.prep-btn { text-decoration: none; }
