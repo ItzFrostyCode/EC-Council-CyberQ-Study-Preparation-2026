@@ -23,7 +23,7 @@
   function settings() { return A.settings.apply(this, arguments); }
   // ============================================================ EXAM
   function exam() {
-    document.title = 'Examination · CyberQ';
+    document.title = 'CyberQ';
     var e = C.getActiveExam();
     if (!e) {
       var p = S.get('pending');

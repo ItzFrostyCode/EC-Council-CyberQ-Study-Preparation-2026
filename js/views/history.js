@@ -18,7 +18,7 @@
   function snapDesc() { return A.snapDesc.apply(this, arguments); }
   // ===================================================== HISTORY LISTS
   function reviewHistory() {
-    document.title = 'Review History · CyberQ';
+    document.title = 'CyberQ';
     var list = S.get('reviews').slice().sort(function (a, b) { return b.startedAt - a.startedAt; });
     var h = '<div class="page"><div class="page-head"><div><p class="eyebrow">History</p><h1 class="page-title">Review sessions</h1>' +
       '<p class="muted">Every reviewer session with its local start and end time and active study time. Times are shown in ' + esc(C.timeZoneName()) + '.</p></div><a class="btn btn-ghost btn-sm" href="#/history/concepts">Concept sessions</a></div>';
@@ -37,7 +37,7 @@
     root.innerHTML = h + '</div>';
   }
   function examHistory() {
-    document.title = 'Exam History · CyberQ';
+    document.title = 'CyberQ';
     var list = S.get('exams').slice().sort(function (a, b) { return b.startedAt - a.startedAt; });
     var h = '<div class="page"><div class="page-head"><div><p class="eyebrow">History</p><h1 class="page-title">Examination attempts</h1>' +
       '<p class="muted">Each attempt is stored separately, including retakes. Times are shown in ' + esc(C.timeZoneName()) + '.</p></div></div>';
@@ -58,7 +58,7 @@
     root.innerHTML = h + '</div>';
   }
   function reviewDetail(id) {
-    document.title = 'Review Session · CyberQ';
+    document.title = 'CyberQ';
     var r = id ? S.findById('reviews', id) : null;
     if (!r) { root.innerHTML = '<div class="page"><div class="empty-state"><h1 class="page-title">Session not found</h1><a class="btn btn-primary" href="#/history/reviews">Review history</a></div></div>'; return; }
     if (r.status === 'active') { A.go('#/review'); return; }

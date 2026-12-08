@@ -41,7 +41,7 @@
   }
 
   function viewDashboard() {
-    document.title = 'Dashboard · CyberQ';
+    document.title = 'CyberQ';
     var prog = C.getProgress();
     var total = D.all.length, reviewed = 0, mastered = 0, difficult = 0;
     D.all.forEach(function (r) { var p = prog[r.id]; if (!p) return; if (p.r) reviewed++; if (p.m) mastered++; if (p.d) difficult++; });

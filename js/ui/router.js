@@ -10,7 +10,6 @@
   var root = A.root;
   var libraryView = document.getElementById('viewLibrary');
   var current = { name: '', params: [] };
-  var TITLE = ' · CyberQ';
 
   // route name -> nav item highlighted for it
   var NAV_FOR = { dashboard: 'dashboard', sources: 'sources', select: 'sources', review: 'review', 'exam-setup': 'exam', exam: 'exam',
@@ -69,7 +68,7 @@
     return libraryLoading;
   }
   function showLibrary() {
-    document.title = 'Question Library' + TITLE;
+    document.title = 'CyberQ';
     libraryView.setAttribute('aria-busy', 'true');
     ensureLibrary().then(function () { libraryView.removeAttribute('aria-busy'); }, function (err) {
       libraryView.removeAttribute('aria-busy');
@@ -78,7 +77,7 @@
   }
 
   function notFound() {
-    document.title = 'Not found' + TITLE;
+    document.title = 'CyberQ';
     root.innerHTML = '<div class="page"><div class="empty-state"><h1 class="page-title">Page not found</h1><a class="btn btn-primary" href="#/">Back to Dashboard</a></div></div>';
   }
 

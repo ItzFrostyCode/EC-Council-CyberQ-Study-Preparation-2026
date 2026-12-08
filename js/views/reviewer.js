@@ -69,7 +69,7 @@
   }
 
   function viewReview() {
-    document.title = 'Reviewer · CyberQ';
+    document.title = 'CyberQ';
     var r = C.getActiveReview();
     if (!r) {
       root.innerHTML = '<div class="page"><div class="empty-state"><h1 class="page-title">No active review session</h1><p class="muted">Choose sources, modules and categories, then press <strong>Review selected</strong>.</p><a class="btn btn-primary" href="#/sources">Go to Study Sources</a></div></div>';

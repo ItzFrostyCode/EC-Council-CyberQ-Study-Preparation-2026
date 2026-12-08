@@ -25,7 +25,7 @@
   function weak() { return A.weak.apply(this, arguments); }
   // ============================================================ RESULT
   function result(id) {
-    document.title = 'Exam Result · CyberQ';
+    document.title = 'CyberQ';
     var e = id ? S.findById('exams', id) : null;
     if (!e) { root.innerHTML = '<div class="page"><div class="empty-state"><h1 class="page-title">Result not found</h1><a class="btn btn-primary" href="#/history/exams">Exam history</a></div></div>'; return; }
     if (e.status === 'active') { A.go('#/exam'); return; }

@@ -17,7 +17,7 @@
   function groupLabel() { return A.groupLabel.apply(this, arguments); }
   // ======================================================= WEAK AREAS
   function weak() {
-    document.title = 'Weak Areas · CyberQ';
+    document.title = 'CyberQ';
     var an = C.analytics();
     var prog = C.getProgress();
     var difficult = Object.keys(prog).filter(function (id) { return prog[id].d && D.byId[id]; });
