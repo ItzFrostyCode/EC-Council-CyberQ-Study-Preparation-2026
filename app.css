@@ -966,3 +966,9 @@ body.in-concept .app-footer { display: none; }
 .cm .cm-keys { gap: 8px; }
 .cm .cm-keys span { padding: 3px 12px; }
 @media (max-width: 899px) { .cm .cm-card { padding: 16px 16px 20px; } .cm .cm-cols { gap: 22px; } }
+
+/* thinner button outlines */
+.btn-ghost, .btn-secondary { box-shadow: inset 0 0 0 1px #29abf4; }
+.prep .prep-btn, .prep .prep-btn.ghost { border-width: 1px; }
+.cm-time span { border-width: 1px; }
+.btn-ghost, .btn-secondary, .prep .prep-btn.ghost, .cm-time span { font-weight: 600; }

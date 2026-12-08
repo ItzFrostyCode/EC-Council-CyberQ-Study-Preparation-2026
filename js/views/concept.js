@@ -18,8 +18,7 @@
     var list = function (items) { return '<ul>' + items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'; };
     var compare = (k.distinction ? '<p>' + esc(k.distinction) + '</p>' : '') +
       (k.compare.length ? '<ul>' + k.compare.map(function (x) { return '<li><strong>Not ' + esc(x.name) + ':</strong> ' + esc(x.note) + '</li>'; }).join('') + '</ul>' : '');
-    var seen = k.sets > 1 ? '<p class="muted small">Asked in ' + k.sets + ' of your 4 question sets — study this first.</p>' : '';
-    return seen + section('01', 'Description', '<p>' + esc(k.description) + '</p>') +
+    return section('01', 'Description', '<p>' + esc(k.description) + '</p>') +
       section('02', 'Recognition clues', list(k.clues)) +
       section('03', 'Keywords', '<p class="cm-keys">' + k.keywords.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</p>') +
       section('04', 'Decisive clue', '<p><strong>' + esc(k.decisive) + '</strong></p>') +
@@ -143,7 +142,7 @@
       if (!short.length) { short = long.slice(0, 2); long = long.slice(2); }
       var distinct = (k.distinction ? '<p>' + esc(k.distinction) + '</p>' : '') +
         (k.compare.length ? '<ul>' + k.compare.slice(0, 3).map(function (x) { return '<li><strong>' + esc(x.name) + ':</strong> ' + esc(x.note) + '</li>'; }).join('') + '</ul>' : '');
-      return '<header class="cm-name"><h1 class="cm-term">' + esc(k.name) + '</h1>' + (k.sets > 1 ? '<span class="cm-sets" title="Asked in ' + k.sets + ' of your 4 question sets">' + k.sets + ' of 4 sets</span>' : '') + '</header>' +
+      return '<header class="cm-name"><h1 class="cm-term">' + esc(k.name) + '</h1>' + '</header>' +
         (k.list ? '<ol class="cm-list">' + k.list.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' : '') +
         '<div class="cm-cols">' +
         sec('Description', '<p>' + esc(k.description) + '</p>') +
