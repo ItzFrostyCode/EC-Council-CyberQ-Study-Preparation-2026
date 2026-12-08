@@ -303,12 +303,12 @@
     // Back only leaves the screen: the session, its place and its study time stay saved.
     function leaveReview() {
       r.lastActiveAt = Date.now(); C.saveReview(r);
-      if (!r.snapshot.custom) {
+      if (!r.snapshot.custom && !r.snapshot.returnTo) {
         var sel = JSON.parse(JSON.stringify(r.snapshot));
         delete sel.questionIds; delete sel.createdAt; delete sel.description;
         C.saveSelection(sel);
       }
-      go(r.snapshot.custom ? '#/weak' : '#/sources');
+      go(r.snapshot.returnTo || (r.snapshot.custom ? '#/weak' : '#/sources/modules'));
       toast('Review saved (' + C.hms(r.activeMs) + ').', 'success', { label: 'Resume', fn: function () { go('#/review'); } });
     }
     // Ending a session is deliberate, so it asks first.
@@ -322,7 +322,7 @@
     }
     function finishReview(kind) {
       var fin = C.finalizeReview(r, 'completed', kind === 'exam' ? 'Ended to start an examination.' : 'Ended by the user.');
-      if (kind !== 'exam') { go('#/history/review/' + encodeURIComponent(fin.id)); return; }
+      if (kind !== 'exam') { go(r.snapshot.returnTo || '#/history/review/' + encodeURIComponent(fin.id)); return; }
       reviewSummaryModal(fin, 'Continue to exam settings', function () { S.set('pending', { snapshot: fin.snapshot, origin: 'review', reviewId: fin.id }); go('#/exam/setup'); });
     }
 

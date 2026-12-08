@@ -56,7 +56,8 @@
       h += '<div class="btn-row wrap"><button type="button" class="btn btn-primary" id="rsMistakes"' + (r.incorrect + r.unanswered ? '' : ' disabled') + '>Review mistakes</button>' +
         '<button type="button" class="btn btn-secondary" id="rsRetake">Retake exam</button>' +
         '<button type="button" class="btn btn-ghost" id="rsPracticeWrong"' + (r.incorrect ? '' : ' disabled') + '>Exam on incorrect only</button>' +
-        '<a class="btn btn-ghost" href="#/weak">Weak areas</a></div>';
+        '<a class="btn btn-ghost" href="#/weak">Weak areas</a>' +
+        (e.snapshot.returnTo ? '<a class="btn btn-ghost" href="' + esc(e.snapshot.returnTo) + '">Back to modules</a>' : '') + '</div>';
       h += '<section class="panel"><div class="section-head"><h2 class="section-title">Question review</h2><div class="chip-row" role="group" aria-label="Filter questions">' +
         ['all', 'incorrect', 'unanswered', 'correct'].map(function (f) { return '<button type="button" class="chip' + (filter === f ? ' selected' : '') + '" data-filter="' + f + '" aria-pressed="' + (filter === f) + '">' + f.charAt(0).toUpperCase() + f.slice(1) + '</button>'; }).join('') +
         '</div></div><ol class="result-list">';

@@ -22,9 +22,8 @@
     var p = S.get('pending');
     var h = '<div class="page narrow"><div class="page-head"><div><p class="eyebrow">Examination</p><h1 class="page-title">Exam settings</h1></div></div>';
     if (act) {
-      h += '<div class="notice notice-warn"><strong>An examination is already in progress.</strong> Only one examination can be active at a time. Started ' +
-        esc(C.fmtDateTime(act.startedAt)) + ' · ' + Object.keys(act.answers).length + ' of ' + act.questions.length + ' answered.' +
-        '<div class="btn-row" style="margin-top:12px"><a class="btn btn-primary" href="#/exam">Resume current exam</a><button type="button" class="btn btn-danger" id="submitCurrent">Submit current exam</button></div></div>';
+      h += '<div class="notice notice-warn xs-active"><span><strong>Unfinished exam</strong> · ' + Object.keys(act.answers).length + ' of ' + act.questions.length + ' answered</span>' +
+        '<div class="btn-row"><a class="btn btn-primary btn-sm" href="#/exam">Resume</a><button type="button" class="btn btn-danger btn-sm" id="submitCurrent">Submit it</button></div></div>';
     }
     if (!p || !p.snapshot) {
       h += '<div class="empty-state"><p class="muted">No question set is selected for an examination yet.</p><a class="btn btn-primary" href="#/sources">Choose sources and categories</a></div></div>';
@@ -41,13 +40,10 @@
     var defCount = p.retakeOf ? pool.length : Math.min(prefs.count || 20, pool.length);
     var origin = { selection: 'Study Sources selection', review: 'the review session you just finished', retake: 'a retake of a previous attempt', weak: 'Weak Areas', mistakes: 'your previous mistakes' }[p.origin] || 'your selection';
 
-    h += '<section class="panel"><h2 class="section-title">Question set</h2><p class="muted small">From ' + esc(origin) + '.</p>' + scopeDetails(p.snapshot) +
-      '<div class="stats-row tight">' + A.statTile('Exam-eligible', pool.length) + A.statTile('Reviewer-only (excluded)', reviewerOnly) + '</div>';
-    if (p.retakeOf) {
-      var prev = S.findById('exams', p.retakeOf);
-      h += '<p class="muted small">Retake of the attempt on ' + esc(prev ? C.fmtDateTime(prev.startedAt) : 'an earlier date') + ' — the same ' + pool.length + ' questions; this will be saved as a new attempt.</p>';
-    }
-    h += '</section>';
+    var excluded = reviewerOnly > 0 ? ' · ' + reviewerOnly + ' not multiple choice' : '';
+    var retake = p.retakeOf ? ' · retake' : '';
+    var summary = '<p class="xs-set">' + esc(A.snapDesc(p.snapshot)) + '<br><strong>' + pool.length + ' questions</strong>' + excluded + retake + '</p>';
+    if (!pool.length) h += summary;
 
     if (!pool.length) {
       h += '<div class="notice notice-warn">None of the selected questions can be used as a fair multiple-choice item (there are no defensible distractors from the same source). They remain available in the Reviewer.</div>' +
@@ -58,22 +54,19 @@
       return;
     }
 
-    h += '<form class="panel exam-form" id="examForm" novalidate><h2 class="section-title">Settings</h2>' +
-      '<div class="field"><label for="exCount">Number of questions <span class="muted">(1 – ' + pool.length + ')</span></label>' +
+    h += '<form class="panel exam-form" id="examForm" novalidate>' + summary +
+      '<div class="field"><label for="exCount">Questions</label>' +
       '<div class="field-row"><input type="number" id="exCount" min="1" max="' + pool.length + '" value="' + defCount + '" inputmode="numeric" required>' +
       [10, 20, 50].filter(function (n) { return n < pool.length; }).map(function (n) { return '<button type="button" class="btn btn-ghost btn-sm" data-count="' + n + '">' + n + '</button>'; }).join('') +
       '<button type="button" class="btn btn-ghost btn-sm" data-count="' + pool.length + '">All</button></div><p class="field-error" id="countErr" hidden></p></div>' +
-      '<div class="field"><label class="switch"><input type="checkbox" id="exRandQ"' + (prefs.randomizeQuestions ? ' checked' : '') + '> <span>Randomize question order</span></label></div>' +
-      '<div class="field"><label class="switch"><input type="checkbox" id="exRandC"' + (prefs.randomizeChoices ? ' checked' : '') + '> <span>Randomize answer choices</span></label>' +
-      '<p class="muted small">Correct answers are tracked by a stable choice ID, never by letter position, so shuffling cannot change which answer is correct.</p></div>' +
-      '<fieldset class="field"><legend>Timer</legend>' +
-      '<label class="radio"><input type="radio" name="exMode" value="countdown"' + (prefs.mode !== 'elapsed' ? ' checked' : '') + '> <span>Countdown — auto-submit when time runs out</span></label>' +
-      '<div class="field-row indent"><label for="exMinutes" class="muted">Time limit (minutes)</label><input type="number" id="exMinutes" min="1" max="600" value="' + (prefs.minutes || 30) + '" inputmode="numeric"></div>' +
-      '<label class="radio"><input type="radio" name="exMode" value="elapsed"' + (prefs.mode === 'elapsed' ? ' checked' : '') + '> <span>Elapsed — count up, no time limit</span></label>' +
+      '<div class="xs-row"><label class="switch"><input type="checkbox" id="exRandQ"' + (prefs.randomizeQuestions ? ' checked' : '') + '> <span>Shuffle questions</span></label>' +
+      '<label class="switch"><input type="checkbox" id="exRandC"' + (prefs.randomizeChoices ? ' checked' : '') + '> <span>Shuffle choices</span></label></div>' +
+      '<fieldset class="field"><legend>Timer</legend><div class="xs-row">' +
+      '<label class="radio"><input type="radio" name="exMode" value="elapsed"' + (prefs.mode === 'elapsed' ? ' checked' : '') + '> <span>No limit</span></label>' +
+      '<label class="radio"><input type="radio" name="exMode" value="countdown"' + (prefs.mode !== 'elapsed' ? ' checked' : '') + '> <span>Countdown</span></label>' +
+      '<span class="xs-min"><input type="number" id="exMinutes" min="1" max="600" aria-label="Time limit in minutes" value="' + (prefs.minutes || 30) + '" inputmode="numeric"> min</span></div>' +
       '<p class="field-error" id="minErr" hidden></p></fieldset>' +
-      '<p class="muted small">The timer starts only when you press <strong>Start exam</strong>. It is based on timestamps, so it stays accurate across refreshes and background tabs. You can pause and resume.</p>' +
-      '<div class="btn-row"><button type="submit" class="btn btn-primary btn-lg" id="startExam"' + (act ? ' disabled' : '') + '>Start exam</button><a class="btn btn-ghost" href="#/sources">Change selection</a></div>' +
-      (act ? '<p class="muted small">Resume or submit the current exam first.</p>' : '') + '</form></div>';
+      '<div class="btn-row xs-buttons"><a class="btn btn-ghost" href="' + esc(p.snapshot.returnTo || '#/sources') + '">Back</a><button type="submit" class="btn btn-primary" id="startExam"' + (act ? ' disabled' : '') + '>Start exam</button></div></form></div>';
     root.innerHTML = h;
     bindSubmitCurrent();
 

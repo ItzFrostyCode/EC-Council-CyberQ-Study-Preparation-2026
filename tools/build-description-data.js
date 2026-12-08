@@ -16,7 +16,7 @@ const root = path.join(__dirname, '..');
 const ctx = { console };
 ctx.window = ctx;
 vm.createContext(ctx);
-[...fs.readFileSync(path.join(root, 'index.html'), 'utf8').matchAll(/<script src="((?:data\/|questions|js\/data|js\/core\/format)[^"]*)"/g)]
+[...fs.readFileSync(path.join(root, 'index.html'), 'utf8').matchAll(/<script src="((?:data\/|questions|js\/data|js\/core\/format)[^"?]*)[^"]*"/g)]
   .map((m) => m[1]).filter((f) => f !== 'data/description-data.js')
   .forEach((f) => vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f }));
 const D = ctx.CQData;

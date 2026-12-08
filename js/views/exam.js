@@ -52,6 +52,10 @@
       return rem === null ? C.hms(C.examElapsed(e)) : C.hms(Math.max(0, rem));
     }
 
+    var wide = window.matchMedia('(min-width: 768px)');
+    var onWidth = function () { draw(); };
+    if (wide.addEventListener) { wide.addEventListener('change', onWidth); A.viewCleanups.push(function () { wide.removeEventListener('change', onWidth); }); }
+
     function draw(focusSel) {
       var q = e.questions[e.current], snap = q.snap, ans = e.answers[q.id];
       var paused = !!e.timer.pausedAt;
@@ -96,11 +100,11 @@
         h += '<div class="ex-actions"><button type="button" class="btn btn-ghost" id="exPrev"' + (e.current === 0 ? ' disabled' : '') + '>← Previous</button>';
         if (!ans) {
           h += '<button type="button" class="btn btn-ghost" id="exSkip"' + (last ? ' disabled' : '') + '>Skip</button>' +
-            '<button type="button" class="btn btn-primary btn-lg" id="exAnswer"' + (selected[q.id] ? '' : ' disabled') + '>Answer</button>';
+            '<button type="button" class="btn btn-primary ex-go" id="exAnswer"' + (selected[q.id] ? '' : ' disabled') + '>Answer</button>';
         } else if (!last) {
-          h += '<button type="button" class="btn btn-primary btn-lg" id="exNext">Next question →</button>';
+          h += '<button type="button" class="btn btn-primary ex-go" id="exNext">Next question →</button>';
         } else {
-          h += '<button type="button" class="btn btn-primary btn-lg" id="exFinish">Finish &amp; submit</button>';
+          h += '<button type="button" class="btn btn-primary ex-go" id="exFinish">Finish &amp; submit</button>';
         }
         h += '</div>';
       }
@@ -120,6 +124,9 @@
       h += '</div><ul class="legend"><li><span class="nav-cell ok mini"></span>Correct ' + right + '</li><li><span class="nav-cell bad mini"></span>Incorrect ' + (answeredCount() - right) + '</li><li><span class="nav-cell open mini"></span>Left ' + (n - answeredCount()) + '</li></ul>' +
         '<p class="muted small">' + (e.settings.mode === 'countdown' ? 'Time limit ' + C.humanDuration(e.settings.limitMs) : 'No time limit') + ' · started ' + esc(C.fmtTime(e.startedAt)) + '</p></aside></div></div>';
       root.innerHTML = h;
+      // Tablet and desktop: Previous / Skip / Answer sit in the right column, so a long explanation never pushes them away.
+      var actions = root.querySelector('.ex-actions');
+      if (actions && wide.matches) { var side = root.querySelector('.ex-side'); side.insertBefore(actions, side.firstChild); }
       bind();
       if (focusSel) { var f = root.querySelector(focusSel); if (f) f.focus({ preventScroll: true }); }
     }
@@ -185,7 +192,7 @@
     document.body.classList.add('in-exam'); A.closeMenu();
     byId('examBack').onclick = function () {
       A.modal({ title: 'Leave the exam?', html: '<p>Your answers are saved and the timer pauses until you return.</p>',
-        actions: [{ label: 'Stay in exam' }, { label: 'Leave', cls: 'btn-primary', fn: function () { A.go('#/'); } }] });
+        actions: [{ label: 'Stay in exam' }, { label: 'Leave', cls: 'btn-primary', fn: function () { var x = C.getActiveExam(); A.go((x && x.snapshot.returnTo) || '#/'); } }] });
     };
     A.viewCleanups.push(function () { document.body.classList.remove('in-exam'); });
 

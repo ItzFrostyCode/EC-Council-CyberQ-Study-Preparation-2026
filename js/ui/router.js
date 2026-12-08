@@ -16,10 +16,10 @@
   var NAV_FOR = { dashboard: 'dashboard', sources: 'sources', select: 'sources', review: 'review', 'exam-setup': 'exam', exam: 'exam',
     result: 'history-exams', 'history-reviews': 'history-reviews', 'history-exams': 'history-exams', 'history-review': 'history-reviews',
     weak: 'weak', settings: 'settings', library: 'library',
-    concept: 'concept', 'history-concepts': 'history-reviews', 'history-concept': 'history-reviews' };
+    concept: 'concept', prep: 'prep', 'sources-modules': 'sources', 'history-concepts': 'history-reviews', 'history-concept': 'history-reviews' };
   // [path pattern, route name] — first match wins; ':x' captures a parameter
-  var ROUTES = [['', 'dashboard'], ['sources', 'sources'], ['select/:id', 'select'], ['review', 'review'], ['exam/setup', 'exam-setup'],
-    ['exam/result/:id', 'result'], ['exam', 'exam'], ['concept', 'concept'], ['history/concepts', 'history-concepts'], ['history/concept/:id', 'history-concept'], ['history/exams', 'history-exams'], ['history/review/:id', 'history-review'],
+  var ROUTES = [['', 'dashboard'], ['sources', 'sources'], ['sources/modules', 'sources-modules'], ['select/:id', 'select'], ['review', 'review'], ['exam/setup', 'exam-setup'],
+    ['exam/result/:id', 'result'], ['exam', 'exam'], ['concept', 'concept'], ['prep', 'prep'], ['prep/:num', 'prep'], ['history/concepts', 'history-concepts'], ['history/concept/:id', 'history-concept'], ['history/exams', 'history-exams'], ['history/review/:id', 'history-review'],
     ['history/reviews', 'history-reviews'], ['history', 'history-reviews'], ['weak', 'weak'], ['settings', 'settings'], ['library', 'library']];
 
   function parseHash() {
@@ -105,7 +105,13 @@
     A.updateExamChip();
   }
   function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }
+  var places = {};
+  function keepPlace(key) {
+    var y = places[key] || 0;
+    A.viewCleanups.push(function () { places[key] = window.scrollY; });
+    setTimeout(function () { if (y) window.scrollTo(0, y); }, 0); // after render() has scrolled to the top
+  }
 
-  Object.assign(A, { render: render, go: go, route: function () { return current; }, esc: window.CQ.esc });
+  Object.assign(A, { keepPlace: keepPlace, render: render, go: go, route: function () { return current; }, esc: window.CQ.esc });
   window.addEventListener('hashchange', render);
 })();
