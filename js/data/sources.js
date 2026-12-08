@@ -448,7 +448,7 @@
     if (!r.question_quote && t.length < 130 && /(description|scenario|figure|diagram|exhibit) above\b|\bin the (above )?scenario\b/i.test(t)) return true;
     if (/^which of the following (statements |sentences )?(is|are) (true|false|correct|incorrect)\s*\?/i.test(t)) return true;
     // read one by one: answer key wrong or only a letter, several correct answers, or a garbled table
-    return /^gh-(668|686|702|722|765|776|801|811|816|822|827|828|836|853|877)$/.test(r.id);
+    return /^gh-(609|668|686|702|722|765|776|801|811|816|822|827|828|836|853|877)$/.test(r.id);
   }
   // Dump leftovers: advertisements pasted into the text, and two stems that lost characters.
   var AD = /\s*The Leader of IT Certification[\s\S]*?\(503 Q&As\)(-\s*\(Exam Topic \d+\))?\s*/g;
@@ -469,7 +469,7 @@
   // links and unrendered math marks left over from the sources
   function tidy(text) {
     return String(text).replace(/(^|\s)https?:\/\/\S+/g, ' ')
-      .replace(/\\times/g, '×').replace(/\\cdot/g, '·').replace(/\\\$/g, '\u0001')
+      .replace(/`/g, '').replace(/\$(\d+\^\{?[\w\/]+\}?)\$/g, '$1').replace(/\^\{([^}]*)\}/g, '^($1)').replace(/\\times/g, '×').replace(/\\cdot/g, '·').replace(/\\\$/g, '\u0001')
       .replace(/\$(?=[A-Za-z\\])([^$\n]{1,80}?)\$/g, '$1').replace(/\u0001/g, '$')
       .replace(/[ \t]{2,}/g, ' ').trim() || String(text);
   }
@@ -477,7 +477,12 @@
 
   function register(meta, adapted, extra) {
     adapted.records = adapted.records.filter(function (r) { return !unanswerable(r); });
-    adapted.records.forEach(function (r) { if (r.explanation) r.explanation = tidy(r.explanation); });
+    adapted.records.forEach(function (r) {
+      var answer = String(r.answer || '').toLowerCase();
+      var fix = (window.CARD_FIXES || []).filter(function (f) { return f[0].toLowerCase() === answer && (!f[1] || f[1].test(r.category || '')); })[0];
+      if (fix) { r.explanation = fix[2]; r.explanation_extra = ''; }
+      else if (r.explanation) r.explanation = tidy(r.explanation);
+    });
     adapted.records.forEach(function (r) {
       // a placeholder is not an explanation
       var written = r.source_id === 'cyberq_github' && (window.GH_EXPLANATIONS || {})[r.id.replace('gh-', '')];

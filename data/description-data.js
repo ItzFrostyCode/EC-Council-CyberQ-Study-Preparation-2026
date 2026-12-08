@@ -752,7 +752,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "Triple DES is another mode of DES operation. It takes three 64-bit keys, for an overall key length of 192 bits. In Stealth, you merely type within the entire 192-bit (24 character) key instead of entering each of the three keys individually. The Triple DES DLL then breaks the user-provided key into three subkeys, padding the keys if necessary in order that they are each 64 bits long."
+     "note": "Triple DES (3DES) runs the DES algorithm three times on each 64-bit block, usually with two or three different keys. It is stronger than DES but slow, and is now deprecated in favor of AES."
     },
     {
      "number": 50,
@@ -768,7 +768,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "The TPM is a chip that's part of your computer's motherboard -- if you bought an off-the-shelf PC, it's soldered onto the motherboard. If you built your own computer, you can buy one as an add-on module if your motherboard supports it. The TPM generates encryption keys, keeping part of the key to itself."
+     "note": "The Trusted Platform Module is a security chip on the motherboard that creates and stores cryptographic keys and checks that the system was not tampered with at startup. BitLocker can use it."
     },
     {
      "number": 51,
@@ -800,7 +800,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "AES replaced DES. It executes a substitution-permutation network comprising multiple rounds of transformation: SubBytes, ShiftRows, MixColumns, and AddRoundKey (10 rounds for 128-bit keys, 12 rounds for 192-bit, and 14 rounds for 256-bit). It has no known practical cryptanalytic breaks."
+     "note": "AES, based on the Rijndael algorithm, is the standard symmetric block cipher. It encrypts 128-bit blocks with 128, 192 or 256-bit keys and replaced DES."
     },
     {
      "number": 53,
@@ -896,7 +896,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 1,
      "origin": "description",
-     "note": "Based on probability theory, in a room of 23 people, there is a 50% chance two people share a birthday. Mathematically, finding a collision in an n-bit hash function requires only approximately $2^{n/2}$ attempts, not $2^n$. This explains why MD5 (128-bit) can be broken in roughly $2^{64}$ operations."
+     "note": "Based on probability theory, in a room of 23 people, there is a 50% chance two people share a birthday. Mathematically, finding a collision in an n-bit hash function requires only approximately 2^(n/2) attempts, not 2^n. This explains why MD5 (128-bit) can be broken in roughly 2^(64) operations."
     },
     {
      "number": 59,
@@ -1726,7 +1726,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 1,
      "origin": "description",
-     "note": "DNS spoofing is a threat that copies the legitimate server destinations to divert the domain's traffic. Ignorant these attacks, the users are redirected to malicious websites, which results in insensitive and personal data being leaked. It is a method of attack where your DNS server is tricked into saving a fake DNS entry."
+     "note": "This is the first step of DNS cache poisoning: the attacker asks the resolver for a name, so the resolver queries the real server. The attacker then sends a forged reply first, and the false address is cached."
     },
     {
      "number": 28,
@@ -1742,7 +1742,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 2,
      "origin": "description",
-     "note": "Bug bounty programs allow independent security researchers to report bugs to an companies and receive rewards or compensation. These bugs area unit sometimes security exploits and vulnerabilities, although they will additionally embody method problems, hardware flaws, and so on. The reports area unit usually created through a program travel by associate degree freelance third party (like Bugcrowd or HackerOne)."
+     "note": "A bug bounty program invites outside researchers to report security flaws and pays them a reward, within published rules."
     },
     {
      "number": 29,
@@ -2659,7 +2659,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 1,
      "origin": "description",
-     "note": "-oX <filespec> - Requests that XML output be directed to the given filename."
+     "note": "The Nmap option -oX saves the scan results to a file in XML format."
     },
     {
      "number": 88,
@@ -2675,7 +2675,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "CVSS v3.0 Ratings Low 0.1-3.9 Medium 4.0-6.9 High 7.0-8.9 Critical 9.0-10.0"
+     "note": "In CVSS v3, Medium severity is 4.0 to 6.9. Low is 0.1 to 3.9, High is 7.0 to 8.9 and Critical is 9.0 to 10.0."
     },
     {
      "number": 89,
@@ -2723,7 +2723,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Vulnerability scanning solutions perform vulnerability penetration tests on the organizational network in three steps: * 1. Locating nodes: The first step in vulnerability scanning is to locate live hosts in the target network using various scanning techniques. * 2."
+     "note": "A vulnerability scanner first checks which hosts are alive, then finds open ports and services, and only then tests them for known vulnerabilities."
     },
     {
      "number": 92,
@@ -6164,7 +6164,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 1,
      "origin": "description",
-     "note": "Availability (A:H) measures total loss of availability or service responsiveness caused by a vulnerability."
+     "note": "In a CVSS vector, A:H means the impact on availability is High: the attack can take the system or service completely down."
     },
     {
      "number": 210,
@@ -7268,7 +7268,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "A salt is random data that is used as an additional input to a one-way function that hashes data, a password, or passphrase. Salts are used to safeguard passwords in storage. Historically a password was stored in plaintext on a system, but over time additional safeguards were developed to protect a user's password against being read from the system. A salt is one of those methods."
+     "note": "Salting adds a random value to each password before hashing, so equal passwords give different hashes and precomputed rainbow tables become useless."
     },
     {
      "number": 58,
@@ -16141,7 +16141,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 1,
      "origin": "description",
-     "note": "-q, --quiet quiet (no output) -S, --server-response print server response"
+     "note": "wget -q -S fetches the page quietly and prints the server response headers, which reveal the web server software and version (banner grabbing)."
     },
     {
      "number": 192,
@@ -16157,7 +16157,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 2,
      "origin": "description",
-     "note": "The php.ini file may be a special file for PHP. it’s where you declare changes to your PHP settings. The server is already configured with standard settings for PHP, which your site will use by default. Unless you would like to vary one or more settings, there’s no got to create or modify a php.ini file. If you’d wish to make any changes to settings, please do so through the MultiPHP INI Editor."
+     "note": "php.ini is the main configuration file of PHP. Security settings such as expose_php, display_errors and allow_url_include are set there."
     },
     {
      "number": 193,
@@ -22940,7 +22940,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 2,
      "origin": "description",
-     "note": "An untethered jailbreak is one that allows a telephone to finish a boot cycle when being pwned with none interruption to jailbreak-oriented practicality. Untethered jailbreaks area unit the foremost sought-after of all, however they’re additionally the foremost difficult to attain due to the powerful exploits and organic process talent they need."
+     "note": "An untethered jailbreak stays after the iPhone restarts: the device boots jailbroken on its own, without connecting to a computer again."
     },
     {
      "number": 91,
@@ -24628,7 +24628,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "The Top 10 IoT threats, according to the Open Web Application Security Project (OWASP): 1. Weak, Guessable, or Hardcoded Passwords; 2. Insecure Network Services; 3. Insecure Ecosystem Interfaces; … 10. Lack of Physical Hardening."
+     "note": "Number 1 in the OWASP Top 10 IoT threats: devices ship with default or built-in passwords that attackers already know."
     },
     {
      "number": 58,
@@ -24644,7 +24644,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 2,
      "origin": "description",
-     "note": "OWASP Top 10 IoT Threats: 1. Weak, Guessable, or Hardcoded Passwords; 2. Insecure Network Services; 3. Insecure Ecosystem Interfaces; 4. Lack of Secure Update Mechanisms; … 9. Insecure Default Settings."
+     "note": "Number 2 in the OWASP Top 10 IoT threats: unneeded or unsafe network services on the device, especially ones exposed to the internet."
     },
     {
      "number": 59,
@@ -24660,7 +24660,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "OWASP Top 10 IoT Threats: … 6. Insufficient Privacy Protection; 7. Insecure Data Transfer and Storage; 8. Lack of Device Management; 9. Insecure Default Settings; 10. Lack of Physical Hardening."
+     "note": "Number 10 in the OWASP Top 10 IoT threats: an attacker with physical access can open the device and extract data or take control."
     },
     {
      "number": 60,
@@ -28876,7 +28876,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "Azure Storage Blob access levels include: 1) Private (no anonymous access), 2) Blob (anonymous read access for blobs only; container metadata cannot be enumerated), and 3) Container (full anonymous read access for container listing and all blobs). The Container setting exposes directory structure and data."
+     "note": "The Azure Storage public access level named \"Container\": anyone can list all the blobs in the container and read them without logging in. \"Blob\" level allows reading but not listing; \"Private\" allows no anonymous access."
     },
     {
      "number": 134,
