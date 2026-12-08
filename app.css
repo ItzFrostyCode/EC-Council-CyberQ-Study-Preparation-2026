@@ -955,3 +955,14 @@ body.in-concept .app-footer { display: none; }
   .cm .cm-dock { padding: 5px; }
   .cm .cm-actions .btn { min-height: 36px; }
 }
+
+/* ------------------------------ Concept card: room to breathe */
+.cm .cm-card { padding: 20px 22px 24px; }
+.cm .cm-name { margin-bottom: 18px; }
+.cm .cm-cols { gap: 26px; }
+.cm .cm-sec h2 { margin-bottom: 9px; }
+.cm .cm-sec p, .cm .cm-sec li { line-height: 1.65; }
+.cm .cm-sec ul { display: flex; flex-direction: column; gap: 8px; padding-left: 20px; }
+.cm .cm-keys { gap: 8px; }
+.cm .cm-keys span { padding: 3px 12px; }
+@media (max-width: 899px) { .cm .cm-card { padding: 16px 16px 20px; } .cm .cm-cols { gap: 22px; } }

@@ -134,7 +134,7 @@
     document.body.classList.add('in-concept');
     viewCleanups.push(function () { document.body.classList.remove('in-concept'); });
 
-    // Compact card: one column, read top to bottom; long exam wordings stay folded.
+    // One column, read top to bottom; everything is shown, nothing to click open.
     function cardHtml(c, k) {
       var sec = function (title, body) { return '<section class="cm-sec"><h2>' + title + '</h2>' + body + '</section>'; };
       var list = function (items) { return '<ul>' + items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'; };
@@ -147,7 +147,8 @@
         (k.list ? '<ol class="cm-list">' + k.list.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' : '') +
         '<div class="cm-cols">' +
         sec('Description', '<p>' + esc(k.description) + '</p>') +
-        sec('Recognition clues', list(short) + (long.length ? '<details class="cm-more"><summary>How the exam asks it (' + long.length + ')</summary>' + list(long) + '</details>' : '')) +
+        sec('Recognition clues', list(short)) +
+        (long.length ? sec('How the exam asks it', list(long)) : '') +
         sec('Keywords', '<p class="cm-keys">' + k.keywords.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</p>') +
         sec('Decisive clue', '<p class="cm-decisive">' + esc(k.decisive) + '</p>') +
         sec('Not to be confused with', distinct) +
