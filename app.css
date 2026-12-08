@@ -972,3 +972,10 @@ body.in-concept .app-footer { display: none; }
 .prep .prep-btn, .prep .prep-btn.ghost { border-width: 1px; }
 .cm-time span { border-width: 1px; }
 .btn-ghost, .btn-secondary, .prep .prep-btn.ghost, .cm-time span { font-weight: 600; }
+/* phone and tablet (including landscape tablets, which are touch screens): the reviewer buttons span the whole width */
+@media (max-width: 1199px), (pointer: coarse) {
+  .cm .cm-dock { flex-direction: column; align-items: stretch; gap: 6px; }
+  .cm .cm-actions { display: flex; flex-wrap: nowrap; width: 100%; gap: 8px; }
+  .cm .cm-actions .btn { flex: 1 1 0; min-width: 0; min-height: 46px; padding: 0 6px; letter-spacing: 0; white-space: nowrap; }
+  .cm .cm-clock, .cm .cm-stats { width: 100%; text-align: center; }
+}
