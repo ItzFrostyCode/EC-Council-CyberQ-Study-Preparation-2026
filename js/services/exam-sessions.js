@@ -17,6 +17,25 @@
     if (!a.examId) return null;
     var e = S.findById('exams', a.examId);
     if (!e || e.status !== 'active') { a.examId = null; S.set('active', a); return null; }
+    return dropRemoved(e);
+  }
+  // An exam in progress keeps its own copy of the questions. Take out the ones that have since been removed from
+  // the bank, unless already answered, and stay on the same place in the exam.
+  function dropRemoved(e) {
+    var gone = function (q) {
+      var src = D.sources[q.snap && q.snap.source_id];
+      return !D.byId[q.id] && !e.answers[q.id] && !!src && src.available !== false; // a source that failed to load removes nothing
+    };
+    if (!e.questions.some(gone)) return e;
+    var before = e.questions.slice(0, e.current).filter(function (q) { return !gone(q); }).length;
+    var kept = e.questions.filter(function (q) { return !gone(q); });
+    if (!kept.length) return e;
+    var moved = !e.questions[e.current] || gone(e.questions[e.current]);
+    e.questions = kept;
+    e.current = Math.min(before, kept.length - 1);
+    e.cur = { idx: e.current, since: moved || !e.cur ? Date.now() : e.cur.since };
+    e.settings.count = kept.length;
+    S.upsert('exams', e);
     return e;
   }
   function qSnapshot(id) {
