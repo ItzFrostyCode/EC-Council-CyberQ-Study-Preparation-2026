@@ -75,14 +75,6 @@
   function accuracyCell(a) { return a.answered ? a.accuracy + '%' : '—'; }
 
 
-  function questionHtml(q) {
-    var h = '';
-    if (q.question_parts && q.question_parts.length > 1) {
-      h += q.question_parts.map(function (p, i) { return '<p class="question-text' + (i < q.question_parts.length - 1 ? ' scenario' : '') + '">' + esc(p) + '</p>'; }).join('');
-    } else h += '<p class="question-text">' + esc(q.question) + '</p>';
-    if (q.question_quote) h += '<blockquote class="question-quote">“' + esc(q.question_quote) + '”</blockquote>';
-    return h;
-  }
   function answerHtml(q) {
     if (q.answer_list) return '<ol class="rv-answer">' + q.answer_list.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ol>';
     return '<p class="rv-answer">' + esc(q.answer) + '</p>';
@@ -179,11 +171,14 @@
   function badgeFor(snap) {
     return A.sourceBadge(snap.source_id) + '<span class="tag">' + esc(D.numberLabel(snap.source_id, snap.source_number)) + '</span><span class="tag tag-cat" title="' + esc(snap.category) + '">' + esc(snap.category) + '</span>' + (String(snap.id).indexOf('cqpdfx-') === 0 ? '<span class="tag">Extended</span>' : '') + (snap.term ? '<span class="term-chip">' + esc(snap.term) + '</span>' : '');
   }
+  var ASKS = /\?|____|\b(identify|what|which|how|why|name|select|choose|determine)\b/i;
   function questionHtml(snap) {
     var h = '';
     if (snap.question_parts && snap.question_parts.length > 1) h += snap.question_parts.map(function (p, i, arr) { return '<p class="question-text' + (i < arr.length - 1 ? ' scenario' : '') + '">' + esc(p) + '</p>'; }).join('');
     else h += '<p class="question-text">' + esc(snap.question) + '</p>';
     if (snap.question_quote) h += '<blockquote class="question-quote">“' + esc(snap.question_quote) + '”</blockquote>';
+    // part of the GitHub bank has a scenario but lost its question
+    if (snap.source_id === 'cyberq_github' && !ASKS.test(snap.question)) h += '<p class="question-text">Which answer best fits this scenario?</p>';
     return h;
   }
   function explanationBlock(snap, open) {

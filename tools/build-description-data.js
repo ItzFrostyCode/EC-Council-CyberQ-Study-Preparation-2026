@@ -208,7 +208,7 @@ const PORTS = ['21', '22', '23', '25', '53', '80', '110', '123', '143', '161', '
 const CVSS = ['0.1 to 3.9', '4.0 to 6.9', '7.0 to 8.9', '9.0 to 10.0'];
 let dropped = 0;
 // A question already published keeps its wrong choices: its id comes from them, and saved exams and history use the id.
-const renamed = (x) => (x === '-flood' ? '--flood' : x.startsWith('>host-t') ? 'host -t a hackeddomain.com' : x.replace(/\$n = p[\s\S]*?q\$/, 'n = p × q'));
+const renamed = (x) => (x === '-flood' ? '--flood' : x.startsWith('>host-t') ? 'host -t a hackeddomain.com' : x.replace('0x1 fffffffff', '0x1fffffffff').replace(/filtering devic$/, 'filtering device').replace('HIPPA/PHI', 'HIPAA/PHI').replace(/\$n = p[\s\S]*?q\$/, 'n = p × q'));
 const published = new Map();
 const previous = fs.readFileSync(path.join(root, 'data', 'description-data.js'), 'utf8');
 JSON.parse(previous.slice(previous.indexOf('= {') + 2, previous.lastIndexOf(';'))).modules.forEach((m) => m.questions.forEach((q) => {

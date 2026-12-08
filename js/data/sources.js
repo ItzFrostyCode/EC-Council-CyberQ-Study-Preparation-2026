@@ -448,7 +448,7 @@
     if (!r.question_quote && t.length < 130 && /(description|scenario|figure|diagram|exhibit) above\b|\bin the (above )?scenario\b/i.test(t)) return true;
     if (/^which of the following (statements |sentences )?(is|are) (true|false|correct|incorrect)\s*\?/i.test(t)) return true;
     // read one by one: answer key wrong or only a letter, several correct answers, or a garbled table
-    return /^gh-(414|778|609|668|686|702|722|765|776|801|811|816|822|827|828|836|853|877)$/.test(r.id);
+    return /^cqpdfx-(d0343fbb|34349a7b|ca547af3)$/.test(r.id) || /^gh-(666|414|778|609|668|686|702|722|765|776|801|811|816|822|827|828|836|853|877)$/.test(r.id);
   }
   // Dump leftovers: advertisements pasted into the text, and two stems that lost characters.
   var AD = /\s*The Leader of IT Certification[\s\S]*?\(503 Q&As\)(-\s*\(Exam Topic \d+\))?\s*/g;
@@ -466,6 +466,10 @@
       if (c.id === 238) c.answer = '--flood';
       if (c.id === 491) c.answer = c.answer.replace(/\$n = p[\s\S]*?q\$/, 'n = p × q');
       if (c.id === 542) c.answer = 'host -t a hackeddomain.com';
+      if (c.id === 559) c.answer = 'HIPAA/PHI';
+      if (c.id === 677) { c.answer = 'LMMIB2.MIB'; c.explanation = 'LMMIB2.MIB (LAN Manager MIB) contains the object types for workstation and server services.'; }
+      if (c.id === 806) c.answer = c.answer.replace('0x1 fffffffff', '0x1fffffffff');
+      if (c.id === 810) c.answer = c.answer.replace(/filtering devic$/, 'filtering device');
       if (c.id === 691) c.question = c.question.slice(Math.max(0, c.question.indexOf('Why should the security analyst')));
       return c;
     });
