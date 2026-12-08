@@ -906,3 +906,42 @@ html { scrollbar-gutter: stable; } /* a scrollbar appearing must not shift the p
 .cm-time input:checked + span { background: #29abf4; color: #fff; }
 .cm-time input:focus-visible + span { box-shadow: var(--focus); }
 @media (max-width: 399px) { .cm-times { gap: 4px; } .cm-time span { font-size: 0.72rem; } }
+
+/* ------------------------------ Concept card: minimal, fits one screen on desktop */
+body.in-concept .app-footer { display: none; }
+.page.cm { max-width: 1100px; margin-inline: auto; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+.cm .cm-top { display: flex; align-items: center; gap: 10px; }
+.cm .cm-link { border: 0; background: none; color: var(--accent-blue); font-weight: 700; font-size: 0.85rem; min-height: 36px; padding: 0 4px; cursor: pointer; }
+.cm .cm-path { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: center; font-size: 0.78rem; line-height: 1.35; color: var(--text-tertiary); }
+.cm .cm-card { padding: 14px 18px; }
+.cm .cm-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+.cm .cm-term { margin: 0; text-align: left; font-size: 1.45rem; }
+.cm .cm-sets { font-size: 0.72rem; font-weight: 700; color: var(--accent-blue); border: 1px solid var(--border-primary); padding: 1px 8px; }
+.cm .cm-list { font-size: 0.92rem; margin: 0 0 10px; }
+.cm .cm-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.cm .cm-cols > div { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.cm .cm-sec { border: 0; padding: 0; }
+.cm .cm-sec h2 { font-size: 0.7rem; margin-bottom: 3px; }
+.cm .cm-sec p, .cm .cm-sec li { font-size: 0.92rem; line-height: 1.45; }
+.cm .cm-sec ul { margin: 0; padding-left: 18px; }
+.cm .cm-decisive { font-weight: 700; }
+.cm .cm-keys { gap: 5px; }
+.cm .cm-keys span { font-size: 0.8rem; padding: 1px 9px; }
+.cm .cm-more summary { cursor: pointer; font-size: 0.82rem; color: var(--accent-blue); min-height: 30px; display: flex; align-items: center; }
+.cm .cm-dock { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; padding: 8px; }
+.cm .cm-clock { font-size: 1.15rem; }
+.cm .cm-clock:empty { display: none; }
+.cm .cm-actions .btn { min-height: 40px; padding: 0 16px; font-size: 0.8rem; }
+.cm .cm-stats { font-size: 0.72rem; }
+@media (max-width: 899px) {
+  .cm .cm-stats { width: 100%; }
+  .cm .cm-actions { width: 100%; flex-wrap: nowrap; }
+  .cm .cm-actions .btn { flex: 1 1 0; min-width: 0; padding: 0 6px; letter-spacing: 0; white-space: nowrap; }
+}
+@media (min-width: 900px) {
+  .cm .cm-cols { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; }
+  /* the screen does not scroll: only the card does, when a concept is unusually long */
+  .page.cm { height: calc(100vh - var(--shell-top)); height: calc(100dvh - var(--shell-top)); }
+  .cm .cm-card { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+  .cm .cm-dock { position: static; }
+}

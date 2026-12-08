@@ -131,19 +131,36 @@
 
   function run(s) {
     var exitReason = 'Left the screen (browser Back or menu)', asking = false;
+    document.body.classList.add('in-concept');
+    viewCleanups.push(function () { document.body.classList.remove('in-concept'); });
 
+    // Compact card: two columns on wide screens; long exam wordings stay folded.
     function cardHtml(c, k) {
-      return '<p class="cm-kind">Identification</p><h1 class="cm-term">' + esc(k.name) + '</h1>' +
+      var sec = function (title, body) { return '<section class="cm-sec"><h2>' + title + '</h2>' + body + '</section>'; };
+      var list = function (items) { return '<ul>' + items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'; };
+      var short = k.clues.filter(function (t) { return t.length <= 90 && !/\?$/.test(t); }).slice(0, 6);
+      var long = k.clues.filter(function (t) { return short.indexOf(t) === -1; });
+      if (!short.length) { short = long.slice(0, 2); long = long.slice(2); }
+      var distinct = (k.distinction ? '<p>' + esc(k.distinction) + '</p>' : '') +
+        (k.compare.length ? '<ul>' + k.compare.slice(0, 3).map(function (x) { return '<li><strong>' + esc(x.name) + ':</strong> ' + esc(x.note) + '</li>'; }).join('') + '</ul>' : '');
+      return '<header class="cm-name"><h1 class="cm-term">' + esc(k.name) + '</h1>' + (k.sets > 1 ? '<span class="cm-sets" title="Asked in ' + k.sets + ' of your 4 question sets">' + k.sets + ' of 4 sets</span>' : '') + '</header>' +
         (k.list ? '<ol class="cm-list">' + k.list.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' : '') +
-        cardSections(k);
+        '<div class="cm-cols"><div>' +
+        sec('Description', '<p>' + esc(k.description) + '</p>') +
+        sec('Decisive clue', '<p class="cm-decisive">' + esc(k.decisive) + '</p>') +
+        sec('Not to be confused with', distinct) +
+        '</div><div>' +
+        sec('Recognition clues', list(short) + (long.length ? '<details class="cm-more"><summary>How the exam asks it (' + long.length + ')</summary>' + list(long) + '</details>' : '')) +
+        sec('Keywords', '<p class="cm-keys">' + k.keywords.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</p>') +
+        '</div></div>';
     }
     function draw() {
       var c = deck().concepts[K.currentId(s)], paused = s.segment.state !== 'active';
       var m = deck().modules.filter(function (x) { return x.key === c.module; })[0];
-      root.innerHTML = '<div class="page narrow cm"><div class="cm-top"><button type="button" class="btn btn-ghost btn-sm" id="cmBack">‹ Back</button>' +
-        '<span class="muted small" id="cmPos">Concept ' + (s.index + 1) + ' of ' + s.ids.length + '</span><button type="button" class="btn btn-ghost btn-sm" id="cmExit">Exit</button></div>' +
+      root.innerHTML = '<div class="page cm"><div class="cm-top"><button type="button" class="cm-link" id="cmBack">‹ Back</button>' +
+        '<p class="cm-path"><span>' + esc(m.label + ' · ' + c.category) + '</span><span id="cmPos">Concept ' + (s.index + 1) + ' of ' + s.ids.length + '</span></p>' +
+        '<button type="button" class="cm-link" id="cmExit">Exit</button></div>' +
         A.bar(C.pct(s.index + 1, s.ids.length), 'bar-thin') +
-        '<p class="cm-path">' + esc(m.label + ' → ' + c.category + ' → ' + c.family) + '<br><span class="muted">Family ' + c.familyNo + ' of ' + c.familyCount + ' · ' + c.no + ' of ' + c.familySize + ' in this family · ' + (s.duration ? s.duration + '-second review' : 'no timer') + '</span></p>' +
         '<article class="panel cm-card">' + cardHtml(c, C.deck.card(c.id)) + '</article>' +
         '<div class="cm-dock"><p class="cm-clock num" id="cmClock" role="timer"></p>' +
         '<div class="cm-actions"><button type="button" class="btn btn-ghost" id="cmPrev"' + (s.index ? '' : ' disabled') + '>‹ Previous</button>' +
@@ -163,7 +180,7 @@
       var el = byId('cmClock'); if (!el) return;
       var rem = K.remaining(s, Date.now()), sum = K.summary(s);
       var secs = Math.ceil(rem / 1000);
-      el.textContent = (rem === null ? 'No timer' : rem <= 0 ? 'Time is up' : C.pad2(Math.floor(secs / 60)) + ':' + C.pad2(secs % 60)) + (s.segment && s.segment.state === 'paused' ? ' · paused' : '');
+      el.textContent = (rem === null ? '' : rem <= 0 ? 'Time is up' : C.pad2(Math.floor(secs / 60)) + ':' + C.pad2(secs % 60)) + (s.segment && s.segment.state === 'paused' ? ' · paused' : '');
       byId('cmStats').textContent = 'Active ' + C.hms(sum.totals.active) + ' · Paused ' + C.hms(sum.totals.paused) + ' · Away ' + C.hms(sum.totals.away);
     }
     function toggle() { if (s.segment.state === 'active') K.pause(s); else K.resume(s); draw(); }
