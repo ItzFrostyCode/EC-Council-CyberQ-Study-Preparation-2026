@@ -141,7 +141,7 @@
       '<div><dt>Elapsed (start → end)</dt><dd>' + esc(r.endedAt ? C.humanDuration(r.endedAt - r.startedAt) : '—') + '</dd></div>' +
       '<div><dt>Questions reviewed</dt><dd>' + s.reviewed + ' of ' + s.total + ' <span class="muted small">(' + s.viewed + ' viewed)</span></dd></div>' +
       '<div><dt>Categories reviewed</dt><dd>' + s.categoriesCompleted + ' completed · ' + s.categoriesVisited + ' visited of ' + s.categories + '</dd></div>' +
-      '<div><dt>Numbers reviewed</dt><dd>' + s.numbersCompleted + ' completed · ' + s.numbersVisited + ' visited of ' + s.numbers + '</dd></div>' +
+      '<div><dt>Modules reviewed</dt><dd>' + s.numbersCompleted + ' completed · ' + s.numbersVisited + ' visited of ' + s.numbers + '</dd></div>' +
       '<div><dt>Mastered / Difficult</dt><dd>' + s.mastered + ' / ' + s.difficult + '</dd></div>' +
       (r.interruptions && r.interruptions.length ? '<div><dt>Interruptions</dt><dd>' + r.interruptions.length + '</dd></div>' : '') +
       '</dl><p class="muted small">Active study time counts only while the reviewer is open, visible and in use (idle periods over 5 minutes are not counted). Time zone: ' + esc(r.tz || C.timeZoneName()) + '.</p>';
@@ -160,7 +160,7 @@
     var parts = [];
     if (d.sources && d.sources.length) parts.push(d.sources.join(' + '));
     if (d.terms && d.terms.length && d.terms.length < D.TERMS.length) parts.push(d.terms.join(', '));
-    if (d.numbers) parts.push(d.numbers.length + ' number' + (d.numbers.length === 1 ? '' : 's'));
+    if (d.numbers) parts.push(d.numbers.length + ' module' + (d.numbers.length === 1 ? '' : 's'));
     if (d.categories) parts.push(d.categories.length + ' categor' + (d.categories.length === 1 ? 'y' : 'ies'));
     return parts.join(' · ') || '—';
   }
@@ -170,7 +170,7 @@
     return '<dl class="summary-dl compact">' +
       '<div><dt>Sources</dt><dd>' + esc((d.sources || []).join(', ') || '—') + '</dd></div>' +
       (d.terms && d.terms.length ? '<div><dt>Terms</dt><dd>' + esc(d.terms.join(', ')) + '</dd></div>' : '') +
-      '<div><dt>Numbers</dt><dd>' + esc((d.numbers || []).join(', ') || '—') + '</dd></div>' +
+      '<div><dt>Modules</dt><dd>' + esc((d.numbers || []).join(', ') || '—') + '</dd></div>' +
       '<div><dt>Categories</dt><dd>' + (d.categories || []).length + ' <details class="inline-details"><summary>show</summary><ul class="plain-list">' +
       (d.categories || []).map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></details></dd></div></dl>';
   }

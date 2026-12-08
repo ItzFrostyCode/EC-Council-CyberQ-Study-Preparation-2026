@@ -373,24 +373,27 @@
 
   // ---------------------------------------- SOURCE 04 — CyberQuotientExamPrep
   var ORIGIN_NOTES = {
-    reviewer: 'From the Modules 01–03 reviewer set. Reconstructed options are for practice and are not claimed to be original CyberQ exam choices.',
+    reviewer: 'From the supplied reviewer set. Reconstructed options are for practice and are not claimed to be original CyberQ exam choices.',
     supplemental: 'Supplemental practice question; not represented as an actual CyberQ examination question.',
-    additional: 'Additional practice question bank.'
+    additional: 'Additional practice question bank.',
+    description: 'Description-style question merged from the four question sets (no scenarios).'
   };
-  function adaptCyberQuotient(src) {
+  // Also adapts the Description Reviewer, which uses the same module/question shape.
+  function adaptCyberQuotient(src, sourceId, prefix, code) {
+    sourceId = sourceId || 'cyberquotient'; prefix = prefix || 'cqx'; code = code || 'CQX';
     var records = [], seen = {};
     src.modules.forEach(function (m) {
       m.questions.forEach(function (q) {
         // ID comes from the content, so renumbering or inserting questions keeps saved progress.
-        var id = 'cqx-' + m.number + '-' + hash(q.stem.join('|') + '|' + q.options.join('|'));
+        var id = prefix + '-' + m.number + '-' + hash(q.stem.join('|') + '|' + q.options.join('|'));
         if (seen[id]) id += '-' + (++seen[id]); else seen[id] = 1;
         var choices = q.options.map(function (t) { return choiceObj(id, t); });
         records.push({
           id: id,
-          source_id: 'cyberquotient',
+          source_id: sourceId,
           original_question_id: null,
           original_question_number: q.number,
-          source_document_id: 'CQX-' + m.number,
+          source_document_id: code + '-' + m.number,
           source_document_name: m.file,
           source_number: m.number,
           term: null,
@@ -400,13 +403,13 @@
           question: q.stem.join(' '),
           question_parts: q.stem,
           answer: q.options[q.correct_index],
-          explanation: q.answer_note ? 'Answer as written in the notes: ' + q.answer_note : '',
+          explanation: q.note || (q.answer_note ? 'Answer as written in the notes: ' + q.answer_note : ''),
           explanation_basis: '',
           choices: choices,
           correct_choice_id: choices[q.correct_index].id,
           original_choice_order: true,
           exam_eligible: true,
-          choice_provenance: 'A–D options as written in the CyberQuotientExamPrep notes.',
+          choice_provenance: sourceId === 'cyberquotient' ? 'A–D options as written in the CyberQuotientExamPrep notes.' : 'A–D options from the merged question sets.',
           source_page: null,
           source_reference: 'Module ' + m.number + ' · Question ' + q.number,
           verify_note: null,
@@ -421,14 +424,16 @@
 
   // ------------------------------------------------------------- assemble
   var SOURCE_META = {
-    ias_handouts: { id: 'ias_handouts', order: 1, title: 'IAS School Handout Exam', short: 'IAS Handouts', code: 'IAS', hasTerms: true,
+    ias_handouts: { id: 'ias_handouts', unit: 'Handout', order: 1, title: 'IAS School Handout Exam', short: 'IAS Handouts', code: 'IAS', hasTerms: true,
       description: 'Information Assurance and Security (IT2511) — six school handout PDFs. Questions authored strictly from the handouts with page references.' },
     cyberq_pdf: { id: 'cyberq_pdf', order: 2, title: 'CyberQ Questions PDF', short: 'CyberQ PDF', code: 'PDF', hasTerms: false,
       description: 'Certification exam preparation Q&A. Original questions, options and bold answers extracted from the PDF, plus clearly marked extended practice questions.' },
     cyberq_github: { id: 'cyberq_github', order: 3, title: 'CyberQ GitHub Question Bank', short: 'GitHub Bank', code: 'GH', hasTerms: false,
       description: 'Existing GitHub-derived question bank (questions-data.js / questions.json) with its reference datasets.' },
     cyberquotient: { id: 'cyberquotient', order: 4, title: 'CyberQuotientExamPrep', short: 'CyberQuotient', code: 'CQX', hasTerms: false, unit: 'Module',
-      description: 'Ethical Hacking Essentials practice questions collected for exam preparation, organised by module.' }
+      description: 'Ethical Hacking Essentials practice questions collected for exam preparation, organised by module.' },
+    cyberq_desc: { id: 'cyberq_desc', order: 5, title: 'Description Reviewer (No Scenarios)', short: 'Description', code: 'DSC', hasTerms: false, unit: 'Module',
+      description: 'Read a description, pick the answer. All four question sets merged by topic, without scenario stories.' }
   };
   var TERMS = ['Prelim', 'Midterm', 'Prefinal', 'Final'];
 
@@ -478,6 +483,16 @@
     if (!window.CYBERQUOTIENT_SOURCE) throw new Error('data/cyberquotient-data.js did not load');
     register(SOURCE_META.cyberquotient, adaptCyberQuotient(window.CYBERQUOTIENT_SOURCE));
   } catch (e) { errors.push('CyberQuotientExamPrep: ' + e.message); sources.cyberquotient = Object.assign({}, SOURCE_META.cyberquotient, { available: false, numbers: [], count: 0, eligible: 0, categoryCount: 0 }); }
+
+  try {
+    if (!window.DESCRIPTION_SOURCE) throw new Error('data/description-data.js did not load');
+    register(SOURCE_META.cyberq_desc, adaptCyberQuotient(window.DESCRIPTION_SOURCE, 'cyberq_desc', 'dsc', 'DSC'));
+  } catch (e) { errors.push('Description Reviewer: ' + e.message); sources.cyberq_desc = Object.assign({}, SOURCE_META.cyberq_desc, { available: false, numbers: [], count: 0, eligible: 0, categoryCount: 0 }); }
+
+  if (sources.cyberq_pdf.available) {
+    var extended = all.filter(function (r) { return r.source_id === 'cyberq_pdf' && r.extended; }).length;
+    sources.cyberq_pdf.breakdown = (sources.cyberq_pdf.count - extended) + ' original + ' + extended + ' extended';
+  }
 
   var byId = {};
   all.forEach(function (r) {
@@ -548,17 +563,17 @@
     if (sourceId !== 'cyberq_github' && written[defKey(text)]) return { kind: 'about', text: written[defKey(text)] };
     // Borrow from another source only for real terms (not bare numbers or very short words).
     if (k.length < 4 || !/[a-z]{3}/.test(k)) return null;
-    var other = ['ias_handouts', 'cyberq_pdf', 'cyberquotient', 'cyberq_github'].filter(function (s) { return answered[s] && answered[s][k]; })[0];
+    var other = ['ias_handouts', 'cyberq_pdf', 'cyberquotient', 'cyberq_github', 'cyberq_desc'].filter(function (s) { return answered[s] && answered[s][k]; })[0];
     return other ? fromRecord(answered[other][k]) : fromExtension(k);
   }
 
   // Ordered list (source order → number → category order → position)
-  var ORDER = ['ias_handouts', 'cyberq_pdf', 'cyberq_github', 'cyberquotient'];
+  var ORDER = ['ias_handouts', 'cyberq_pdf', 'cyberq_github', 'cyberquotient', 'cyberq_desc'];
 
   // A source may name its number groups differently (e.g. "Module").
   function numberLabel(sourceId, num) {
     var s = sources[sourceId];
-    return ((s && s.unit) || 'Number') + ' ' + num;
+    return ((s && s.unit) || 'Module') + ' ' + num;
   }
 
   window.CQData = {

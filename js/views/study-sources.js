@@ -36,7 +36,7 @@
     var vis = C.visibleNumbers(sel);
     var showTerms = sel.sources.indexOf('ias_handouts') !== -1;
     var h = '<div class="page"><div class="page-head"><div><p class="eyebrow">Study Sources</p><h1 class="page-title">Select what to study</h1>' +
-      '<p class="muted">Sources stay independent. Choose one, or explicitly select several for a combined session — every question keeps its own source, number and category.</p></div></div>';
+      '<p class="muted">Sources stay independent. Choose one, or explicitly select several for a combined session — every question keeps its own source, module and category.</p></div></div>';
     h += '<div class="select-layout"><div class="select-main">';
 
     // 1. Sources
@@ -45,12 +45,12 @@
       var s = D.sources[sid], on = sel.sources.indexOf(sid) !== -1;
       h += '<button type="button" class="choice-card' + (on ? ' selected' : '') + '" data-source="' + sid + '" aria-pressed="' + on + '"' + (s.available ? '' : ' disabled') + '>' +
         '<span class="check" aria-hidden="true"></span><span class="choice-title">' + esc(s.title) + '</span>' +
-        '<span class="choice-meta">' + s.count.toLocaleString() + ' questions · ' + s.numbers.length + ' numbers · ' + s.categoryCount + ' categories</span></button>';
+        '<span class="choice-meta">' + s.count.toLocaleString() + ' questions' + (s.breakdown ? ' (' + s.breakdown + ')' : '') + ' · ' + s.numbers.length + ' ' + (s.unit || 'Module').toLowerCase() + 's · ' + s.categoryCount + ' categories</span></button>';
     });
     h += '</div></section>';
 
     if (!sel.sources.length) {
-      h += '<div class="notice notice-info">Select at least one source to see its number groups and categories.</div>';
+      h += '<div class="notice notice-info">Select at least one source to see its modules and categories.</div>';
     } else {
       // 2. Terms (only sources with verified term information)
       if (showTerms) {
@@ -65,11 +65,11 @@
       }
 
       // 3. Numbers
-      h += '<section class="panel"><div class="section-head"><h2 class="section-title">' + (showTerms ? '3' : '2') + ' · Number groups</h2>' +
+      h += '<section class="panel"><div class="section-head"><h2 class="section-title">' + (showTerms ? '3' : '2') + ' · Modules</h2>' +
         '<div class="btn-row"><button type="button" class="btn btn-ghost btn-sm" id="numsAll">Select all</button><button type="button" class="btn btn-ghost btn-sm" id="numsNone">Clear</button></div></div>';
       var bySrc = {};
       vis.forEach(function (v) { (bySrc[v.source.id] = bySrc[v.source.id] || []).push(v.number); });
-      if (!vis.length) h += '<p class="muted">No number groups match the selected terms.</p>';
+      if (!vis.length) h += '<p class="muted">No modules match the selected terms.</p>';
       D.ORDER.forEach(function (sid) {
         if (!bySrc[sid]) return;
         h += '<div class="num-group"><div class="num-group-head">' + sourceBadge(sid) + '</div><div class="num-grid">';
@@ -88,7 +88,7 @@
       var selNums = vis.filter(function (v) { return sel.numbers.indexOf(v.number.key) !== -1; });
       h += '<section class="panel"><div class="section-head"><h2 class="section-title">' + (showTerms ? '4' : '3') + ' · Categories</h2>' +
         '<div class="btn-row"><button type="button" class="btn btn-ghost btn-sm" id="catsAll">Select all</button><button type="button" class="btn btn-ghost btn-sm" id="catsNone">Clear</button></div></div>';
-      if (!selNums.length) h += '<p class="muted">Select a number group to see its categories. All categories of a selected number are included by default.</p>';
+      if (!selNums.length) h += '<p class="muted">Select a module to see its categories. All categories of a selected module are included by default.</p>';
       selNums.forEach(function (v) {
         h += '<fieldset class="cat-fieldset"><legend>' + sourceBadge(v.source.id) + ' <strong>' + esc(D.numberLabel(v.source.id, v.number.num)) + '</strong>' + (v.number.title ? ' · ' + esc(v.number.title) : '') + '</legend><div class="cat-list">';
         v.number.categories.forEach(function (c) {
@@ -107,12 +107,13 @@
     h += '<aside class="select-summary panel" aria-label="Selection summary"><h2 class="section-title">Selection summary</h2><dl class="summary-dl">' +
       '<div><dt>Sources</dt><dd>' + (desc.sources.length ? esc(desc.sources.join(', ')) : '—') + '</dd></div>' +
       (showTerms ? '<div><dt>Terms</dt><dd>' + (sel.terms.length ? esc(sel.terms.join(', ')) : 'None') + '</dd></div>' : '') +
-      '<div><dt>Numbers</dt><dd>' + sc.numbers.length + (sc.numbers.length ? ' <span class="muted small">(' + esc(desc.numbers.join(', ')) + ')</span>' : '') + '</dd></div>' +
+      '<div><dt>Modules</dt><dd>' + sc.numbers.length + (sc.numbers.length ? ' <span class="muted small">(' + esc(desc.numbers.join(', ')) + ')</span>' : '') + '</dd></div>' +
       '<div><dt>Categories</dt><dd>' + sc.categories.length + '</dd></div>' +
       '<div class="sum-total"><dt>Total questions</dt><dd>' + sc.ids.length + '</dd></div>' +
       '<div><dt>Exam-eligible</dt><dd>' + sc.eligible.length + '</dd></div>' +
       '<div><dt>Reviewer-only</dt><dd>' + sc.reviewerOnly.length + '</dd></div></dl>' +
       '<div class="summary-actions"><button type="button" class="btn btn-primary btn-block" id="reviewSelected"' + (sc.ids.length ? '' : ' disabled') + '>Review selected</button>' +
+      '<button type="button" class="btn btn-secondary btn-block" id="memorizeSelected"' + (sc.ids.length ? '' : ' disabled') + '>Memorize (timed)</button>' +
       '<button type="button" class="btn btn-secondary btn-block" id="examSelected"' + (sc.eligible.length ? '' : ' disabled') + '>Take exam</button></div>' +
       (!sc.ids.length ? '<p class="muted small">Nothing is selected yet.</p>' : (!sc.eligible.length ? '<p class="muted small">No exam-eligible questions in this selection.</p>' : '')) +
       '</aside></div></div>';
@@ -147,6 +148,7 @@
     on('catsAll', function () { update(function (s) { var keys = []; vis.forEach(function (v) { if (s.numbers.indexOf(v.number.key) !== -1) v.number.categories.forEach(function (c) { keys.push(c.key); }); }); s.excluded = s.excluded.filter(function (k) { return keys.indexOf(k) === -1; }); }); });
     on('catsNone', function () { update(function (s) { vis.forEach(function (v) { if (s.numbers.indexOf(v.number.key) !== -1) v.number.categories.forEach(function (c) { C.addUnique(s.excluded, c.key); }); }); }); });
     on('reviewSelected', function () { beginReview(C.makeSnapshot(sel)); });
+    on('memorizeSelected', function () { A.memorize(C.makeSnapshot(sel)); });
     on('examSelected', function () { S.set('pending', { snapshot: C.makeSnapshot(sel), origin: 'selection' }); go('#/exam/setup'); });
   }
 

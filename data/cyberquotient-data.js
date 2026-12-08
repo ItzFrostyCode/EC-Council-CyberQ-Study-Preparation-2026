@@ -2283,9 +2283,9 @@ window.CYBERQUOTIENT_SOURCE = {
       "Design",
       "Replication",
       "Detection",
-      "Incorporation"
+      "Execution of the damage routine"
      ],
-     "correct_index": 2,
+     "correct_index": 3,
      "origin": "reviewer",
      "answer_note": ""
     },
@@ -3151,6 +3151,8436 @@ window.CYBERQUOTIENT_SOURCE = {
      ],
      "correct_index": 0,
      "origin": "additional",
+     "answer_note": ""
+    }
+   ]
+  },
+  {
+   "number": "04",
+   "title": "Password Cracking Techniques and Countermeasures",
+   "file": "module-04.md",
+   "questions": [
+    {
+     "number": 1,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Which of the following protocols employs a key distribution center (KDC) that consists of two logically distinct parts, an authentication server (AS) and a ticket-granting server (TGS), and uses “tickets” to prove a user’s identity?"
+     ],
+     "options": [
+      "Kerberos authentication",
+      "NTLM authentication",
+      "Security accounts manager (SAM)",
+      "LM authentication"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 2,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Which of the following protocols was upgraded as a default authentication protocol on Windows OS to provide stronger authentication for client/server applications?"
+     ],
+     "options": [
+      "Pretty Good Privacy (PGP)",
+      "SNMPv3",
+      "S/MIME",
+      "Kerberos"
+     ],
+     "correct_index": 3,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 3,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Which of the following is a default authentication scheme that performs authentication using a challenge/response strategy as it does not rely on any official protocol specification and has no guarantee to work effectively in every situation?"
+     ],
+     "options": [
+      "S/MIME",
+      "PGP",
+      "SAM database",
+      "NTLM"
+     ],
+     "correct_index": 3,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 4,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Don, a professional hacker, targeted Bob to steal the credentials of his bank account. Don lured Bob to install malicious software embedded with a keylogger. The keylogger installed on Bob’s machine recorded all of Bob’s keystrokes and transmitted them to Don. Using the keylogger, Don obtained the credentials of Bob’s bank account and performed illegal transactions on his account.",
+      "Identify the type of attack Don has performed in the above scenario."
+     ],
+     "options": [
+      "Offline attacks",
+      "Passive online attacks",
+      "Non-electronic attacks",
+      "Active online attacks"
+     ],
+     "correct_index": 3,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 5,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Meghan, a professional hacker, was trying to gain unauthorized access to the admin-level system of the target organization. To hack the passwords used by admins, she employed various password cracking techniques such as internal monologue attack, Markov-chain attack, Kerberos password cracking, and LLMNR/NBT-NS poisoning.",
+      "Identify the type of password attack performed by Meghan in the above scenario."
+     ],
+     "options": [
+      "Non-electronic attack",
+      "Active online attack",
+      "Dictionary attack",
+      "Offline attack"
+     ],
+     "correct_index": 1,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 6,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Don, a professional hacker, targeted Johana’s official email to steal sensitive information related to a project. Using a password cracking tool, Don tried all the possible combinations of password characters until it was cracked.",
+      "Identify the type of password attack performed by Don in the above scenario."
+     ],
+     "options": [
+      "Brute-force attack",
+      "Spyware",
+      "Wire tapping",
+      "Hash injection"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 7,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Which of the following technique is a brute-force attack on encryption where all possible keys are tested in an attempt to recover the plaintext used to produce a particular ciphertext?"
+     ],
+     "options": [
+      "Cryptanalysis",
+      "Keyloggers",
+      "Syllable attack",
+      "Markov-chain attack"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 8,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Which of the following malware masks itself as a benign application or software that initially appears to perform a desirable or benign function but steals information from a system?"
+     ],
+     "options": [
+      "Worm",
+      "Keylogger",
+      "Trojan",
+      "Virus"
+     ],
+     "correct_index": 2,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 9,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Which of the following attacks is launched either by stealing the ST/TGT from an end-user machine and using it to disguise the attackers as valid users or by stealing the ST/TGT from a compromised AS?"
+     ],
+     "options": [
+      "Password guessing",
+      "Pass-the-hash",
+      "Pass-the-ticket",
+      "Dictionary attack"
+     ],
+     "correct_index": 2,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 10,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Timberly, a professional hacker, targeted a Windows machine to leverage the Kerberos authentication mechanism to manipulate its services. Timberly compromised the machine of an end-user who was trying to access the target machine’s services and stole their ST/TGT to masquerade as a valid user. Using the stolen TGT, Timberly gained unauthorized access to the network services of the target machine.",
+      "Identify the type of attack performed by Timberly in the above scenario."
+     ],
+     "options": [
+      "Brute-force attack",
+      "Pass-the-hash",
+      "Pass-the-ticket",
+      "Wire sniffing"
+     ],
+     "correct_index": 2,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 11,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Lucifer, a professional hacker, targeted an organization for certain financial benefits. He employed a technique that sniffs out credentials during transit by capturing Internet packets from the target network. Using this technique, Lucifer gained passwords to rlogin sessions.",
+      "Identify the type of attack performed by Lucifer in the above scenario."
+     ],
+     "options": [
+      "Hash injection",
+      "Wiretapping",
+      "Pass-the-ticket",
+      "Keyloggers"
+     ],
+     "correct_index": 1,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 12,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Given below are different steps involved in password guessing.",
+      "1. Find a valid user",
+      "2. Rank passwords from high to low probability",
+      "3. Create a list of possible passwords",
+      "4. Key in each password until the correct password is discovered",
+      "What is the correct sequence of steps involved in password guessing?"
+     ],
+     "options": [
+      "1 -> 3 -> 2 -> 4",
+      "2 -> 3 -> 1 -> 4",
+      "2 -> 3 -> 4 -> 1",
+      "1 -> 2 -> 3 -> 4"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 13,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "John, a professional hacker, targeted an employee of an organization to intrude and gain access to the corporate network. He employed a sniffer to capture packets and authentication tokens between the employee and the organization’s server. After extracting relevant information, he transmitted the captured tokens back to the server to gain access as a legitimate user.",
+      "Identify the type of attack performed by John in the above scenario."
+     ],
+     "options": [
+      "LLMNR/NBT-NS poisoning",
+      "Replay attack",
+      "Brute-force attack",
+      "Rainbow table attack"
+     ],
+     "correct_index": 1,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 14,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Identify the type of password attack that does not require any technical knowledge about hacking or system exploitation."
+     ],
+     "options": [
+      "Offline attack",
+      "Active online attack",
+      "Non-electronic attack",
+      "Passive online attack"
+     ],
+     "correct_index": 2,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 15,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Moses recently purchased an HP laptop to fulfill his business needs, and he did not change the default password of the laptop set by the manufacturer. Clark, a disgruntled employee working with Moses, decided to steal critical business information from his laptop. Clark used an online tool to obtain the default password to access the target laptop successfully.",
+      "Identify the online tool employed by Clark to search default passwords."
+     ],
+     "options": [
+      "https://www.exploit-db.com",
+      "https://www.intelius.com",
+      "https://open-sez.me",
+      "http://www.hoovers.com"
+     ],
+     "correct_index": 2,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 16,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Which authentication protocol uses a Key Distribution Center (KDC) consisting of an Authentication Server (AS) and a Ticket-Granting Server (TGS) to authenticate users through tickets?"
+     ],
+     "options": [
+      "NTLM",
+      "Kerberos",
+      "Security Accounts Manager (SAM)",
+      "LAN Manager (LM)"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 17,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Which authentication protocol uses a challenge-response mechanism and is commonly associated with Windows authentication?"
+     ],
+     "options": [
+      "PGP",
+      "S/MIME",
+      "NTLM",
+      "SNMPv3"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 18,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Which Windows component stores local user account information, including password hashes?"
+     ],
+     "options": [
+      "SAM database",
+      "DNS database",
+      "DHCP database",
+      "Registry Editor"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 19,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Which password attack systematically tests all possible combinations of characters until the correct password is discovered?"
+     ],
+     "options": [
+      "Dictionary attack",
+      "Brute-force attack",
+      "Rainbow table attack",
+      "Replay attack"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 20,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "An attacker uses a prepared list of commonly used passwords and dictionary words to attempt authentication. Which attack is being performed?"
+     ],
+     "options": [
+      "Brute-force attack",
+      "Dictionary attack",
+      "Pass-the-ticket attack",
+      "Wiretapping"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 21,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Which password-cracking technique uses predefined rules to modify words in a password dictionary, such as replacing letters with numbers or adding symbols?"
+     ],
+     "options": [
+      "Rule-based attack",
+      "Rainbow table attack",
+      "Replay attack",
+      "Shoulder surfing"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 22,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "An attacker creates a list of possible passwords based on information about a target and tests them against an account. Which technique is being used?"
+     ],
+     "options": [
+      "Password guessing",
+      "MAC flooding",
+      "Session hijacking",
+      "DNS poisoning"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 23,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Which password attack attempts to exploit manufacturer-provided credentials that users have failed to change?"
+     ],
+     "options": [
+      "Rainbow table attack",
+      "Default password attack",
+      "Replay attack",
+      "Pass-the-ticket attack"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 24,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "An attacker installs malicious software that records every keystroke entered by a victim and transmits the captured information. What type of attack is demonstrated?"
+     ],
+     "options": [
+      "Password guessing",
+      "Keylogging",
+      "Rainbow table attack",
+      "Hash injection"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 25,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Which password attack involves capturing and reusing an existing password hash instead of recovering the original plaintext password?"
+     ],
+     "options": [
+      "Pass-the-hash",
+      "Pass-the-ticket",
+      "Brute-force attack",
+      "Dictionary attack"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 26,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "An attacker steals a user's Kerberos Ticket-Granting Ticket (TGT) or Service Ticket (ST) and uses it to impersonate the legitimate user. Which attack is performed?"
+     ],
+     "options": [
+      "Pass-the-hash",
+      "Pass-the-ticket",
+      "Rainbow table attack",
+      "Password spraying"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 27,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Which technique involves capturing authentication information during network communication and reusing the captured information to gain unauthorized access?"
+     ],
+     "options": [
+      "Replay attack",
+      "Brute-force attack",
+      "Dictionary attack",
+      "Default password attack"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 28,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Which password attack uses precomputed tables containing password hashes to recover plaintext passwords from stolen hashes?"
+     ],
+     "options": [
+      "Password guessing",
+      "Rainbow table attack",
+      "Keylogging",
+      "Password spraying"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 29,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Which type of password attack attempts to crack passwords without continuously interacting with the target authentication system?"
+     ],
+     "options": [
+      "Active online attack",
+      "Passive online attack",
+      "Offline attack",
+      "Non-electronic attack"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 30,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "An attacker captures network traffic to obtain authentication credentials while they are being transmitted. Which classification best describes this password attack?"
+     ],
+     "options": [
+      "Passive online attack",
+      "Offline attack",
+      "Non-electronic attack",
+      "Brute-force attack"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 31,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Which type of password attack relies on physical observation or manipulation rather than directly exploiting computer systems?"
+     ],
+     "options": [
+      "Active online attack",
+      "Offline attack",
+      "Non-electronic attack",
+      "Rainbow table attack"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 32,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Which attack involves poisoning LLMNR or NBT-NS name-resolution requests to capture authentication challenge-response information?"
+     ],
+     "options": [
+      "LLMNR/NBT-NS poisoning",
+      "Pass-the-ticket",
+      "Rainbow table attack",
+      "Brute-force attack"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 33,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "What is the primary purpose of password salting?"
+     ],
+     "options": [
+      "To make passwords shorter",
+      "To add random data to passwords before hashing",
+      "To store passwords in plaintext",
+      "To eliminate the need for authentication"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 34,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Which password characteristic generally increases resistance to brute-force attacks?"
+     ],
+     "options": [
+      "Using short and predictable words",
+      "Using personal information",
+      "Using longer, unpredictable passwords",
+      "Reusing passwords across accounts"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 35,
+     "category": "Password Cracking Techniques",
+     "stem": [
+      "Which password attack attempts to gain access by testing one commonly used password against multiple accounts rather than testing many passwords against one account?"
+     ],
+     "options": [
+      "Password spraying",
+      "Rainbow table attack",
+      "Pass-the-ticket",
+      "Keylogging"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 36,
+     "category": "Password Cracking Tools",
+     "stem": [
+      "Identify the password cracking tool that helps attackers to gain unauthorized access to the system or network."
+     ],
+     "options": [
+      "THC Hydra",
+      "MegaPing",
+      "Nmap",
+      "Web data extractor"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 37,
+     "category": "Password Cracking Tools",
+     "stem": [
+      "Malcolm, a professional hacker, is attempting to access an organization’s systems remotely. For this purpose, he used a tool to recover the passwords of the target system and gain unauthorized access to critical files and other system software.",
+      "Identify the tool used by Malcolm to crack the passwords of the target system."
+     ],
+     "options": [
+      "BeRoot",
+      "Dependency Walker",
+      "OllyDbg",
+      "hashcat"
+     ],
+     "correct_index": 3,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 38,
+     "category": "Password Cracking Tools",
+     "stem": [
+      "Which of the following tools allows you to reset unknown or lost Windows local administrator, domain administrator, and other user account passwords?"
+     ],
+     "options": [
+      "John the Ripper",
+      "FortiNAC",
+      "Netcraft",
+      "MegaPing"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 39,
+     "category": "Password Cracking Tools",
+     "stem": [
+      "Which of the following tools allows an attacker to crack passwords of the target system?"
+     ],
+     "options": [
+      "Zimperium’s zIPS",
+      "Snort",
+      "Medusa",
+      "Suricata"
+     ],
+     "correct_index": 2,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 40,
+     "category": "Password Cracking Tools",
+     "stem": [
+      "Brady, a student, is attending a training course on Python programming. He purchased a computer to practice Python programming at home. One day he switched ON his computer to practice Python but forgot his system password. He used an automated tool to recover forgotten password and gained instant access to his locked computer without reinstalling the operating system.",
+      "Identify the tool employed by Brady in the above scenario."
+     ],
+     "options": [
+      "THC-Hydra",
+      "Suphacap",
+      "KFSensor",
+      "SPECTER"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 41,
+     "category": "Password Cracking Tools",
+     "stem": [
+      "Which password auditing tool is widely used to identify weak passwords through password hash analysis?"
+     ],
+     "options": [
+      "John the Ripper",
+      "Wireshark",
+      "Nmap",
+      "MegaPing"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 42,
+     "category": "Password Cracking Tools",
+     "stem": [
+      "Which password-cracking tool is specifically designed to perform password attacks against remote authentication services?"
+     ],
+     "options": [
+      "THC Hydra",
+      "Wireshark",
+      "Snort",
+      "Netcraft"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 43,
+     "category": "Password Cracking Tools",
+     "stem": [
+      "Which tool is commonly used for GPU-accelerated password recovery and supports numerous hash algorithms?"
+     ],
+     "options": [
+      "BetterCAP",
+      "hashcat",
+      "Nbtstat",
+      "Wireshark"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 44,
+     "category": "Password Cracking Tools",
+     "stem": [
+      "Which tool is associated with using precomputed rainbow tables to recover password hashes?"
+     ],
+     "options": [
+      "RainbowCrack",
+      "Nmap",
+      "hping3",
+      "LOIC"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 45,
+     "category": "Password Cracking Tools",
+     "stem": [
+      "Which password auditing tool was historically used to assess the strength of Windows passwords?"
+     ],
+     "options": [
+      "L0phtCrack",
+      "Wireshark",
+      "BetterCAP",
+      "OpenVAS"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 46,
+     "category": "Password Cracking Tools",
+     "stem": [
+      "Which password recovery tool uses rainbow tables and is particularly associated with recovering Windows LM and NTLM password hashes?"
+     ],
+     "options": [
+      "Ophcrack",
+      "THC Hydra",
+      "Snort",
+      "Nmap"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 47,
+     "category": "Password Cracking Tools",
+     "stem": [
+      "Which tool is primarily associated with password cracking through dictionary and brute-force methods against supported password hashes?"
+     ],
+     "options": [
+      "hashcat",
+      "Netcraft",
+      "MegaPing",
+      "KFSensor"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 48,
+     "category": "Password Cracking Tools",
+     "stem": [
+      "Which tool is used to capture and analyze network packets rather than primarily performing password-hash recovery?"
+     ],
+     "options": [
+      "John the Ripper",
+      "RainbowCrack",
+      "Wireshark",
+      "L0phtCrack"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 49,
+     "category": "Password Cracking Countermeasures",
+     "stem": [
+      "Which of the following practice helps security specialists to protect the network against password cracking attempts?"
+     ],
+     "options": [
+      "Check any suspicious application that stores passwords in memory",
+      "Always use passwords that can be found in a dictionary",
+      "Never set the password change policy",
+      "Always use personal information to create passwords"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 50,
+     "category": "Password Cracking Countermeasures",
+     "stem": [
+      "Teena, a security professional, has recently joined the company, and she has been trained in various security practices to be followed to protect passwords from being compromised. While implementing the security practices, she notices that a system is susceptible to password cracking attacks.",
+      "Identify the practice noticed by Teena that can lead to password cracking attacks."
+     ],
+     "options": [
+      "Set the password change policy to 30 days.",
+      "Allow the storing of passwords in an unsecured location.",
+      "Do not use passwords that can be found in a dictionary.",
+      "Do not use cleartext protocols or protocols with weak encryption."
+     ],
+     "correct_index": 1,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 51,
+     "category": "Password Cracking Countermeasures",
+     "stem": [
+      "Which of the following countermeasures should be followed to protect against password cracking?"
+     ],
+     "options": [
+      "Use the same password at the time of password change",
+      "Always use any system’s default passwords",
+      "Do not impose any restrictions on the password change policy",
+      "Do not use passwords that can be found in a dictionary"
+     ],
+     "correct_index": 3,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 52,
+     "category": "Password Cracking Countermeasures",
+     "stem": [
+      "Which of the following practice can help security teams defend the application against password cracking attempts?"
+     ],
+     "options": [
+      "Disable account lockout with a certain number of attempts",
+      "Ensure that applications neither store passwords to memory nor write them to disk",
+      "Use passwords that can be found in a dictionary",
+      "Allow the display of passwords onscreen"
+     ],
+     "correct_index": 1,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 53,
+     "category": "Password Cracking Countermeasures",
+     "stem": [
+      "Which of the following practices can help administrators protect an organization’s server from password cracking attempts?"
+     ],
+     "options": [
+      "Use personal information as a password",
+      "Ensure that applications store passwords to memory and write them to disk",
+      "Use random location for password storage",
+      "Enable account lockout following a certain number of invalid attempts"
+     ],
+     "correct_index": 3,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 54,
+     "category": "Password Cracking Countermeasures",
+     "stem": [
+      "Which security practice helps organizations prevent unauthorized access caused by weak passwords?"
+     ],
+     "options": [
+      "Use predictable passwords",
+      "Use strong and unique passwords",
+      "Share passwords with coworkers",
+      "Use default passwords"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 55,
+     "category": "Password Cracking Countermeasures",
+     "stem": [
+      "Which practice helps protect accounts against repeated password-guessing attempts?"
+     ],
+     "options": [
+      "Disable authentication controls",
+      "Enable account lockout or rate limiting",
+      "Display passwords onscreen",
+      "Allow unlimited login attempts"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 56,
+     "category": "Password Cracking Countermeasures",
+     "stem": [
+      "Which security practice protects stored passwords against unauthorized disclosure?"
+     ],
+     "options": [
+      "Store passwords in plaintext",
+      "Store passwords in unsecured files",
+      "Use strong password hashing with unique salts",
+      "Share password databases publicly"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 57,
+     "category": "Password Cracking Countermeasures",
+     "stem": [
+      "Which authentication mechanism requires users to provide an additional verification factor beyond their password?"
+     ],
+     "options": [
+      "Single sign-on",
+      "Multi-factor authentication",
+      "Password guessing",
+      "Password reuse"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 58,
+     "category": "Password Cracking Countermeasures",
+     "stem": [
+      "Which practice helps prevent attackers from exploiting manufacturer-provided credentials?"
+     ],
+     "options": [
+      "Retain default passwords",
+      "Change default passwords immediately",
+      "Publish administrator credentials",
+      "Disable password policies"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 59,
+     "category": "Password Cracking Countermeasures",
+     "stem": [
+      "Which practice helps protect credentials against interception while they are transmitted over a network?"
+     ],
+     "options": [
+      "Use cleartext protocols",
+      "Use encrypted communication protocols",
+      "Disable network encryption",
+      "Transmit passwords through unsecured channels"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 60,
+     "category": "Password Cracking Countermeasures",
+     "stem": [
+      "Which security practice helps defend against keyloggers and other malicious applications attempting to capture passwords?"
+     ],
+     "options": [
+      "Install software from unknown sources",
+      "Disable security monitoring",
+      "Use updated endpoint protection and inspect suspicious applications",
+      "Allow unrestricted application execution"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 61,
+     "category": "Password Cracking Countermeasures",
+     "stem": [
+      "Which practice reduces the risk of credential compromise caused by employees reusing the same password?"
+     ],
+     "options": [
+      "Use one password for every account",
+      "Use unique passwords for different accounts",
+      "Share passwords among employees",
+      "Use personal information as passwords"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 62,
+     "category": "Password Cracking Countermeasures",
+     "stem": [
+      "Which security practice helps organizations identify weak or compromised employee passwords?"
+     ],
+     "options": [
+      "Conduct regular authorized password audits",
+      "Disable password monitoring",
+      "Store passwords in public documents",
+      "Remove authentication requirements"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 63,
+     "category": "Password Cracking Countermeasures",
+     "stem": [
+      "Which practice helps protect password hashes against rainbow table attacks?"
+     ],
+     "options": [
+      "Use unsalted hashes",
+      "Use unique cryptographic salts with password hashing",
+      "Store password hashes in plaintext",
+      "Use short passwords"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    }
+   ]
+  },
+  {
+   "number": "05",
+   "title": "Social Engineering Techniques and Countermeasures",
+   "file": "module-05.md",
+   "questions": [
+    {
+     "number": 1,
+     "category": "Social Engineering Concepts",
+     "stem": [
+      "Rocky, a professional hacker, targets an organization to perform a social engineering attack. He impersonated a legitimate employee of the company and requested the receptionist to send him important documents, as his files had been corrupted and he was required to send them immediately to the client.",
+      "Which of the following vulnerable behaviors was showcased by Rocky in the above scenario?"
+     ],
+     "options": [
+      "Greed",
+      "Scarcity",
+      "Familiarity",
+      "Intimidation"
+     ],
+     "correct_index": 3,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 2,
+     "category": "Social Engineering Concepts",
+     "stem": [
+      "John, a threat actor, called up Johana, the IT help desk member of the targeted organization, and informed her that Mr. Tibiyani was about to give a presentation to customers but he could not open his files as they were corrupted and that Mr. Tibiyani requested him to call and ask her to send the files to him as soon as possible to start the presentation.",
+      "Identify the social engineering context created by the attacker in the above scenario."
+     ],
+     "options": [
+      "Social proof",
+      "Scarcity",
+      "Intimidation",
+      "Consensus proof"
+     ],
+     "correct_index": 2,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 3,
+     "category": "Social Engineering Concepts",
+     "stem": [
+      "Given below are different phases of social engineering attacks.",
+      "1. Develop a relationship",
+      "2. Exploit the relationship",
+      "3. Research the target company",
+      "4. Select a target",
+      "What is the correct sequence of steps attackers follow to execute a successful social engineering attack?"
+     ],
+     "options": [
+      "3 -> 4 -> 2 -> 1",
+      "3 -> 4 -> 1 -> 2",
+      "2 -> 1 -> 4 -> 3",
+      "2 -> 3 -> 4 -> 1"
+     ],
+     "correct_index": 1,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 4,
+     "category": "Social Engineering Concepts",
+     "stem": [
+      "Don, a threat actor, targeted Bob, a new accountant at the target organization. Don started collecting all the sensitive information about the organization’s accounts, finance information, technologies in use, and upcoming plans and used this information to launch further attacks.",
+      "Identify the social engineering phase Don is currently executing in the above scenario."
+     ],
+     "options": [
+      "Exploit the relationship",
+      "Develop a relationship",
+      "Research the target company",
+      "Select a target"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 5,
+     "category": "Social Engineering Concepts",
+     "stem": [
+      "In which of the following phases of a social engineering attack do attackers try to reach out to disgruntled employees as they are easier to manipulate?"
+     ],
+     "options": [
+      "Exploit the relationship",
+      "Select a target",
+      "Research the target company",
+      "Develop a relationship"
+     ],
+     "correct_index": 1,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 6,
+     "category": "Social Engineering Concepts",
+     "stem": [
+      "Clark, a threat actor, targeted an organization and impersonated the CEO’s secretary. Clark contacted the administrator and said, “I’m working on an urgent project, and I have forgotten my system’s password. Can you help me out?”. The administrator, without questioning him, immediately responded to Clark’s request with credentials.",
+      "Identify the type of attack performed by Clark in the above scenario."
+     ],
+     "options": [
+      "Shoulder surfing",
+      "Eavesdropping",
+      "Piggybacking",
+      "Impersonation"
+     ],
+     "correct_index": 3,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 7,
+     "category": "Social Engineering Concepts",
+     "stem": [
+      "In which of the following attacks does an attacker send an email or message to the target offering free gifts such as money and software, on the condition that the user forwards the email to a predetermined number of recipients?"
+     ],
+     "options": [
+      "Pop-up windows",
+      "Instant chat messenger",
+      "Chain letters",
+      "Hoax letters"
+     ],
+     "correct_index": 2,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 8,
+     "category": "Social Engineering Concepts",
+     "stem": [
+      "Rina, a student, was browsing online for information about her research project. She clicked on a link and suddenly observed many warning windows on her laptop about a virus she could not close. She became suspicious and reached out to her friend, who advised her to install reputed antivirus software.",
+      "Which of the following types of attack was performed on Rina in the above scenario?"
+     ],
+     "options": [
+      "Spam email",
+      "Hoax",
+      "Chain letters",
+      "Instant Chat Messenger"
+     ],
+     "correct_index": 1,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 9,
+     "category": "Social Engineering Concepts",
+     "stem": [
+      "In which of the following type of attacks do attackers mainly target high-profile executives such as CEO, CFO, politicians, and celebrities who have complete access to confidential and highly valuable information?"
+     ],
+     "options": [
+      "SMiShing",
+      "Shoulder surfing",
+      "Piggybacking",
+      "Whaling"
+     ],
+     "correct_index": 3,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 10,
+     "category": "Social Engineering Concepts",
+     "stem": [
+      "In which of the following techniques does an attacker execute malicious programs on a victim’s computer or server, and when the victim enters any URL or domain name, it automatically redirects the victim’s traffic to the attacker-controlled website?"
+     ],
+     "options": [
+      "Pharming",
+      "Impersonation",
+      "Dumpster diving",
+      "Spimming"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 11,
+     "category": "Social Engineering Concepts",
+     "stem": [
+      "In which of the following attacks do attackers exploit instant messaging platforms and use them to spread spam messages?"
+     ],
+     "options": [
+      "Impersonation",
+      "Spimming",
+      "Pharming",
+      "SMiShing"
+     ],
+     "correct_index": 1,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 12,
+     "category": "Social Engineering Concepts",
+     "stem": [
+      "Martin, a professional hacker, targeted Gary, CEO of TechNetSol Inc., to steal his bank account credentials. He crafted an email message stating that Gary’s bank account was locked and that Gary needed to click on a link and log in to activate it. Gary panicked and clicked the link, revealing his credentials to Martin.",
+      "Identify the type of attack Martin performed on Gary in the above scenario."
+     ],
+     "options": [
+      "Whaling",
+      "Spam email",
+      "SmiShing",
+      "Chain letters"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 13,
+     "category": "Social Engineering Concepts",
+     "stem": [
+      "Which of the following malware tricks the computer users into visiting malware-infested websites by telling the target user that their machine has been infected with malware?"
+     ],
+     "options": [
+      "Scareware",
+      "Rootkit",
+      "Spyware",
+      "Worm"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 14,
+     "category": "Social Engineering Concepts",
+     "stem": [
+      "Jade, a professional hacker, was planning to enter the premises of an organization that allows access only to authorized persons. For this purpose, he creates a fake ID resembling the ID of the office staff and enters the restricted area by closely following an authorized person through a door that requires key access.",
+      "Identify the type of attack performed by Jade in the above scenario."
+     ],
+     "options": [
+      "Tailgating",
+      "Pharming",
+      "Vishing",
+      "Dumpster diving"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 15,
+     "category": "Social Engineering Concepts",
+     "stem": [
+      "Christy, a professional hacker, targeted a reputed bank to steal the credentials of its customers. To achieve this, he performed a DNS cache poisoning attack on the target DNS server. When users request the concerned bank’s web page from their browsers, they receive a URL linked to a Christy-owned banking web page that looks similar to the legitimate banking page.",
+      "Identify the type of phishing attack performed by Christy in the above scenario."
+     ],
+     "options": [
+      "SMiShing",
+      "Pharming",
+      "Spimming",
+      "Piggybacking"
+     ],
+     "correct_index": 1,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 16,
+     "category": "Social Engineering Concepts",
+     "stem": [
+      "What is social engineering?"
+     ],
+     "options": [
+      "Exploiting software vulnerabilities to gain access",
+      "Manipulating people into revealing confidential information or performing actions",
+      "Encrypting network communication",
+      "Scanning systems for open ports"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 17,
+     "category": "Social Engineering Concepts",
+     "stem": [
+      "Which of the following is considered the primary target of social engineering attacks?"
+     ],
+     "options": [
+      "Human psychology and behavior",
+      "Network switches",
+      "Database indexes",
+      "Hardware components"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 18,
+     "category": "Social Engineering Concepts",
+     "stem": [
+      "Which vulnerable behavior occurs when an attacker promises free money, gifts, or rewards to persuade a victim?"
+     ],
+     "options": [
+      "Intimidation",
+      "Familiarity",
+      "Greed",
+      "Scarcity"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 19,
+     "category": "Social Engineering Concepts",
+     "stem": [
+      "An attacker creates an urgent situation and pressures an employee to disclose confidential information immediately. Which vulnerable behavior is being exploited?"
+     ],
+     "options": [
+      "Scarcity",
+      "Familiarity",
+      "Greed",
+      "Curiosity"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 20,
+     "category": "Social Engineering Concepts",
+     "stem": [
+      "Which vulnerable behavior involves manipulating a victim through threats, authority, or bullying?"
+     ],
+     "options": [
+      "Familiarity",
+      "Intimidation",
+      "Greed",
+      "Social proof"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 21,
+     "category": "Social Engineering Concepts",
+     "stem": [
+      "Which vulnerable behavior makes individuals more likely to comply with requests from people they recognize, admire, or trust?"
+     ],
+     "options": [
+      "Scarcity",
+      "Intimidation",
+      "Familiarity",
+      "Greed"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 22,
+     "category": "Social Engineering Concepts",
+     "stem": [
+      "Which of the following is the correct sequence of the four major phases of a social engineering attack?"
+     ],
+     "options": [
+      "Select a target → Research the target → Develop a relationship → Exploit the relationship",
+      "Research the target → Select a target → Develop a relationship → Exploit the relationship",
+      "Develop a relationship → Research the target → Exploit the relationship → Select a target",
+      "Exploit the relationship → Select a target → Research the target → Develop a relationship"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 23,
+     "category": "Social Engineering Concepts",
+     "stem": [
+      "During which phase of a social engineering attack does an attacker gather information about an organization's employees, technologies, and operations?"
+     ],
+     "options": [
+      "Exploit the relationship",
+      "Develop a relationship",
+      "Research the target company",
+      "Execute the attack"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 24,
+     "category": "Insider Threats and Identity Theft",
+     "stem": [
+      "Identify the type of insiders who are uneducated on the latest potential security threats or simply bypass general security procedures to achieve workplace efficiency."
+     ],
+     "options": [
+      "Compromised insider",
+      "Malicious insider",
+      "Negligent insider",
+      "Professional insider"
+     ],
+     "correct_index": 2,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 25,
+     "category": "Insider Threats and Identity Theft",
+     "stem": [
+      "Dennis, an employee experiencing conflict with the management of an organization, uses steganography programs to hide company secrets. He sends this information to competitors, for certain financial benefits, as an innocuous-looking message embedding company secrets in a picture via his official email account.",
+      "Identify the type of insider attack performed by Dennis in the above scenario."
+     ],
+     "options": [
+      "Disgruntled employees",
+      "Third parties",
+      "Undertrained staff",
+      "Accident-prone employees"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 26,
+     "category": "Insider Threats and Identity Theft",
+     "stem": [
+      "Abin, an attacker intending to access the critical assets and computing devices of an organization, impersonated Sally, a system administrator. Abin masquerades as Sally and gathers critical information from computing devices of the target organization.",
+      "Identify the type of insider threat demonstrated in the above scenario."
+     ],
+     "options": [
+      "Compromised insider",
+      "Professional insider",
+      "Negligent insider",
+      "Malicious insider"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 27,
+     "category": "Insider Threats and Identity Theft",
+     "stem": [
+      "Which of the following encompasses all forms of identity theft, where the perpetrators attempt to impersonate someone else simply to hide their original profile?"
+     ],
+     "options": [
+      "Identity cloning and concealment",
+      "Financial identity theft",
+      "Tax identity theft",
+      "Synthetic identity theft"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 28,
+     "category": "Insider Threats and Identity Theft",
+     "stem": [
+      "In which of the following types of identity theft does the perpetrator obtain information from different victims to create a new identity by stealing a social security number and use it with a combination of fake names, dates of birth, addresses, and other details required for creating a new identity?"
+     ],
+     "options": [
+      "Synthetic identity theft",
+      "Medical identity theft",
+      "Social identity theft",
+      "Child identity theft"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 29,
+     "category": "Insider Threats and Identity Theft",
+     "stem": [
+      "Which type of insider unintentionally exposes an organization to security risks because of carelessness or failure to follow security procedures?"
+     ],
+     "options": [
+      "Malicious insider",
+      "Negligent insider",
+      "Compromised insider",
+      "Professional insider"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 30,
+     "category": "Insider Threats and Identity Theft",
+     "stem": [
+      "An employee intentionally steals confidential company information and sells it to a competitor for financial gain. What type of insider threat is demonstrated?"
+     ],
+     "options": [
+      "Negligent insider",
+      "Compromised insider",
+      "Malicious insider",
+      "External insider"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 31,
+     "category": "Insider Threats and Identity Theft",
+     "stem": [
+      "An attacker compromises an employee's account and uses it to access confidential organizational resources. Which type of insider threat is demonstrated?"
+     ],
+     "options": [
+      "Negligent insider",
+      "Compromised insider",
+      "Malicious insider",
+      "Professional insider"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 32,
+     "category": "Insider Threats and Identity Theft",
+     "stem": [
+      "An employee who is dissatisfied with management intentionally leaks company information to competitors. Which insider threat scenario does this represent?"
+     ],
+     "options": [
+      "Disgruntled employee",
+      "Undertrained employee",
+      "Accident-prone employee",
+      "Third-party contractor"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 33,
+     "category": "Insider Threats and Identity Theft",
+     "stem": [
+      "Which type of identity theft involves creating a new identity using a combination of real and fabricated personal information belonging to different individuals?"
+     ],
+     "options": [
+      "Financial identity theft",
+      "Synthetic identity theft",
+      "Medical identity theft",
+      "Tax identity theft"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 34,
+     "category": "Insider Threats and Identity Theft",
+     "stem": [
+      "Which type of identity theft occurs when a criminal assumes another person's identity to conceal their own original identity?"
+     ],
+     "options": [
+      "Identity cloning and concealment",
+      "Financial identity theft",
+      "Medical identity theft",
+      "Tax identity theft"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 35,
+     "category": "Insider Threats and Identity Theft",
+     "stem": [
+      "Which type of identity theft involves using another person's personal information to obtain money, credit, or financial benefits?"
+     ],
+     "options": [
+      "Criminal identity theft",
+      "Financial identity theft",
+      "Medical identity theft",
+      "Identity cloning"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 36,
+     "category": "Social Engineering Countermeasures",
+     "stem": [
+      "Which of the following password policies can help administrators increase password security?"
+     ],
+     "options": [
+      "Block user accounts if a user exceeds a certain number of failed attempts",
+      "Choose a minimum of 5 characters",
+      "Disclose passwords only with colleagues and friends",
+      "Change passwords once a year"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 37,
+     "category": "Social Engineering Countermeasures",
+     "stem": [
+      "Which of the following is the best practice to be followed to increase password security?"
+     ],
+     "options": [
+      "Share a computer account with colleagues",
+      "Do not change passwords for a long time",
+      "Avoid using the same password for different accounts",
+      "Always communicate passwords over the phone or through email or SMS"
+     ],
+     "correct_index": 2,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 38,
+     "category": "Social Engineering Countermeasures",
+     "stem": [
+      "Which of the following countermeasures can assist users in reducing the chances of identity theft?"
+     ],
+     "options": [
+      "Use public Wi-Fi for sharing or accessing internet banking",
+      "Always give any personal information over the phone",
+      "Enable two-factor authentication on all online accounts",
+      "Ensure your name is present on the marketers’ hit lists"
+     ],
+     "correct_index": 2,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 39,
+     "category": "Social Engineering Countermeasures",
+     "stem": [
+      "Which of the following is an anti-phishing tool that provides updated information about sites that users often visit and blocks harmful websites?"
+     ],
+     "options": [
+      "Nbtstat",
+      "Netcraft",
+      "Unicornscan",
+      "LUCY"
+     ],
+     "correct_index": 1,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 40,
+     "category": "Social Engineering Countermeasures",
+     "stem": [
+      "Mary, a security professional, trained her organization’s employees to use a toolbar to check updated information about sites visited by them. The tool helps them make an informed decision about the integrity of those sites and further protects the organization from phishing attacks and fraudsters.",
+      "Which of the following toolbars was introduced by Mary in the above scenario?"
+     ],
+     "options": [
+      "Shodan",
+      "Burp Suite",
+      "Netcraft",
+      "OWASP ZAP"
+     ],
+     "correct_index": 2,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 41,
+     "category": "Social Engineering Countermeasures",
+     "stem": [
+      "Which security practice helps employees identify fraudulent emails and social engineering attempts?"
+     ],
+     "options": [
+      "Regular security awareness training",
+      "Sharing credentials with coworkers",
+      "Opening every email attachment",
+      "Disabling email security filters"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 42,
+     "category": "Social Engineering Countermeasures",
+     "stem": [
+      "An employee receives an urgent email requesting confidential company information from someone claiming to be the CEO. What should the employee do?"
+     ],
+     "options": [
+      "Immediately send the requested information",
+      "Verify the request through an independent trusted communication channel",
+      "Forward the email to everyone",
+      "Disable the organization's security software"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 43,
+     "category": "Social Engineering Countermeasures",
+     "stem": [
+      "Which security measure helps prevent unauthorized individuals from entering restricted organizational areas?"
+     ],
+     "options": [
+      "Unrestricted physical access",
+      "Access badges and visitor verification",
+      "Sharing access cards",
+      "Leaving secured doors open"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 44,
+     "category": "Social Engineering Countermeasures",
+     "stem": [
+      "Which practice helps protect an organization against phishing attacks?"
+     ],
+     "options": [
+      "Ignore suspicious email addresses",
+      "Disable spam filtering",
+      "Verify website URLs and sender identities before providing information",
+      "Open unexpected attachments immediately"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 45,
+     "category": "Social Engineering Countermeasures",
+     "stem": [
+      "Which tool is associated with checking website reputation and identifying potentially malicious websites?"
+     ],
+     "options": [
+      "Netcraft",
+      "hping3",
+      "John the Ripper",
+      "LOIC"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 46,
+     "category": "Social Engineering Countermeasures",
+     "stem": [
+      "Which tool is used in social engineering awareness and phishing simulation exercises?"
+     ],
+     "options": [
+      "Social-Engineer Toolkit (SET)",
+      "Wireshark",
+      "RainbowCrack",
+      "Nmap"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 47,
+     "category": "Social Engineering Techniques",
+     "stem": [
+      "Which social engineering technique involves pretending to be a legitimate employee, administrator, or authorized individual?"
+     ],
+     "options": [
+      "Impersonation",
+      "Eavesdropping",
+      "Shoulder surfing",
+      "Dumpster diving"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 48,
+     "category": "Social Engineering Techniques",
+     "stem": [
+      "An attacker secretly listens to a private conversation to obtain confidential information. Which technique is being used?"
+     ],
+     "options": [
+      "Tailgating",
+      "Eavesdropping",
+      "Pharming",
+      "Piggybacking"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 49,
+     "category": "Social Engineering Techniques",
+     "stem": [
+      "Which technique involves observing another person's screen or keyboard to obtain passwords and other sensitive information?"
+     ],
+     "options": [
+      "Dumpster diving",
+      "Shoulder surfing",
+      "Reverse social engineering",
+      "Vishing"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 50,
+     "category": "Social Engineering Techniques",
+     "stem": [
+      "An attacker searches through discarded documents, papers, and storage devices to find confidential information. Which technique is demonstrated?"
+     ],
+     "options": [
+      "Dumpster diving",
+      "Eavesdropping",
+      "Impersonation",
+      "Pharming"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 51,
+     "category": "Social Engineering Techniques",
+     "stem": [
+      "Which attack occurs when an unauthorized individual follows an authorized person through a secured entrance without the authorized person's knowledge?"
+     ],
+     "options": [
+      "Piggybacking",
+      "Tailgating",
+      "Shoulder surfing",
+      "Vishing"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 52,
+     "category": "Social Engineering Techniques",
+     "stem": [
+      "Which technique involves an unauthorized person entering a restricted area with the knowledge or cooperation of an authorized individual?"
+     ],
+     "options": [
+      "Piggybacking",
+      "Dumpster diving",
+      "Pharming",
+      "Spimming"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 53,
+     "category": "Social Engineering Techniques",
+     "stem": [
+      "Which social engineering technique occurs when an attacker tricks a victim into calling a fake technical support number to receive assistance?"
+     ],
+     "options": [
+      "Reverse social engineering",
+      "Shoulder surfing",
+      "Dumpster diving",
+      "Tailgating"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 54,
+     "category": "Social Engineering Techniques",
+     "stem": [
+      "Which attack involves sending fraudulent emails that appear to come from legitimate organizations to steal sensitive information?"
+     ],
+     "options": [
+      "Phishing",
+      "Smurf attack",
+      "MAC flooding",
+      "Session hijacking"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 55,
+     "category": "Social Engineering Techniques",
+     "stem": [
+      "Which type of phishing specifically targets high-profile individuals such as CEOs, CFOs, and government officials?"
+     ],
+     "options": [
+      "Smishing",
+      "Whaling",
+      "Spimming",
+      "Pharming"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 56,
+     "category": "Social Engineering Techniques",
+     "stem": [
+      "Which phishing technique involves sending fraudulent SMS messages to trick victims into revealing sensitive information?"
+     ],
+     "options": [
+      "Vishing",
+      "Whaling",
+      "SMiShing",
+      "Spimming"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 57,
+     "category": "Social Engineering Techniques",
+     "stem": [
+      "An attacker calls an employee and pretends to be a bank representative to obtain account credentials. Which technique is being used?"
+     ],
+     "options": [
+      "Vishing",
+      "Pharming",
+      "Spimming",
+      "Shoulder surfing"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 58,
+     "category": "Social Engineering Techniques",
+     "stem": [
+      "Which attack uses instant messaging platforms to distribute spam messages?"
+     ],
+     "options": [
+      "Pharming",
+      "Spimming",
+      "Whaling",
+      "Tailgating"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 59,
+     "category": "Social Engineering Techniques",
+     "stem": [
+      "Which attack redirects users to fraudulent websites by manipulating DNS information or the victim's name-resolution process?"
+     ],
+     "options": [
+      "Pharming",
+      "Shoulder surfing",
+      "Piggybacking",
+      "Eavesdropping"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 60,
+     "category": "Social Engineering Techniques",
+     "stem": [
+      "Which type of social engineering attack uses fake security warnings to frighten users into installing malicious software or visiting malicious websites?"
+     ],
+     "options": [
+      "Scareware",
+      "Rootkit",
+      "Worm",
+      "Keylogger"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 61,
+     "category": "Social Engineering Techniques",
+     "stem": [
+      "Which attack sends messages containing fraudulent promises or warnings and encourages recipients to forward them to other people?"
+     ],
+     "options": [
+      "Chain letters",
+      "Session hijacking",
+      "ARP poisoning",
+      "Password spraying"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 62,
+     "category": "Social Engineering Techniques",
+     "stem": [
+      "Which mobile-based social engineering technique involves modifying a legitimate application by inserting malicious code before redistributing it?"
+     ],
+     "options": [
+      "Application repackaging",
+      "Shoulder surfing",
+      "Dumpster diving",
+      "DNS poisoning"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 63,
+     "category": "Social Engineering Techniques",
+     "stem": [
+      "Which social engineering technique uses fake warning messages that appear in browser windows and attempt to convince users to install unnecessary software?"
+     ],
+     "options": [
+      "Pop-up windows",
+      "Tailgating",
+      "Eavesdropping",
+      "Piggybacking"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    }
+   ]
+  },
+  {
+   "number": "06",
+   "title": "Network Level Attacks and Countermeasures",
+   "file": "module-06.md",
+   "questions": [
+    {
+     "number": 1,
+     "category": "Packet Sniffing Concepts",
+     "stem": [
+      "Which of the following protocols distributes, inquiries into, retrieves, and posts news articles using a reliable stream-based transmission of news among the ARPA-Internet community?"
+     ],
+     "options": [
+      "IMAP",
+      "NNTP",
+      "SNMP",
+      "POP"
+     ],
+     "correct_index": 1,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 2,
+     "category": "Packet Sniffing Concepts",
+     "stem": [
+      "Which of the following protocols is vulnerable to a sniffing attack as passwords and data are sent in clear text?"
+     ],
+     "options": [
+      "FTP",
+      "PGP",
+      "SSL",
+      "HTTPS"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 3,
+     "category": "Packet Sniffing Concepts",
+     "stem": [
+      "Which of the following protocols is a TCP/IP-based protocol used to exchange management information between devices connected on a network?"
+     ],
+     "options": [
+      "SNMP",
+      "Telnet",
+      "POP",
+      "HTTP"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 4,
+     "category": "Packet Sniffing Concepts",
+     "stem": [
+      "Which of the following protocols is used to communicate through port 23 and allows an attacker to log in to a network machine remotely via a TCP connection to sniff keystrokes, including usernames and passwords, that are sent in cleartext?"
+     ],
+     "options": [
+      "Telnet",
+      "HTTP",
+      "NNTP",
+      "POP"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 5,
+     "category": "Packet Sniffing Concepts",
+     "stem": [
+      "In which of the following OSI layers do sniffers operate and perform an initial compromise?"
+     ],
+     "options": [
+      "Network layer",
+      "Transport layer",
+      "Physical layer",
+      "Data link layer"
+     ],
+     "correct_index": 3,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 6,
+     "category": "Packet Sniffing Concepts",
+     "stem": [
+      "What is packet sniffing?"
+     ],
+     "options": [
+      "Encrypting network traffic",
+      "Capturing and monitoring data packets transmitted over a network",
+      "Blocking unauthorized IP addresses",
+      "Scanning computer storage devices"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 7,
+     "category": "Packet Sniffing Concepts",
+     "stem": [
+      "Which type of sniffing involves capturing network traffic without actively transmitting packets into the network?"
+     ],
+     "options": [
+      "Active sniffing",
+      "Passive sniffing",
+      "ARP spoofing",
+      "MAC flooding"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 8,
+     "category": "Packet Sniffing Concepts",
+     "stem": [
+      "Which type of sniffing involves manipulating network traffic or network devices to capture packets in a switched environment?"
+     ],
+     "options": [
+      "Passive sniffing",
+      "Active sniffing",
+      "Offline sniffing",
+      "Wireless encryption"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 9,
+     "category": "Packet Sniffing Concepts",
+     "stem": [
+      "Which protocol transmits data, including usernames and passwords, in cleartext and is therefore vulnerable to packet sniffing?"
+     ],
+     "options": [
+      "HTTPS",
+      "FTP",
+      "SFTP",
+      "SSH"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 10,
+     "category": "Packet Sniffing Concepts",
+     "stem": [
+      "Which protocol is commonly associated with exchanging management information between network devices?"
+     ],
+     "options": [
+      "SNMP",
+      "POP3",
+      "FTP",
+      "SMTP"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 11,
+     "category": "Packet Sniffing Concepts",
+     "stem": [
+      "Which protocol is traditionally associated with remote terminal access over TCP port 23 and transmits information without encryption?"
+     ],
+     "options": [
+      "SSH",
+      "Telnet",
+      "HTTPS",
+      "SFTP"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 12,
+     "category": "Packet Sniffing Concepts",
+     "stem": [
+      "Which protocol is used to distribute, retrieve, and post network news articles?"
+     ],
+     "options": [
+      "IMAP",
+      "NNTP",
+      "SNMP",
+      "POP3"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 13,
+     "category": "Sniffing Techniques",
+     "stem": [
+      "Smith, a professional hacker, initiated a network sniffing attack on the switched Ethernet environment of a target organization. He employed an automated tool to flood the switch with a fake physical address until the switch translation table became full. When the switch entered fail-open mode, it started acting as a hub by broadcasting packets. Now, Smith could easily accomplish his goal of network sniffing.",
+      "Identify the type of attack performed by Smith in the above scenario."
+     ],
+     "options": [
+      "DNS poisoning",
+      "MAC flooding",
+      "ARP poisoning",
+      "DHCP starvation"
+     ],
+     "correct_index": 1,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 14,
+     "category": "Sniffing Techniques",
+     "stem": [
+      "Clark, a professional hacker, targeted an organization’s network to steal credentials being shared during active sessions. He collected the physical address of the legitimate users connected to the switch port. Then, Clark started spoofing his physical address with the physical address of a legitimate client and received all the traffic destined for that client.",
+      "Which of the following attacks has Clark performed in the above scenario?"
+     ],
+     "options": [
+      "DNS poisoning",
+      "MAC duplicating",
+      "DHCP starvation attack",
+      "ARP spoofing"
+     ],
+     "correct_index": 1,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 15,
+     "category": "Sniffing Techniques",
+     "stem": [
+      "Which of the following GUI tools helps attackers sniff live network traffic from Ethernet and provides filters for customized data display?"
+     ],
+     "options": [
+      "OWASP ZAP",
+      "Wireshark",
+      "hping3",
+      "LOIC"
+     ],
+     "correct_index": 1,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 16,
+     "category": "Sniffing Techniques",
+     "stem": [
+      "Which of the following tool helps an attacker perform an ARP poisoning attack?"
+     ],
+     "options": [
+      "BetterCAP",
+      "Nbtstat",
+      "High Orbit Ion Cannon",
+      "Wireshark"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 17,
+     "category": "Sniffing Techniques",
+     "stem": [
+      "An attacker floods a network switch with numerous forged MAC addresses until its MAC address table becomes full. Which attack is being performed?"
+     ],
+     "options": [
+      "ARP poisoning",
+      "MAC flooding",
+      "DNS poisoning",
+      "DHCP starvation"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 18,
+     "category": "Sniffing Techniques",
+     "stem": [
+      "Which attack involves an attacker spoofing the MAC address of a legitimate network client to receive traffic intended for that client?"
+     ],
+     "options": [
+      "MAC duplicating",
+      "DNS poisoning",
+      "DHCP starvation",
+      "IP fragmentation"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 19,
+     "category": "Sniffing Techniques",
+     "stem": [
+      "Which attack involves sending numerous DHCP requests using different MAC addresses to exhaust the available IP address pool?"
+     ],
+     "options": [
+      "MAC flooding",
+      "DHCP starvation",
+      "ARP spoofing",
+      "DNS amplification"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 20,
+     "category": "Sniffing Techniques",
+     "stem": [
+      "Which attack involves sending forged ARP messages to associate an attacker's MAC address with another device's IP address?"
+     ],
+     "options": [
+      "DNS poisoning",
+      "ARP spoofing",
+      "DHCP starvation",
+      "SYN flooding"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 21,
+     "category": "Sniffing Techniques",
+     "stem": [
+      "Which attack manipulates DNS information to redirect users from legitimate websites to malicious destinations?"
+     ],
+     "options": [
+      "MAC flooding",
+      "DNS poisoning",
+      "DHCP starvation",
+      "Session desynchronization"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 22,
+     "category": "Sniffing Techniques",
+     "stem": [
+      "Which graphical tool is commonly used to capture, filter, and analyze live network traffic?"
+     ],
+     "options": [
+      "Wireshark",
+      "John the Ripper",
+      "hashcat",
+      "Ophcrack"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 23,
+     "category": "Sniffing Techniques",
+     "stem": [
+      "Which tool is associated with performing ARP spoofing and network traffic interception during authorized security testing?"
+     ],
+     "options": [
+      "BetterCAP",
+      "L0phtCrack",
+      "RainbowCrack",
+      "Netcraft"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 24,
+     "category": "Sniffing Techniques",
+     "stem": [
+      "Which tool is associated with flooding a network switch's MAC address table during an authorized MAC flooding assessment?"
+     ],
+     "options": [
+      "macof",
+      "Ophcrack",
+      "OpenVAS",
+      "Netcraft"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 25,
+     "category": "Sniffing Countermeasures",
+     "stem": [
+      "Which of the following countermeasures helps security teams defend against sniffing attacks?"
+     ],
+     "options": [
+      "Use a hub instead of a switch",
+      "Retrieve MAC addresses directly from OS instead of the NICs",
+      "Always broadcast SSIDs",
+      "Use static IP addresses and ARP tables"
+     ],
+     "correct_index": 3,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 26,
+     "category": "Sniffing Countermeasures",
+     "stem": [
+      "Identify the technique that sends non-broadcast ARP to all the nodes in the network, and the node that runs in promiscuous mode broadcasts a ping message on the network with the local IP address but a different MAC address."
+     ],
+     "options": [
+      "ARP spoofing",
+      "ARP poisoning",
+      "Ping method",
+      "ARP method"
+     ],
+     "correct_index": 3,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 27,
+     "category": "Sniffing Countermeasures",
+     "stem": [
+      "Which security practice helps protect sensitive information from being exposed through packet sniffing?"
+     ],
+     "options": [
+      "Use unencrypted protocols",
+      "Use encrypted communication protocols",
+      "Disable network authentication",
+      "Use hubs instead of switches"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 28,
+     "category": "Sniffing Countermeasures",
+     "stem": [
+      "Which network security technique can help prevent unauthorized devices from impersonating legitimate devices through ARP manipulation?"
+     ],
+     "options": [
+      "Dynamic ARP Inspection",
+      "Disabling network encryption",
+      "Using default passwords",
+      "Disabling network monitoring"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 29,
+     "category": "Sniffing Countermeasures",
+     "stem": [
+      "Which method involves sending specially crafted ping requests to identify systems operating in promiscuous mode?"
+     ],
+     "options": [
+      "DNS method",
+      "Ping method",
+      "ARP method",
+      "TCP method"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 30,
+     "category": "Sniffing Countermeasures",
+     "stem": [
+      "Which sniffer detection technique attempts to identify systems by sending DNS requests and observing unexpected responses?"
+     ],
+     "options": [
+      "DNS method",
+      "Ping method",
+      "ARP method",
+      "MAC flooding method"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 31,
+     "category": "Sniffing Countermeasures",
+     "stem": [
+      "Which sniffer detection technique sends non-broadcast ARP requests and observes responses from systems operating in promiscuous mode?"
+     ],
+     "options": [
+      "Ping method",
+      "DNS method",
+      "ARP method",
+      "TCP method"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 32,
+     "category": "DoS and DDoS Attacks",
+     "stem": [
+      "Williams, a professional hacker, was hired by an organization to damage the reputation of their rival company. Williams spoofed a customer’s rival company’s IP address and initiated sending multiple ICMP ECHO request packets to an IP broadcast network. As a result, all the hosts together started sending responses to the customer’s IP address. These responses were sent to the customer machine, diverting significant traffic toward it and crashing it in the process.",
+      "Identify the type of attack performed by Williams in the above scenario."
+     ],
+     "options": [
+      "SYN flood attack",
+      "Fragmentation attack",
+      "Smurf attack",
+      "Ping of death attack"
+     ],
+     "correct_index": 2,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 33,
+     "category": "DoS and DDoS Attacks",
+     "stem": [
+      "Rachel, a network pen tester, was inspecting her organization’s network and web applications and was testing whether they were vulnerable to service disruption. She utilized a tool that could perform network stress testing and perform a DoS attack by flooding the server with TCP packets to interrupt the normal services.",
+      "Which of the following tool was utilized by Rachel in the above scenario?"
+     ],
+     "options": [
+      "Wireshark",
+      "Low Orbit Ion Cannon (LOIC)",
+      "Octoparse",
+      "Nmap"
+     ],
+     "correct_index": 1,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 34,
+     "category": "DoS and DDoS Attacks",
+     "stem": [
+      "James, a certified hacker, was hired to intrude into an organization’s network to perform malicious activities. James targeted an employee’s system and started sending fraudulent and defective firmware updates. Soon after the employee clicked on one of the updates received, the attacker achieved complete control over the victim’s system and gained access to the organization’s network.",
+      "Identify the type of attack performed by James in the above scenario."
+     ],
+     "options": [
+      "UDP flood attack",
+      "ARP spoofing",
+      "Ping of death attack",
+      "Permanent denial-of-service attack"
+     ],
+     "correct_index": 3,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 35,
+     "category": "DoS and DDoS Attacks",
+     "stem": [
+      "Lopez, a professional hacker, targets his opponent’s system and performs spoofing attacks by using multiple intermediary and secondary machines. He exploited the TCP three-way handshake vulnerability and initiated sending requests to the intermediary hosts, reflecting the attack traffic to the target.",
+      "Identify the attack technique employed by Lopez in the above scenario."
+     ],
+     "options": [
+      "DRDoS attack",
+      "MAC flooding",
+      "Peer-to-peer attack",
+      "Phlashing"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 36,
+     "category": "DoS and DDoS Attacks",
+     "stem": [
+      "Joe, an attacker, was hired to target a company’s server and make its services unavailable to valid users. Joe employed a command-line-oriented tool to initiate a DoS attack on the targeted website’s server by crafting custom ICMP echo request packets.",
+      "Which of the following command-line tool helped Joe launch the DoS attack?"
+     ],
+     "options": [
+      "BeRoot",
+      "nbtstat",
+      "hping3",
+      "L0phtCrack"
+     ],
+     "correct_index": 2,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 37,
+     "category": "DoS and DDoS Attacks",
+     "stem": [
+      "What is the primary objective of a Denial-of-Service (DoS) attack?"
+     ],
+     "options": [
+      "Steal user passwords",
+      "Make a system or service unavailable to legitimate users",
+      "Encrypt confidential files",
+      "Modify website content"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 38,
+     "category": "DoS and DDoS Attacks",
+     "stem": [
+      "What distinguishes a Distributed Denial-of-Service (DDoS) attack from a traditional DoS attack?"
+     ],
+     "options": [
+      "DDoS attacks only target databases",
+      "DDoS attacks originate from multiple distributed systems",
+      "DDoS attacks require physical access",
+      "DDoS attacks only use encrypted traffic"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 39,
+     "category": "DoS and DDoS Attacks",
+     "stem": [
+      "Which attack floods a target with excessive UDP packets to consume network resources?"
+     ],
+     "options": [
+      "SYN flood",
+      "UDP flood",
+      "Smurf attack",
+      "Ping of death"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 40,
+     "category": "DoS and DDoS Attacks",
+     "stem": [
+      "Which attack floods a target with excessive ICMP Echo Request packets?"
+     ],
+     "options": [
+      "ICMP flood",
+      "SYN flood",
+      "DNS poisoning",
+      "MAC flooding"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 41,
+     "category": "DoS and DDoS Attacks",
+     "stem": [
+      "Which attack involves sending malformed or oversized IP packets that may cause vulnerable systems to crash?"
+     ],
+     "options": [
+      "Smurf attack",
+      "Ping of death",
+      "SYN flood",
+      "DHCP starvation"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 42,
+     "category": "DoS and DDoS Attacks",
+     "stem": [
+      "An attacker sends ICMP Echo Requests to a broadcast address while spoofing the victim's IP address as the source. The responding hosts direct their replies toward the victim. Which attack is demonstrated?"
+     ],
+     "options": [
+      "SYN flood",
+      "Smurf attack",
+      "UDP flood",
+      "Fragmentation attack"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 43,
+     "category": "DoS and DDoS Attacks",
+     "stem": [
+      "Which DoS attack exploits the TCP three-way handshake by sending numerous SYN requests without completing the connection establishment process?"
+     ],
+     "options": [
+      "SYN flood",
+      "ICMP flood",
+      "Ping of death",
+      "MAC flooding"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 44,
+     "category": "DoS and DDoS Attacks",
+     "stem": [
+      "Which attack involves sending fragmented IP packets designed to exhaust resources or exploit weaknesses in packet reassembly?"
+     ],
+     "options": [
+      "Fragmentation attack",
+      "Password spraying",
+      "Replay attack",
+      "ARP poisoning"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 45,
+     "category": "DoS and DDoS Attacks",
+     "stem": [
+      "Which type of attack combines multiple attack techniques to overwhelm a target's resources?"
+     ],
+     "options": [
+      "Multi-vector attack",
+      "Passive sniffing",
+      "Shoulder surfing",
+      "Dictionary attack"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 46,
+     "category": "DoS and DDoS Attacks",
+     "stem": [
+      "Which attack involves using compromised intermediary systems to reflect attack traffic toward a victim?"
+     ],
+     "options": [
+      "DRDoS attack",
+      "MAC duplicating",
+      "Session hijacking",
+      "Password guessing"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 47,
+     "category": "DoS and DDoS Attacks",
+     "stem": [
+      "Which type of attack attempts to permanently damage a target device by sending malicious or defective firmware updates?"
+     ],
+     "options": [
+      "UDP flood",
+      "Permanent Denial-of-Service attack",
+      "SYN flood",
+      "Smurf attack"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 48,
+     "category": "DoS and DDoS Attacks",
+     "stem": [
+      "Which type of attack uses compromised computers or devices that are controlled as a group to launch coordinated attacks?"
+     ],
+     "options": [
+      "Botnet-based attack",
+      "Shoulder surfing",
+      "Password spraying",
+      "Replay attack"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 49,
+     "category": "DoS and DDoS Attacks",
+     "stem": [
+      "Which tool is a command-line-oriented utility that can generate custom TCP/IP packets for authorized network testing?"
+     ],
+     "options": [
+      "hping3",
+      "Wireshark",
+      "Netcraft",
+      "Ophcrack"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 50,
+     "category": "DoS and DDoS Attacks",
+     "stem": [
+      "Which tool is associated with conducting DoS and DDoS stress-testing activities?"
+     ],
+     "options": [
+      "LOIC",
+      "John the Ripper",
+      "OpenVAS",
+      "BetterCAP"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 51,
+     "category": "DoS and DDoS Attack Countermeasures",
+     "stem": [
+      "Which of the following countermeasures helps security teams defend against DoS and DDoS attacks on the network and system?"
+     ],
+     "options": [
+      "Prevent the use of unnecessary functions such as gets and strcpy",
+      "Enable unused and insecure services",
+      "Disable TCP SYN cookie protection",
+      "Configure the firewall to allow external ICMP traffic access"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 52,
+     "category": "DoS and DDoS Attack Countermeasures",
+     "stem": [
+      "Which of the following countermeasures helps security professionals defend against DoS/DDoS attacks?"
+     ],
+     "options": [
+      "Secure remote administration and connectivity testing",
+      "Make use of functions such as gets and strcpy",
+      "Allow data processed by the attacker from being executed",
+      "Allow the transmission of fraudulently addressed packets at the ISP level"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 53,
+     "category": "DoS and DDoS Attack Countermeasures",
+     "stem": [
+      "Zara, a network administrator, implements defensive strategies in her organization to increase network security. She follows a list of security best practices to prevent DoS/DDoS attacks.",
+      "Which of the following practices is not a defensive measure against DoS/DDoS attacks?"
+     ],
+     "options": [
+      "Update the kernel to the latest release and disable unused and insecure services",
+      "Disable TCP SYN cookie protection",
+      "Block all inbound packets originating from the service ports to block the traffic from reflection servers",
+      "Prevent the return addresses from being overwritten"
+     ],
+     "correct_index": 1,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 54,
+     "category": "DoS and DDoS Attack Countermeasures",
+     "stem": [
+      "Which of the following best practices should be followed to thwart DoS/DDoS attacks?"
+     ],
+     "options": [
+      "Block all inbound packets originating from the service ports",
+      "Do not implement cognitive radios in the physical layer",
+      "Use functions such as gets and strcpy",
+      "Allow return addresses to be overwritten"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 55,
+     "category": "DoS and DDoS Attack Countermeasures",
+     "stem": [
+      "Which of the following practices can make a network or system vulnerable to DoS/DDoS attacks?"
+     ],
+     "options": [
+      "Prevent return addresses from being overwritten",
+      "Prevent the use of unnecessary functions such as gets and strcpy",
+      "Prevent implementation of cognitive radios in the physical layer",
+      "Enable TCP SYN cookie protection"
+     ],
+     "correct_index": 2,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 56,
+     "category": "DoS and DDoS Attack Countermeasures",
+     "stem": [
+      "Which security mechanism helps protect a server against TCP SYN flood attacks by validating connection requests?"
+     ],
+     "options": [
+      "TCP SYN cookies",
+      "Disabling firewalls",
+      "Unrestricted port forwarding",
+      "Disabling connection monitoring"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 57,
+     "category": "DoS and DDoS Attack Countermeasures",
+     "stem": [
+      "Which practice helps reduce the risk of reflection-based DDoS attacks originating from an organization's network?"
+     ],
+     "options": [
+      "Allow IP address spoofing",
+      "Implement ingress and egress filtering",
+      "Disable packet filtering",
+      "Enable unrestricted broadcast traffic"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 58,
+     "category": "DoS and DDoS Attack Countermeasures",
+     "stem": [
+      "Which security solution is designed to identify and filter malicious traffic associated with DoS and DDoS attacks?"
+     ],
+     "options": [
+      "Anti-DDoS protection system",
+      "Password manager",
+      "File compression software",
+      "Disk defragmenter"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 59,
+     "category": "DoS and DDoS Attack Countermeasures",
+     "stem": [
+      "Which programming practice helps reduce vulnerabilities that may result in buffer overflow and potentially cause denial-of-service conditions?"
+     ],
+     "options": [
+      "Use unsafe functions without validation",
+      "Validate input and use memory-safe programming practices",
+      "Disable input validation",
+      "Allow unrestricted memory access"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 60,
+     "category": "DoS and DDoS Attack Countermeasures",
+     "stem": [
+      "Which security measure helps protect systems against unnecessary network-based attack opportunities?"
+     ],
+     "options": [
+      "Enable every available network service",
+      "Disable unused and insecure services",
+      "Allow unrestricted incoming connections",
+      "Remove firewall configurations"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 61,
+     "category": "DoS and DDoS Attack Countermeasures",
+     "stem": [
+      "Which approach helps identify abnormal traffic patterns that may indicate an ongoing DDoS attack?"
+     ],
+     "options": [
+      "Network traffic monitoring",
+      "Disabling network logs",
+      "Removing intrusion detection systems",
+      "Allowing all traffic without inspection"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 62,
+     "category": "Session Hijacking Attacks",
+     "stem": [
+      "Jack, a professional hacker, has targeted a website that uses linear algorithms to create shorter session IDs for logged-in users. Jack created a forged valid session ID and logged in to other accounts by studying the sequential pattern.",
+      "Which of the following weaknesses has Jack exploited in the above scenario to hijack session IDs?"
+     ],
+     "options": [
+      "Indefinite session timeout",
+      "Weak session ID generation",
+      "Absence of account lockout for invalid session IDs",
+      "Insecure handling of session IDs"
+     ],
+     "correct_index": 1,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 63,
+     "category": "Session Hijacking Attacks",
+     "stem": [
+      "James, a professional hacker, performed a session hijacking attack against a victim connected to the same network. James captured the TCP sequence and acknowledgment numbers of the victim to craft his own packets. He then interrupted the connection between the server and the victim and injected the crafted packets into the server as a legitimate user.",
+      "Given below are different steps followed by James when performing session hijacking:",
+      "1. Session desynchronization",
+      "2. Monitor",
+      "3. Session ID prediction",
+      "4. Sniff",
+      "5. Command injection",
+      "Identify the correct sequence of steps involved in session hijacking."
+     ],
+     "options": [
+      "4 -> 2 -> 1 -> 3 -> 5",
+      "4 -> 2 -> 3 -> 5 -> 1",
+      "3 -> 2 -> 1 -> 4 -> 5",
+      "3 -> 5 -> 2 -> 4 -> 1"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 64,
+     "category": "Session Hijacking Attacks",
+     "stem": [
+      "In which of the following techniques does an attacker predict the sequence numbers that a victim host sends to create a connection that appears to originate from the host and then hijacks the communication?"
+     ],
+     "options": [
+      "IP spoofing",
+      "Blind hijacking",
+      "UDP flood attack",
+      "DNS poisoning"
+     ],
+     "correct_index": 1,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 65,
+     "category": "Session Hijacking Attacks",
+     "stem": [
+      "In which of the following session hijacking phases does an attacker break the connection to the victim’s machine by knowing the next sequence number (NSN)?"
+     ],
+     "options": [
+      "Command injection",
+      "Monitor",
+      "Session ID prediction",
+      "Session desynchronization"
+     ],
+     "correct_index": 3,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 66,
+     "category": "Session Hijacking Attacks",
+     "stem": [
+      "What is session hijacking?"
+     ],
+     "options": [
+      "Taking control of an existing authenticated communication session",
+      "Encrypting network communication",
+      "Creating a new database",
+      "Blocking DNS requests"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 67,
+     "category": "Session Hijacking Attacks",
+     "stem": [
+      "Which session hijacking weakness occurs when session identifiers are generated using predictable patterns?"
+     ],
+     "options": [
+      "Indefinite session timeout",
+      "Weak session ID generation",
+      "Secure cookie handling",
+      "Strong encryption"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 68,
+     "category": "Session Hijacking Attacks",
+     "stem": [
+      "Which session hijacking technique involves predicting TCP sequence numbers to inject packets into an existing communication session?"
+     ],
+     "options": [
+      "Blind hijacking",
+      "DNS poisoning",
+      "DHCP starvation",
+      "MAC flooding"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 69,
+     "category": "Session Hijacking Attacks",
+     "stem": [
+      "Which phase of session hijacking involves observing network communications to identify potential targets and session information?"
+     ],
+     "options": [
+      "Command injection",
+      "Monitoring",
+      "Session desynchronization",
+      "Session termination"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 70,
+     "category": "Session Hijacking Attacks",
+     "stem": [
+      "Which phase of session hijacking involves disrupting the synchronization between the legitimate client and server?"
+     ],
+     "options": [
+      "Session desynchronization",
+      "Packet filtering",
+      "Authentication",
+      "Session termination"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 71,
+     "category": "Session Hijacking Attacks",
+     "stem": [
+      "Which information is commonly targeted by attackers attempting to hijack authenticated web sessions?"
+     ],
+     "options": [
+      "Session cookies",
+      "Monitor resolution",
+      "File extensions",
+      "Printer settings"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 72,
+     "category": "Session Hijacking Attacks",
+     "stem": [
+      "Which security weakness occurs when session identifiers are transmitted through URLs or query strings?"
+     ],
+     "options": [
+      "Session identifier exposure",
+      "Strong session encryption",
+      "Secure cookie configuration",
+      "Multi-factor authentication"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 73,
+     "category": "Session Hijacking Attacks",
+     "stem": [
+      "Which tool can be used to inspect and test web application sessions during authorized security assessments?"
+     ],
+     "options": [
+      "OWASP ZAP",
+      "Ophcrack",
+      "RainbowCrack",
+      "L0phtCrack"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 74,
+     "category": "Session Hijacking Attack Countermeasures",
+     "stem": [
+      "David, a network administrator, was assigned to analyze the network for signatures of a session hijacking attack on an organization. David captured all the network traffic using packet sniffing tools and used various filters to find any repeated ARP update packets.",
+      "Which of the following methods has David employed in the above scenario to detect session hijacking attacks?"
+     ],
+     "options": [
+      "Intrusion prevention system",
+      "Manual method",
+      "Automatic method",
+      "Intrusion detection system"
+     ],
+     "correct_index": 1,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 75,
+     "category": "Session Hijacking Attack Countermeasures",
+     "stem": [
+      "Which of the following countermeasures should be followed to defend against session hijacking?"
+     ],
+     "options": [
+      "Use HPKP to allow users to authenticate web servers",
+      "Disable browsers to verify website authenticity",
+      "Allow the cross-site scripts known as CSRF from the client side",
+      "Enable compression mechanisms of HTTP requests"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 76,
+     "category": "Session Hijacking Attack Countermeasures",
+     "stem": [
+      "Which of the following guidelines should be followed to eliminate the risk of session hijacking?"
+     ],
+     "options": [
+      "Use hubs rather than switches",
+      "Include the session ID in the URL or query string",
+      "Never protect authentication cookies with SSL",
+      "Implement timeout() to destroy sessions when expired"
+     ],
+     "correct_index": 3,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 77,
+     "category": "Session Hijacking Attack Countermeasures",
+     "stem": [
+      "Which of the following guidelines should be implemented to protect connections against session hijacking?"
+     ],
+     "options": [
+      "Pass authentication cookies over HTTP connections",
+      "Include the session ID in the URL or query string",
+      "Use the same usernames and passwords for different accounts",
+      "Use strings or long random numbers as session keys"
+     ],
+     "correct_index": 3,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 78,
+     "category": "Session Hijacking Attack Countermeasures",
+     "stem": [
+      "Which security practice helps reduce the risk of session hijacking by preventing attackers from easily predicting session identifiers?"
+     ],
+     "options": [
+      "Use sequential session IDs",
+      "Use long, unpredictable random session identifiers",
+      "Reuse session identifiers",
+      "Include session IDs in public URLs"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 79,
+     "category": "Session Hijacking Attack Countermeasures",
+     "stem": [
+      "Which cookie attribute instructs browsers to send a cookie only through secure HTTPS connections?"
+     ],
+     "options": [
+      "HttpOnly",
+      "Secure",
+      "SameSite",
+      "Domain"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 80,
+     "category": "Session Hijacking Attack Countermeasures",
+     "stem": [
+      "Which cookie attribute helps prevent client-side scripts from accessing session cookies?"
+     ],
+     "options": [
+      "Secure",
+      "HttpOnly",
+      "Path",
+      "Expires"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 81,
+     "category": "Session Hijacking Attack Countermeasures",
+     "stem": [
+      "Which cookie attribute helps restrict cross-site cookie transmission and reduce certain cross-site request risks?"
+     ],
+     "options": [
+      "SameSite",
+      "Domain",
+      "Expires",
+      "Max-Age"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 82,
+     "category": "Session Hijacking Attack Countermeasures",
+     "stem": [
+      "Which practice helps prevent attackers from reusing expired or abandoned authenticated sessions?"
+     ],
+     "options": [
+      "Use indefinite session durations",
+      "Implement automatic session expiration and timeout",
+      "Reuse old session identifiers",
+      "Disable session termination"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 83,
+     "category": "Session Hijacking Attack Countermeasures",
+     "stem": [
+      "Which security practice should be implemented after a user successfully authenticates to prevent session fixation?"
+     ],
+     "options": [
+      "Keep the original session identifier",
+      "Regenerate the session identifier",
+      "Include the session identifier in the URL",
+      "Disable session management"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 84,
+     "category": "Session Hijacking Attack Countermeasures",
+     "stem": [
+      "Which method can administrators use to manually investigate suspicious network activity that may indicate session hijacking?"
+     ],
+     "options": [
+      "Packet capture and traffic analysis",
+      "Disk defragmentation",
+      "File compression",
+      "Password length measurement"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 85,
+     "category": "Session Hijacking Attack Countermeasures",
+     "stem": [
+      "Which practice helps protect an authenticated session from interception over an unsecured network?"
+     ],
+     "options": [
+      "Transmit authentication cookies over HTTP",
+      "Use HTTPS with properly configured TLS",
+      "Disable encryption",
+      "Share authentication cookies publicly"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    }
+   ]
+  },
+  {
+   "number": "07",
+   "title": "Web Application Attacks and Countermeasures",
+   "file": "module-07.md",
+   "questions": [
+    {
+     "number": 1,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "Which of the following application security risks occurs when untrusted data is sent to an interpreter as part of a command or query, according to the OWASP?"
+     ],
+     "options": [
+      "A1 – Injection",
+      "A6 – Security misconfiguration",
+      "A3 – Sensitive data exposure",
+      "A4 – XML External Entity (XXE)"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 2,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "Identify the application security threat that occurs whenever an application includes untrusted data in a new web page without proper validation or escaping or whenever it updates an existing web page with user-supplied data."
+     ],
+     "options": [
+      "A2 – broken authentication",
+      "A8 – insecure deserialization",
+      "A10 – insufficient logging and monitoring",
+      "A7 – cross-site scripting (XSS)"
+     ],
+     "correct_index": 3,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 3,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "Bob, a user, has been accessing “www.certifiedhacker.com” using his registered account. Don, an attacker, on the other hand, targeted Bob’s system browser, used a sniffer to sniff the cookie that contains Bob’s current session ID. Using the session ID, Don impersonated Bob and accessed Bob’s already logged-in page.",
+      "Identify the application security risk demonstrated in the above scenario."
+     ],
+     "options": [
+      "A2 – Broken authentication",
+      "A7 – Cross-site scripting (XSS)",
+      "A8 – Insecure deserialization",
+      "A1 – Injection"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 4,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "Nicholas, a software developer, develops an application. Before launching it, he asks Anna, a pen tester, to review it and find out whether there were any security loopholes in the application. Anna performed penetration testing and found out that the application included untrusted data on the web page. There was no proper validation or escaping, and it was susceptible to several attacks if not patched.",
+      "Which of the following application security risks was identified by Anna in the above scenario?"
+     ],
+     "options": [
+      "XML external entity (XXE)",
+      "Insufficient monitoring",
+      "Sensitive data exposure",
+      "Cross-site scripting (XSS)"
+     ],
+     "correct_index": 3,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 5,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "Roger, a security professional, monitored the web application to determine any susceptibilities and protect it from unauthorized access. He noticed that developers used weak cryptographic encryption methods and stored the cryptographic keys at insecure locations.",
+      "Identify the type of application security risk noticed by Roger in the above scenario."
+     ],
+     "options": [
+      "Command injection",
+      "Sensitive data exposure",
+      "Broken authentication",
+      "XML external entity (XXE)"
+     ],
+     "correct_index": 1,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 6,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "Alex, a disgruntled employee in an organization, was digging deep into his company’s web application to find any security vulnerabilities. He found that restrictions for authenticated users were not enforced properly. Alex exploited this flaw to access unauthorized functionalities such as accessing other users’ accounts and viewing their sensitive data.",
+      "Identify the web application security risk exploited by Alex in the above scenario."
+     ],
+     "options": [
+      "Sensitive data exposure",
+      "Broken access control",
+      "Broken authentication",
+      "XML external entity (XXE)"
+     ],
+     "correct_index": 1,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 7,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "Which of the following security risks can disclose internal files using the file URI handler, internal SMB file shares on unpatched Windows servers, internal port scanning, remote code execution, and DoS service attacks such as the billion laughs attack?"
+     ],
+     "options": [
+      "Broken authentication",
+      "Command injection",
+      "Cross-site scripting (XSS)",
+      "XML external entity (XXE)"
+     ],
+     "correct_index": 3,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 8,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "While performing web application testing, Ruben, a software developer, found out that the web application failed to protect sensitive traffic flowing in the network. Additionally, the web application supported weak algorithms and used expired or invalid certificates, making it susceptible to various attacks that revealed user data.",
+      "Identify the security misconfiguration detected by Ruben in the above scenario."
+     ],
+     "options": [
+      "Improper error handling",
+      "Unvalidated inputs",
+      "Parameter/form tampering",
+      "Insufficient transport layer protection"
+     ],
+     "correct_index": 3,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 9,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "Which of the following tool supports the entire web application testing process, from initial mapping and analysis of an application’s attack surface to finding and exploiting security vulnerabilities?"
+     ],
+     "options": [
+      "FileVault",
+      "Recuva®",
+      "Burp Suite",
+      "Power2Go 13"
+     ],
+     "correct_index": 2,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 10,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "Which of the following Burp Suite built-in tools is used to perform customized attacks and find and exploit unusual vulnerabilities in the target web application?"
+     ],
+     "options": [
+      "Application-aware spider",
+      "Web application scanner",
+      "Intruder tool",
+      "Intercepting proxy"
+     ],
+     "correct_index": 2,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 11,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "Which OWASP Top 10 – 2017 category involves inserting untrusted data into an interpreter as part of a command or query?"
+     ],
+     "options": [
+      "Broken Authentication",
+      "Injection Flaws",
+      "Sensitive Data Exposure",
+      "Security Misconfiguration"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 12,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "Which vulnerability occurs when an attacker exploits weaknesses in authentication mechanisms to gain unauthorized access to another user's account?"
+     ],
+     "options": [
+      "Broken Authentication",
+      "XML External Entity",
+      "Security Misconfiguration",
+      "Insufficient Logging"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 13,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "Which OWASP category involves exposing confidential information because an application does not adequately protect sensitive data?"
+     ],
+     "options": [
+      "Broken Access Control",
+      "Sensitive Data Exposure",
+      "Insecure Deserialization",
+      "Cross-Site Scripting"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 14,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "Which vulnerability occurs when an application processes external XML entities without properly restricting access to external resources?"
+     ],
+     "options": [
+      "SQL Injection",
+      "Cross-Site Scripting",
+      "XML External Entity",
+      "Directory Traversal"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 15,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "Which vulnerability occurs when an application does not properly enforce restrictions on what authenticated users are authorized to access?"
+     ],
+     "options": [
+      "Broken Access Control",
+      "Sensitive Data Exposure",
+      "Insecure Deserialization",
+      "Injection Flaws"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 16,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "An administrator leaves unnecessary services enabled, uses default credentials, and fails to configure security settings on a web server. Which vulnerability does this represent?"
+     ],
+     "options": [
+      "Broken Authentication",
+      "Security Misconfiguration",
+      "XML External Entity",
+      "Cross-Site Scripting"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 17,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "An attacker injects malicious JavaScript into a vulnerable website. When another visitor views the affected page, the script executes in the visitor's browser. Which attack is this?"
+     ],
+     "options": [
+      "SQL Injection",
+      "Cross-Site Scripting",
+      "Directory Traversal",
+      "Server-Side Request Forgery"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 18,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "Which vulnerability occurs when an application processes serialized data from an untrusted source without proper validation?"
+     ],
+     "options": [
+      "Insecure Deserialization",
+      "Broken Authentication",
+      "Security Misconfiguration",
+      "Sensitive Data Exposure"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 19,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "An organization continues using outdated third-party software containing publicly known security vulnerabilities. Which OWASP risk does this represent?"
+     ],
+     "options": [
+      "Broken Access Control",
+      "Using Components with Known Vulnerabilities",
+      "Insufficient Logging and Monitoring",
+      "XML External Entity"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 20,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "Which vulnerability occurs when an application does not adequately record or monitor security-related events, making attacks difficult to detect?"
+     ],
+     "options": [
+      "Injection Flaws",
+      "Broken Authentication",
+      "Insufficient Logging and Monitoring",
+      "Insecure Deserialization"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 21,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "An attacker injects malicious JavaScript into a website's database. The script executes whenever visitors access the affected page. Which XSS attack is this?"
+     ],
+     "options": [
+      "Stored XSS",
+      "Reflected XSS",
+      "DOM-based XSS",
+      "Blind SQL Injection"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 22,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "An attacker sends a specially crafted URL containing malicious script code to a victim. When the victim opens the link, the vulnerable website returns the injected script in its response. Which attack is this?"
+     ],
+     "options": [
+      "Stored XSS",
+      "Reflected XSS",
+      "DOM-based XSS",
+      "SQL Injection"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 23,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "Which type of XSS occurs when client-side JavaScript modifies the Document Object Model using attacker-controlled input?"
+     ],
+     "options": [
+      "Stored XSS",
+      "Reflected XSS",
+      "DOM-based XSS",
+      "Blind XSS exclusively"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 24,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "Which type of XSS is also commonly known as persistent XSS?"
+     ],
+     "options": [
+      "Reflected XSS",
+      "Stored XSS",
+      "DOM-based XSS",
+      "Non-persistent XSS"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 25,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "An attacker modifies an HTTP request parameter to change the price of a product before submitting an order. Which attack is being performed?"
+     ],
+     "options": [
+      "Parameter tampering",
+      "DNS hijacking",
+      "Banner grabbing",
+      "Password spraying"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 26,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "An attacker manipulates cookies or form values to bypass application validation or alter application behavior. Which attack technique is this?"
+     ],
+     "options": [
+      "Packet sniffing",
+      "Parameter tampering",
+      "DNS amplification",
+      "SSH brute force"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 27,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "An attacker tricks an authenticated user into unknowingly submitting a request to a website where the user is already logged in. Which attack is being performed?"
+     ],
+     "options": [
+      "Cross-Site Request Forgery",
+      "SQL Injection",
+      "Directory Traversal",
+      "Web Cache Poisoning"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 28,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "Which attack occurs when an application uses user-controlled input to make unauthorized requests to internal network resources?"
+     ],
+     "options": [
+      "Server-Side Request Forgery",
+      "Cross-Site Scripting",
+      "Password Guessing",
+      "Website Defacement"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 29,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "Which attack involves injecting malicious content into HTTP response headers by exploiting improper handling of carriage return and line feed characters?"
+     ],
+     "options": [
+      "SQL Injection",
+      "HTTP Response Splitting",
+      "Directory Traversal",
+      "DNS Amplification"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 30,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "Which attack can result when malicious HTTP responses are stored and distributed by an intermediary caching system?"
+     ],
+     "options": [
+      "Web Cache Poisoning",
+      "SSH Brute Force",
+      "Dictionary Attack",
+      "Database Enumeration"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 31,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "An attacker exploits an application that trusts a user's input when constructing a file path, allowing access to restricted files. Which vulnerability is involved?"
+     ],
+     "options": [
+      "Directory Traversal",
+      "Broken Authentication",
+      "Cross-Site Request Forgery",
+      "SQL Tautology"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 32,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "An attacker submits malicious input to an application that executes operating system commands using that input. Which attack is being performed?"
+     ],
+     "options": [
+      "Command Injection",
+      "DNS Hijacking",
+      "Session Fixation",
+      "Website Defacement"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 33,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "Which attack involves manipulating a web application to disclose sensitive information through improperly handled error messages?"
+     ],
+     "options": [
+      "Information disclosure",
+      "DNS amplification",
+      "Password spraying",
+      "Packet fragmentation"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 34,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "An attacker exploits an application's weak authorization checks to access another user's private records by changing an object identifier in a request. What vulnerability is this commonly associated with?"
+     ],
+     "options": [
+      "Insecure Direct Object Reference",
+      "DNS hijacking",
+      "HTTP response splitting",
+      "Website defacement"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 35,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
+      "Which attack involves exploiting a weakness in the application's handling of user-controlled input to execute unintended database commands?"
+     ],
+     "options": [
+      "SQL Injection",
+      "DNS Amplification",
+      "SSH Brute Force",
+      "Web Cache Poisoning"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 36,
+     "category": "Web Server Attacks",
+     "stem": [
+      "Which component of a web server stores the main HTML files and other resources associated with a website that are delivered to clients?"
+     ],
+     "options": [
+      "Web proxy",
+      "Document root",
+      "DNS resolver",
+      "Service registry"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 37,
+     "category": "Web Server Attacks",
+     "stem": [
+      "Which component acts as an intermediary between a web client and a web server, forwarding requests and responses?"
+     ],
+     "options": [
+      "Web proxy",
+      "Document root",
+      "Database engine",
+      "Virtual document tree"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 38,
+     "category": "Web Server Attacks",
+     "stem": [
+      "Which technology allows multiple websites with different domain names to operate on a single physical web server?"
+     ],
+     "options": [
+      "Port forwarding",
+      "Virtual hosting",
+      "Directory traversal",
+      "Packet switching"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 39,
+     "category": "Web Server Attacks",
+     "stem": [
+      "What is the primary function of a web server?"
+     ],
+     "options": [
+      "To translate domain names into IP addresses exclusively",
+      "To store and deliver web resources in response to client requests",
+      "To encrypt every file stored on a computer",
+      "To manage wireless network connections"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 40,
+     "category": "Web Server Attacks",
+     "stem": [
+      "Which protocol is commonly used by web browsers to request and receive web pages from web servers?"
+     ],
+     "options": [
+      "FTP",
+      "SMTP",
+      "HTTP",
+      "SNMP"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 41,
+     "category": "Web Server Attacks",
+     "stem": [
+      "Which protocol provides encrypted communication between a web browser and a web server?"
+     ],
+     "options": [
+      "HTTP",
+      "HTTPS",
+      "FTP",
+      "Telnet"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 42,
+     "category": "Web Server Attacks",
+     "stem": [
+      "Which standard port is commonly associated with HTTP traffic?"
+     ],
+     "options": [
+      "21",
+      "22",
+      "80",
+      "443"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 43,
+     "category": "Web Server Attacks",
+     "stem": [
+      "Which standard port is commonly associated with HTTPS traffic?"
+     ],
+     "options": [
+      "25",
+      "53",
+      "80",
+      "443"
+     ],
+     "correct_index": 3,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 44,
+     "category": "Web Server Attacks",
+     "stem": [
+      "An attacker compromises a company's website and replaces its original homepage with unauthorized content to damage the organization's reputation. What attack is this?"
+     ],
+     "options": [
+      "Directory traversal",
+      "Website defacement",
+      "DNS amplification",
+      "SQL injection"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 45,
+     "category": "Web Server Attacks",
+     "stem": [
+      "Which attack involves manipulating file path references to access files outside the intended web directory?"
+     ],
+     "options": [
+      "Website defacement",
+      "Directory traversal",
+      "Web cache poisoning",
+      "DNS hijacking"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 46,
+     "category": "Web Server Attacks",
+     "stem": [
+      "An attacker manipulates a URL parameter containing file paths to attempt to access restricted system files. Which vulnerability is being exploited?"
+     ],
+     "options": [
+      "Cross-site scripting",
+      "Directory traversal",
+      "Broken authentication",
+      "Session fixation"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 47,
+     "category": "Web Server Attacks",
+     "stem": [
+      "Which attack involves compromising or manipulating DNS records so that users are redirected to an attacker's server instead of the legitimate website?"
+     ],
+     "options": [
+      "DNS server hijacking",
+      "HTTP response splitting",
+      "SSH brute force",
+      "SQL injection"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 48,
+     "category": "Web Server Attacks",
+     "stem": [
+      "Which attack attempts to overwhelm a target using large volumes of DNS responses generated through abused DNS infrastructure?"
+     ],
+     "options": [
+      "Directory traversal",
+      "DNS amplification attack",
+      "Website defacement",
+      "Password spraying"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 49,
+     "category": "Web Server Attacks",
+     "stem": [
+      "An attacker exploits improper handling of HTTP response headers by injecting carriage return and line feed characters into a server response. What attack is this?"
+     ],
+     "options": [
+      "HTTP response splitting",
+      "SQL injection",
+      "DNS hijacking",
+      "Directory traversal"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 50,
+     "category": "Web Server Attacks",
+     "stem": [
+      "An attacker manipulates a web server's response so that a shared caching server stores and distributes malicious content to other visitors. Which attack is being performed?"
+     ],
+     "options": [
+      "SSH brute-force attack",
+      "Web cache poisoning",
+      "Dictionary attack",
+      "Database enumeration"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 51,
+     "category": "Web Server Attacks",
+     "stem": [
+      "Which attack involves repeatedly attempting different password combinations against an SSH service until valid credentials are discovered?"
+     ],
+     "options": [
+      "SQL injection",
+      "SSH brute-force attack",
+      "Website defacement",
+      "DNS amplification"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 52,
+     "category": "Web Server Attacks",
+     "stem": [
+      "An attacker uses a predefined list of commonly used passwords to attempt access to an FTP account. Which technique is being used?"
+     ],
+     "options": [
+      "Dictionary attack",
+      "Directory traversal",
+      "Parameter tampering",
+      "Session hijacking"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 53,
+     "category": "Web Server Attacks",
+     "stem": [
+      "An attacker combines dictionary words with numbers and special characters to generate password guesses. Which technique is this?"
+     ],
+     "options": [
+      "Brute-force attack",
+      "Hybrid attack",
+      "DNS poisoning",
+      "Banner grabbing"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 54,
+     "category": "Web Server Attacks",
+     "stem": [
+      "Which attack occurs when an attacker exploits a web application that allows user-controlled input to trigger requests to internal or external servers?"
+     ],
+     "options": [
+      "Server-side request forgery",
+      "Cross-site scripting",
+      "Website defacement",
+      "Password spraying"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 55,
+     "category": "Web Server Attacks",
+     "stem": [
+      "A web server exposes unnecessary services, uses default credentials, and has improperly configured access permissions. What security issue does this represent?"
+     ],
+     "options": [
+      "Web server misconfiguration",
+      "SQL tautology",
+      "DNS amplification",
+      "Session fixation"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 56,
+     "category": "Web Server Attacks",
+     "stem": [
+      "Which technique involves examining service responses to identify the software name and version running on a web server?"
+     ],
+     "options": [
+      "Packet fragmentation",
+      "Banner grabbing",
+      "Session fixation",
+      "Data encryption"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 57,
+     "category": "Web Server Attacks",
+     "stem": [
+      "Which database provides publicly documented identifiers for known security vulnerabilities?"
+     ],
+     "options": [
+      "UDDI",
+      "CVE database",
+      "DNS database",
+      "WSDL registry"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 58,
+     "category": "Web Server Attacks",
+     "stem": [
+      "Which tool is commonly used to discover open ports and identify services running on a target server?"
+     ],
+     "options": [
+      "Nmap",
+      "Autopsy",
+      "WinHex",
+      "Foremost"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 59,
+     "category": "Web Server Attacks",
+     "stem": [
+      "Which tool is designed to automate password-guessing attempts against network authentication services such as FTP and SSH?"
+     ],
+     "options": [
+      "Wireshark",
+      "THC Hydra",
+      "Nmap",
+      "Burp Suite"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 60,
+     "category": "Web Server Attacks",
+     "stem": [
+      "Which of the following best describes the impact of a successful web server compromise?"
+     ],
+     "options": [
+      "Only the browser's visual appearance can be affected",
+      "The attacker may gain unauthorized access, modify hosted content, or compromise server resources",
+      "The server automatically becomes immune to future attacks",
+      "Only DNS records can be affected"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 61,
+     "category": "Web Server Attack Countermeasures",
+     "stem": [
+      "Which practice helps administrators reduce the risk of unauthorized access to a web server?"
+     ],
+     "options": [
+      "Allow unrestricted incoming traffic",
+      "Screen and filter incoming traffic requests",
+      "Disable all access restrictions",
+      "Expose unnecessary services"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 62,
+     "category": "Web Server Attack Countermeasures",
+     "stem": [
+      "Which of the following is NOT a recommended practice for securing an IIS web server?"
+     ],
+     "options": [
+      "Regularly install security patches",
+      "Physically protect the server",
+      "Install IIS on a domain controller",
+      "Configure appropriate access permissions"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 63,
+     "category": "Web Server Attack Countermeasures",
+     "stem": [
+      "Why should administrators avoid installing unnecessary services on a web server?"
+     ],
+     "options": [
+      "To increase the number of available attack vectors",
+      "To reduce the server's attack surface",
+      "To disable web applications",
+      "To prevent legitimate HTTP requests"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 64,
+     "category": "Web Server Attack Countermeasures",
+     "stem": [
+      "Which security practice helps prevent unauthorized modifications to website files?"
+     ],
+     "options": [
+      "Grant write permissions to all users",
+      "Apply appropriate file permissions and access control lists",
+      "Disable access controls",
+      "Store website files in unrestricted directories"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 65,
+     "category": "Web Server Attack Countermeasures",
+     "stem": [
+      "Why should website files and scripts be stored on a separate partition or drive when appropriate?"
+     ],
+     "options": [
+      "To eliminate the need for backups",
+      "To improve isolation and limit the impact of certain compromises",
+      "To disable file system permissions",
+      "To expose system files to web users"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 66,
+     "category": "Web Server Attack Countermeasures",
+     "stem": [
+      "Which practice helps prevent attackers from exploiting publicly known web server vulnerabilities?"
+     ],
+     "options": [
+      "Disable all security updates",
+      "Regularly apply security patches",
+      "Use outdated server software",
+      "Ignore CVE disclosures"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 67,
+     "category": "Web Server Attack Countermeasures",
+     "stem": [
+      "What is the purpose of configuring separate accounts for different web applications?"
+     ],
+     "options": [
+      "To provide every application with administrator privileges",
+      "To isolate application permissions and reduce unauthorized access",
+      "To eliminate authentication requirements",
+      "To allow applications to access all system files"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 68,
+     "category": "Web Server Attack Countermeasures",
+     "stem": [
+      "Which physical security measure is recommended for protecting web server hardware?"
+     ],
+     "options": [
+      "Place servers in publicly accessible locations",
+      "Store servers in a physically secured machine room",
+      "Allow unrestricted access to server equipment",
+      "Disable physical access monitoring"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 69,
+     "category": "Web Server Attack Countermeasures",
+     "stem": [
+      "Which security practice helps administrators identify suspicious activities performed on a web server?"
+     ],
+     "options": [
+      "Disable auditing",
+      "Enable appropriate security auditing and monitoring",
+      "Remove all server logs",
+      "Allow anonymous administrative access"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 70,
+     "category": "Web Server Attack Countermeasures",
+     "stem": [
+      "Which of the following is an example of a secure server configuration?"
+     ],
+     "options": [
+      "Using default administrator credentials",
+      "Enabling unnecessary network services",
+      "Disabling unnecessary services and restricting administrative access",
+      "Granting all users unrestricted access"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 71,
+     "category": "Web Server Attack Countermeasures",
+     "stem": [
+      "Which security control can help protect a web server by inspecting and filtering incoming HTTP requests?"
+     ],
+     "options": [
+      "Web Application Firewall",
+      "Disk defragmenter",
+      "File compression utility",
+      "DHCP server"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 72,
+     "category": "Web Server Attack Countermeasures",
+     "stem": [
+      "What is the primary purpose of a Web Application Firewall?"
+     ],
+     "options": [
+      "To replace the operating system",
+      "To filter and monitor HTTP traffic to and from a web application",
+      "To manage database backups exclusively",
+      "To assign IP addresses to network devices"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 73,
+     "category": "Web Server Attack Countermeasures",
+     "stem": [
+      "Which approach helps mitigate directory traversal attacks?"
+     ],
+     "options": [
+      "Allow unrestricted user-controlled file paths",
+      "Validate and normalize paths while restricting file access to approved directories",
+      "Disable file permissions",
+      "Store sensitive files in publicly accessible folders"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 74,
+     "category": "Web Server Attack Countermeasures",
+     "stem": [
+      "Which measure helps reduce the risk of SSH brute-force attacks?"
+     ],
+     "options": [
+      "Allow unlimited authentication attempts",
+      "Use strong authentication, rate limiting, and restricted administrative access",
+      "Use default passwords",
+      "Disable authentication logging"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 75,
+     "category": "Web Server Attack Countermeasures",
+     "stem": [
+      "Why should web server administrators regularly review server configuration files?"
+     ],
+     "options": [
+      "To identify insecure settings and unnecessary exposures",
+      "To increase the number of vulnerabilities",
+      "To remove all security policies",
+      "To permit unrestricted access to server resources"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 76,
+     "category": "Web Application Architecture and Vulnerability Stack",
+     "stem": [
+      "Which layer of a web application architecture is responsible for displaying information and providing the user interface?"
+     ],
+     "options": [
+      "Database layer",
+      "Presentation layer",
+      "Business logic layer",
+      "Network infrastructure layer"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 77,
+     "category": "Web Application Architecture and Vulnerability Stack",
+     "stem": [
+      "Which layer contains the application's processing rules, business functions, and application logic?"
+     ],
+     "options": [
+      "Presentation layer",
+      "Database layer",
+      "Business logic layer",
+      "Physical layer"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 78,
+     "category": "Web Application Architecture and Vulnerability Stack",
+     "stem": [
+      "Which layer is responsible for storing, managing, and retrieving application data?"
+     ],
+     "options": [
+      "Presentation layer",
+      "Database layer",
+      "Client layer",
+      "User interface layer"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 79,
+     "category": "Web Application Architecture and Vulnerability Stack",
+     "stem": [
+      "A user opens an online shopping website, selects a product, and submits an order. Which architectural layer typically processes the order and applies business rules?"
+     ],
+     "options": [
+      "Presentation layer",
+      "Business logic layer",
+      "Database layer",
+      "DNS layer"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 80,
+     "category": "Web Application Architecture and Vulnerability Stack",
+     "stem": [
+      "Which of the following best describes a web application?"
+     ],
+     "options": [
+      "A software application that operates exclusively without a network",
+      "An application accessed through a web browser or other web client over a network",
+      "A hardware device that forwards network packets",
+      "A database that stores only static documents"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 81,
+     "category": "Web Application Architecture and Vulnerability Stack",
+     "stem": [
+      "Which component in a web services architecture provides services and makes them available to other applications?"
+     ],
+     "options": [
+      "Service requester",
+      "Service provider",
+      "Service registry",
+      "Web browser"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 82,
+     "category": "Web Application Architecture and Vulnerability Stack",
+     "stem": [
+      "Which component searches for available web services in a service registry?"
+     ],
+     "options": [
+      "Service requester",
+      "Service provider",
+      "Database administrator",
+      "DNS resolver"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 83,
+     "category": "Web Application Architecture and Vulnerability Stack",
+     "stem": [
+      "Which component acts as a directory where web services are registered and discovered?"
+     ],
+     "options": [
+      "WSDL",
+      "UDDI",
+      "HTTP",
+      "SOAP"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 84,
+     "category": "Web Application Architecture and Vulnerability Stack",
+     "stem": [
+      "Which XML-based language describes the operations, messages, and endpoints of a web service?"
+     ],
+     "options": [
+      "HTML",
+      "WSDL",
+      "CSS",
+      "JSON"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 85,
+     "category": "Web Application Architecture and Vulnerability Stack",
+     "stem": [
+      "Which web service operation involves registering a service description in a service registry?"
+     ],
+     "options": [
+      "Find",
+      "Bind",
+      "Publish",
+      "Execute"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 86,
+     "category": "Web Application Architecture and Vulnerability Stack",
+     "stem": [
+      "Which web service operation allows a requester to locate a particular service in a registry?"
+     ],
+     "options": [
+      "Publish",
+      "Find",
+      "Bind",
+      "Execute"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 87,
+     "category": "Web Application Architecture and Vulnerability Stack",
+     "stem": [
+      "Which web service operation allows a requester to connect to and use a discovered service?"
+     ],
+     "options": [
+      "Publish",
+      "Find",
+      "Bind",
+      "Register"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 88,
+     "category": "Web Application Architecture and Vulnerability Stack",
+     "stem": [
+      "Which protocol is commonly associated with XML-based messaging in web services?"
+     ],
+     "options": [
+      "SOAP",
+      "FTP",
+      "SSH",
+      "ARP"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 89,
+     "category": "Web Application Architecture and Vulnerability Stack",
+     "stem": [
+      "Which web service architectural style commonly uses HTTP methods such as GET, POST, PUT, and DELETE to interact with resources?"
+     ],
+     "options": [
+      "SOAP exclusively",
+      "REST",
+      "UDDI",
+      "WSDL"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 90,
+     "category": "Web Application Architecture and Vulnerability Stack",
+     "stem": [
+      "Which data-interchange format is commonly used by RESTful web services because of its lightweight structure?"
+     ],
+     "options": [
+      "JSON",
+      "EXE",
+      "DLL",
+      "ISO"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 91,
+     "category": "Web Application Architecture and Vulnerability Stack",
+     "stem": [
+      "Bob searches the CVE database for known vulnerabilities in a target web server's software version. He exploits a vulnerability to gain access to the server and manipulate services. Which vulnerability stack layer was exploited?"
+     ],
+     "options": [
+      "Layer 4",
+      "Layer 5",
+      "Layer 3",
+      "Layer 2"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 92,
+     "category": "Web Application Architecture and Vulnerability Stack",
+     "stem": [
+      "Attackers flood network switches with numerous requests, exhausting the CAM table and potentially causing the switch to behave like a hub. Which vulnerability stack layer is targeted?"
+     ],
+     "options": [
+      "Layer 5",
+      "Layer 3",
+      "Layer 2",
+      "Layer 4"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 93,
+     "category": "Web Application Architecture and Vulnerability Stack",
+     "stem": [
+      "Attackers scan an operating system to discover open ports and vulnerabilities before deploying malware to compromise the machine. Which vulnerability stack layer is involved?"
+     ],
+     "options": [
+      "Layer 3",
+      "Layer 5",
+      "Layer 2",
+      "Layer 1"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 94,
+     "category": "Web Application Architecture and Vulnerability Stack",
+     "stem": [
+      "An attacker exploits a vulnerability in a website's database to gain unauthorized access to sensitive user information. Which vulnerability stack layer is targeted?"
+     ],
+     "options": [
+      "Layer 5",
+      "Layer 4",
+      "Layer 3",
+      "Layer 2"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 95,
+     "category": "Web Application Architecture and Vulnerability Stack",
+     "stem": [
+      "Which vulnerability stack layer is associated with network infrastructure components such as routers and switches?"
+     ],
+     "options": [
+      "Layer 2",
+      "Layer 3",
+      "Layer 4",
+      "Layer 5"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 96,
+     "category": "Web Application Attack Countermeasures",
+     "stem": [
+      "Which countermeasure helps prevent sensitive information from being exposed during storage and transmission?"
+     ],
+     "options": [
+      "Use strong encryption for stored data and TLS for network communications",
+      "Disable encryption on authenticated pages",
+      "Store sensitive data in publicly accessible directories",
+      "Use weak cryptographic algorithms"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 97,
+     "category": "Web Application Attack Countermeasures",
+     "stem": [
+      "Which countermeasure helps defend web applications against LDAP injection?"
+     ],
+     "options": [
+      "Construct LDAP filters by concatenating untrusted strings",
+      "Properly validate input and safely construct LDAP search filters",
+      "Allow unrestricted LDAP queries",
+      "Disable LDAP access controls"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 98,
+     "category": "Web Application Attack Countermeasures",
+     "stem": [
+      "Which practice helps defend against command injection attacks?"
+     ],
+     "options": [
+      "Execute operating system commands directly using untrusted input",
+      "Avoid executing operating system commands when possible and use safe library functions",
+      "Disable input validation",
+      "Allow unrestricted shell access"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 99,
+     "category": "Web Application Attack Countermeasures",
+     "stem": [
+      "Which countermeasure helps protect web applications against broken authentication?"
+     ],
+     "options": [
+      "Ignore weak passwords",
+      "Use strong authentication and secure session management",
+      "Disable HTTPS on login pages",
+      "Allow unlimited login attempts"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 100,
+     "category": "Web Application Attack Countermeasures",
+     "stem": [
+      "Which security technique helps prevent Cross-Site Scripting attacks by ensuring untrusted data is displayed safely in a browser?"
+     ],
+     "options": [
+      "Context-aware output encoding",
+      "Disabling database backups",
+      "Allowing unrestricted HTML input",
+      "Removing authentication controls"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 101,
+     "category": "Web Application Attack Countermeasures",
+     "stem": [
+      "Which security mechanism helps prevent Cross-Site Request Forgery attacks?"
+     ],
+     "options": [
+      "Disabling password expiration",
+      "Implementing anti-CSRF tokens",
+      "Allowing every cross-origin request",
+      "Storing passwords in cookies"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 102,
+     "category": "Web Application Attack Countermeasures",
+     "stem": [
+      "Which countermeasure is most appropriate for preventing directory traversal vulnerabilities?"
+     ],
+     "options": [
+      "Allow unrestricted file path input",
+      "Validate and normalize file paths and restrict file access to authorized directories",
+      "Disable all server-side logging",
+      "Store sensitive files in public directories"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 103,
+     "category": "Web Application Attack Countermeasures",
+     "stem": [
+      "Which security measure helps protect applications against insecure deserialization?"
+     ],
+     "options": [
+      "Deserialize all incoming objects without validation",
+      "Accept serialized objects from any external source",
+      "Validate input and avoid deserializing untrusted data whenever possible",
+      "Disable authentication"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 104,
+     "category": "Web Application Attack Countermeasures",
+     "stem": [
+      "Which countermeasure helps reduce the risk of using components with known vulnerabilities?"
+     ],
+     "options": [
+      "Continue using outdated libraries",
+      "Regularly update dependencies and monitor security advisories",
+      "Disable software updates",
+      "Ignore vulnerability reports"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 105,
+     "category": "Web Application Attack Countermeasures",
+     "stem": [
+      "Which security practice helps prevent unauthorized access to sensitive application functions?"
+     ],
+     "options": [
+      "Apply proper authorization checks and least-privilege access controls",
+      "Allow all authenticated users to access administrator functions",
+      "Rely exclusively on hidden interface elements",
+      "Disable server-side authorization"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 106,
+     "category": "Web Application Attack Countermeasures",
+     "stem": [
+      "Which tool allows security testers to intercept, inspect, and modify HTTP requests and responses during web application testing?"
+     ],
+     "options": [
+      "Burp Suite",
+      "Autopsy",
+      "WinHex",
+      "Foremost"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 107,
+     "category": "Web Application Attack Countermeasures",
+     "stem": [
+      "Which tool is commonly used to intercept and analyze web traffic between a browser and a web application?"
+     ],
+     "options": [
+      "Burp Suite",
+      "Diskpart",
+      "Defraggler",
+      "FileZilla"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 108,
+     "category": "Web Application Attack Countermeasures",
+     "stem": [
+      "Which open-source tool is designed to identify security vulnerabilities in web applications through automated scanning?"
+     ],
+     "options": [
+      "OWASP ZAP",
+      "Microsoft Paint",
+      "WinRAR",
+      "Notepad"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 109,
+     "category": "Web Application Attack Countermeasures",
+     "stem": [
+      "Which testing approach involves examining an application without access to its internal source code or implementation details?"
+     ],
+     "options": [
+      "White-box testing",
+      "Black-box testing",
+      "Static code analysis",
+      "Source-code review"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 110,
+     "category": "Web Application Attack Countermeasures",
+     "stem": [
+      "Which testing approach involves examining application source code and internal implementation details to identify security vulnerabilities?"
+     ],
+     "options": [
+      "Black-box testing",
+      "White-box testing",
+      "External network scanning only",
+      "Passive DNS monitoring"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 111,
+     "category": "Web Application Attack Countermeasures",
+     "stem": [
+      "Which security testing method examines application code without executing the application?"
+     ],
+     "options": [
+      "Dynamic Application Security Testing",
+      "Static Application Security Testing",
+      "Network penetration testing",
+      "Load testing"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 112,
+     "category": "Web Application Attack Countermeasures",
+     "stem": [
+      "Which security testing method evaluates an application while it is running?"
+     ],
+     "options": [
+      "Static Application Security Testing",
+      "Dynamic Application Security Testing",
+      "Manual source-code inspection only",
+      "Configuration backup testing"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 113,
+     "category": "Web Application Attack Countermeasures",
+     "stem": [
+      "Which OWASP resource provides a structured methodology for testing the security of web applications and web services?"
+     ],
+     "options": [
+      "OWASP Web Security Testing Guide",
+      "OWASP Password Recovery Guide",
+      "OWASP Network Routing Manual",
+      "OWASP DNS Configuration Guide"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 114,
+     "category": "Web Application Attack Countermeasures",
+     "stem": [
+      "What is the primary purpose of a Web Application Firewall?"
+     ],
+     "options": [
+      "To replace the web server",
+      "To monitor and filter HTTP traffic to protect web applications",
+      "To assign IP addresses",
+      "To manage database backups"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 115,
+     "category": "Web Application Attack Countermeasures",
+     "stem": [
+      "Which practice helps protect an application against security misconfiguration?"
+     ],
+     "options": [
+      "Use default credentials",
+      "Regularly review and harden application and server configurations",
+      "Enable unnecessary services",
+      "Disable security monitoring"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 116,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "What is SQL injection?"
+     ],
+     "options": [
+      "A technique used to encrypt database records",
+      "An attack that inserts malicious SQL statements into application inputs to manipulate database queries",
+      "A method used to compress database files",
+      "A technique used to improve database performance"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 117,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "Which application weakness commonly makes SQL injection possible?"
+     ],
+     "options": [
+      "Proper use of parameterized queries",
+      "Concatenating untrusted input directly into SQL statements",
+      "Enforcing least-privilege database permissions",
+      "Applying input validation"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 118,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "Which SQL injection category uses the same communication channel to perform the attack and retrieve its results?"
+     ],
+     "options": [
+      "In-band SQL injection",
+      "Blind SQL injection",
+      "Out-of-band SQL injection",
+      "Time-based SQL injection"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 119,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "Which SQL injection technique is used when an attacker cannot directly retrieve database information through conventional in-band techniques and must infer information from application behavior?"
+     ],
+     "options": [
+      "Error-based SQL injection",
+      "Blind SQL injection",
+      "UNION SQL injection",
+      "Piggybacked query"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 120,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "Which SQL injection technique uses a separate communication channel to perform the attack and retrieve information from the database?"
+     ],
+     "options": [
+      "In-band SQL injection",
+      "Out-of-band SQL injection",
+      "Boolean-based SQL injection",
+      "Error-based SQL injection"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 121,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "Which SQL injection technique forces a database to return error messages that may disclose information about its structure?"
+     ],
+     "options": [
+      "Blind SQL injection",
+      "Error-based SQL injection",
+      "Out-of-band SQL injection",
+      "Time-based SQL injection"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 122,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "Which SQL injection technique uses the UNION operator to combine the results of an injected query with the results of the original query?"
+     ],
+     "options": [
+      "Error-based SQL injection",
+      "UNION SQL injection",
+      "Blind SQL injection",
+      "Piggybacked query"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 123,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "Which SQL injection technique uses a condition that always evaluates to true to manipulate the logic of an SQL query?"
+     ],
+     "options": [
+      "Tautology",
+      "Piggybacked query",
+      "Out-of-band SQL injection",
+      "Time-based SQL injection"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 124,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "An attacker injects an SQL statement containing a condition such as '1'='1' to manipulate a login query. Which technique is being used?"
+     ],
+     "options": [
+      "Error-based SQL injection",
+      "Tautology",
+      "UNION SQL injection",
+      "Heavy query"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 125,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "Which technique involves adding another SQL statement to the original query, potentially causing multiple statements to execute?"
+     ],
+     "options": [
+      "Piggybacked query",
+      "Blind SQL injection",
+      "Error-based SQL injection",
+      "Boolean-based injection"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 126,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "Which SQL injection technique uses comment operators to cause the database to ignore the remaining portion of an original SQL statement?"
+     ],
+     "options": [
+      "Tautology",
+      "End-of-line comment",
+      "Heavy query",
+      "Out-of-band SQL injection"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 127,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "An attacker injects SQL comments within a query to manipulate how the database interprets the statement. Which technique is being used?"
+     ],
+     "options": [
+      "In-line comments",
+      "Time-based SQL injection",
+      "Boolean-based SQL injection",
+      "Out-of-band SQL injection"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 128,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "Which SQL injection technique relies on true or false responses to infer information from a database?"
+     ],
+     "options": [
+      "Boolean-based blind SQL injection",
+      "Error-based SQL injection",
+      "UNION SQL injection",
+      "Piggybacked query"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 129,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "An attacker submits a query that causes a web application to respond more slowly when a particular database condition is true. Which technique is being used?"
+     ],
+     "options": [
+      "Error-based SQL injection",
+      "Time-based blind SQL injection",
+      "UNION SQL injection",
+      "Tautology"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 130,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "Which SQL injection category includes Boolean-based and time-based techniques?"
+     ],
+     "options": [
+      "In-band SQL injection",
+      "Blind or inferential SQL injection",
+      "Out-of-band SQL injection",
+      "Error-based SQL injection"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 131,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "Which SQL injection technique can use computationally expensive database operations to create delays that reveal information?"
+     ],
+     "options": [
+      "Heavy query",
+      "UNION SQL injection",
+      "Tautology",
+      "Error-based SQL injection"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 132,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "Why is blind SQL injection generally more time-consuming than conventional in-band SQL injection?"
+     ],
+     "options": [
+      "It always requires physical access to the database",
+      "The attacker must infer information through application responses rather than directly receiving query results",
+      "It cannot interact with database queries",
+      "It automatically encrypts the database"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 133,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "Which specialized tool automates the detection and exploitation of SQL injection vulnerabilities in database-backed applications?"
+     ],
+     "options": [
+      "sqlmap",
+      "Nmap",
+      "Autopsy",
+      "John the Ripper"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 134,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "Which tool can intercept and modify HTTP requests to manually test web application parameters for SQL injection vulnerabilities?"
+     ],
+     "options": [
+      "Burp Suite",
+      "Autopsy",
+      "WinHex",
+      "Foremost"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 135,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "Which open-source tool is specifically designed to detect SQL injection vulnerabilities and is known as Damn Small SQLi Scanner?"
+     ],
+     "options": [
+      "DSSS",
+      "Nmap",
+      "Wireshark",
+      "THC Hydra"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 136,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "Which of the following is a common target of SQL injection attacks?"
+     ],
+     "options": [
+      "Database-backed web applications",
+      "Computer monitors",
+      "Keyboard drivers",
+      "Wireless access points exclusively"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 137,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "Which of the following best describes the potential impact of a successful SQL injection attack?"
+     ],
+     "options": [
+      "Unauthorized access to database information and possible modification or deletion of records",
+      "Automatic repair of database tables",
+      "Increased encryption strength",
+      "Improved database performance"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 138,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "An attacker identifies a web application that uses a database and begins testing input fields for improperly constructed SQL queries. What type of assessment is being performed?"
+     ],
+     "options": [
+      "SQL injection testing",
+      "Wireless encryption testing",
+      "Physical security auditing",
+      "DNS zone transfer testing"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 139,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "Which type of SQL injection can use database email functionality or file-related database functions to retrieve information through a separate channel?"
+     ],
+     "options": [
+      "Error-based SQL injection",
+      "Out-of-band SQL injection",
+      "Tautology",
+      "UNION SQL injection"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 140,
+     "category": "SQL Injection Attacks",
+     "stem": [
+      "Which statement correctly distinguishes in-band SQL injection from out-of-band SQL injection?"
+     ],
+     "options": [
+      "In-band uses the same communication channel, while out-of-band uses a separate channel",
+      "In-band requires no database connection",
+      "Out-of-band always returns database results directly in the webpage",
+      "Both techniques require the attacker to have physical database access"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 141,
+     "category": "SQL Injection Attack Countermeasures",
+     "stem": [
+      "Which coding practice is considered one of the most effective defenses against SQL injection?"
+     ],
+     "options": [
+      "String concatenation",
+      "Parameterized queries",
+      "Dynamic SQL using untrusted input",
+      "Disabling database logging"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 142,
+     "category": "SQL Injection Attack Countermeasures",
+     "stem": [
+      "Why should developers use prepared statements with parameterized queries?"
+     ],
+     "options": [
+      "They allow user input to execute as SQL commands",
+      "They separate SQL code from user-supplied data",
+      "They automatically grant administrator privileges",
+      "They disable database authentication"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 143,
+     "category": "SQL Injection Attack Countermeasures",
+     "stem": [
+      "Which countermeasure helps prevent applications from becoming vulnerable to SQL injection attacks?"
+     ],
+     "options": [
+      "Design the code to trap and handle exceptions appropriately",
+      "Construct dynamic SQL using concatenated input values",
+      "Never use prepared statements",
+      "Allow unrestricted database queries"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 144,
+     "category": "SQL Injection Attack Countermeasures",
+     "stem": [
+      "Which practice helps developers secure applications against SQL injection attacks?"
+     ],
+     "options": [
+      "Accept all input without validation",
+      "Test string variables and accept only expected values",
+      "Construct queries directly from untrusted input",
+      "Disable all database restrictions"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 145,
+     "category": "SQL Injection Attack Countermeasures",
+     "stem": [
+      "Which practice should developers avoid when constructing SQL statements?"
+     ],
+     "options": [
+      "Using prepared statements",
+      "Using parameterized queries",
+      "Concatenating untrusted user input directly into SQL statements",
+      "Applying input validation"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 146,
+     "category": "SQL Injection Attack Countermeasures",
+     "stem": [
+      "Which security principle should be applied to database service accounts to minimize the potential damage caused by SQL injection?"
+     ],
+     "options": [
+      "Maximum privilege",
+      "Shared administrative access",
+      "Least privilege",
+      "Anonymous access"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 147,
+     "category": "SQL Injection Attack Countermeasures",
+     "stem": [
+      "Why should detailed database error messages not be displayed directly to ordinary application users?"
+     ],
+     "options": [
+      "They can reveal database structure and sensitive technical information",
+      "They automatically encrypt database records",
+      "They prevent all SQL queries from executing",
+      "They eliminate the need for authentication"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 148,
+     "category": "SQL Injection Attack Countermeasures",
+     "stem": [
+      "Which practice is recommended when handling database exceptions in a web application?"
+     ],
+     "options": [
+      "Display complete database credentials in error messages",
+      "Suppress all security logging",
+      "Handle exceptions securely without exposing sensitive database details",
+      "Allow database errors to reveal internal SQL queries"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 149,
+     "category": "SQL Injection Attack Countermeasures",
+     "stem": [
+      "Which approach provides an additional layer of protection against SQL injection by restricting what a database account can access or modify?"
+     ],
+     "options": [
+      "Grant full database administrator permissions",
+      "Apply role-based access control and least-privilege permissions",
+      "Disable database authentication",
+      "Allow unrestricted access to every database table"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 150,
+     "category": "SQL Injection Attack Countermeasures",
+     "stem": [
+      "Which practice helps ensure that user input follows the expected format and allowed values before it is processed?"
+     ],
+     "options": [
+      "Input validation",
+      "Data compression",
+      "Packet fragmentation",
+      "DNS resolution"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 151,
+     "category": "SQL Injection Attack Countermeasures",
+     "stem": [
+      "Which technique helps prevent malicious input from being interpreted as part of an SQL command?"
+     ],
+     "options": [
+      "Parameterized queries",
+      "Dynamic string concatenation",
+      "Disabling database authentication",
+      "Granting unrestricted database permissions"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 152,
+     "category": "SQL Injection Attack Countermeasures",
+     "stem": [
+      "Which of the following is a recommended defense when SQL identifiers, such as table names or column names, must be selected dynamically?"
+     ],
+     "options": [
+      "Accept arbitrary user-supplied identifiers",
+      "Use an allowlist of permitted identifiers",
+      "Disable database access controls",
+      "Concatenate every supplied value directly into the query"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 153,
+     "category": "SQL Injection Attack Countermeasures",
+     "stem": [
+      "What is the purpose of applying database permissions based on the application's actual requirements?"
+     ],
+     "options": [
+      "To provide unrestricted access to all database records",
+      "To reduce the potential impact of compromised application accounts",
+      "To eliminate the need for prepared statements",
+      "To allow anonymous database connections"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 154,
+     "category": "SQL Injection Attack Countermeasures",
+     "stem": [
+      "Which security practice helps developers identify SQL injection vulnerabilities before an application is deployed?"
+     ],
+     "options": [
+      "Security code reviews and application security testing",
+      "Disabling all testing tools",
+      "Removing database access restrictions",
+      "Using outdated database software"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 155,
+     "category": "SQL Injection Attack Countermeasures",
+     "stem": [
+      "Which tool can be used to intercept and inspect database-related web application requests during security testing?"
+     ],
+     "options": [
+      "Burp Suite",
+      "Autopsy",
+      "Foremost",
+      "WinHex"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 156,
+     "category": "SQL Injection Attack Countermeasures",
+     "stem": [
+      "Which measure helps protect database communication from unauthorized interception while data is transmitted over a network?"
+     ],
+     "options": [
+      "Use encrypted database connections such as TLS",
+      "Disable transport encryption",
+      "Use publicly accessible database ports without restrictions",
+      "Store database credentials in URL parameters"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 157,
+     "category": "SQL Injection Attack Countermeasures",
+     "stem": [
+      "Which practice helps administrators detect suspicious database activities that could indicate an SQL injection attack?"
+     ],
+     "options": [
+      "Disable database auditing",
+      "Monitor database logs and suspicious query activity",
+      "Delete all database logs",
+      "Allow unrestricted query execution"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 158,
+     "category": "SQL Injection Attack Countermeasures",
+     "stem": [
+      "Which countermeasure helps prevent attackers from exploiting database vulnerabilities caused by outdated software?"
+     ],
+     "options": [
+      "Disable database updates",
+      "Regularly apply security patches and updates",
+      "Use unsupported database versions",
+      "Ignore published vulnerability information"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 159,
+     "category": "SQL Injection Attack Countermeasures",
+     "stem": [
+      "Which security approach provides multiple layers of protection against SQL injection?"
+     ],
+     "options": [
+      "Rely exclusively on input validation",
+      "Combine parameterized queries, input validation, least privilege, and secure error handling",
+      "Disable database authentication",
+      "Allow all SQL commands from user inputs"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 160,
+     "category": "SQL Injection Attack Countermeasures",
+     "stem": [
+      "What is the primary objective of SQL injection countermeasures?"
+     ],
+     "options": [
+      "To allow users to execute unrestricted database queries",
+      "To ensure untrusted input cannot alter the intended structure or behavior of database queries",
+      "To eliminate the need for database permissions",
+      "To expose database errors to application users"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    }
+   ]
+  },
+  {
+   "number": "12",
+   "title": "Penetration Testing Fundamentals",
+   "file": "module-12.md",
+   "questions": [
+    {
+     "number": 1,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "Identify the activity that focuses on real-time attacks instead of discovering a specific vulnerability and demonstrates whether attackers can successfully exploit vulnerabilities in a system."
+     ],
+     "options": [
+      "Vulnerability assessment",
+      "Security audit",
+      "Vulnerability scanning",
+      "Penetration testing"
+     ],
+     "correct_index": 3,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 2,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "Ginita, a penetration tester, has recently joined an organization. She is asked to conduct a security assessment using an adversarial goal-based approach, mimicking a real attacker and targeting the organization's environment.",
+      "Identify the type of penetration testing approach followed by Ginita."
+     ],
+     "options": [
+      "Goal-oriented penetration testing approach",
+      "Compliance-oriented penetration testing approach",
+      "Objective-oriented penetration testing approach",
+      "Red-team-oriented penetration testing approach"
+     ],
+     "correct_index": 3,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 3,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "Which assessment evaluates whether an organization's information security controls fulfill established criteria and comply with regulations, policies, and legal responsibilities?"
+     ],
+     "options": [
+      "Vulnerability scanning",
+      "Penetration testing",
+      "Security audit",
+      "Vulnerability assessment"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 4,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "Which of the following is NOT a benefit of conducting a penetration test?"
+     ],
+     "options": [
+      "Hide real risks",
+      "Reveal vulnerabilities",
+      "Reduce client-end attacks",
+      "Guard the organization's reputation"
+     ],
+     "correct_index": 0,
+     "origin": "reviewer",
+     "answer_note": ""
+    },
+    {
+     "number": 5,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "What is the primary objective of penetration testing?"
+     ],
+     "options": [
+      "Identify and exploit security weaknesses in an authorized environment to evaluate security effectiveness",
+      "Permanently disable an organization's network",
+      "Replace the organization's security policies",
+      "Eliminate the need for security audits"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 6,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "Which security assessment primarily identifies and evaluates vulnerabilities without necessarily attempting to exploit them?"
+     ],
+     "options": [
+      "Penetration testing",
+      "Vulnerability assessment",
+      "Red-team exercise",
+      "Security audit"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 7,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "Which process uses automated tools to identify known vulnerabilities in systems, networks, and applications?"
+     ],
+     "options": [
+      "Vulnerability scanning",
+      "Social engineering",
+      "Security auditing",
+      "Incident response"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 8,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "What distinguishes penetration testing from vulnerability assessment?"
+     ],
+     "options": [
+      "Penetration testing attempts to validate whether identified weaknesses can be exploited",
+      "Vulnerability assessment always exploits every discovered vulnerability",
+      "Penetration testing only examines organizational policies",
+      "Vulnerability assessment requires physical access to every system"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 9,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "Which assessment focuses on examining an organization's security controls against established standards, policies, and regulatory requirements?"
+     ],
+     "options": [
+      "Security audit",
+      "Penetration testing",
+      "Vulnerability scanning",
+      "Password cracking"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 10,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "Which of the following best describes an ethical hacker performing penetration testing?"
+     ],
+     "options": [
+      "A person who attacks systems without permission",
+      "A security professional who performs authorized attacks to identify weaknesses",
+      "A person who permanently disables security systems",
+      "A user who bypasses security policies for personal benefit"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 11,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "Which of the following is a major benefit of penetration testing?"
+     ],
+     "options": [
+      "Concealing security vulnerabilities",
+      "Identifying weaknesses before malicious attackers exploit them",
+      "Eliminating all possible cyber threats permanently",
+      "Removing the need for security monitoring"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 12,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "How can penetration testing help protect an organization's reputation?"
+     ],
+     "options": [
+      "By identifying security weaknesses that could lead to damaging breaches",
+      "By hiding vulnerabilities from management",
+      "By disabling all external communications",
+      "By avoiding security assessments"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 13,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "Which benefit of penetration testing helps organizations determine whether existing security controls are effective?"
+     ],
+     "options": [
+      "Security control validation",
+      "Data compression",
+      "Network optimization exclusively",
+      "Hardware replacement"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 14,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "How does penetration testing help an organization improve its security posture?"
+     ],
+     "options": [
+      "By revealing exploitable weaknesses and providing recommendations for remediation",
+      "By permanently removing all network connections",
+      "By disabling all user accounts",
+      "By avoiding vulnerability assessments"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 15,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "Which of the following is a possible business benefit of penetration testing?"
+     ],
+     "options": [
+      "Increased exposure to cyberattacks",
+      "Reduced likelihood of successful exploitation of identified weaknesses after remediation",
+      "Guaranteed elimination of all future attacks",
+      "Elimination of legal responsibilities"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 16,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "Which penetration testing approach focuses on achieving specific goals defined by the organization?"
+     ],
+     "options": [
+      "Compliance-oriented approach",
+      "Goal-oriented approach",
+      "Red-team-oriented approach",
+      "Random testing approach"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 17,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "Which penetration testing approach focuses on verifying whether an organization complies with established security standards and regulations?"
+     ],
+     "options": [
+      "Goal-oriented approach",
+      "Red-team-oriented approach",
+      "Compliance-oriented approach",
+      "Black-box approach"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 18,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "Which penetration testing approach simulates the actions and objectives of a real-world adversary?"
+     ],
+     "options": [
+      "Compliance-oriented approach",
+      "Red-team-oriented approach",
+      "Goal-oriented approach",
+      "Vulnerability scanning approach"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 19,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "An organization wants to determine whether its systems comply with PCI DSS requirements. Which penetration testing approach is most appropriate?"
+     ],
+     "options": [
+      "Goal-oriented approach",
+      "Red-team-oriented approach",
+      "Compliance-oriented approach",
+      "Randomized approach"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 20,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "A company wants to determine whether its security team can detect and respond to an attacker attempting to access critical business systems. Which approach is most suitable?"
+     ],
+     "options": [
+      "Red-team-oriented approach",
+      "Compliance-oriented approach",
+      "Vulnerability scanning",
+      "Security audit"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 21,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "An organization instructs a penetration tester to obtain access to a particular business-critical application as the primary objective of the assessment. Which approach is being used?"
+     ],
+     "options": [
+      "Compliance-oriented approach",
+      "Goal-oriented approach",
+      "Red-team-oriented approach",
+      "Security auditing approach"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 22,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "Which approach is primarily driven by an organization's need to satisfy regulatory and industry requirements?"
+     ],
+     "options": [
+      "Goal-oriented penetration testing",
+      "Compliance-oriented penetration testing",
+      "Red-team-oriented penetration testing",
+      "Black-box penetration testing"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 23,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "Which statement correctly describes red-team-oriented penetration testing?"
+     ],
+     "options": [
+      "It focuses exclusively on checking security documentation",
+      "It simulates adversarial behavior to evaluate an organization's ability to prevent, detect, and respond to attacks",
+      "It only checks whether software is updated",
+      "It avoids testing security controls"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 24,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "Which type of assessment is generally more focused on identifying and evaluating weaknesses rather than demonstrating successful exploitation?"
+     ],
+     "options": [
+      "Vulnerability assessment",
+      "Red-team operation",
+      "Penetration testing",
+      "Exploitation testing"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 25,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "A security professional performs an assessment to verify whether the organization's security policies are being followed. Which activity is most appropriate?"
+     ],
+     "options": [
+      "Security audit",
+      "Password spraying",
+      "Exploitation",
+      "Network flooding"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 26,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "Which assessment typically produces a list of discovered vulnerabilities, their severity, and recommendations for remediation?"
+     ],
+     "options": [
+      "Vulnerability assessment",
+      "Physical penetration test only",
+      "Red-team simulation only",
+      "Incident response"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 27,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "Which assessment demonstrates the potential business impact of successfully exploiting identified vulnerabilities?"
+     ],
+     "options": [
+      "Security audit",
+      "Penetration testing",
+      "Configuration inventory",
+      "Compliance documentation review"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 28,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "Which activity evaluates whether an organization's security practices satisfy an established set of requirements?"
+     ],
+     "options": [
+      "Security audit",
+      "Port scanning",
+      "Exploitation",
+      "Reconnaissance"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 29,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "Which statement about penetration testing is TRUE?"
+     ],
+     "options": [
+      "It guarantees that an organization has no vulnerabilities after testing",
+      "It provides evidence of whether selected security weaknesses can be exploited",
+      "It replaces all other cybersecurity assessments",
+      "It should always be performed without authorization"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 30,
+     "category": "Fundamentals of Penetration Testing",
+     "stem": [
+      "Why should organizations conduct penetration tests regularly?"
+     ],
+     "options": [
+      "To identify emerging weaknesses and evaluate changes in their security posture",
+      "To guarantee that attacks will never occur",
+      "To avoid applying security patches",
+      "To eliminate the need for incident response plans"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 31,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which penetration testing strategy provides the tester with no prior knowledge of the target organization's internal infrastructure?"
+     ],
+     "options": [
+      "White-box testing",
+      "Gray-box testing",
+      "Black-box testing",
+      "Internal testing"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 32,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which penetration testing strategy provides the tester with complete knowledge of the target environment, including network architecture, source code, and system configurations?"
+     ],
+     "options": [
+      "Black-box testing",
+      "White-box testing",
+      "Gray-box testing",
+      "External testing"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 33,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which penetration testing strategy provides the tester with partial knowledge of the target environment?"
+     ],
+     "options": [
+      "Black-box testing",
+      "White-box testing",
+      "Gray-box testing",
+      "Red-box testing"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 34,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "A penetration tester is hired to assess an organization's external network without receiving internal network diagrams, credentials, or configuration details. Which strategy is being used?"
+     ],
+     "options": [
+      "White-box testing",
+      "Black-box testing",
+      "Gray-box testing",
+      "Compliance-oriented testing"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 35,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "An organization provides a penetration tester with administrator credentials, network diagrams, and application source code before testing begins. Which strategy is being used?"
+     ],
+     "options": [
+      "Black-box testing",
+      "Gray-box testing",
+      "White-box testing",
+      "Red-team-oriented testing"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 36,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "A company provides a tester with a standard employee account and limited network documentation to evaluate its security. Which strategy is being followed?"
+     ],
+     "options": [
+      "Black-box testing",
+      "White-box testing",
+      "Gray-box testing",
+      "Compliance auditing"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 37,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which testing strategy most closely simulates an external attacker who has no initial insider knowledge of the organization?"
+     ],
+     "options": [
+      "White-box testing",
+      "Black-box testing",
+      "Gray-box testing",
+      "Source-code testing"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 38,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which testing strategy can help identify vulnerabilities by allowing testers to examine internal application source code and configurations?"
+     ],
+     "options": [
+      "Black-box testing",
+      "White-box testing",
+      "Gray-box testing",
+      "External testing"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 39,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which strategy combines characteristics of black-box and white-box testing?"
+     ],
+     "options": [
+      "Gray-box testing",
+      "Red-team testing",
+      "Compliance testing",
+      "Vulnerability scanning"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 40,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which of the following is an important consideration when selecting a penetration testing strategy?"
+     ],
+     "options": [
+      "The testing objectives, available information, and scope",
+      "The tester's preferred operating system exclusively",
+      "The number of computers owned by the tester",
+      "The organization's website design"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 41,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Identify the penetration testing operation that involves gathering information significant to security vulnerabilities and testing the target environment, including network configuration, topology, hardware, and software."
+     ],
+     "options": [
+      "Defining the scope",
+      "Performing the penetration test",
+      "Delivering results",
+      "Reporting"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 42,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "James, a certified penetration tester, identifies a security flaw in an organization's network configuration and exploits it to compromise the main system connected to several network nodes.",
+      "In which penetration testing phase did James perform this activity?"
+     ],
+     "options": [
+      "Post-attack phase",
+      "Attack phase",
+      "Documenting phase",
+      "Pre-attack phase"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 43,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Jude gathers as much information as possible about an organization's network using reconnaissance, port scanning, service scanning, and operating system scanning.",
+      "Which penetration testing phase is Jude executing?"
+     ],
+     "options": [
+      "Attack phase",
+      "Documenting phase",
+      "Post-attack phase",
+      "Pre-attack phase"
+     ],
+     "correct_index": 3,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 44,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "In which penetration testing phase must the tester restore the network to its original state, clean up testing processes, and remove testing artifacts?"
+     ],
+     "options": [
+      "Attack phase",
+      "Post-attack phase",
+      "Pre-attack phase",
+      "Reconnaissance phase"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 45,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which penetration testing phase involves collecting information about the target, identifying potential weaknesses, and preparing for the actual attack?"
+     ],
+     "options": [
+      "Pre-attack phase",
+      "Attack phase",
+      "Post-attack phase",
+      "Reporting phase"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 46,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which penetration testing phase involves exploiting discovered vulnerabilities to determine whether unauthorized access is possible?"
+     ],
+     "options": [
+      "Pre-attack phase",
+      "Attack phase",
+      "Post-attack phase",
+      "Planning phase"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 47,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which penetration testing phase involves documenting findings, restoring affected systems, and removing testing-related changes?"
+     ],
+     "options": [
+      "Pre-attack phase",
+      "Attack phase",
+      "Post-attack phase",
+      "Scanning phase"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 48,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "During which phase does a penetration tester perform reconnaissance to identify the target's publicly available information?"
+     ],
+     "options": [
+      "Post-attack phase",
+      "Attack phase",
+      "Pre-attack phase",
+      "Reporting phase"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 49,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which activity is most closely associated with the attack phase of penetration testing?"
+     ],
+     "options": [
+      "Obtaining written authorization",
+      "Exploiting identified vulnerabilities",
+      "Defining the testing scope",
+      "Preparing the final report"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 50,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "A penetration tester removes temporary files, restores modified configurations, and ensures that the target network operates as it did before testing. Which phase is being performed?"
+     ],
+     "options": [
+      "Pre-attack phase",
+      "Attack phase",
+      "Post-attack phase",
+      "Reconnaissance phase"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 51,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which technique involves collecting publicly available information about a target organization before performing penetration testing?"
+     ],
+     "options": [
+      "Reconnaissance",
+      "Exploitation",
+      "Post-exploitation",
+      "Remediation"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 52,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which activity identifies active hosts and available network devices within a target environment?"
+     ],
+     "options": [
+      "Host discovery",
+      "Data destruction",
+      "Report writing",
+      "System restoration"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 53,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which technique identifies open communication ports on a target system?"
+     ],
+     "options": [
+      "Port scanning",
+      "Password hashing",
+      "Data encryption",
+      "File recovery"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 54,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which activity identifies the applications and services running on discovered open ports?"
+     ],
+     "options": [
+      "Service scanning",
+      "File compression",
+      "Data restoration",
+      "Physical security testing"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 55,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which technique attempts to identify the operating system running on a target machine?"
+     ],
+     "options": [
+      "OS fingerprinting",
+      "Password spraying",
+      "File carving",
+      "Packet encryption"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 56,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which of the following is generally performed during the pre-attack phase?"
+     ],
+     "options": [
+      "Final report delivery",
+      "Reconnaissance and information gathering",
+      "Removing all testing artifacts",
+      "Restoring network configurations"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 57,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which tool is commonly used to discover open ports and services during penetration testing?"
+     ],
+     "options": [
+      "Nmap",
+      "Microsoft Word",
+      "WinRAR",
+      "Notepad"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 58,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which type of information is useful when performing reconnaissance on an organization?"
+     ],
+     "options": [
+      "Domain names, IP addresses, network information, and publicly available employee information",
+      "Only the tester's personal files",
+      "Random computer-generated passwords unrelated to the target",
+      "Unrelated software documentation"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 59,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which process determines the systems, applications, and network segments that are permitted to be tested?"
+     ],
+     "options": [
+      "Scope definition",
+      "Exploitation",
+      "Post-exploitation",
+      "Vulnerability remediation"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 60,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Why is reconnaissance important before conducting an attack simulation?"
+     ],
+     "options": [
+      "It provides information that helps identify potential attack paths and weaknesses",
+      "It automatically repairs vulnerable systems",
+      "It eliminates the need for authorization",
+      "It prevents all network communication"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 61,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which activity involves attempting to gain unauthorized access by exploiting an identified security vulnerability within the authorized testing scope?"
+     ],
+     "options": [
+      "Exploitation",
+      "Reporting",
+      "Scope definition",
+      "System restoration"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 62,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "After successfully exploiting a vulnerability, a tester examines what additional systems and resources can be accessed. Which activity is being performed?"
+     ],
+     "options": [
+      "Reconnaissance",
+      "Post-exploitation",
+      "Scope definition",
+      "Vulnerability scanning"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 63,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which activity determines whether an attacker can move from one compromised system to another within an organization's network?"
+     ],
+     "options": [
+      "Lateral movement assessment",
+      "Document formatting",
+      "Data backup",
+      "Compliance auditing"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 64,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "A penetration tester successfully gains access to a system and determines the level of privileges obtained. Which activity is being performed?"
+     ],
+     "options": [
+      "Privilege assessment",
+      "DNS configuration",
+      "Security auditing",
+      "System imaging"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 65,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which activity should a tester perform after completing authorized exploitation activities?"
+     ],
+     "options": [
+      "Leave all testing artifacts in the target environment",
+      "Restore systems and remove temporary testing changes",
+      "Disable all security controls permanently",
+      "Delete the organization's original files"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 66,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Why is cleanup important after a penetration test?"
+     ],
+     "options": [
+      "To leave the system more vulnerable",
+      "To return the environment to its agreed operational state",
+      "To remove all organizational records",
+      "To prevent administrators from reviewing the results"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 67,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which activity ensures that all discovered vulnerabilities, exploitation attempts, and relevant evidence are properly recorded?"
+     ],
+     "options": [
+      "Documentation",
+      "Password guessing",
+      "Network flooding",
+      "System defacement"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 68,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which phase generally includes communicating findings and recommendations to the organization?"
+     ],
+     "options": [
+      "Pre-attack phase",
+      "Attack phase",
+      "Reporting or post-attack phase",
+      "Reconnaissance phase"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 69,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which of the following should a penetration tester avoid after successfully compromising an authorized target?"
+     ],
+     "options": [
+      "Recording evidence",
+      "Maintaining communication with the client",
+      "Performing activities outside the agreed scope",
+      "Documenting security weaknesses"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 70,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which activity involves determining the possible consequences of a successful exploit?"
+     ],
+     "options": [
+      "Impact analysis",
+      "Port scanning",
+      "Host discovery",
+      "DNS enumeration"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 71,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which penetration testing methodology was compiled by Pete Herzog and provides a standard approach to security testing using measurable metrics?"
+     ],
+     "options": [
+      "Information Systems Security Assessment Framework",
+      "National Institute of Standards and Technology",
+      "Open Source Security Testing Methodology Manual",
+      "Open Web Application Security Project"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 72,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "What does OSSTMM stand for?"
+     ],
+     "options": [
+      "Open Source Security Testing Methodology Manual",
+      "Operational System Security Testing Management Model",
+      "Open Security Scanning and Threat Management Method",
+      "Organizational Security Testing Standards and Management Manual"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 73,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which organization developed the NIST Special Publication 800-115 technical guide for information security testing and assessment?"
+     ],
+     "options": [
+      "OWASP",
+      "NIST",
+      "OSSTMM",
+      "ISSAF"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 74,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which methodology provides a structured framework for information systems security assessment?"
+     ],
+     "options": [
+      "ISSAF",
+      "SOAP",
+      "UDDI",
+      "WSDL"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 75,
+     "category": "Strategies and Phases of Penetration Testing",
+     "stem": [
+      "Which methodology is specifically associated with web application security testing and is maintained by the Open Worldwide Application Security Project?"
+     ],
+     "options": [
+      "OSSTMM",
+      "OWASP Web Security Testing Guide",
+      "ISSAF",
+      "NIST SP 800-115"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 76,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "In which situation is penetration testing required and conducted by a professional penetration tester?"
+     ],
+     "options": [
+      "No changes have been made in the organization's infrastructure",
+      "A new threat to the organization's infrastructure has been discovered",
+      "No changes have been made to the organization's policy",
+      "Hardware or software has not been updated or reinstalled"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 77,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "When should an organization conduct penetration testing after making significant changes to its IT infrastructure?"
+     ],
+     "options": [
+      "Never",
+      "After implementing the changes to identify newly introduced security weaknesses",
+      "Only when a security breach has already occurred",
+      "Only when requested by ordinary users"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 78,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Which situation is a valid reason to perform a penetration test?"
+     ],
+     "options": [
+      "A new application has been deployed",
+      "The organization has disabled all security monitoring",
+      "No system changes have occurred and no assessment is required",
+      "The organization wants to avoid security testing"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 79,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Why should organizations perform penetration testing after installing major software updates?"
+     ],
+     "options": [
+      "To identify potential vulnerabilities or security weaknesses introduced by the changes",
+      "To automatically remove all existing security controls",
+      "To prevent the software from functioning",
+      "To eliminate the need for backups"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 80,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Which situation may require an organization to conduct penetration testing?"
+     ],
+     "options": [
+      "A new security vulnerability affecting its infrastructure has been disclosed",
+      "The organization has permanently stopped using computers",
+      "No new threats or infrastructure changes exist",
+      "The company has removed all internet connections"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 81,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Why should penetration testing be performed periodically?"
+     ],
+     "options": [
+      "Because security threats and vulnerabilities change over time",
+      "Because every test permanently prevents future attacks",
+      "Because security configurations never change",
+      "Because software updates eliminate all risks"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 82,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Which event should prompt an organization to reassess its security through penetration testing?"
+     ],
+     "options": [
+      "Deployment of a new network architecture",
+      "A change in office furniture",
+      "A change in the organization's logo",
+      "A change in employee uniforms"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 83,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Richard, a penetration tester, neglects to monitor and respond to incidents during and after a penetration test. This results in repeated and unwanted triggering of incident-handling processes that disrupt business continuity.",
+      "Which type of risk occurred?"
+     ],
+     "options": [
+      "Technical risks",
+      "Organizational risks",
+      "Compliance issues",
+      "Legal risks"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 84,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Which type of risk involves the possibility that penetration testing may cause system failures, network interruptions, or damage to technical infrastructure?"
+     ],
+     "options": [
+      "Organizational risks",
+      "Technical risks",
+      "Legal risks",
+      "Compliance risks"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 85,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "A penetration tester performs an unauthorized test against a system that was not included in the written agreement. Which risk is most directly involved?"
+     ],
+     "options": [
+      "Technical risks",
+      "Legal risks",
+      "Organizational risks",
+      "Performance risks"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 86,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Which type of risk occurs when penetration testing activities violate applicable industry regulations or organizational security requirements?"
+     ],
+     "options": [
+      "Compliance issues",
+      "Technical risks",
+      "Organizational risks",
+      "Hardware risks"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 87,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "A penetration test accidentally causes a critical production database to become unavailable. Which risk has materialized?"
+     ],
+     "options": [
+      "Legal risk",
+      "Technical risk",
+      "Compliance issue",
+      "Communication risk"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 88,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Which risk may arise when penetration testing interrupts employees' normal work and business operations?"
+     ],
+     "options": [
+      "Organizational risk",
+      "Cryptographic risk",
+      "Hardware compatibility risk",
+      "Database normalization risk"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 89,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "A penetration tester accesses confidential customer records outside the authorized testing requirements. Which risk is particularly relevant?"
+     ],
+     "options": [
+      "Legal and privacy risk",
+      "Network performance risk only",
+      "Hardware compatibility risk",
+      "Software licensing risk only"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 90,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "What is a potential consequence of failing to coordinate penetration testing with an organization's IT department?"
+     ],
+     "options": [
+      "Improved business continuity",
+      "Unexpected system interruptions and operational disruption",
+      "Automatic system recovery",
+      "Elimination of all security incidents"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 91,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Which risk is associated with penetration testing tools generating excessive network traffic and causing service interruptions?"
+     ],
+     "options": [
+      "Organizational risk only",
+      "Technical risk",
+      "Legal risk only",
+      "Compliance risk only"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 92,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Why should penetration testers understand the organization's business operations before conducting tests?"
+     ],
+     "options": [
+      "To minimize disruption to critical business activities",
+      "To gain unrestricted access to company information",
+      "To avoid obtaining authorization",
+      "To eliminate all testing documentation"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 93,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Which guideline addresses risks associated with penetration testing?"
+     ],
+     "options": [
+      "Use partial isolation and replication of the target environment",
+      "Never use reserved addresses",
+      "Use direct testing exclusively",
+      "Never perform interruptible testing"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 94,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Smith, a certified penetration tester, knows that penetration testing may harm the network. He follows a guideline that involves collecting sufficient evidence to determine whether vulnerabilities exist without directly exploiting them.",
+      "Which guideline did Smith follow?"
+     ],
+     "options": [
+      "Use indirect testing",
+      "Refrain from vulnerability exploitation",
+      "Perform interruptible testing",
+      "Delay the effect of a test"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 95,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Sam uses commercial penetration testing software capable of executing multiple tests simultaneously. The software overloads the network and causes interruptions.",
+      "Which recommendation would have helped prevent this problem?"
+     ],
+     "options": [
+      "Use indirect testing",
+      "Delay the effect of a test",
+      "Use throttled tools",
+      "Use reserved addresses"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 96,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "What is the primary purpose of using throttled penetration testing tools?"
+     ],
+     "options": [
+      "To increase network traffic without restrictions",
+      "To control the rate and intensity of testing activities",
+      "To disable all network monitoring",
+      "To execute every test simultaneously"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 97,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Which guideline recommends using a replicated or isolated environment to reduce the possibility of damaging production systems?"
+     ],
+     "options": [
+      "Use partial isolation and replication of the target environment",
+      "Use unrestricted direct testing",
+      "Avoid system backups",
+      "Perform all tests during peak business hours"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 98,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Which approach involves collecting evidence about vulnerabilities without directly exploiting them?"
+     ],
+     "options": [
+      "Direct testing",
+      "Indirect testing",
+      "Destructive testing",
+      "Unrestricted testing"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 99,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Which guideline recommends stopping a penetration test when unexpected problems occur or when the organization requests termination?"
+     ],
+     "options": [
+      "Perform interruptible testing",
+      "Use unrestricted testing",
+      "Disable incident monitoring",
+      "Avoid communication with administrators"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 100,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "What is the primary purpose of delaying the effect of a penetration test?"
+     ],
+     "options": [
+      "To reduce the immediate impact of testing activities on production systems",
+      "To increase the likelihood of a system failure",
+      "To prevent the tester from recording evidence",
+      "To disable the organization's security controls permanently"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 101,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Which recommendation helps minimize the potential for a denial-of-service condition during penetration testing?"
+     ],
+     "options": [
+      "Use throttled tools and carefully control testing intensity",
+      "Execute unrestricted stress tests",
+      "Disable network monitoring",
+      "Increase the number of simultaneous requests without limits"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 102,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Why should penetration testers use reserved or designated addresses when required by the testing arrangement?"
+     ],
+     "options": [
+      "To help identify and distinguish testing-related traffic",
+      "To bypass all network security controls",
+      "To disable the organization's firewall",
+      "To avoid documenting testing activities"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 103,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Which testing method involves directly attempting to exploit a vulnerability to demonstrate its impact?"
+     ],
+     "options": [
+      "Indirect testing",
+      "Direct testing",
+      "Security auditing",
+      "Passive monitoring"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 104,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Which approach is preferable when direct exploitation could cause unacceptable disruption to a production environment?"
+     ],
+     "options": [
+      "Indirect testing",
+      "Unrestricted exploitation",
+      "Destructive testing",
+      "Denial-of-service testing"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 105,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Why should penetration testers coordinate their activities with an organization's incident response team?"
+     ],
+     "options": [
+      "To distinguish authorized testing activities from actual security incidents",
+      "To prevent the organization from monitoring its network",
+      "To disable all incident response procedures",
+      "To conceal testing activities from authorized personnel"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 106,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Which of the following is a recommended precaution before performing potentially disruptive penetration tests?"
+     ],
+     "options": [
+      "Establish an emergency contact and stop-testing procedure",
+      "Disable all system backups",
+      "Avoid informing the system owner",
+      "Perform the test without defining its scope"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 107,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Which activity helps reduce the risk of losing important information during penetration testing?"
+     ],
+     "options": [
+      "Creating appropriate backups and recovery plans",
+      "Disabling recovery mechanisms",
+      "Deleting system logs before testing",
+      "Avoiding communication with administrators"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 108,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "What should a penetration tester do if testing activities unexpectedly affect a critical business service?"
+     ],
+     "options": [
+      "Continue testing regardless of the impact",
+      "Follow the agreed stop procedure and notify the responsible contacts",
+      "Hide the interruption from the organization",
+      "Increase the testing intensity"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 109,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Which guideline helps prevent testing from interfering with critical production operations?"
+     ],
+     "options": [
+      "Schedule tests during agreed maintenance or testing windows",
+      "Execute all tests during peak operating hours",
+      "Disable business continuity procedures",
+      "Avoid discussing test schedules"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 110,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Which of the following is a characteristic of a properly controlled penetration test?"
+     ],
+     "options": [
+      "No scope or limitations",
+      "Written authorization, defined scope, and controlled testing procedures",
+      "Unrestricted exploitation",
+      "No incident response arrangements"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 111,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Why should a penetration tester document any unexpected changes made to the target environment?"
+     ],
+     "options": [
+      "To support system restoration and provide an accurate testing record",
+      "To conceal changes from system administrators",
+      "To avoid reporting vulnerabilities",
+      "To permanently modify production systems"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 112,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Which of the following best describes the purpose of using an isolated testing environment?"
+     ],
+     "options": [
+      "To reduce the risk of affecting production systems",
+      "To eliminate all testing requirements",
+      "To allow unrestricted access to production data",
+      "To disable system monitoring"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 113,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Which practice is most appropriate when penetration testing involves sensitive customer information?"
+     ],
+     "options": [
+      "Collect and retain all available personal information",
+      "Minimize data exposure and protect any evidence collected",
+      "Publish customer information in the final report",
+      "Transfer all records to personal devices without authorization"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 114,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "What should be established before testing systems owned by third-party service providers?"
+     ],
+     "options": [
+      "Written authorization and agreement covering the affected systems",
+      "Unrestricted access to all third-party infrastructure",
+      "Permission from ordinary website visitors",
+      "No formal agreement"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 115,
+     "category": "Guidelines and Recommendations for Penetration Testing",
+     "stem": [
+      "Which action is appropriate if a penetration tester discovers a serious vulnerability outside the agreed testing scope?"
+     ],
+     "options": [
+      "Exploit it immediately",
+      "Notify the authorized contact and obtain approval before expanding the scope",
+      "Ignore all organizational policies",
+      "Publish the vulnerability publicly without coordination"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 116,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "What is the most important requirement before a penetration tester begins testing an organization's systems?"
+     ],
+     "options": [
+      "Obtain written authorization from the appropriate authority",
+      "Obtain administrator credentials from any employee",
+      "Begin scanning without informing the organization",
+      "Disable the organization's security monitoring"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 117,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which ethical principle requires penetration testers to protect confidential information discovered during an assessment?"
+     ],
+     "options": [
+      "Confidentiality",
+      "Availability",
+      "Competition",
+      "Public disclosure"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 118,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which of the following describes the responsibility of a professional penetration tester?"
+     ],
+     "options": [
+      "Exploit systems without restrictions",
+      "Identify security weaknesses and report findings responsibly",
+      "Sell confidential information discovered during testing",
+      "Modify production systems without permission"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 119,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which action demonstrates professional ethics during penetration testing?"
+     ],
+     "options": [
+      "Sharing sensitive client information with unauthorized individuals",
+      "Following the agreed scope and protecting client information",
+      "Concealing critical vulnerabilities from the organization",
+      "Performing destructive tests without approval"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 120,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "What should a penetration tester do when discovering sensitive information unrelated to the testing objectives?"
+     ],
+     "options": [
+      "Publish the information",
+      "Avoid unnecessary access and protect the information",
+      "Copy all information to a personal device",
+      "Share the information with other testers without authorization"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 121,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which responsibility involves informing the client about discovered vulnerabilities and their potential consequences?"
+     ],
+     "options": [
+      "Reporting",
+      "Exploitation",
+      "Reconnaissance",
+      "Network flooding"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 122,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which professional quality allows a penetration tester to explain technical vulnerabilities and their business impact to nontechnical stakeholders?"
+     ],
+     "options": [
+      "Communication skills",
+      "Physical strength",
+      "Graphic design skills",
+      "Hardware manufacturing skills"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 123,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which of the following is an important characteristic of a good penetration tester?"
+     ],
+     "options": [
+      "Disregard for organizational policies",
+      "Strong analytical and problem-solving skills",
+      "Willingness to expose confidential information",
+      "Lack of technical knowledge"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 124,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Why should penetration testers continuously improve their technical skills?"
+     ],
+     "options": [
+      "Because cybersecurity threats, technologies, and attack techniques evolve",
+      "Because penetration testing never changes",
+      "Because certifications eliminate the need for learning",
+      "Because security tools remain identical permanently"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 125,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which of the following is an appropriate way for penetration testers to maintain professional competence?"
+     ],
+     "options": [
+      "Ignore newly discovered vulnerabilities",
+      "Participate in continuous learning, training, and professional development",
+      "Avoid reading security advisories",
+      "Use outdated testing methodologies exclusively"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 126,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which qualification is important for a penetration tester conducting professional security assessments?"
+     ],
+     "options": [
+      "Relevant technical knowledge and practical security testing experience",
+      "Experience in graphic design exclusively",
+      "Knowledge of office administration only",
+      "No understanding of computer networks"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 127,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which certification is specifically associated with penetration testing and ethical hacking fundamentals?"
+     ],
+     "options": [
+      "CEH",
+      "CCNA exclusively",
+      "MOS",
+      "ITIL Foundation"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 128,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which technical knowledge is particularly important for a penetration tester?"
+     ],
+     "options": [
+      "Networking, operating systems, and application security",
+      "Graphic design exclusively",
+      "Video editing exclusively",
+      "Accounting principles exclusively"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 129,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Why is practical experience important for penetration testers?"
+     ],
+     "options": [
+      "It helps them understand how security weaknesses behave in real environments",
+      "It eliminates the need for authorization",
+      "It guarantees that every vulnerability can be exploited",
+      "It replaces the need for documentation"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 130,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which skill helps a penetration tester interpret technical findings and identify relationships between vulnerabilities?"
+     ],
+     "options": [
+      "Analytical thinking",
+      "Data entry",
+      "Graphic illustration",
+      "Word processing exclusively"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 131,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which of the following is an important nontechnical skill for a penetration tester?"
+     ],
+     "options": [
+      "Effective communication",
+      "Computer hardware manufacturing",
+      "Video production",
+      "Animation"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 132,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Why should penetration testers understand applicable laws and regulations?"
+     ],
+     "options": [
+      "To ensure that testing activities are authorized and legally compliant",
+      "To avoid documenting their activities",
+      "To obtain unrestricted access to all networks",
+      "To eliminate client responsibilities"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 133,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which professional behavior demonstrates accountability during a penetration test?"
+     ],
+     "options": [
+      "Hiding mistakes from the client",
+      "Reporting testing incidents and unexpected impacts promptly",
+      "Ignoring the agreed testing scope",
+      "Deleting evidence of unauthorized changes"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 134,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "What is the primary purpose of a penetration testing report?"
+     ],
+     "options": [
+      "To document discovered vulnerabilities, exploitation results, risks, and remediation recommendations",
+      "To conceal security weaknesses",
+      "To provide unrestricted access to client systems",
+      "To replace the organization's security policies"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 135,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which information should be included in a professional penetration testing report?"
+     ],
+     "options": [
+      "Scope, methodology, findings, evidence, impact, and recommendations",
+      "Only the tester's personal information",
+      "Unrelated organizational documents",
+      "Confidential information unrelated to the assessment"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 136,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which section of a penetration testing report provides a high-level overview of the assessment for management?"
+     ],
+     "options": [
+      "Executive summary",
+      "Raw packet capture",
+      "Source code appendix",
+      "Technical configuration dump"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 137,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which part of a penetration testing report describes the technical details of discovered vulnerabilities and how they were validated?"
+     ],
+     "options": [
+      "Technical findings",
+      "Executive summary only",
+      "Project introduction only",
+      "Administrative contact list"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 138,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Why should penetration testers provide remediation recommendations?"
+     ],
+     "options": [
+      "To help the organization correct identified security weaknesses",
+      "To encourage attackers to exploit vulnerabilities",
+      "To conceal security findings",
+      "To eliminate the need for security updates"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 139,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which approach is most appropriate when presenting penetration testing findings to senior management?"
+     ],
+     "options": [
+      "Focus exclusively on technical commands",
+      "Explain business impact, risk severity, and recommended corrective actions",
+      "Exclude significant vulnerabilities",
+      "Present unrelated network information"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 140,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which practice helps ensure that penetration testing findings can be independently reviewed and verified?"
+     ],
+     "options": [
+      "Maintain accurate evidence and documentation",
+      "Delete all testing records",
+      "Avoid recording discovered vulnerabilities",
+      "Modify evidence after completing the test"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 141,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which standard provides technical guidance for conducting information security testing and assessment?"
+     ],
+     "options": [
+      "NIST SP 800-115",
+      "HTTP 1.1",
+      "ISO 8601",
+      "HTML5"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 142,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which penetration testing methodology defines seven phases, including pre-engagement interactions, intelligence gathering, threat modeling, vulnerability analysis, exploitation, post-exploitation, and reporting?"
+     ],
+     "options": [
+      "PTES",
+      "SOAP",
+      "UDDI",
+      "WSDL"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 143,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "What does PTES stand for?"
+     ],
+     "options": [
+      "Penetration Testing Execution Standard",
+      "Professional Technical Evaluation System",
+      "Public Testing and Exploitation Service",
+      "Penetration Threat Evaluation Software"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 144,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which PTES phase involves defining the testing requirements, authorization, scope, and communication arrangements with the client?"
+     ],
+     "options": [
+      "Exploitation",
+      "Pre-engagement interactions",
+      "Post-exploitation",
+      "Reporting"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 145,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which PTES phase involves identifying potential threats and determining what assets and weaknesses are most important to an attacker?"
+     ],
+     "options": [
+      "Threat modeling",
+      "Reporting",
+      "Post-exploitation",
+      "Cleanup"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 146,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which PTES phase involves analyzing discovered vulnerabilities to determine potential attack paths?"
+     ],
+     "options": [
+      "Pre-engagement interactions",
+      "Vulnerability analysis",
+      "Reporting",
+      "Post-exploitation"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 147,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which PTES phase involves evaluating the results of successful exploitation and determining what additional access or impact is possible?"
+     ],
+     "options": [
+      "Intelligence gathering",
+      "Post-exploitation",
+      "Pre-engagement interactions",
+      "Threat modeling"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 148,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which PTES phase involves preparing and communicating the final penetration testing findings?"
+     ],
+     "options": [
+      "Exploitation",
+      "Threat modeling",
+      "Reporting",
+      "Intelligence gathering"
+     ],
+     "correct_index": 2,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 149,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "Which of the following best describes the relationship between penetration testing methodologies and testing frameworks?"
+     ],
+     "options": [
+      "They provide structured processes and guidance to make security assessments more consistent and systematic",
+      "They automatically eliminate all vulnerabilities",
+      "They remove the need for professional testers",
+      "They guarantee that every possible attack will be discovered"
+     ],
+     "correct_index": 0,
+     "origin": "supplemental",
+     "answer_note": ""
+    },
+    {
+     "number": 150,
+     "category": "Additional Professional Practices and Risk Management",
+     "stem": [
+      "What is the ultimate objective of a properly conducted penetration test?"
+     ],
+     "options": [
+      "To damage the organization's infrastructure",
+      "To identify and demonstrate security weaknesses in an authorized manner and help improve the organization's security posture",
+      "To obtain permanent access to the organization's systems",
+      "To disclose confidential information publicly"
+     ],
+     "correct_index": 1,
+     "origin": "supplemental",
      "answer_note": ""
     }
    ]

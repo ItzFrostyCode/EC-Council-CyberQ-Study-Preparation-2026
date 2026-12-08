@@ -27,7 +27,7 @@
       '<div><dt>Review sessions</dt><dd>' + S.get('reviews').length + '</dd></div><div><dt>Exam attempts</dt><dd>' + S.get('exams').length + '</dd></div>' +
       '<div><dt>Time zone</dt><dd>' + esc(C.timeZoneName()) + '</dd></div></dl>' +
       '<div class="btn-row"><button type="button" class="btn btn-ghost" id="stExport">Export my data (JSON)</button></div></section>';
-    h += '<section class="panel"><h2 class="section-title">Question sources</h2><div class="table-wrap"><table class="data-table"><thead><tr><th>Source</th><th>Questions</th><th>Exam-eligible</th><th>Numbers</th><th>Categories</th></tr></thead><tbody>' +
+    h += '<section class="panel"><h2 class="section-title">Question sources</h2><div class="table-wrap"><table class="data-table"><thead><tr><th>Source</th><th>Questions</th><th>Exam-eligible</th><th>Modules</th><th>Categories</th></tr></thead><tbody>' +
       D.ORDER.map(function (sid) { var s = D.sources[sid]; return '<tr><td>' + esc(s.title) + '</td><td>' + s.count + '</td><td>' + s.eligible + '</td><td>' + s.numbers.length + '</td><td>' + s.categoryCount + '</td></tr>'; }).join('') +
       '</tbody></table></div>' + (D.errors.length ? '<div class="notice notice-error">' + D.errors.map(esc).join('<br>') + '</div>' : '') +
       '<p class="muted small">See source-inventory.md and coverage-audit.md in the project folder for extraction details and known source discrepancies.</p></section>';

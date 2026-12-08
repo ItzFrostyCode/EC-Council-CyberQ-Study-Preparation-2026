@@ -67,7 +67,7 @@
     var links = Object.create(null);
     function link(a, b) { if (a !== b) { (links[a] = links[a] || Object.create(null))[b] = (links[a][b] || 0) + 1; } }
     items.forEach(function (it) {
-      var original = (it.q.source_id === 'cyberq_pdf' && it.id.indexOf('cqpdfx-') !== 0) || it.q.source_id === 'cyberquotient';
+      var original = (it.q.source_id === 'cyberq_pdf' && it.id.indexOf('cqpdfx-') !== 0) || it.q.source_id === 'cyberquotient' || it.q.source_id === 'cyberq_desc';
       if (!original || !it.key || !it.q.choices) return;
       it.q.choices.forEach(function (c) {
         if (c.id === it.q.correct_choice_id) return;

@@ -64,7 +64,7 @@
     document.title = 'Reviewer · CyberQ Study Preparation 2026';
     var r = C.getActiveReview();
     if (!r) {
-      root.innerHTML = '<div class="page"><div class="empty-state"><h1 class="page-title">No active review session</h1><p class="muted">Choose sources, numbers and categories, then press <strong>Review selected</strong>.</p><a class="btn btn-primary" href="#/sources">Go to Study Sources</a></div></div>';
+      root.innerHTML = '<div class="page"><div class="empty-state"><h1 class="page-title">No active review session</h1><p class="muted">Choose sources, modules and categories, then press <strong>Review selected</strong>.</p><a class="btn btn-primary" href="#/sources">Go to Study Sources</a></div></div>';
       return;
     }
     var ids = r.snapshot.questionIds.filter(function (id) { return D.byId[id]; });
@@ -159,7 +159,7 @@
         '<button type="button" class="rv-icon" id="rvMore" aria-expanded="' + (open === 'menu') + '" aria-controls="rvMenu" aria-label="Session actions" title="Session actions">' + ICON_MORE + '</button></div>' +
         bar(C.pct(st.reviewed, st.total), 'bar-thin') +
         '<ul class="rv-sheet rv-results" id="rvResults" hidden></ul>' +
-        '<div class="rv-sheet rv-menu" id="rvMenu"' + (open === 'menu' ? '' : ' hidden') + '><button type="button" class="rv-item" id="rvExam">Take exam</button><button type="button" class="rv-item" id="rvEnd">End session</button></div>' +
+        '<div class="rv-sheet rv-menu" id="rvMenu"' + (open === 'menu' ? '' : ' hidden') + '><button type="button" class="rv-item" id="rvExam">Take exam</button><button type="button" class="rv-item" id="rvMemorize">Concept mode (timed)</button><button type="button" class="rv-item" id="rvEnd">End session</button></div>' +
         '<div class="rv-sheet" id="rvPanel"' + (open === 'filter' ? '' : ' hidden') + '>' +
         '<label class="switch"><input type="checkbox" id="rvHints"' + (showHints ? ' checked' : '') + '> <span>Show hints (highlighted clues)</span></label>' +
         '<label class="switch"><input type="checkbox" id="rvHide"' + (hideAnswers ? ' checked' : '') + '> <span>Hide answers</span></label>' +
@@ -267,6 +267,7 @@
       byId('rvOthers').onchange = function () { showOthers = this.checked; setPref('showOtherChoices', showOthers); draw(false); };
       byId('rvBack').onclick = leaveReview;
       byId('rvExam').onclick = function () { confirmEnd('exam'); };
+      byId('rvMemorize').onclick = function () { A.memorize(r.snapshot); };
       byId('rvEnd').onclick = function () { confirmEnd('end'); };
       Array.prototype.forEach.call(root.querySelectorAll('[data-seg]'), function (b) {
         b.onclick = function () { open = ''; setPos(ids.indexOf(segs[+b.getAttribute('data-seg')].ids[0])); };

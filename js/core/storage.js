@@ -48,6 +48,8 @@
     progress: function () { return {}; },
     reviews: function () { return []; },
     exams: function () { return []; },
+    concepts: function () { return []; },
+    conceptPending: function () { return null; },
     active: function () { return { reviewId: null, examId: null }; },
     pending: function () { return null; }
   };
@@ -57,6 +59,8 @@
     progress: function (v) { return v && typeof v === 'object' && !Array.isArray(v); },
     reviews: Array.isArray,
     exams: Array.isArray,
+    concepts: Array.isArray,
+    conceptPending: function (v) { return v === null || typeof v === 'object'; },
     active: function (v) { return v && typeof v === 'object'; },
     pending: function (v) { return v === null || typeof v === 'object'; }
   };

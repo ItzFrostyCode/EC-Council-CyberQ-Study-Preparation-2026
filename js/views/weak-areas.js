@@ -32,7 +32,7 @@
       actionCard('Review unanswered', unanswered.length, 'Questions left unanswered in your most recent attempt at them.', 'wkUnanswered') +
       actionCard('Practice weak categories', an.weak.length, 'Exam drawn from every category currently below the threshold.', 'wkPractice') + '</section>';
     if (!an.log.length) {
-      h += '<div class="empty-state"><p class="muted">No completed examinations yet. Take an exam to see accuracy by source, number and category.</p><a class="btn btn-primary" href="#/sources">Choose a question set</a></div></div>';
+      h += '<div class="empty-state"><p class="muted">No completed examinations yet. Take an exam to see accuracy by source, module and category.</p><a class="btn btn-primary" href="#/sources">Choose a question set</a></div></div>';
       root.innerHTML = h; bindWeak(); return;
     }
     h += '<section class="stats-row">' + A.statTile('Answered', an.totalAnswered) + A.statTile('Correct', an.totalCorrect) + A.statTile('Incorrect', an.totalIncorrect) +
@@ -45,7 +45,7 @@
     h += '</section><section class="grid-2">' +
       aggTable('By source', an.bySource, function (k) { return D.sources[k] ? D.sources[k].short : k; }) +
       aggTable('By term (IAS handouts)', an.byTerm, function (k) { return k; }, D.TERMS) + '</section>' +
-      '<section class="grid-2">' + aggTable('By number', an.byNumber, groupLabel) + aggTable('By category', an.byCategory, catLabel, null, true) + '</section>';
+      '<section class="grid-2">' + aggTable('By module', an.byNumber, groupLabel) + aggTable('By category', an.byCategory, catLabel, null, true) + '</section>';
     if (an.repeated.length) {
       h += '<section class="panel"><h2 class="section-title">Repeated mistakes</h2><ol class="mini-qa">' + an.repeated.sort(function (a, b) { return b.times - a.times; }).slice(0, 30).map(function (x) {
         var q = D.byId[x.id];

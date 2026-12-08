@@ -29,7 +29,7 @@
       var p = S.get('pending');
       var last = S.get('exams').filter(function (x) { return x.status === 'completed'; }).sort(function (a, b) { return b.endedAt - a.endedAt; })[0];
       root.innerHTML = '<div class="page narrow"><div class="empty-state"><h1 class="page-title">No examination in progress</h1>' +
-        '<p class="muted">Select sources, numbers and categories, then choose <strong>Take exam</strong>.</p><div class="btn-row center">' +
+        '<p class="muted">Select sources, modules and categories, then choose <strong>Take exam</strong>.</p><div class="btn-row center">' +
         (p && p.snapshot ? '<a class="btn btn-primary" href="#/exam/setup">Continue to exam settings</a>' : '') +
         '<a class="btn ' + (p && p.snapshot ? 'btn-ghost' : 'btn-primary') + '" href="#/sources">Choose a question set</a>' +
         (last ? '<a class="btn btn-ghost" href="#/exam/result/' + encodeURIComponent(last.id) + '">Latest result (' + last.result.percentage + '%)</a>' : '') + '</div></div></div>';

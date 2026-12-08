@@ -85,7 +85,7 @@
       } else {
         h += '<dl class="source-facts">' +
           '<div><dt>Questions</dt><dd>' + s.count.toLocaleString() + '</dd></div>' +
-          '<div><dt>' + (s.unit ? s.unit + 's' : 'Number groups') + '</dt><dd>' + s.numbers.length + '</dd></div>' +
+          '<div><dt>' + (s.unit || 'Module') + 's' + '</dt><dd>' + s.numbers.length + '</dd></div>' +
           '<div><dt>Categories</dt><dd>' + s.categoryCount + '</dd></div>' +
           '<div><dt>Exam-eligible</dt><dd>' + s.eligible.toLocaleString() + '</dd></div></dl>' +
           '<div class="progress-line"><span>Reviewed ' + sp.reviewed + ' / ' + sp.total + '</span><span>' + pr + '%</span></div>' + bar(pr) +

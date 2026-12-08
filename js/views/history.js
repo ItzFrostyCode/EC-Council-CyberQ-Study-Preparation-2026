@@ -21,7 +21,7 @@
     document.title = 'Review History · CyberQ Study Preparation 2026';
     var list = S.get('reviews').slice().sort(function (a, b) { return b.startedAt - a.startedAt; });
     var h = '<div class="page"><div class="page-head"><div><p class="eyebrow">History</p><h1 class="page-title">Review sessions</h1>' +
-      '<p class="muted">Every reviewer session with its local start and end time and active study time. Times are shown in ' + esc(C.timeZoneName()) + '.</p></div></div>';
+      '<p class="muted">Every reviewer session with its local start and end time and active study time. Times are shown in ' + esc(C.timeZoneName()) + '.</p></div><a class="btn btn-ghost btn-sm" href="#/history/concepts">Concept sessions</a></div>';
     if (!list.length) h += '<div class="empty-state"><p class="muted">No review sessions yet.</p><a class="btn btn-primary" href="#/sources">Start reviewing</a></div>';
     else {
       h += '<ul class="history-list">';

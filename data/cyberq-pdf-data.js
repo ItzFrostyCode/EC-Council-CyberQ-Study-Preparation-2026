@@ -625,7 +625,7 @@ window.CYBERQ_PDF_SOURCE = {
    ],
    "options": [
     "Add-on virus",
-    "Web scrip`ng virus",
+    "Web scripting virus",
     "Logic bomb virus",
     "Armored virus"
    ],

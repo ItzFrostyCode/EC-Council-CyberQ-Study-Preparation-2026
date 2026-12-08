@@ -319,9 +319,9 @@ D. 3 → 5 → 1 → 6 → 2 → 4
 A. Design  
 B. Replication  
 C. Detection  
-D. Incorporation
+D. Execution of the damage routine
 
-**Answer: C. Detection**
+**Answer: D. Execution of the damage routine**
 
 **34.** Joy uses a virus that hides its actual source of infection and tricks antivirus software by presenting a different location. Identify the virus.
 
