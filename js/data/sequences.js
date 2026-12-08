@@ -10,7 +10,7 @@
       /PCI[ -]?DSS|Payment Card/i, /ISO\/IEC/i, /HIPAA|Health Insurance/i, /^SOX\b|Sarbanes/i, /^Title IX$/i,
       /DMCA|Digital Millennium/i, /^Title III$/i, /^FISMA/i, /Computer Fraud/i, /^GDPR$|General Data Protection/i,
       /^Data minimization/i, /Data Protection Act/i, /^Australia/i] },
-    { name: 'Cyber Kill Chain', in: /Kill Chain/i, steps: [
+    { name: 'Cyber Kill Chain', in: /Kill Chain|Malware Taxonomy/i, steps: [
       /^Reconnaissance/i, /^Weaponization/i, /^Delivery/i, /^Exploitation/i, /^Installation/i, /^Command and control/i, /^Actions? on objectives/i] },
     { name: 'Tactics, techniques, procedures', in: /Kill Chain/i, steps: [/^Tactics, Techniques/i, /^Tactics$/i, /^Techniques$/i, /^Procedures$/i] },
     { name: 'Windows authentication, oldest to newest', in: /Password Cracking Techniques/i, steps: [/^LM( authentication)?$/i, /^NTLM/i, /^Kerberos( authentication)?$/i] },
