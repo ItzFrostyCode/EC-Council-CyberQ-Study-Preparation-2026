@@ -20,7 +20,7 @@
       (k.compare.length ? '<ul>' + k.compare.map(function (x) { return '<li><strong>Not ' + esc(x.name) + ':</strong> ' + esc(x.note) + '</li>'; }).join('') + '</ul>' : '');
     return section('01', 'Description', '<p>' + esc(k.description) + '</p>') +
       section('02', 'Recognition clues', list(k.clues)) +
-      section('03', 'Keywords', '<p class="cm-keys">' + k.keywords.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</p>') +
+      (k.keywords.length ? section('03', 'Keywords', '<p class="cm-keys">' + k.keywords.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</p>') : '') +
       section('04', 'Decisive clue', '<p><strong>' + esc(k.decisive) + '</strong></p>') +
       section('05', 'Distinction from similar concepts', compare);
   }
@@ -149,7 +149,7 @@
         sec('Description', '<p>' + esc(k.description) + '</p>') +
         sec('Recognition clues', list(short)) +
         (long.length ? sec('How the exam asks it', list(long)) : '') +
-        sec('Keywords', '<p class="cm-keys">' + k.keywords.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</p>') +
+        (k.keywords.length ? sec('Keywords', '<p class="cm-keys">' + k.keywords.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</p>') : '') +
         sec('Decisive clue', '<p class="cm-decisive">' + esc(k.decisive) + '</p>') +
         sec('Not to be confused with', distinct) +
         '</div>';

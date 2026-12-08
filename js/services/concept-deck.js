@@ -240,14 +240,46 @@
     return out;
   }
 
-  var COMMON = /^(which|following|identify|what|that|this|these|those|with|from|used|uses|using|type|types|technique|attack|attacks|attacker|attackers|their|into|when|where|between|about|other|does|have|been|being|will|would|could|should|there|they|them|than|then|also|such|only|called|known|term|terms|helps|allows|involves|performs|describes|described|refers|usually|defines|standard|measured)$/;
-  function keywordsFrom(text, name) {
-    var skip = String(name).toLowerCase();
-    var list = (String(text).match(/[A-Za-z0-9][A-Za-z0-9\/-]{2,}/g) || []).filter(function (w) {
-      var low = w.toLowerCase();
-      return (w.length > 4 || /^[A-Z0-9]{2,}/.test(w)) && !COMMON.test(low) && skip.indexOf(low) === -1;
-    });
-    return uniq(list.sort(function (a, b) { return b.length - a.length; }), 4);
+  // Keywords are real terms only: hand-written keywords, names of other concepts, acronyms, commands and ports.
+  var PLAIN = /^(security|network|networks|attack|attacks|attacker|attackers|data|information|system|systems|user|users|device|devices|service|services|server|servers|tool|tools|application|applications|method|technique|type|types|access|file|files|computer|process|control|management|organization|company|internet|web|model|phase|level|layer|standard|protocol|message|time|use|used|code|software|hardware|testing|test|target|victim|it|us|an|is|or|not|and|the|can|may|etc|new|old|one|two|true|false|high|low|medium|key|keys|best|more|other|all|none)$/i;
+  // a single ordinary word is a keyword only when it is technical; phrases, names and acronyms always may be
+  var TECH = /^(encryption|decryption|hashing|authentication|authorization|firewall|honeypot|malware|ransomware|spyware|adware|keylogger|rootkit|backdoor|trojan|virus|worm|botnet|phishing|vishing|smishing|pharming|whaling|spoofing|sniffing|poisoning|flooding|hijacking|injection|tampering|cryptography|cryptanalysis|steganography|footprinting|reconnaissance|enumeration|exploit|payload|vulnerability|patching|hardening|sandbox|container|virtualization|hypervisor|certificate|signature|salt|token|cookie|cipher|plaintext|ciphertext|cleartext|bluetooth|jamming|rooting|jailbreaking|wardriving|tailgating|piggybacking|eavesdropping|impersonation|brute-force|redundancy|uptime|segmentation|logging|auditing|forensics|obfuscation|fragmentation|amplification|spoofed|scanning|pivoting|exfiltration|persistence|decompiler|disassembler|debugger|emulator|broker|firmware|gateway|proxy|router|switch|hub|registry|kernel|memory|database|metadata|biometrics|mfa|passphrase|rainbow|wordlist|dictionary|handshake|nonce|checksum|digest)s?$/i;
+  var ORDINARY = /^(bad practice|good practice|unsafe|safe|how|first|identify|not|public|private|open|closed|weak|strong|secure|value|long|short|reuse|default|response|request|requests|records|record|execute|execution|prevent|protect|protection|detect|detection|countermeasure|countermeasures|guidelines|risk|risks|theft|assets|asset|versions|version|operation|internal|external|launch|login|monitor|monitoring|publish|find|bind|cloud|mobile|report|reporting|scope|design|delivery|verification|association|variation|private key|public key)$/i;
+  // never keywords: labels about an option, stray words, placeholder names and one-letter switches
+  var NOISE = /^(not question|wrong advice|not recommended|not required|distractor|flawed|vulnerable practice|unsafe design|how|period|periods|related:?|techniques|apps|critical|images|robustness|networking|authority|exploitation|replication|launch|id|os|ip|ap|db|get|post|put|drop|from|where|select|delete|union|table|if|goto|no|ok|am|as|da|au|ds|fs|tx|rx|ec|pc|cs|aa|bb|ff|fe|xyz|abc|mnc|note|cannot|sole|secret|quitting|pdf|csv|mp3|pro|cli|gui|-[a-z])$/i;
+  var terms = null;
+  function termKey(t) { return String(t).toLowerCase().replace(/[^a-z0-9.\/+-]+/g, ' ').replace(/(^|\s)[.\/-]+(?=\s|$)|[.]+(?=\s|$)/g, ' ').trim(); }
+  function dictionary() {
+    if (terms) return terms;
+    terms = {};
+    function add(t, named) {
+      var shown = String(t).replace(/\([^)]*\)/g, '').replace(/^["'“]+|["'”.]+$/g, '').trim(), k = termKey(shown);
+      if (k.indexOf(' ') === -1 && !(TECH.test(k) || /[A-Z0-9].*[A-Z0-9]|\d/.test(shown) || (named === true && k.length > 4))) return;
+      if (k.length > 2 && k.split(' ').length <= 4 && !PLAIN.test(k) && !ORDINARY.test(k) && !/^(a|an|the|to|by|of|in|on|for|with|and|or|no|not|do|use) /.test(k) && !/\?/.test(shown) && !terms[k]) terms[k] = shown;
+    }
+    (window.CONCEPT_GLOSSARY || []).join('\n').split('\n').forEach(function (line) { var x = line.split(' | '); if (x.length === 3) x[2].split(/;\s*/).forEach(function (t) { add(t); }); });
+    Object.keys(window.CONCEPT_CARDS || {}).forEach(function (n) { Object.keys(window.CONCEPT_CARDS[n]).forEach(function (name) { add(name, true); (window.CONCEPT_CARDS[n][name].k || []).forEach(function (t) { add(t); }); }); });
+    var d = build();
+    d.order.forEach(function (id) { var x = d.concepts[id]; if (x.type === 'term') add(x.name, true); });
+    return terms;
+  }
+  function termsIn(text, name) {
+    var dict = dictionary(), words = termKey(text).split(' '), skip = termKey(name), found = [], used = [];
+    for (var size = 4; size > 0; size--) {
+      for (var i = 0; i + size <= words.length; i++) {
+        if (used.slice(i, i + size).some(Boolean)) continue;
+        var k = words.slice(i, i + size).join(' ');
+        if (dict[k] && k !== skip && skip.indexOf(k) === -1 && (!/^[A-Z0-9\/.-]+$/.test(dict[k]) || String(text).indexOf(dict[k]) !== -1)) { found.push({ at: i, t: dict[k] }); for (var j = i; j < i + size; j++) used[j] = true; }
+      }
+    }
+    var marks = String(text).match(/\b[A-Z][A-Z0-9]{1,7}(?:[-\/][A-Z0-9]+)*\b|(?:^|\s)--?[A-Za-z][\w-]*|\bports? \d{2,5}\b|\b802\.\d+[a-z]*\b|\bCVE-\d{4}-\d+\b/g) || [];
+    return found.sort(function (a, b) { return a.at - b.at; }).map(function (x) { return x.t; })
+      .concat(marks.map(function (t) { return t.trim(); }).filter(function (t) { return !PLAIN.test(t) && !ORDINARY.test(t) && !/^(NOT|MUST|ANY|ALL|ONLY|FIRST|TRUE|FALSE|AND|THE|OR)$/.test(t) && skip.indexOf(termKey(t)) === -1; }));
+  }
+  // The sentence that identifies it, when no clue was written.
+  function firstSentence(text) {
+    var one = String(text).split(/(?<=[a-z0-9)"'][.!?])\s+(?=[A-Z])/)[0];
+    return one.length <= 170 ? one : one.slice(0, 170).replace(/\s+\S*$/, '') + '…';
   }
 
   // The question bank's own explanation, when there is nothing better: never just the question again.
@@ -278,20 +310,20 @@
       if (alike(extra, description) < 0.45) description += ' ' + extra;
     }
     var fixed = (window.CARD_FIXES || []).filter(function (f) { return f[0].toLowerCase() === c.name.toLowerCase() && (!f[1] || f[1].test(c.category)); })[0];
-    if (fixed) description = fixed[2];
+    // a corrected card must not keep the clues and keywords of the entry that was wrong for it
+    if (fixed) { description = fixed[2]; detail = own = entry = null; }
     var asked = uniq(plain.map(textOf).filter(function (t) { return t !== description; }), 5);
 
-    var cues = [];
-    plain.concat(usable).slice(0, 10).forEach(function (q) { cues = cues.concat(C.cuesFor(q)); });
-    cues = uniq(cues, 6);
     var written = (detail ? detail.clues : []).concat(own ? own.c : []);
     var clues = uniq(written.concat(asked), 10);
-    if (clues.length < 3) clues = uniq(clues.concat(cues), 6);
     if (!clues.length) clues = [textOf(main)];
 
-    var base = own ? own.k : entry ? entry.keywords : keywordsFrom(description + ' ' + textOf(main), c.name);
-    var keywords = uniq(base.concat(cues.filter(function (t) { return t.split(' ').length <= 3; })), 10);
-    if (!keywords.length) keywords = [c.category];
+    var keywords = uniq((own ? own.k : entry ? entry.keywords : []).filter(function (t) { return !/^(bad practice|good practice|unsafe|safe)$/i.test(t); }), 8);
+    keywords = keywords.filter(function (t) { return !NOISE.test(t); });
+    if (keywords.length < 4) keywords = uniq(keywords.concat(termsIn(description + ' ' + (c.type === 'list' ? '' : textOf(main)), c.name).filter(function (t) { return !NOISE.test(t); })), 8);
+    var seen = {};
+    keywords = keywords.filter(function (t) { return !NOISE.test(t); });
+    keywords = keywords.filter(function (t) { var k = termKey(t).replace(/(es|s)$/, ''); if (seen[k]) return false; seen[k] = true; return true; });
 
     var compare = [], others = [];
     // the GitHub bank's own wrong choices are unrelated answers, so they are not "similar concepts"
@@ -317,7 +349,7 @@
     return {
       sets: Object.keys(banks).length,
       name: c.name, list: c.list, description: description, clues: clues, keywords: keywords,
-      decisive: own ? own.x : detail ? detail.clues[0] : cues[0] || keywords[0], explained: !!(detail || own || entry), distinction: distinction, compare: compare
+      decisive: own ? own.x : detail ? detail.clues[0] : c.type === 'list' ? 'Memorize the list above.' : firstSentence(description), explained: !!(detail || own || entry), distinction: distinction, compare: compare
     };
   }
 
@@ -334,11 +366,8 @@
     if (CORE.indexOf(q.source_id) === -1 || q.answer_list || WRONG_ORDER.test(textOf(q))) return;
     var entry = lookup(q.answer);
     if (!q.explanation && entry) q.explanation = entry.info + ' Keywords: ' + entry.keywords.join(' · ');
-    else if (q.source_id === 'cyberq_desc' && q.explanation) {
-      // merged questions keep their own explanation; add keywords to it
-      var keys = entry ? entry.keywords : keywordsFrom(q.explanation + ' ' + textOf(q), q.answer);
-      if (keys.length) q.explanation += ' Keywords: ' + keys.join(' · ');
-    }
+    // merged questions keep their own explanation; add the written keywords for that answer, if there are any
+    else if (q.source_id === 'cyberq_desc' && q.explanation && entry) q.explanation += ' Keywords: ' + entry.keywords.join(' · ');
   });
 
   C.deck = { build: build, card: card, forQuestions: forQuestions, nameKey: nameKey };
