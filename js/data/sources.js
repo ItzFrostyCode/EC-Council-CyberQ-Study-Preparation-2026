@@ -432,7 +432,7 @@
       description: 'Existing GitHub-derived question bank (questions-data.js / questions.json) with its reference datasets.' },
     cyberquotient: { id: 'cyberquotient', order: 4, title: 'CyberQuotientExamPrep', short: 'CyberQuotient', code: 'CQX', hasTerms: false, unit: 'Module',
       description: 'Ethical Hacking Essentials practice questions collected for exam preparation, organised by module.' },
-    cyberq_desc: { id: 'cyberq_desc', order: 5, title: 'Description Reviewer (No Scenarios)', short: 'Description', code: 'DSC', hasTerms: false, unit: 'Module',
+    cyberq_desc: { id: 'cyberq_desc', order: 5, title: 'Exact Reviewer', short: 'Exact', code: 'DSC', hasTerms: false, unit: 'Module',
       description: 'Read a description, pick the answer. All four question sets merged by topic, without scenario stories.' }
   };
   var TERMS = ['Prelim', 'Midterm', 'Prefinal', 'Final'];

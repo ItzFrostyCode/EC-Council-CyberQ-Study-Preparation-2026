@@ -82,6 +82,30 @@
     return glossary[nameKey(name) || name] || null;
   }
 
+  // data/full-*.js: "Name | one complete paragraph | clue; clue" — replaces the short text where written.
+  var full = null;
+  function fullEntry(name) {
+    if (!full) {
+      full = {};
+      (window.CONCEPT_FULL || []).join('\n').split('\n').forEach(function (line) {
+        var p = line.split(' | ');
+        if (p.length === 3) full[nameKey(p[0]) || p[0]] = { info: p[1], clues: p[2].split(/;\s*/) };
+      });
+    }
+    return full[nameKey(name) || name] || null;
+  }
+  // every question about the same term, from all banks
+  var sameName = null;
+  function related(c) {
+    if (c.type !== 'term') return c.questions;
+    if (!sameName) {
+      sameName = {};
+      var d = build();
+      d.order.forEach(function (id) { var x = d.concepts[id]; if (x.type === 'term') sameName[nameKey(x.name)] = (sameName[nameKey(x.name)] || []).concat(x.questions); });
+    }
+    return sameName[nameKey(c.name)] || c.questions;
+  }
+
   var deck = null;
   function build() {
     if (deck) return deck;
@@ -200,45 +224,60 @@
   function card(id) {
     var c = build().concepts[id];
     var own = writtenCard(c);
-    var usable = c.questions.filter(function (q) { return !WRONG_ORDER.test(textOf(q)); });
+    var core = c.module.indexOf('EHE') === 0;
+    var usable = related(c).filter(function (q) { return !WRONG_ORDER.test(textOf(q)); });
     var plain = usable.filter(function (q) { return !SCENARIO.test(textOf(q)) && !NEGATIVE.test(textOf(q)) && !/described (below|above)|following description/i.test(textOf(q)); });
-    var main = plain[0] || usable[0] || c.questions[0];
-    var definition = c.questions.filter(function (q) { return q.question_type === 'identification' && q.source_id === 'ias_handouts' && q.explanation; })[0];
-    var entry = !own && c.type !== 'list' && c.module.indexOf('EHE') === 0 ? lookup(main.answer) : null;
+    var main = plain.filter(function (q) { return c.questions.indexOf(q) !== -1; })[0] || plain[0] || c.questions[0];
+    var detail = c.type !== 'list' && core ? fullEntry(c.type === 'term' ? c.name : main.answer) : null;
+    var entry = c.type !== 'list' && core ? lookup(c.type === 'term' ? c.name : main.answer) : null;
+    var definition = usable.filter(function (q) { return q.question_type === 'identification' && q.source_id === 'ias_handouts' && q.explanation; })[0];
     var noted = c.questions.filter(function (q) { return q.source_id === 'cyberq_desc' && q.explanation; })[0];
-    var description = own ? own.d : entry ? entry.info : definition ? definition.explanation : noted ? noted.explanation.split(' Keywords: ')[0] : textOf(main);
-    // how an exam would describe it
-    var asked = uniq(plain.map(textOf).filter(function (t) { return t !== description; }), 3);
+
+    // One paragraph. A fully written one stands alone; otherwise the short text is completed with the handout's definition.
+    var description = detail ? detail.info : own ? own.d : entry ? entry.info : definition ? definition.explanation : noted ? noted.explanation.split(' Keywords: ')[0] : textOf(main);
+    if (!detail && definition && description !== definition.explanation) {
+      var extra = definition.explanation.replace(/^[^:]{1,80}:\s*/, '');
+      if (alike(extra, description) < 0.45) description += ' ' + extra;
+    }
+    var asked = uniq(plain.map(textOf).filter(function (t) { return t !== description; }), 5);
 
     var cues = [];
-    plain.concat(usable).slice(0, 6).forEach(function (q) { cues = cues.concat(C.cuesFor(q)); });
-    cues = uniq(cues, 3);
-    var keywords = own ? own.k : entry ? entry.keywords : keywordsFrom(description + ' ' + textOf(main), c.name);
-    if (!keywords.length) keywords = [c.category];
-    var clues = own ? own.c.concat(asked.slice(0, 2)) : asked.length ? asked : cues.length ? cues : [textOf(main)];
+    plain.concat(usable).slice(0, 10).forEach(function (q) { cues = cues.concat(C.cuesFor(q)); });
+    cues = uniq(cues, 6);
+    var written = (detail ? detail.clues : []).concat(own ? own.c : []);
+    var clues = uniq(written.concat(asked), 10);
+    if (clues.length < 3) clues = uniq(clues.concat(cues), 6);
+    if (!clues.length) clues = [textOf(main)];
 
-    var distinction = own ? own.v : '';
+    var base = own ? own.k : entry ? entry.keywords : keywordsFrom(description + ' ' + textOf(main), c.name);
+    var keywords = uniq(base.concat(cues.filter(function (t) { return t.split(' ').length <= 3; })), 10);
+    if (!keywords.length) keywords = [c.category];
+
     var compare = [], others = [];
-    if (!own) {
-      c.questions.forEach(function (q) { (q.choices || []).forEach(function (x) { if (x.id !== q.correct_choice_id && nameKey(x.text) !== nameKey(c.name)) others.push(x.text); }); });
-      others = uniq(others, 12);
-      if (c.type === 'term') others.some(function (text) {
-        var known = c.module.indexOf('EHE') === 0 ? lookup(text) : null, note = known ? { text: known.info } : D.choiceNote(main.source_id, text);
-        if (note && note.text.length < 260) compare.push({ name: text, note: note.text });
-        return compare.length === 2;
-      });
-      if (!compare.length) {
-        if (!others.length) {
-          var d = build();
-          others = d.order.filter(function (x) { var o = d.concepts[x]; return o.id !== c.id && o.module === c.module && o.category === c.category; })
-            .map(function (x) { return d.concepts[x].name; });
-        }
-        distinction = others.length ? 'Do not confuse with: ' + others.slice(0, 3).join(' · ') : 'No similar concept in this category.';
+    // the GitHub bank's own wrong choices are unrelated answers, so they are not "similar concepts"
+    usable.forEach(function (q) { if (q.source_id === 'cyberq_github') return; (q.choices || []).forEach(function (x) { if (x.id !== q.correct_choice_id && nameKey(x.text) !== nameKey(c.name)) others.push(x.text); }); });
+    others = uniq(others, 20);
+    if (c.type === 'term') others.some(function (text) {
+      var long = core ? fullEntry(text) : null, short = core ? lookup(text) : null;
+      var note = long ? long.info.split(/(?<=[a-z0-9)"'][.!?])\s+(?=[A-Z])/)[0] : short ? short.info : ((D.choiceNote(main.source_id, text) || {}).kind === 'about' ? D.choiceNote(main.source_id, text).text : '');
+      if (note && note.length < 260 && !/^(Which|What|Identify|In which)\b/.test(note)) compare.push({ name: text, note: note });
+      return compare.length === 4;
+    });
+    var distinction = own ? own.v : '';
+    if (!compare.length && !distinction) {
+      if (!others.length) {
+        var d = build();
+        others = d.order.filter(function (x) { var o = d.concepts[x]; return o.id !== c.id && o.module === c.module && o.category === c.category; })
+          .map(function (x) { return d.concepts[x].name; });
       }
+      distinction = others.length ? 'Do not confuse with: ' + others.slice(0, 5).join(' · ') : 'No similar concept in this category.';
     }
+    var banks = {};
+    related(c).forEach(function (q) { if (q.source_id !== 'cyberq_desc') banks[q.source_id] = true; });
     return {
+      sets: Object.keys(banks).length,
       name: c.name, list: c.list, description: description, clues: clues, keywords: keywords,
-      decisive: own ? own.x : cues[0] || keywords[0], explained: !!(own || entry), distinction: distinction, compare: compare
+      decisive: own ? own.x : detail ? detail.clues[0] : cues[0] || keywords[0], explained: !!(detail || own || entry), distinction: distinction, compare: compare
     };
   }
 

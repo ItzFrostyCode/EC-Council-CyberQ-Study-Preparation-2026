@@ -12,6 +12,20 @@
   function esc(s) { return C.esc(s); }
   var durationLabel = function (d) { return d ? d + ' seconds' : 'No timer'; };
 
+  // The study template, used by the timed cards and by the Reviewer.
+  function cardSections(k) {
+    var section = function (no, title, body) { return '<section class="cm-sec"><h2><span>' + no + '</span> ' + title + '</h2>' + body + '</section>'; };
+    var list = function (items) { return '<ul>' + items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'; };
+    var compare = (k.distinction ? '<p>' + esc(k.distinction) + '</p>' : '') +
+      (k.compare.length ? '<ul>' + k.compare.map(function (x) { return '<li><strong>Not ' + esc(x.name) + ':</strong> ' + esc(x.note) + '</li>'; }).join('') + '</ul>' : '');
+    var seen = k.sets > 1 ? '<p class="muted small">Asked in ' + k.sets + ' of your 4 question sets — study this first.</p>' : '';
+    return seen + section('01', 'Description', '<p>' + esc(k.description) + '</p>') +
+      section('02', 'Recognition clues', list(k.clues)) +
+      section('03', 'Keywords', '<p class="cm-keys">' + k.keywords.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</p>') +
+      section('04', 'Decisive clue', '<p><strong>' + esc(k.decisive) + '</strong></p>') +
+      section('05', 'Distinction from similar concepts', compare);
+  }
+
   function deck() { return C.deck.build(); }
   // Entry point used by Study Sources and the Reviewer.
   function memorize(snapshot) {
@@ -108,18 +122,10 @@
   function run(s) {
     var exitReason = 'Left the screen (browser Back or menu)', asking = false;
 
-    function section(no, title, body) { return body ? '<section class="cm-sec"><h2><span>' + no + '</span> ' + title + '</h2>' + body + '</section>' : ''; }
-    function items(list) { return list.length ? '<ul>' + list.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : ''; }
     function cardHtml(c, k) {
-      var compare = k.distinction ? '<p>' + esc(k.distinction) + '</p>'
-        : k.compare.length ? '<ul>' + k.compare.map(function (x) { return '<li><strong>Not ' + esc(x.name) + ':</strong> ' + esc(x.note) + '</li>'; }).join('') + '</ul>' : '';
       return '<p class="cm-kind">Identification</p><h1 class="cm-term">' + esc(k.name) + '</h1>' +
         (k.list ? '<ol class="cm-list">' + k.list.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' : '') +
-        section('01', 'Description', '<p>' + esc(k.description) + '</p>') +
-        section('02', 'Recognition clues', items(k.clues)) +
-        section('03', 'Keywords', '<p class="cm-keys">' + k.keywords.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</p>') +
-        section('04', 'Decisive clue', '<p><strong>' + esc(k.decisive) + '</strong></p>') +
-        section('05', 'Distinction from similar concepts', compare);
+        cardSections(k);
     }
     function draw() {
       var c = deck().concepts[K.currentId(s)], paused = s.segment.state !== 'active';
@@ -254,6 +260,6 @@
       }).join('') + '</ol></section></div>';
   }
 
-  Object.assign(A, { memorize: memorize });
+  Object.assign(A, { memorize: memorize, cardSections: cardSections });
   Object.assign(V, { concept: viewConcept, 'history-concepts': conceptHistory, 'history-concept': conceptDetail });
 })();

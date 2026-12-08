@@ -28,6 +28,14 @@
   // ============================================================ REVIEWER
   function icon(path) { return '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="' + path + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
   var ICON_BACK = icon('M15 5l-7 7 7 7'), ICON_FILTER = icon('M4 6h16M7 12h10M10 18h4'), ICON_MORE = icon('M5 12h.01M12 12h.01M19 12h.01');
+  // The same template as the timed Concept Reviewer.
+  function studyHtml(q, showOthers) {
+    var cid = C.deck.build().byQuestion[q.id];
+    if (!cid) return readingNotesHtml(q, showOthers);
+    return '<div class="rv-study">' + A.cardSections(C.deck.card(cid)) + '</div>' +
+      (showOthers ? readingNotesHtml(Object.assign({}, q, { explanation: '' }), true) : '') +
+      (!showOthers && q.verify_note ? '<p class="notice notice-warn small">' + esc(q.verify_note) + '</p>' : '');
+  }
   function sameScope(a, b) { return JSON.stringify(a.questionIds) === JSON.stringify(b.questionIds) && !!a.custom === !!b.custom; }
   function beginReview(snapshot) {
     if (!snapshot.questionIds.length) { toast('No questions match this selection.', 'warn'); return; }
@@ -189,7 +197,7 @@
           '<button type="button" class="rv-mark warn" data-diff="' + esc(id) + '" aria-pressed="' + !!p.d + '" aria-label="Difficult" title="Difficult">!</button></div>' +
           questionHtml(q) +
           (order === 'original' ? '' : '<p class="rv-src"' + (seg.meta ? ' title="' + esc(seg.meta[n].grouping_evidence) + '"' : '') + '>' + esc(sourceLine(q)) + '</p>') +
-          (isVisible(id) ? readingNotesHtml(q, showOthers) : '') + '</li>';
+          (isVisible(id) ? studyHtml(q, showOthers) : '') + '</li>';
       });
       h += '</ol>';
       h += '<nav class="rv-next" aria-label="Category navigation">' +

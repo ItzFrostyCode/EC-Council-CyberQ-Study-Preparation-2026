@@ -877,3 +877,7 @@ html { scrollbar-gutter: stable; } /* a scrollbar appearing must not shift the p
 .page details.cm-module > summary { display: block !important; line-height: 1.5; }
 .page details.cm-module > summary > span { display: block; }
 @media (max-width: 599px) { .prep .prep-btn { white-space: nowrap; letter-spacing: 0; font-size: 0.78rem; padding: 0 8px; } .prep .src-cat-actions .prep-btn { padding: 0 8px; } }
+
+/* the study template inside the Reviewer */
+.rv-study { margin-top: 8px; }
+.rv-study .cm-sec { padding: 10px 0 2px; }
