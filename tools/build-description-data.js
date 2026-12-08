@@ -119,7 +119,7 @@ const GITHUB = {
   14.1: T('01', 'Information Security Laws, Regulations, and Standards'), 14.2: T('02', 'Ethical Hacking Concepts, Scope, and Limitations'), 14.3: T('13', 'Risk Management'), 14.4: T('13', 'AI Security')
 };
 // Categories of the GitHub bank that hold unrelated topics: decide these by keywords instead.
-const MIXED = /^(1\.1 Wi-Fi Standards|14\.1 Legal Frameworks and Regulatory|14\.2 Professional Ethics|13\.4 Cyber Threat Intelligence Frameworks|7\.1 Network Perimeter)/;
+const MIXED = /^(12\.1 Symmetric Cryptography|1\.1 Wi-Fi Standards|14\.1 Legal Frameworks and Regulatory|14\.2 Professional Ethics|13\.4 Cyber Threat Intelligence Frameworks|7\.1 Network Perimeter)/;
 const KEYWORDS = [
   [/kill chain/i, T('02', 'Cyber Kill Chain, TTPs, and Indicators of Compromise')],
   [/wi-?fi|wireless|802\.1[15]|\bWPA|\bWEP\b|SSID|access point/i, T('08', 'Wireless Terminology')],
@@ -171,6 +171,9 @@ Object.values(D.byId).filter((r) => r.source_id === 'ias_handouts' || r.source_i
   .sort((a, b) => (a.source_id === b.source_id ? 0 : a.source_id === 'ias_handouts' ? -1 : 1))
   .forEach((r) => {
     if (!r.exam_eligible || r.answer_list || !r.choices || r.choices.length !== 4) { extra.unusable++; return; }
+    // the dump entries without a real explanation, and "which statement is true" items whose redrawn
+    // choices could also be true, are left out: they can only be guessed
+    if (r.placeholder_explanation || (r.source_id === 'cyberq_github' && /\b(statements?|sentences?)\b[^?]*\?|\b(is|are) (TRUE|FALSE)\b/.test(full(r)))) { extra.unusable++; return; }
     const answer = clean(r.answer);
     // handout "identify the term" items: the quoted definition is the question
     const stem = r.question_quote ? 'Which term is described here? “' + clean(r.question_quote) + '”' : clean(full(r));

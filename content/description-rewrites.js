@@ -30,8 +30,6 @@ module.exports = {
   'cqpdf-029': 'Which category of vulnerability includes unnecessary open services, outbound connections to Internet services, and applications running with debugging enabled?',
   'cqpdf-030': 'Which vulnerability exists when the credentials and configuration supplied by a vendor are left unchanged?',
   'cqpdf-031': 'Which impact occurs when a server is flooded with fake requests and stops responding to legitimate users?',
-  'cqx-03-7663ff08': 'Which threat source comes from people outside the organization who have no authorized access to it?',
-  'cqx-03-a1de6296': 'Which threat source comes from insiders such as current or former employees who have access to the network?',
   'cqx-03-3da095b5': 'Which threats come from insiders who cause harm by mistake or through lack of security awareness?',
   'cqx-03-64907682': 'Which threats come from unskilled outside attackers who use freely available tools?',
   'cqx-03-7b69831a': 'Which threats include power failures, floods, fires, and earthquakes?',

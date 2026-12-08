@@ -1758,7 +1758,7 @@ window.CYBERQUOTIENT_SOURCE = {
      "number": 1,
      "category": "Threats and Threat Sources",
      "stem": [
-      "Identify the threat source exploited by Jack in the scenario."
+      "Which threat source comes from people outside the organization who have no authorized access to it?"
      ],
      "options": [
       "Internal threats",
@@ -1774,7 +1774,7 @@ window.CYBERQUOTIENT_SOURCE = {
      "number": 2,
      "category": "Threats and Threat Sources",
      "stem": [
-      "Identify the threat source in the scenario."
+      "Which threat source comes from insiders such as current or former employees who have access to the network?"
      ],
      "options": [
       "Internal threats",

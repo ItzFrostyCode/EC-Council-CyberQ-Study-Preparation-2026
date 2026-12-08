@@ -2,7 +2,7 @@
 
 ## Threats and Threat Sources
 
-**1.** Identify the threat source exploited by Jack in the scenario.
+**1.** Which threat source comes from people outside the organization who have no authorized access to it?
 
 A. Internal threats  
 B. External threats  
@@ -11,7 +11,7 @@ D. Unintentional threats
 
 **Answer: B. External threats**
 
-**2.** Identify the threat source in the scenario.
+**2.** Which threat source comes from insiders such as current or former employees who have access to the network?
 
 A. Internal threats  
 B. External threats  

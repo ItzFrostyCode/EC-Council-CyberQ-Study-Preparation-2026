@@ -440,7 +440,35 @@
   var errors = [];
   var all = [];
   var sources = {};
+  // Questions nobody can answer from what is shown: the description they point to is missing, they ask for
+  // several answers where only one can be picked, or they have no subject at all. The data files are not edited.
+  function unanswerable(r) {
+    var t = (r.question_parts || [r.question]).join(' ').trim();
+    if (/\b(choose|select)\s+(two|three|four|2|3|4)\b/i.test(t)) return true;
+    if (!r.question_quote && t.length < 130 && /(description|scenario|figure|diagram|exhibit) above\b|\bin the (above )?scenario\b/i.test(t)) return true;
+    if (/^which of the following (statements |sentences )?(is|are) (true|false|correct|incorrect)\s*\?/i.test(t)) return true;
+    // read one by one: answer key wrong or only a letter, several correct answers, or a garbled table
+    return /^gh-(686|801|811|816|828|836|853|877)$/.test(r.id);
+  }
+  // Dump leftovers: advertisements pasted into the text, and two stems that lost characters.
+  var AD = /\s*The Leader of IT Certification[\s\S]*?\(503 Q&As\)(-\s*\(Exam Topic \d+\))?\s*/g;
+  function repair(questions) {
+    return (questions || []).map(function (q) {
+      var c = Object.assign({}, q);
+      ['question', 'answer'].forEach(function (k) { if (typeof c[k] === 'string') c[k] = c[k].replace(AD, ' ').trim(); });
+      if (c.id === 814) c.question = c.question.replace('subnet to. 1.4.0/23', 'subnet 10.1.4.0/23').replace('be teased', 'be leased');
+      if (c.id === 838) c.question = c.question.replace('uses a database structure instead of SQL’s structure', 'uses a ____ database structure instead of SQL’s ____ structure');
+      return c;
+    });
+  }
+  var FILLER = /Identified answer key from exam resource bank|Mechanism aligned with syllabus/i;
+
   function register(meta, adapted, extra) {
+    adapted.records = adapted.records.filter(function (r) { return !unanswerable(r); });
+    adapted.records.forEach(function (r) {
+      // a placeholder is not an explanation
+      if (FILLER.test(r.explanation || '')) { r.explanation = ''; r.explanation_extra = ''; r.placeholder_explanation = true; }
+    });
     var s = Object.assign({}, meta, extra || {});
     s.available = true;
     s.numbers = adapted.numbers.map(function (n) {
@@ -476,7 +504,7 @@
   } catch (e) { errors.push('CyberQ PDF: ' + e.message); sources.cyberq_pdf = Object.assign({}, SOURCE_META.cyberq_pdf, { available: false, numbers: [], count: 0, eligible: 0, categoryCount: 0 }); }
   try {
     if (!Array.isArray(window.CYBERQ_QUESTIONS)) throw new Error('questions-data.js did not load');
-    register(SOURCE_META.cyberq_github, adaptGitHub(window.CYBERQ_QUESTIONS), { reference: window.CYBERQ_REFERENCE || null });
+    register(SOURCE_META.cyberq_github, adaptGitHub(repair(window.CYBERQ_QUESTIONS)), { reference: window.CYBERQ_REFERENCE || null });
   } catch (e) { errors.push('GitHub bank: ' + e.message); sources.cyberq_github = Object.assign({}, SOURCE_META.cyberq_github, { available: false, numbers: [], count: 0, eligible: 0, categoryCount: 0 }); }
 
   try {
