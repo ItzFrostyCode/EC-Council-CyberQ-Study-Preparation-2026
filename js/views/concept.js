@@ -75,22 +75,30 @@
 
   function setup(snapshot) {
     var ids = snapshot.conceptIds.filter(function (id) { return deck().concepts[id]; });
-    var pref = S.get('prefs').concept || { duration: 30, autoNext: true };
-    var custom = pref.duration && K.DURATIONS.indexOf(pref.duration) === -1;
+    var pref = S.get('prefs').concept || { autoNext: true };
+    var custom = pref.duration && K.DURATIONS.indexOf(pref.duration) === -1; // remembers the custom number only
     var old = K.get();
-    var radio = function (value, label, on) { return '<label class="radio"><input type="radio" name="cmDur" value="' + value + '"' + (on ? ' checked' : '') + '> <span>' + label + '</span></label>'; };
+    // one row of choices; No timer is preselected
+    var radio = function (value, label, on) { return '<label class="cm-time"><input type="radio" name="cmDur" value="' + value + '"' + (on ? ' checked' : '') + '><span>' + label + '</span></label>'; };
     root.innerHTML = '<div class="page narrow"><div class="page-head"><div><p class="eyebrow">' + esc(snapshot.label) + '</p><h1 class="page-title">' + ids.length + ' concept' + (ids.length === 1 ? '' : 's') + '</h1></div></div>' +
       (old ? '<div class="notice notice-warn">You have an unfinished concept session. Starting a new one closes it (it stays in history). <button type="button" class="btn btn-sm btn-ghost" id="cmOld">Go back to it</button></div>' : '') +
-      '<form class="panel exam-form" id="cmForm" novalidate><fieldset class="field"><legend>Time per concept</legend>' +
-      K.DURATIONS.map(function (d) { return radio(d, d + ' seconds', d === pref.duration); }).join('') +
-      radio('custom', 'Custom', custom) + '<div class="field-row indent"><input type="number" id="cmCustom" min="5" max="600" inputmode="numeric" aria-label="Custom seconds" value="' + (custom ? pref.duration : 60) + '"><span class="muted">seconds (5–600)</span></div>' +
-      radio(0, 'No timer (manual review)', pref.duration === 0) + '</fieldset>' +
-      '<div class="field"><label class="switch"><input type="checkbox" id="cmAuto"' + (pref.autoNext === false ? '' : ' checked') + '> <span>Auto next when the time is up</span></label></div>' +
+      '<form class="panel exam-form" id="cmForm" novalidate><fieldset class="field"><legend>Time per concept</legend><div class="cm-times">' +
+      radio(0, 'No timer', true) + K.DURATIONS.map(function (d) { return radio(d, d + 's'); }).join('') + radio('custom', 'Custom') + '</div>' +
+      '<div class="field-row" id="cmCustomRow" hidden><input type="number" id="cmCustom" min="5" max="600" inputmode="numeric" aria-label="Custom seconds" value="' + (custom ? pref.duration : 60) + '"><span class="muted">seconds (5–600)</span></div></fieldset>' +
+      '<div class="field" id="cmAutoRow" hidden><label class="switch"><input type="checkbox" id="cmAuto"' + (pref.autoNext === false ? '' : ' checked') + '> <span>Auto next when the time is up</span></label></div>' +
       '<div class="btn-row"><button type="submit" class="btn btn-primary btn-lg">Start</button><button type="button" class="btn btn-ghost" id="cmCancel">Back</button>' +
       (snapshot.list ? '<button type="button" class="btn btn-ghost" id="cmList">View as list</button>' : '') + '</div></form></div>';
     if (byId('cmList')) byId('cmList').onclick = function () { S.set('conceptPending', null); A.beginReview(snapshot.list); };
     if (old) byId('cmOld').onclick = function () { S.set('conceptPending', null); A.render(); };
     byId('cmCancel').onclick = function () { S.set('conceptPending', null); if (snapshot.returnTo) A.go(snapshot.returnTo); else A.render(); };
+    // the number box shows only for Custom, and Auto next only when there is a timer
+    Array.prototype.forEach.call(root.querySelectorAll('input[name="cmDur"]'), function (r) {
+      r.onchange = function () {
+        byId('cmCustomRow').hidden = r.value !== 'custom';
+        byId('cmAutoRow').hidden = r.value === '0';
+        if (r.value === 'custom') byId('cmCustom').focus();
+      };
+    });
     byId('cmForm').onsubmit = function (e) {
       e.preventDefault();
       var value = root.querySelector('input[name="cmDur"]:checked').value;
@@ -135,8 +143,8 @@
       root.innerHTML = '<div class="page narrow cm"><div class="cm-top"><button type="button" class="btn btn-ghost btn-sm" id="cmBack">‹ Back</button>' +
         '<span class="muted small" id="cmPos">Concept ' + (s.index + 1) + ' of ' + s.ids.length + '</span><button type="button" class="btn btn-ghost btn-sm" id="cmExit">Exit</button></div>' +
         A.bar(C.pct(s.index + 1, s.ids.length), 'bar-thin') +
-        '<p class="cm-path">' + esc(m.label + ' → ' + c.category + ' → ' + c.family) + '<br><span class="muted">Family ' + c.familyNo + ' of ' + c.familyCount + ' · ' + c.no + ' of ' + c.familySize + ' in this family · ' + (s.duration ? s.duration + '-second review' : 'manual review') + '</span></p>' +
-        '<article class="panel cm-card' + (paused ? ' cm-paused' : '') + '">' + cardHtml(c, C.deck.card(c.id)) + '</article>' +
+        '<p class="cm-path">' + esc(m.label + ' → ' + c.category + ' → ' + c.family) + '<br><span class="muted">Family ' + c.familyNo + ' of ' + c.familyCount + ' · ' + c.no + ' of ' + c.familySize + ' in this family · ' + (s.duration ? s.duration + '-second review' : 'no timer') + '</span></p>' +
+        '<article class="panel cm-card">' + cardHtml(c, C.deck.card(c.id)) + '</article>' +
         '<div class="cm-dock"><p class="cm-clock num" id="cmClock" role="timer"></p>' +
         '<div class="cm-actions"><button type="button" class="btn btn-ghost" id="cmPrev"' + (s.index ? '' : ' disabled') + '>‹ Previous</button>' +
         '<button type="button" class="btn btn-secondary" id="cmPause">' + (paused ? 'Resume' : 'Pause') + '</button>' +

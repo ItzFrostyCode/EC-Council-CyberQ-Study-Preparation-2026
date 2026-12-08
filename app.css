@@ -666,7 +666,6 @@ body.in-exam .shell-body { display: flex; flex-direction: column; }
 .cm-sec ul, .cm-list { padding-left: 20px; }
 .cm-keys { display: flex; flex-wrap: wrap; gap: 6px; }
 .cm-keys span { background: var(--surface-secondary); border-radius: 999px; padding: 3px 10px; font-size: 0.85rem; }
-.cm-paused { opacity: 0.6; }
 .cm-dock { position: sticky; bottom: 0; background: var(--surface-popover); border-radius: var(--radius-lg); padding: 8px; }
 .cm-clock { text-align: center; font-size: 1.5rem; font-weight: 700; color: var(--text-timer); }
 .cm-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
@@ -898,3 +897,12 @@ html { scrollbar-gutter: stable; } /* a scrollbar appearing must not shift the p
 
 .dash-src { margin: 0; max-width: none; display: flex; flex-direction: column; gap: 12px; }
 .prep a.prep-btn { text-decoration: none; }
+
+/* time per concept: one row */
+.cm-times { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin-bottom: 10px; }
+.cm-time { position: relative; cursor: pointer; }
+.cm-time input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.cm-time span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 2px; border: 2px solid #29abf4; color: var(--accent-blue); font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+.cm-time input:checked + span { background: #29abf4; color: #fff; }
+.cm-time input:focus-visible + span { box-shadow: var(--focus); }
+@media (max-width: 399px) { .cm-times { gap: 4px; } .cm-time span { font-size: 0.72rem; } }
