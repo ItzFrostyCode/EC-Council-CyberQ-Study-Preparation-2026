@@ -456,6 +456,7 @@
     return (questions || []).map(function (q) {
       var c = Object.assign({}, q);
       ['question', 'answer'].forEach(function (k) { if (typeof c[k] === 'string') c[k] = c[k].replace(AD, ' ').trim(); });
+      if (typeof c.explanation === 'string') c.explanation = c.explanation.replace('on port 369', 'on port 389');
       if (c.id === 664) c.question = c.question.replace('what river and', 'what driver and');
       if (c.id === 676) c.answer = c.answer.replace('loTSeeker', 'IoTSeeker');
       if (c.id === 763) c.answer = c.answer.replace('is-d ', 'ls -d ');

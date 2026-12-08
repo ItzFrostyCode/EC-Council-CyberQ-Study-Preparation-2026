@@ -264,8 +264,10 @@
     var usable = related(c).filter(function (q) { return !WRONG_ORDER.test(textOf(q)); });
     var plain = usable.filter(function (q) { return !SCENARIO.test(textOf(q)) && !NEGATIVE.test(textOf(q)) && !/described (below|above)|following description/i.test(textOf(q)); });
     var main = plain.filter(function (q) { return c.questions.indexOf(q) !== -1; })[0] || plain[0] || c.questions[0];
-    var detail = c.type !== 'list' && core ? fullEntry(c.type === 'term' ? c.name : main.answer) : null;
-    var entry = c.type !== 'list' && core ? lookup(c.type === 'term' ? c.name : main.answer) : null;
+    // the written paragraph for a term explains that term, in the school and GitHub modules too
+    var named = c.type === 'term' || (core && c.type !== 'list');
+    var detail = named ? fullEntry(c.type === 'term' ? c.name : main.answer) : null;
+    var entry = named ? lookup(c.type === 'term' ? c.name : main.answer) : null;
     var definition = usable.filter(function (q) { return q.question_type === 'identification' && q.source_id === 'ias_handouts' && q.explanation; })[0];
     var noted = c.questions.filter(function (q) { return q.source_id === 'cyberq_desc' && q.explanation; })[0];
 

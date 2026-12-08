@@ -1,5 +1,18 @@
 // Descriptions corrected after reading every card. [card name, category pattern or null, description]
 window.CARD_FIXES = [
+  ['TKIP', null, 'Temporary Key Integrity Protocol: the stopgap encryption used by WPA to replace WEP. It still uses RC4 but changes the key for every packet and adds a message integrity check. WPA2 replaced it with AES-CCMP.'],
+  ['SaaS', null, 'Software as a Service: the provider hosts and maintains the whole application and you just use it, usually in a browser. Security-as-a-Service (SECaaS) is delivered on this model.'],
+  ['The service is LDAP, and you must change it to 636, which is LDAPS.', null, 'Port 389 is plain LDAP, which sends directory data unencrypted. Move to LDAPS on port 636 so it is protected by TLS.'],
+  ['<03>', null, 'In NetBIOS name tables the <03> suffix marks the Messenger service: it identifies the computer name or the logged-in user.'],
+  ['48101', null, 'Port 48101 is used by Mirai-style IoT malware to spread. If an IoT device looks compromised, block this port first.'],
+  ['TCP Maimon scan', null, 'The Maimon scan sends a FIN/ACK probe. A reset (RST) means the port is closed; no response means it is open or filtered on some BSD systems.'],
+  ['False positive', null, 'A false positive is an alarm when no attack happened. A false negative is a real attack with no alarm; a true positive is a correct alarm.'],
+  ['False positives', null, 'A false positive is an alarm when no attack happened. A false negative is a real attack with no alarm.'],
+  ['IOS trustjacking', null, 'iOS Trustjacking abuses the "Trust This Computer" and iTunes Wi-Fi Sync feature: once the victim trusts a computer, the attacker can keep reading and controlling the iPhone over Wi-Fi.'],
+  ['Watering hole attack', null, 'The attacker infects a website that the target group visits often and waits for them to come, so their devices are compromised by a site they trust.'],
+  ['Web-Stat', null, 'Web-Stat is a web traffic monitoring service that shows who visits a website and how they use it.'],
+  ['$100,000', null, 'Single Loss Expectancy (SLE) = Asset Value × Exposure Factor. Annualized Loss Expectancy (ALE) = SLE × Annualized Rate of Occurrence. The result here is $100,000.'],
+  ['Use a scan tool like Nessus', null, 'Nessus is a vulnerability scanner (from Tenable) that checks systems against known vulnerabilities and missing patches.'],
   ['HTTP', null, 'HTTP is the protocol browsers and web servers use to exchange web pages, on TCP port 80. It sends data in cleartext, so it can be sniffed. HTTPS (port 443) is the encrypted version.'],
   ['DSSS', /Wireless/i, 'Direct-sequence spread spectrum: each data bit is multiplied by a pseudo-random code and spread over a wide band, which resists interference. Used by 802.11b.'],
   ['Services', /Container/i, 'In Kubernetes, a Service gives a stable name and address to a group of pods and spreads traffic across them, even when the pods are replaced.'],
