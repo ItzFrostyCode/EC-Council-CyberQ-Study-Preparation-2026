@@ -6,12 +6,16 @@
   'use strict';
   var SERIES = [
     // laws in course order, with everything about one law kept together
-    { name: 'Laws and standards', in: /Laws, Regulations/i, steps: [
+    { name: 'Laws and standards', in: /Laws, Regulations|Legislation, Privacy|Legal Frameworks|Professional Ethics/i, steps: [
       /PCI[ -]?DSS|Payment Card/i, /ISO\/IEC/i, /HIPAA|Health Insurance/i, /^SOX\b|Sarbanes/i, /^Title IX$/i,
       /DMCA|Digital Millennium/i, /^Title III$/i, /^FISMA/i, /Computer Fraud/i, /^GDPR$|General Data Protection/i,
       /^Data minimization/i, /Data Protection Act/i, /^Australia/i] },
     { name: 'Cyber Kill Chain', in: /Kill Chain/i, steps: [
       /^Reconnaissance/i, /^Weaponization/i, /^Delivery/i, /^Exploitation/i, /^Installation/i, /^Command and control/i, /^Actions? on objectives/i] },
+    { name: 'Tactics, techniques, procedures', in: /Kill Chain/i, steps: [/^Tactics, Techniques/i, /^Tactics$/i, /^Techniques$/i, /^Procedures$/i] },
+    { name: 'Windows authentication, oldest to newest', in: /Password Cracking Techniques/i, steps: [/^LM( authentication)?$/i, /^NTLM/i, /^Kerberos( authentication)?$/i] },
+    { name: 'CVSS metric groups', in: /Vulnerability Assessment/i, steps: [/^Base metric/i, /^Temporal metric/i, /^Environmental metric/i] },
+    { name: 'Fixing a vulnerability', in: /Vulnerability Assessment/i, steps: [/^(Vulnerability )?remediation$/i, /^Vulnerability verification/i, /^Verification & Rescanning/i] },
     { name: 'Hacking cycle', in: /Hacking Cycle|Reconnaissance and Ethical|Ethical Hacking Concepts/i, steps: [
       /^(Phase 1: )?Reconnaissance$/i, /^(Phase 2: )?Scanning( & Enumeration)?$/i, /^(Phase 3: )?Gaining access$/i, /^(Phase 4: )?Maintaining access$/i, /^(Phase 5: )?Clearing tracks$/i] },
     { name: 'Social engineering phases', in: /Social Engineering Concepts/i, steps: [
@@ -25,7 +29,7 @@
     { name: 'Web application layers', in: /Web Application Architecture/i, steps: [/^Presentation layer/i, /^Business logic layer/i, /^Database layer/i] },
     { name: 'Web service operations', in: /Web Application Architecture/i, steps: [/^Publish$/i, /^Find$/i, /^Bind$/i] },
     { name: 'Severity, lowest to highest', in: /Vulnerability Assessment/i, steps: [/^Low$/i, /^Medium$/i, /^High$/i, /^Critical$/i] },
-    { name: 'Wireless security, oldest to newest', in: /Wireless Encryption/i, steps: [
+    { name: 'Wireless security, oldest to newest', in: /Wireless Encryption|Symmetric Cryptography/i, steps: [
       /^WEP$/i, /^WPA$/i, /^WPA2$/i, /^WPA2-Personal/i, /^WPA2-Enterprise/i, /^WPA3$/i, /^WPA3-Personal/i, /^WPA3-Enterprise/i] },
     { name: 'Cloud service models', in: /Cloud Computing Concepts/i, steps: [
       /^(Infrastructure-as-a-Service \()?IaaS\)?$/i, /^(Platform-as-a-Service \()?PaaS\)?$/i, /^(Software-as-a-Service \()?SaaS\)?$/i] },
@@ -44,5 +48,5 @@
     }
     return null;
   }
-  window.CQSequences = { rank: rank };
+  window.CQSequences = { rank: rank, series: SERIES };
 })();

@@ -196,13 +196,14 @@
     var out = [], terms = items.filter(function (c) { return c.type === 'term'; });
     // A numbered series (Title, Layer, Level, Tier, M1–M10, 802.11) is one family, counting up.
     var series = {}, inSeries = {};
-    terms.forEach(function (c) { var k = D.seqKey(c.name); if (k && k.group.charAt(0) !== '#') (series[k.group] = series[k.group] || []).push(c); });
+    items.forEach(function (c) { var k = D.seqKey(c.name); if (k && k.group.charAt(0) !== '#') (series[k.group] = series[k.group] || []).push(c); });
     var numbered = Object.keys(series).filter(function (g) { return series[g].length > 1; }).map(function (g) {
       var list = D.sequence(series[g], function (c) { return c.name; });
       list.forEach(function (c) { inSeries[c.id] = true; });
       var label = function (c) { return c.name.split(/\s*[—(:]/)[0].trim(); };
       return { name: label(list[0]) + ' to ' + label(list[list.length - 1]), type: 'term', concepts: list };
     });
+    items = items.filter(function (c) { return !inSeries[c.id]; });
     terms = terms.filter(function (c) { return !inSeries[c.id]; });
     var lead = {};
     terms.forEach(function (c) { lead[c.questions[0].id] = c; });
