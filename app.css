@@ -909,7 +909,7 @@ html { scrollbar-gutter: stable; } /* a scrollbar appearing must not shift the p
 
 /* ------------------------------ Concept card: minimal, fits one screen on desktop */
 body.in-concept .app-footer { display: none; }
-.page.cm { max-width: 1100px; margin-inline: auto; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+.page.cm { max-width: 820px; margin-inline: auto; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
 .cm .cm-top { display: flex; align-items: center; gap: 10px; }
 .cm .cm-link { border: 0; background: none; color: var(--accent-blue); font-weight: 700; font-size: 0.85rem; min-height: 36px; padding: 0 4px; cursor: pointer; }
 .cm .cm-path { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: center; font-size: 0.78rem; line-height: 1.35; color: var(--text-tertiary); }
@@ -918,8 +918,7 @@ body.in-concept .app-footer { display: none; }
 .cm .cm-term { margin: 0; text-align: left; font-size: 1.45rem; }
 .cm .cm-sets { font-size: 0.72rem; font-weight: 700; color: var(--accent-blue); border: 1px solid var(--border-primary); padding: 1px 8px; }
 .cm .cm-list { font-size: 0.92rem; margin: 0 0 10px; }
-.cm .cm-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-.cm .cm-cols > div { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.cm .cm-cols { display: flex; flex-direction: column; gap: 14px; }
 .cm .cm-sec { border: 0; padding: 0; }
 .cm .cm-sec h2 { font-size: 0.7rem; margin-bottom: 3px; }
 .cm .cm-sec p, .cm .cm-sec li { font-size: 0.92rem; line-height: 1.45; }
@@ -939,9 +938,20 @@ body.in-concept .app-footer { display: none; }
   .cm .cm-actions .btn { flex: 1 1 0; min-width: 0; padding: 0 6px; letter-spacing: 0; white-space: nowrap; }
 }
 @media (min-width: 900px) {
-  .cm .cm-cols { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; }
   /* the screen does not scroll: only the card does, when a concept is unusually long */
   .page.cm { height: calc(100vh - var(--shell-top)); height: calc(100dvh - var(--shell-top)); }
   .cm .cm-card { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
   .cm .cm-dock { position: static; }
+}
+@media (min-width: 900px) {
+  .page.cm { padding-top: 4px; padding-bottom: 6px; gap: 5px; }
+  .cm .cm-card { padding: 10px 18px 12px; }
+  .cm .cm-name { margin-bottom: 6px; }
+  .cm .cm-term { font-size: 1.3rem; }
+  .cm .cm-cols { gap: 8px; }
+  .cm .cm-sec h2 { margin-bottom: 1px; }
+  .cm .cm-sec p, .cm .cm-sec li { line-height: 1.34; }
+  .cm .cm-more summary { min-height: 22px; }
+  .cm .cm-dock { padding: 5px; }
+  .cm .cm-actions .btn { min-height: 36px; }
 }

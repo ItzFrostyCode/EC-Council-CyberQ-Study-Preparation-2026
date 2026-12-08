@@ -134,7 +134,7 @@
     document.body.classList.add('in-concept');
     viewCleanups.push(function () { document.body.classList.remove('in-concept'); });
 
-    // Compact card: two columns on wide screens; long exam wordings stay folded.
+    // Compact card: one column, read top to bottom; long exam wordings stay folded.
     function cardHtml(c, k) {
       var sec = function (title, body) { return '<section class="cm-sec"><h2>' + title + '</h2>' + body + '</section>'; };
       var list = function (items) { return '<ul>' + items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'; };
@@ -145,14 +145,13 @@
         (k.compare.length ? '<ul>' + k.compare.slice(0, 3).map(function (x) { return '<li><strong>' + esc(x.name) + ':</strong> ' + esc(x.note) + '</li>'; }).join('') + '</ul>' : '');
       return '<header class="cm-name"><h1 class="cm-term">' + esc(k.name) + '</h1>' + (k.sets > 1 ? '<span class="cm-sets" title="Asked in ' + k.sets + ' of your 4 question sets">' + k.sets + ' of 4 sets</span>' : '') + '</header>' +
         (k.list ? '<ol class="cm-list">' + k.list.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' : '') +
-        '<div class="cm-cols"><div>' +
+        '<div class="cm-cols">' +
         sec('Description', '<p>' + esc(k.description) + '</p>') +
-        sec('Decisive clue', '<p class="cm-decisive">' + esc(k.decisive) + '</p>') +
-        sec('Not to be confused with', distinct) +
-        '</div><div>' +
         sec('Recognition clues', list(short) + (long.length ? '<details class="cm-more"><summary>How the exam asks it (' + long.length + ')</summary>' + list(long) + '</details>' : '')) +
         sec('Keywords', '<p class="cm-keys">' + k.keywords.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</p>') +
-        '</div></div>';
+        sec('Decisive clue', '<p class="cm-decisive">' + esc(k.decisive) + '</p>') +
+        sec('Not to be confused with', distinct) +
+        '</div>';
     }
     function draw() {
       var c = deck().concepts[K.currentId(s)], paused = s.segment.state !== 'active';
