@@ -881,3 +881,17 @@ html { scrollbar-gutter: stable; } /* a scrollbar appearing must not shift the p
 /* the study template inside the Reviewer */
 .rv-study { margin-top: 8px; }
 .rv-study .cm-sec { padding: 10px 0 2px; }
+
+/* ------------------------------ Review: one whole card per item, even spacing, one text size, no divider lines */
+.page-review .rv-list { display: flex; flex-direction: column; gap: 20px; padding: 0; }
+.page-review .rv-q { width: 100%; padding: 18px; gap: 12px; background: var(--surface-primary); border: 1px solid var(--border-primary); border-radius: 8px; }
+.page-review .rv-q .question-text, .page-review .rv-q .question-text.scenario, .page-review .rv-study, .page-review .rv-study p, .page-review .rv-study li,
+.page-review .rv-study .small, .page-review .rv-study .cm-keys span, .page-review .rv-notes { font-size: 1rem; line-height: 1.6; max-width: none; }
+.page-review .rv-lead .rv-num, .page-review .rv-answer { font-size: 1.2rem; }
+.page-review .rv-study { margin: 0; display: flex; flex-direction: column; gap: 18px; }
+.page-review .rv-study .cm-sec { border: 0; padding: 0; }
+.page-review .rv-study .cm-sec h2 { font-size: 0.85rem; margin-bottom: 6px; }
+.page-review .rv-study ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.page-review .rv-study .cm-keys { gap: 8px; }
+.page-review .rv-study .cm-keys span { padding: 3px 12px; }
+@media (max-width: 767px) { .page-review .rv-q { padding: 14px; } .page-review .rv-list { gap: 14px; } }
