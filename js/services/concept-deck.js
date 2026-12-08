@@ -33,7 +33,7 @@
   function nameKey(name) {
     var k = String(name).toLowerCase().replace(/\([^)]*\)/g, ' ').split(/[^a-z0-9]+/)
       .filter(Boolean)
-      .map(function (w) { return /uses$/.test(w) && w.length > 5 ? w.slice(0, -2) : w.length > 3 && /[^su]s$/.test(w) && !/is$/.test(w) ? w.slice(0, -1) : w; });
+      .map(function (w) { return /^(https|ftps|ldaps|smtps|imaps)$/.test(w) ? w : /uses$/.test(w) && w.length > 5 ? w.slice(0, -2) : w.length > 3 && /[^su]s$/.test(w) && !/is$/.test(w) ? w.slice(0, -1) : w; });
     if (k.length > 1 && /^(attack|approach)$/.test(k[k.length - 1])) k.pop(); // "SYN flood" = "SYN flood attack"
     k = k.join('');
     return ALIAS[k] || k;
@@ -275,6 +275,8 @@
       var extra = definition.explanation.replace(/^[^:]{1,80}:\s*/, '');
       if (alike(extra, description) < 0.45) description += ' ' + extra;
     }
+    var fixed = (window.CARD_FIXES || []).filter(function (f) { return f[0].toLowerCase() === c.name.toLowerCase() && (!f[1] || f[1].test(c.category)); })[0];
+    if (fixed) description = fixed[2];
     var asked = uniq(plain.map(textOf).filter(function (t) { return t !== description; }), 5);
 
     var cues = [];

@@ -832,7 +832,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "RSA relies on the fact that while multiplying two large prime numbers ($n = p \\times q$) is computationally trivial, determining the original prime factors $p$ and $q$ from a 2048-bit or 4096-bit composite integer $n$ is mathematically infeasible with classical computers."
+     "note": "RSA relies on the fact that while multiplying two large prime numbers (n = p × q) is computationally trivial, determining the original prime factors p and q from a 2048-bit or 4096-bit composite integer n is mathematically infeasible with classical computers."
     },
     {
      "number": 55,
@@ -896,7 +896,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 1,
      "origin": "description",
-     "note": "Based on probability theory, in a room of 23 people, there is a 50% chance two people share a birthday. Mathematically, finding a collision in an $n$-bit hash function requires only approximately $2^{n/2}$ attempts, not $2^n$. This explains why MD5 (128-bit) can be broken in roughly $2^{64}$ operations."
+     "note": "Based on probability theory, in a room of 23 people, there is a 50% chance two people share a birthday. Mathematically, finding a collision in an n-bit hash function requires only approximately $2^{n/2}$ attempts, not $2^n$. This explains why MD5 (128-bit) can be broken in roughly $2^{64}$ operations."
     },
     {
      "number": 59,
@@ -1726,7 +1726,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 1,
      "origin": "description",
-     "note": "https://ru.wikipedia.org/wiki/DNS_spoofing DNS spoofing is a threat that copies the legitimate server destinations to divert the domain's traffic. Ignorant these attacks, the users are redirected to malicious websites, which results in insensitive and personal data being leaked. It is a method of attack where your DNS server is tricked into saving a fake DNS entry."
+     "note": "DNS spoofing is a threat that copies the legitimate server destinations to divert the domain's traffic. Ignorant these attacks, the users are redirected to malicious websites, which results in insensitive and personal data being leaked. It is a method of attack where your DNS server is tricked into saving a fake DNS entry."
     },
     {
      "number": 28,
@@ -2659,7 +2659,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 1,
      "origin": "description",
-     "note": "https://nmap.org/book/man-output.html -oX <filespec> - Requests that XML output be directed to the given filename."
+     "note": "-oX <filespec> - Requests that XML output be directed to the given filename."
     },
     {
      "number": 88,
@@ -2675,7 +2675,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "CVSS v3.0 Ratings Low 0.1-3.9 Medium 4.0-6.9 High 7.0-8.9 Critical 9.0-10.0 https://nvd.nist.gov/vuln-metrics/cvss"
+     "note": "CVSS v3.0 Ratings Low 0.1-3.9 Medium 4.0-6.9 High 7.0-8.9 Critical 9.0-10.0"
     },
     {
      "number": 89,
@@ -7268,7 +7268,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "https://en.wikipedia.org/wiki/Salt_(cryptography) A salt is random data that is used as an additional input to a one-way function that hashes data, a password, or passphrase. Salts are used to safeguard passwords in storage. Historically a password was stored in plaintext on a system, but over time additional safeguards were developed to protect a user's password against being read from the system."
+     "note": "A salt is random data that is used as an additional input to a one-way function that hashes data, a password, or passphrase. Salts are used to safeguard passwords in storage. Historically a password was stored in plaintext on a system, but over time additional safeguards were developed to protect a user's password against being read from the system. A salt is one of those methods."
     },
     {
      "number": 58,
@@ -10737,7 +10737,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 1,
      "origin": "description",
-     "note": "Tcpdump is a data-network packet analyzer computer program that runs under a command-line interface. It allows the user to display TCP/IP and other packets being transmitted or received over a network to which the computer is attached. Distributed under the BSD license, tcpdump is free software. https://www.wireshark.org/ Wireshark is a free and open-source packet analyzer."
+     "note": "Tcpdump is a data-network packet analyzer computer program that runs under a command-line interface. It allows the user to display TCP/IP and other packets being transmitted or received over a network to which the computer is attached. Distributed under the BSD license, tcpdump is free software. Wireshark is a free and open-source packet analyzer."
     },
     {
      "number": 58,
@@ -28455,7 +28455,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 2,
      "origin": "description",
-     "note": "https://en.wikipedia.org/wiki/Metasploit_Project The Metasploit Project is a computer security project that provides information about security vulnerabilities and aids in penetration testing and IDS signature development. It is owned by Boston, Massachusetts-based security company Rapid7."
+     "note": "The Metasploit Project is a computer security project that provides information about security vulnerabilities and aids in penetration testing and IDS signature development. It is owned by Boston, Massachusetts-based security company Rapid7. Its best-known sub-project is the open-source Metasploit Framework, a tool for developing and executing exploit code against a remote target machine."
     },
     {
      "number": 107,
@@ -32394,7 +32394,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "RSA security relies on the difficulty of factoring the product of two large prime numbers ($n = p \\cdot q$)."
+     "note": "RSA security relies on the difficulty of factoring the product of two large prime numbers (n = p · q)."
     },
     {
      "number": 8,
@@ -34090,7 +34090,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 1,
      "origin": "description",
-     "note": "The Exposure Factor (EF) represents the percentage of asset value lost if a specific threat event occurs. Multiplying SLE by the Annualized Rate of Occurrence (ARO) yields the Annualized Loss Expectancy ($ALE = SLE \\times ARO$), allowing executives to justify cybersecurity budget expenditures."
+     "note": "The Exposure Factor (EF) represents the percentage of asset value lost if a specific threat event occurs. Multiplying SLE by the Annualized Rate of Occurrence (ARO) yields the Annualized Loss Expectancy (ALE = SLE × ARO), allowing executives to justify cybersecurity budget expenditures."
     },
     {
      "number": 114,

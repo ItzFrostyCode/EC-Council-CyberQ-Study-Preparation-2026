@@ -465,10 +465,18 @@
       return c;
     });
   }
+  // links and unrendered math marks left over from the sources
+  function tidy(text) {
+    return String(text).replace(/(^|\s)https?:\/\/\S+/g, ' ')
+      .replace(/\\times/g, '×').replace(/\\cdot/g, '·').replace(/\\\$/g, '\u0001')
+      .replace(/\$(?=[A-Za-z\\])([^$\n]{1,80}?)\$/g, '$1').replace(/\u0001/g, '$')
+      .replace(/[ \t]{2,}/g, ' ').trim() || String(text);
+  }
   var FILLER = /Identified answer key from exam resource bank|Mechanism aligned with syllabus/i;
 
   function register(meta, adapted, extra) {
     adapted.records = adapted.records.filter(function (r) { return !unanswerable(r); });
+    adapted.records.forEach(function (r) { if (r.explanation) r.explanation = tidy(r.explanation); });
     adapted.records.forEach(function (r) {
       // a placeholder is not an explanation
       var written = r.source_id === 'cyberq_github' && (window.GH_EXPLANATIONS || {})[r.id.replace('gh-', '')];
