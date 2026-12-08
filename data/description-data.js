@@ -1199,7 +1199,7 @@ window.DESCRIPTION_SOURCE = {
      "options": [
       "GDPR (General Data Protection Regulation)",
       "HIPAA",
-      "General Data Protection Regulation (GDPR)",
+      "SOX",
       "Data Protection Act 2018"
      ],
      "correct_index": 0,
@@ -11488,7 +11488,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "Slowloris Attack",
-      "-flood",
+      "--flood",
       "Availability (DDoS Scrubbing & Load Balancing)",
       "R-U-Dead-Yet (RUDY)"
      ],
@@ -11601,7 +11601,7 @@ window.DESCRIPTION_SOURCE = {
      "options": [
       "High Orbit Ion Cannon (HOIC)",
       "State-Exhaustion Attack",
-      "-flood",
+      "--flood",
       "Peer-to-peer attack"
      ],
      "correct_index": 2,
@@ -13634,7 +13634,7 @@ window.DESCRIPTION_SOURCE = {
      "number": 27,
      "category": "Web Server Attacks",
      "stem": [
-      "Which of the following web server components is the top-level directory that stores error logs, access logs, and other server files in subfolders?"
+      "Which of the following is the highest directory of a file system, above all other directories?"
      ],
      "options": [
       "Top-level root directory",
@@ -13649,7 +13649,7 @@ window.DESCRIPTION_SOURCE = {
      "number": 28,
      "category": "Web Server Attacks",
      "stem": [
-      "Which of the following web server components is the top-level root directory under which the server's configuration, error, executable, and log files are stored?"
+      "Which of the following web server components stores the server's configuration, error, executable, and log files?"
      ],
      "options": [
       "Web proxy",
@@ -15185,7 +15185,7 @@ window.DESCRIPTION_SOURCE = {
      "number": 129,
      "category": "Web Application Architecture and Vulnerability Stack",
      "stem": [
-      "In which of the following layers of the vulnerability stack do attackers target network devices such as routers and switches?"
+      "In which of the following layers of the vulnerability stack do attackers target security devices such as IDS and IPS?"
      ],
      "options": [
       "Layer 1",
@@ -16131,6 +16131,22 @@ window.DESCRIPTION_SOURCE = {
      "number": 191,
      "category": "Web Application Threats and Attacks",
      "stem": [
+      "Why should the security analyst disable/remove unnecessary ISAPI filters?"
+     ],
+     "options": [
+      "To defend against webserver attacks",
+      "Using wget to perform banner grabbing on the webserver",
+      "Disabling External Entity Resolution (DOCTYPE and DTD processing) in the XML parser",
+      "Insecure Deserialization (OWASP A08:2021 - Software and Data Integrity Failures)"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Removing unneeded ISAPI filters on IIS means less code processes each request, which reduces the ways a web server can be attacked."
+    },
+    {
+     "number": 192,
+     "category": "Web Application Threats and Attacks",
+     "stem": [
       "What would be the purpose of running \"wget 192.168.0.15 -q -S\" against a web server?"
      ],
      "options": [
@@ -16144,7 +16160,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "wget -q -S fetches the page quietly and prints the server response headers, which reveal the web server software and version (banner grabbing)."
     },
     {
-     "number": 192,
+     "number": 193,
      "category": "Web Application Threats and Attacks",
      "stem": [
       "What are common files on a web server that can be misconfigured and provide useful Information for a hacker such as verbose error messages?"
@@ -16160,7 +16176,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "php.ini is the main configuration file of PHP. Security settings such as expose_php, display_errors and allow_url_include are set there."
     },
     {
-     "number": 193,
+     "number": 194,
      "category": "Web Application Threats and Attacks",
      "stem": [
       "Identify the web application attack where the attackers exploit vulnerabilities in dynamically generated web pages to inject client-side script into web pages viewed by other users."
@@ -16176,7 +16192,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "Cross-Site Scripting (XSS) is a web application attack where the attacker injects malicious client-side scripts (usually JavaScript) into web pages viewed by other users. These scripts are then executed in the context of the victim’s browser, which can lead to various harmful outcomes such as session hijacking, defacement, or redirecting the victim to malicious websites."
     },
     {
-     "number": 194,
+     "number": 195,
      "category": "Web Application Threats and Attacks",
      "stem": [
       "Which of the following tools performs comprehensive tests against web servers, including dangerous files and CGIs?"
@@ -16192,7 +16208,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "Nikto is a web server scanner that performs comprehensive tests against web servers, checking for a wide range of vulnerabilities, including dangerous files, outdated software, and potential misconfigurations. It is specifically designed to test web servers for security issues such as insecure CGI scripts and other common vulnerabilities."
     },
     {
-     "number": 195,
+     "number": 196,
      "category": "Web Application Threats and Attacks",
      "stem": [
       "According to the OWASP Top 10 2021, what vulnerability category holds the #1 ranking as the most pervasive risk across web applications?"
@@ -16208,7 +16224,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "Broken Access Control occurs when applications do not properly enforce authorization checks. Attackers bypass controls to view unauthorized accounts, access administrative functionalities, modify user profiles (Insecure Direct Object References / IDOR), or elevate privileges."
     },
     {
-     "number": 196,
+     "number": 197,
      "category": "Web Application Threats and Attacks",
      "stem": [
       "What vulnerability occurs when an application receives a user-supplied URL and makes an outbound backend HTTP request to that URL without validating the destination host?"
@@ -16224,7 +16240,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "SSRF forces the backend web server to act as a proxy. Attackers supply internal loopback addresses (e.g., http://127.0.0.1:8080/admin) or cloud metadata endpoints (http://169.254.169.254/latest/meta-data/) to read internal services shielded behind perimeter firewalls."
     },
     {
-     "number": 197,
+     "number": 198,
      "category": "Web Application Threats and Attacks",
      "stem": [
       "What access control flaw occurs when an application exposes a direct reference to an internal database object (e.g., /download?invoice_id=1054) without verifying if the requesting user owns that object?"
@@ -16240,7 +16256,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "IDOR is a subcategory of Broken Access Control. By simply modifying the parameter value from 1054 to 1055, an unauthorized attacker views another customer's private financial records because the backend fails to check session ownership against the requested record ID."
     },
     {
-     "number": 198,
+     "number": 199,
      "category": "Web Application Threats and Attacks",
      "stem": [
       "What vulnerability occurs when untrusted serialized binary or JSON objects are reconstructed by an application without prior cryptographic verification, enabling arbitrary code execution?"
@@ -16256,7 +16272,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "Serialization converts in-memory objects into a byte stream for storage or network transport. If an application deserializes untrusted user input (e.g., in Java readObject() or Python pickle), attackers can craft 'gadget chains' that execute arbitrary operating system commands upon reconstruction."
     },
     {
-     "number": 199,
+     "number": 200,
      "category": "Web Application Threats and Attacks",
      "stem": [
       "What type of Cross-Site Scripting (XSS) occurs when malicious JavaScript is permanently saved into a database (e.g., in a forum comment) and executed in the browser of every user who views that page?"
@@ -16272,7 +16288,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "In Stored XSS, the payload resides permanently on the target server's database or message board. Whenever legitimate users browse to the infected thread, the server renders the unescaped script, automatically executing the payload to steal session cookies or perform actions on their behalf."
     },
     {
-     "number": 200,
+     "number": 201,
      "category": "Web Application Threats and Attacks",
      "stem": [
       "What cookie attribute prevents client-side JavaScript (including XSS payloads) from reading session cookies via document.cookie?"
@@ -16288,7 +16304,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "When a web server sets Set-Cookie: sessionid=xyz; HttpOnly; Secure, modern web browsers strictly prohibit client-side scripts from reading that cookie. Even if an attacker successfully executes an XSS payload, they cannot directly exfiltrate the session token via JavaScript."
     },
     {
-     "number": 201,
+     "number": 202,
      "category": "Web Application Threats and Attacks",
      "stem": [
       "What attack forces an authenticated victim's browser to execute unwanted administrative actions (such as changing an email or transferring funds) on a trusted web application?"
@@ -16304,7 +16320,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "CSRF exploits the trust a web application places in a user's browser. Because browsers automatically append session cookies to cross-origin requests, tricking an authenticated victim into visiting a malicious site executing an auto-submitting form silently triggers the target application's action."
     },
     {
-     "number": 202,
+     "number": 203,
      "category": "Web Application Threats and Attacks",
      "stem": [
       "What cookie attribute introduced in modern browsers prevents CSRF attacks by restricting cookies from being sent on cross-site requests?"
@@ -16320,7 +16336,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "SameSite=Strict completely blocks the browser from sending the cookie with any cross-site request (e.g., clicking an external link). SameSite=Lax allows cookies on top-level GET navigations while blocking them on cross-site POST requests, neutralizing standard CSRF form submissions."
     },
     {
-     "number": 203,
+     "number": 204,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which of the following countermeasures helps security teams prevent sensitive data from being exposed?"
@@ -16335,7 +16351,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 204,
+     "number": 205,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which of the following countermeasure helps a security specialist defend the application against LDAP injection attacks?"
@@ -16350,7 +16366,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 205,
+     "number": 206,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which of the following countermeasures helps a security specialist defend the application against command injection attacks?"
@@ -16365,7 +16381,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 206,
+     "number": 207,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which of the following countermeasures should be followed to protect web applications against broken authentication and session management attacks?"
@@ -16380,7 +16396,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 207,
+     "number": 208,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which of the following countermeasure helps a security specialist defend the application against SQL injection attacks?"
@@ -16395,7 +16411,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 208,
+     "number": 209,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which countermeasure helps prevent sensitive information from being exposed during storage and transmission?"
@@ -16410,7 +16426,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 209,
+     "number": 210,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which countermeasure helps defend web applications against LDAP injection?"
@@ -16425,7 +16441,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 210,
+     "number": 211,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which practice helps defend against command injection attacks?"
@@ -16440,7 +16456,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 211,
+     "number": 212,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which countermeasure helps protect web applications against broken authentication?"
@@ -16455,7 +16471,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 212,
+     "number": 213,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which security technique helps prevent Cross-Site Scripting attacks by ensuring untrusted data is displayed safely in a browser?"
@@ -16470,7 +16486,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 213,
+     "number": 214,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which security mechanism helps prevent Cross-Site Request Forgery attacks?"
@@ -16485,7 +16501,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 214,
+     "number": 215,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which countermeasure is most appropriate for preventing directory traversal vulnerabilities?"
@@ -16500,7 +16516,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 215,
+     "number": 216,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which security measure helps protect applications against insecure deserialization?"
@@ -16515,7 +16531,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 216,
+     "number": 217,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which countermeasure helps reduce the risk of using components with known vulnerabilities?"
@@ -16530,7 +16546,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 217,
+     "number": 218,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which security practice helps prevent unauthorized access to sensitive application functions?"
@@ -16545,7 +16561,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 218,
+     "number": 219,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which tool allows security testers to intercept, inspect, and modify HTTP requests and responses during web application testing?"
@@ -16560,7 +16576,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 219,
+     "number": 220,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which tool is commonly used to intercept and analyze web traffic between a browser and a web application?"
@@ -16575,7 +16591,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 220,
+     "number": 221,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which open-source tool is designed to identify security vulnerabilities in web applications through automated scanning?"
@@ -16590,7 +16606,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 221,
+     "number": 222,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which testing approach involves examining an application without access to its internal source code or implementation details?"
@@ -16605,7 +16621,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 222,
+     "number": 223,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which testing approach involves examining application source code and internal implementation details to identify security vulnerabilities?"
@@ -16620,7 +16636,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 223,
+     "number": 224,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which security testing method examines application code without executing the application?"
@@ -16635,7 +16651,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 224,
+     "number": 225,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which security testing method evaluates an application while it is running?"
@@ -16650,7 +16666,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 225,
+     "number": 226,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which OWASP resource provides a structured methodology for testing the security of web applications and web services?"
@@ -16665,7 +16681,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 226,
+     "number": 227,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "What is the primary purpose of a Web Application Firewall?"
@@ -16680,7 +16696,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 227,
+     "number": 228,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which practice helps protect an application against security misconfiguration?"
@@ -16695,7 +16711,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 228,
+     "number": 229,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which bad practice lets responses containing sensitive information be stored in caches?"
@@ -16710,7 +16726,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 229,
+     "number": 230,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which bad practice sends data across the network without TLS protection?"
@@ -16725,7 +16741,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 230,
+     "number": 231,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which bad practice relies on cryptographic algorithms that are weak or homemade?"
@@ -16740,7 +16756,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 231,
+     "number": 232,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which unsafe LDAP practice lets users receive an unlimited amount of data?"
@@ -16755,7 +16771,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 232,
+     "number": 233,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which unsafe practice builds LDAP queries by joining strings that include user input?"
@@ -16770,7 +16786,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 233,
+     "number": 234,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which unsafe practice carries LDAP communication through the web server?"
@@ -16785,7 +16801,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 234,
+     "number": 235,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which advice wrongly rejects separating shell functions modularly from the kernel?"
@@ -16800,7 +16816,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 235,
+     "number": 236,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which advice wrongly rejects the safe functions provided by libraries in favor of shell calls?"
@@ -16815,7 +16831,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 236,
+     "number": 237,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which advice wrongly rejects SQL queries that use parameters?"
@@ -16830,7 +16846,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 237,
+     "number": 238,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which unsafe session practice passes session data in GET and POST requests?"
@@ -16845,7 +16861,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 238,
+     "number": 239,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which unsafe practice leaves logged-in areas of an application without SSL?"
@@ -16860,7 +16876,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 239,
+     "number": 240,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which unsafe practice accepts new passwords without comparing them to a list of the worst ones?"
@@ -16875,7 +16891,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 240,
+     "number": 241,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which unsafe design combines the database server and the web server?"
@@ -16890,7 +16906,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 241,
+     "number": 242,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which unsafe practice omits SSL from every authenticated section of an application?"
@@ -16905,7 +16921,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 242,
+     "number": 243,
      "category": "Web Application Attack Countermeasures",
      "stem": [
       "Which unsafe coding practice assembles dynamic SQL queries from what users type?"
@@ -16920,7 +16936,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 243,
+     "number": 244,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which of the following types of SQL injection attack is difficult to perform as the attacker needs to communicate with the server and determine the features of the database used by the web application?"
@@ -16935,7 +16951,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 244,
+     "number": 245,
      "category": "SQL Injection Attacks",
      "stem": [
       "Identify the type of SQL injection technique used by the attacker when they cannot directly exploit any other SQL injection techniques."
@@ -16950,7 +16966,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 245,
+     "number": 246,
      "category": "SQL Injection Attacks",
      "stem": [
       "What is SQL injection?"
@@ -16965,7 +16981,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 246,
+     "number": 247,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which application weakness commonly makes SQL injection possible?"
@@ -16980,7 +16996,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 247,
+     "number": 248,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which SQL injection category uses the same communication channel to perform the attack and retrieve its results?"
@@ -16995,7 +17011,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 248,
+     "number": 249,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which SQL injection technique is used when an attacker cannot directly retrieve database information through conventional in-band techniques and must infer information from application behavior?"
@@ -17010,7 +17026,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 249,
+     "number": 250,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which SQL injection technique uses a separate communication channel to perform the attack and retrieve information from the database?"
@@ -17025,7 +17041,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 250,
+     "number": 251,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which SQL injection technique forces a database to return error messages that may disclose information about its structure?"
@@ -17040,7 +17056,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 251,
+     "number": 252,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which SQL injection technique uses the UNION operator to combine the results of an injected query with the results of the original query?"
@@ -17055,7 +17071,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 252,
+     "number": 253,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which SQL injection technique uses a condition that always evaluates to true to manipulate the logic of an SQL query?"
@@ -17070,7 +17086,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 253,
+     "number": 254,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which technique involves adding another SQL statement to the original query, potentially causing multiple statements to execute?"
@@ -17085,7 +17101,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 254,
+     "number": 255,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which SQL injection technique uses comment operators to cause the database to ignore the remaining portion of an original SQL statement?"
@@ -17100,7 +17116,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 255,
+     "number": 256,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which SQL injection technique places comments inside a query to disguise it or change how it is interpreted?"
@@ -17115,7 +17131,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 256,
+     "number": 257,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which SQL injection technique relies on true or false responses to infer information from a database?"
@@ -17130,7 +17146,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 257,
+     "number": 258,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which SQL injection technique infers information from delays in the database response?"
@@ -17145,7 +17161,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 258,
+     "number": 259,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which SQL injection category includes Boolean-based and time-based techniques?"
@@ -17160,7 +17176,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 259,
+     "number": 260,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which SQL injection technique can use computationally expensive database operations to create delays that reveal information?"
@@ -17175,7 +17191,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 260,
+     "number": 261,
      "category": "SQL Injection Attacks",
      "stem": [
       "Why does blind SQL injection take more time than in-band SQL injection?"
@@ -17190,7 +17206,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 261,
+     "number": 262,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which specialized tool automates the detection and exploitation of SQL injection vulnerabilities in database-backed applications?"
@@ -17205,7 +17221,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 262,
+     "number": 263,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which tool can intercept and modify HTTP requests to manually test web application parameters for SQL injection vulnerabilities?"
@@ -17220,7 +17236,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 263,
+     "number": 264,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which open-source tool is specifically designed to detect SQL injection vulnerabilities and is known as Damn Small SQLi Scanner?"
@@ -17235,7 +17251,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 264,
+     "number": 265,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which of the following is a common target of SQL injection attacks?"
@@ -17250,7 +17266,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 265,
+     "number": 266,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which of the following best describes the potential impact of a successful SQL injection attack?"
@@ -17265,7 +17281,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 266,
+     "number": 267,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which assessment checks input fields of a database-backed application for improperly built queries?"
@@ -17280,7 +17296,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 267,
+     "number": 268,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which type of SQL injection can use database email functionality or file-related database functions to retrieve information through a separate channel?"
@@ -17295,7 +17311,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 268,
+     "number": 269,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which statement correctly distinguishes in-band SQL injection from out-of-band SQL injection?"
@@ -17310,7 +17326,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 269,
+     "number": 270,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which of the following types of SQL injection returns no data directly, so the attacker learns about the database by observing the application's behavior and responses?"
@@ -17325,7 +17341,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 270,
+     "number": 271,
      "category": "SQL Injection Attacks",
      "stem": [
       "Identify the SQL Server command used in time-based blind SQL injection to delay the database response."
@@ -17340,7 +17356,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 271,
+     "number": 272,
      "category": "SQL Injection Attacks",
      "stem": [
       "Identify the SQL injection technique in which the attacker deliberately causes database errors to extract information from the error messages."
@@ -17355,7 +17371,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 272,
+     "number": 273,
      "category": "SQL Injection Attacks",
      "stem": [
       "Identify the SQL injection technique in which the attacker sends incorrect queries to provoke error messages that reveal database structure and parameter details."
@@ -17370,7 +17386,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 273,
+     "number": 274,
      "category": "SQL Injection Attacks",
      "stem": [
       "What primary software development control completely prevents SQL Injection vulnerabilities by separating SQL command code from user-supplied data?"
@@ -17386,7 +17402,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "Parameterized queries ensure the database engine compiles SQL code structure first and treats user parameters strictly as literal data values."
     },
     {
-     "number": 274,
+     "number": 275,
      "category": "SQL Injection Attacks",
      "stem": [
       "What SQL syntax clause is used by penetration testers to iteratively determine the exact number of columns returned by a vulnerable SELECT query?"
@@ -17402,7 +17418,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "Penetration testers increment ORDER BY 1, ORDER BY 2, etc. until a database error occurs, establishing the column count required for a UNION SELECT payload."
     },
     {
-     "number": 275,
+     "number": 276,
      "category": "SQL Injection Attacks",
      "stem": [
       "What system database metadata table in MySQL and PostgreSQL contains lists of all table names within the current database instance?"
@@ -17418,7 +17434,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "information_schema.tables stores metadata including all table names in ANSI SQL compliant databases (MySQL, PostgreSQL)."
     },
     {
-     "number": 276,
+     "number": 277,
      "category": "SQL Injection Attacks",
      "stem": [
       "What function in Microsoft SQL Server can be abused by attackers with DBA access to execute arbitrary Windows OS shell commands (EXEC master..xp_cmdshell 'whoami')?"
@@ -17434,7 +17450,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "xp_cmdshell is an extended stored procedure in MSSQL that executes command-shell strings on the Windows operating system."
     },
     {
-     "number": 277,
+     "number": 278,
      "category": "SQL Injection Attacks",
      "stem": [
       "What payload syntax in Microsoft SQL Server triggers an Out-of-Band (OOB) DNS or SMB request to an attacker-controlled server (attacker.com)?"
@@ -17450,7 +17466,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "xp_dirtree forces MSSQL to resolve UNC paths (\\\\attacker.com\\share), generating outbound DNS and NTLM SMB authentication traffic to the attacker."
     },
     {
-     "number": 278,
+     "number": 279,
      "category": "SQL Injection Attacks",
      "stem": [
       "Which database system view in Oracle Database discloses version and patch information (SELECT banner FROM v$version)?"
@@ -17466,7 +17482,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "v$version is the system view in Oracle Database containing version string banners."
     },
     {
-     "number": 279,
+     "number": 280,
      "category": "SQL Injection Attacks",
      "stem": [
       "What defensive database configuration standard mitigates the impact of a successful SQL injection vulnerability by ensuring the web application cannot modify or drop system tables?"
@@ -17482,7 +17498,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "Running web applications under low-privilege DB service accounts prevents attackers from dropping tables or executing OS commands even if SQLi exists."
     },
     {
-     "number": 280,
+     "number": 281,
      "category": "SQL Injection Attacks",
      "stem": [
       "What Blind SQL injection tool specifically focuses on optimizing and automating blind SQL injection exploitation using binary search algorithms?"
@@ -17498,7 +17514,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "BBQSQL is a blind SQL injection exploitation framework designed to speed up data exfiltration using customizable search logic."
     },
     {
-     "number": 281,
+     "number": 282,
      "category": "SQL Injection Attacks",
      "stem": [
       "What type of SQL Injection allows an attacker to extract database contents directly in the web application's visible response using the UNION operator?"
@@ -17514,7 +17530,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "UNION-based SQLi requires two conditions: 1) The injected query must return the exact same number of columns as the original query, and 2) The data types in the corresponding columns must be compatible. Once matched, the database combines the original results with the attacker's SELECT statement."
     },
     {
-     "number": 282,
+     "number": 283,
      "category": "SQL Injection Attacks",
      "stem": [
       "When a web application shows no database error messages and no data reflections, what Blind SQL Injection technique extracts data character-by-character based on whether the web page renders differently for True vs False conditions?"
@@ -17530,7 +17546,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "The attacker appends conditional statements (e.g., ' AND substring(username,1,1)='a'--). If the condition is True, the page loads normally; if False, the page returns a different message or missing element. Repeating this test allows an attacker to enumerate entire databases."
     },
     {
-     "number": 283,
+     "number": 284,
      "category": "SQL Injection Attacks",
      "stem": [
       "What Blind SQL Injection technique is used when an application gives identical responses for both True and False conditions, relying on database pause commands to infer information?"
@@ -17546,7 +17562,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "The attacker injects SQL functions that instruct the database engine to sleep for a designated duration if a condition is met (e.g., ' IF (1=1) WAITFOR DELAY '0:0:5'--). If the HTTP response takes 5 seconds longer to return, the attacker confirms the condition was True."
     },
     {
-     "number": 284,
+     "number": 285,
      "category": "SQL Injection Attacks",
      "stem": [
       "What open-source penetration testing tool automates the detection and exploitation of SQL injection flaws and takeover of database servers?"
@@ -17562,7 +17578,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "sqlmap automates all five SQL injection techniques (Boolean blind, Time blind, Error-based, UNION query, and Out-of-band). It can enumerate databases, dump password hashes, crack them with dictionary attacks, and spawn an OS shell (--os-shell)."
     },
     {
-     "number": 285,
+     "number": 286,
      "category": "SQL Injection Attacks",
      "stem": [
       "What is the single most effective coding practice to completely prevent SQL Injection vulnerabilities across all relational databases?"
@@ -17578,7 +17594,7 @@ window.DESCRIPTION_SOURCE = {
      "note": "Prepared statements pre-compile the SQL query structure on the database engine before inserting user parameters. The database treats user input strictly as literal data variables, never as executable SQL commands, completely neutralizing injection attempts regardless of quotes or special characters."
     },
     {
-     "number": 286,
+     "number": 287,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which of the following countermeasures help developers prevent applications from becoming vulnerable to SQL injection attacks?"
@@ -17593,7 +17609,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 287,
+     "number": 288,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which of the following practices helps developers defend against SQL injection attacks?"
@@ -17608,7 +17624,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 288,
+     "number": 289,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which of the following countermeasure helps developers or testing teams secure the database against SQL injection attacks?"
@@ -17623,7 +17639,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 289,
+     "number": 290,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which of the following practices can make an application or database server vulnerable to SQL injection attacks?"
@@ -17638,7 +17654,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 290,
+     "number": 291,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which coding practice is considered one of the most effective defenses against SQL injection?"
@@ -17653,7 +17669,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 291,
+     "number": 292,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Why should developers use prepared statements with parameterized queries?"
@@ -17668,7 +17684,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 292,
+     "number": 293,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which countermeasure helps prevent applications from becoming vulnerable to SQL injection attacks?"
@@ -17683,7 +17699,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 293,
+     "number": 294,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which practice helps developers secure applications against SQL injection attacks?"
@@ -17698,7 +17714,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 294,
+     "number": 295,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which practice should developers avoid when constructing SQL statements?"
@@ -17713,7 +17729,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 295,
+     "number": 296,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which security principle should be applied to database service accounts to minimize the potential damage caused by SQL injection?"
@@ -17728,7 +17744,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 296,
+     "number": 297,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Why should detailed database error messages not be displayed directly to ordinary application users?"
@@ -17743,7 +17759,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 297,
+     "number": 298,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which practice is recommended when handling database exceptions in a web application?"
@@ -17758,7 +17774,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 298,
+     "number": 299,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which approach provides an additional layer of protection against SQL injection by restricting what a database account can access or modify?"
@@ -17773,7 +17789,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 299,
+     "number": 300,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which practice helps ensure that user input follows the expected format and allowed values before it is processed?"
@@ -17788,7 +17804,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 300,
+     "number": 301,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which technique helps prevent malicious input from being interpreted as part of an SQL command?"
@@ -17803,7 +17819,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 301,
+     "number": 302,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which of the following is a recommended defense when SQL identifiers, such as table names or column names, must be selected dynamically?"
@@ -17818,7 +17834,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 302,
+     "number": 303,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "What is the purpose of applying database permissions based on the application's actual requirements?"
@@ -17833,7 +17849,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 303,
+     "number": 304,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which security practice helps developers identify SQL injection vulnerabilities before an application is deployed?"
@@ -17848,7 +17864,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 304,
+     "number": 305,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which tool can be used to intercept and inspect database-related web application requests during security testing?"
@@ -17863,7 +17879,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 305,
+     "number": 306,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which measure helps protect database communication from unauthorized interception while data is transmitted over a network?"
@@ -17878,7 +17894,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 306,
+     "number": 307,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which practice helps administrators detect suspicious database activities that could indicate an SQL injection attack?"
@@ -17893,7 +17909,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 307,
+     "number": 308,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which countermeasure helps prevent attackers from exploiting database vulnerabilities caused by outdated software?"
@@ -17908,7 +17924,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 308,
+     "number": 309,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which security approach provides multiple layers of protection against SQL injection?"
@@ -17923,7 +17939,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 309,
+     "number": 310,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "What is the primary objective of SQL injection countermeasures?"
@@ -17938,7 +17954,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 310,
+     "number": 311,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which unsafe coding practice refuses prepared statements for parameterized queries?"
@@ -17953,7 +17969,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 311,
+     "number": 312,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which unsafe coding practice builds dynamic SQL by concatenating input values?"
@@ -17968,7 +17984,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 312,
+     "number": 313,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which unsafe practice creates Transact-SQL statements straight from user input?"
@@ -17983,7 +17999,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 313,
+     "number": 314,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which unsafe habit insists on always forming dynamic SQL with concatenated inputs?"
@@ -17998,7 +18014,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 314,
+     "number": 315,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which unsafe practice rejects having several layers of input validation?"
@@ -18013,7 +18029,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 315,
+     "number": 316,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which identifier practice relies on quoting or delimiting names to simplify whitelisting and escaping?"
@@ -18028,7 +18044,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 316,
+     "number": 317,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which unsafe testing practice checks string variables but accepts any value?"
@@ -18043,7 +18059,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 317,
+     "number": 318,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which unsafe practice puts sensitive information into each application's web configuration file?"
@@ -18058,7 +18074,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 318,
+     "number": 319,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which protective practice separates untrusted data from commands and queries?"
@@ -18073,7 +18089,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 319,
+     "number": 320,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Which protective practice runs database applications with only the minimum privileges?"
@@ -18088,7 +18104,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 320,
+     "number": 321,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Identify the forensic file carving tool that recovers files based on their headers, footers, and data structures."
@@ -18103,7 +18119,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 321,
+     "number": 322,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Identify the open-source graphical digital forensics platform used to analyze disk images and recover evidence."
@@ -18118,7 +18134,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 322,
+     "number": 323,
      "category": "SQL Injection Attack Countermeasures",
      "stem": [
       "Identify the hex editor used for computer forensics, data recovery, and low-level inspection of files and disks."
@@ -32390,7 +32406,7 @@ window.DESCRIPTION_SOURCE = {
       "Cryptographic Model Signature & Hash Verification (SHA-256 / GPG signing)",
       "1) Categorize, 2) Select, 3) Implement, 4) Assess, 5) Authorize, 6) Monitor.",
       "The Domain Controller (running the Authentication Service and Ticket Granting Service on TCP/UDP port 88)",
-      "Prime Factorization Problem (Difficulty of factoring large prime products $n = p imes q$)"
+      "Prime Factorization Problem (Difficulty of factoring large prime products n = p × q)"
      ],
      "correct_index": 3,
      "origin": "description",
@@ -32756,7 +32772,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "The Domain Controller (running the Authentication Service and Ticket Granting Service on TCP/UDP port 88)",
-      "Prime Factorization Problem (Difficulty of factoring large prime products $n = p imes q$)",
+      "Prime Factorization Problem (Difficulty of factoring large prime products n = p × q)",
       "It directly reduces the attack surface of the system by eliminating potential listening service exploits.",
       "1) Categorize, 2) Select, 3) Implement, 4) Assess, 5) Authorize, 6) Monitor."
      ],
@@ -32900,7 +32916,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "ASLR (Address Space Layout Randomization)",
-      ">host-t a hackeddomain.com",
+      "host -t a hackeddomain.com",
       "ESP",
       "timestomp"
      ],
@@ -33108,7 +33124,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "auditpol (auditpol /set /category:...)",
-      ">host-t a hackeddomain.com",
+      "host -t a hackeddomain.com",
       "getsystem",
       "Security Account Manager (SAM) Database"
      ],
@@ -33220,7 +33236,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "Center for Internet Security (CIS)",
-      ">host-t a hackeddomain.com",
+      "host -t a hackeddomain.com",
       "SetUID (SUID) Bit (Octal 4000 / rwsr-xr-x)",
       "Veil Framework"
      ],
@@ -33236,7 +33252,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "Linux Capabilities",
-      ">host-t a hackeddomain.com",
+      "host -t a hackeddomain.com",
       "ASLR (Address Space Layout Randomization)",
       "LinPEAS"
      ],
@@ -33350,7 +33366,7 @@ window.DESCRIPTION_SOURCE = {
       "Event ID 4625 (Failed Logon)",
       "Security-Enhanced Linux (SELinux)",
       "ESP",
-      ">host-t a hackeddomain.com"
+      "host -t a hackeddomain.com"
      ],
      "correct_index": 0,
      "origin": "description",

@@ -17,7 +17,7 @@
     if (!a.examId) return null;
     var e = S.findById('exams', a.examId);
     if (!e || e.status !== 'active') { a.examId = null; S.set('active', a); return null; }
-    return inSequence(dropRemoved(e));
+    return inSequence(refreshCorrected(dropRemoved(e)));
   }
   // exams started before numbered choices were kept in order
   function inSequence(e) {
@@ -46,6 +46,22 @@
     e.cur = { idx: e.current, since: moved || !e.cur ? Date.now() : e.cur.since };
     e.settings.count = kept.length;
     S.upsert('exams', e);
+    return e;
+  }
+  // A question that was corrected after the exam started: unanswered ones take the corrected text and answer key.
+  function refreshCorrected(e) {
+    var key = function (s) { return JSON.stringify([s.question_parts || s.question, s.choices, s.correct_choice_id]); };
+    var changed = false;
+    e.questions.forEach(function (q) {
+      if (e.answers[q.id] || !D.byId[q.id] || !q.snap) return;
+      var now = qSnapshot(q.id);
+      if (key(now) === key(q.snap)) return;
+      var ids = now.choices.map(function (c) { return c.id; });
+      if (q.order.length !== ids.length || !q.order.every(function (id) { return ids.indexOf(id) !== -1; })) q.order = sequenceIds(now) || ids;
+      q.snap = now;
+      changed = true;
+    });
+    if (changed) S.upsert('exams', e);
     return e;
   }
   function sequenceIds(snap) {

@@ -207,9 +207,24 @@ Object.values(D.byId).filter((r) => r.source_id === 'ias_handouts' || r.source_i
 const PORTS = ['21', '22', '23', '25', '53', '80', '110', '123', '143', '161', '389', '443', '445', '636', '3389'];
 const CVSS = ['0.1 to 3.9', '4.0 to 6.9', '7.0 to 8.9', '9.0 to 10.0'];
 let dropped = 0;
+// A question already published keeps its wrong choices: its id comes from them, and saved exams and history use the id.
+const renamed = (x) => (x === '-flood' ? '--flood' : x.startsWith('>host-t') ? 'host -t a hackeddomain.com' : x.replace(/\$n = p[\s\S]*?q\$/, 'n = p × q'));
+const published = new Map();
+const previous = fs.readFileSync(path.join(root, 'data', 'description-data.js'), 'utf8');
+JSON.parse(previous.slice(previous.indexOf('= {') + 2, previous.lastIndexOf(';'))).modules.forEach((m) => m.questions.forEach((q) => {
+  const options = q.options.map(renamed);
+  published.set(q.stem.join(' ') + '|' + options[q.correct_index], options);
+}));
+const bag = (x) => norm(x).split(' ').sort().join(' ');
 added.filter((a) => a.source === 'cyberq_github').forEach((a) => {
   const answer = a.q.options[a.q.correct_index], kind = shape(answer), len = answer.length;
   const rnd = D.seeded(a.id), stem = a.q.stem[0];
+  const kept = published.get(stem + '|' + answer);
+  if (kept && new Set(kept.map(bag)).size === kept.length) {
+    a.q.options = kept;
+    a.q.correct_index = kept.indexOf(answer);
+    return;
+  }
   const answersIn = (list) => list.map((q) => q.options[q.correct_index]);
   let pool;
   if (kind === 'number' && /cvss/i.test(stem) && /\d\s*(to|-|–)\s*\d/.test(answer)) pool = D.shuffle(CVSS, rnd);
@@ -224,7 +239,7 @@ added.filter((a) => a.source === 'cyberq_github').forEach((a) => {
   const picked = [], used = [norm(answer)];
   pool.forEach((x) => {
     const k = norm(x);
-    const clash = kind === 'number' ? digits(x) === digits(answer) || used.includes(k) : used.some((u) => u === k || u.includes(k) || k.includes(u));
+    const clash = kind === 'number' ? digits(x) === digits(answer) || used.includes(k) : used.some((u) => u === k || u.includes(k) || k.includes(u) || bag(u) === bag(k));
     if (picked.length < 3 && (shape(x) === kind || CVSS.includes(x)) && !clash) { used.push(k); picked.push(x); }
   });
   if (picked.length < 3) {

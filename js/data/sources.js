@@ -448,7 +448,7 @@
     if (!r.question_quote && t.length < 130 && /(description|scenario|figure|diagram|exhibit) above\b|\bin the (above )?scenario\b/i.test(t)) return true;
     if (/^which of the following (statements |sentences )?(is|are) (true|false|correct|incorrect)\s*\?/i.test(t)) return true;
     // read one by one: answer key wrong or only a letter, several correct answers, or a garbled table
-    return /^gh-(609|668|686|702|722|765|776|801|811|816|822|827|828|836|853|877)$/.test(r.id);
+    return /^gh-(414|778|609|668|686|702|722|765|776|801|811|816|822|827|828|836|853|877)$/.test(r.id);
   }
   // Dump leftovers: advertisements pasted into the text, and two stems that lost characters.
   var AD = /\s*The Leader of IT Certification[\s\S]*?\(503 Q&As\)(-\s*\(Exam Topic \d+\))?\s*/g;
@@ -463,6 +463,10 @@
       if (c.id === 770) c.answer = "sudo tshark -f 'net 192.168.8.0/24'";
       if (c.id === 814) c.question = c.question.replace('subnet to. 1.4.0/23', 'subnet 10.1.4.0/23').replace('be teased', 'be leased');
       if (c.id === 838) c.question = c.question.replace('uses a database structure instead of SQL’s structure', 'uses a ____ database structure instead of SQL’s ____ structure');
+      if (c.id === 238) c.answer = '--flood';
+      if (c.id === 491) c.answer = c.answer.replace(/\$n = p[\s\S]*?q\$/, 'n = p × q');
+      if (c.id === 542) c.answer = 'host -t a hackeddomain.com';
+      if (c.id === 691) c.question = c.question.slice(Math.max(0, c.question.indexOf('Why should the security analyst')));
       return c;
     });
   }
@@ -477,6 +481,13 @@
 
   function register(meta, adapted, extra) {
     adapted.records = adapted.records.filter(function (r) { return !unanswerable(r); });
+    adapted.records.forEach(function (r) {
+      // the PDF asks for a "risk" but every choice is a guideline
+      if (r.id === 'cqpdf-292') {
+        r.question = 'Which guideline should Sam have followed to avoid this?';
+        if (r.question_parts) r.question_parts = [r.question_parts[0], r.question];
+      }
+    });
     adapted.records.forEach(function (r) {
       var answer = String(r.answer || '').toLowerCase();
       var fix = (window.CARD_FIXES || []).filter(function (f) { return f[0].toLowerCase() === answer && (!f[1] || f[1].test(r.category || '')); })[0];
