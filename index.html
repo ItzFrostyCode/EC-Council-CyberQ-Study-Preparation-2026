@@ -6,14 +6,18 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0B1118">
   <script>try { if (localStorage.getItem('cyberq_theme_pref') === 'light') { document.documentElement.setAttribute('data-theme', 'light'); document.querySelector('meta[name="theme-color"]').content = '#F8F9FA'; document.querySelector('meta[name="color-scheme"]').content = 'light'; } } catch (e) {}</script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234C7393'/%3E%3Cpath d='M16 5.6l8.2 3.1v6.4c0 5.3-3.5 9.4-8.2 11-4.7-1.6-8.2-5.7-8.2-11V8.7z' fill='none' stroke='%23F4F8FB' stroke-width='1.9' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='15' r='3.6' fill='none' stroke='%23F4F8FB' stroke-width='1.9'/%3E%3Cpath d='M17.3 16.9l2.4 2.4' stroke='%23F4F8FB' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E">
-  <title>CyberQ Study Preparation 2026</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=20261225">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261225">
+  <link rel="manifest" href="manifest.webmanifest?v=20261225">
+  <meta name="application-name" content="CyberQ">
+  <meta name="apple-mobile-web-app-title" content="CyberQ">
+  <title>CyberQ</title>
   <meta name="description" content="CyberQ Study Preparation 2026 — five cybersecurity question sources (IAS school handouts, CyberQ Questions PDF, CyberQ GitHub question bank, CyberQuotientExamPrep, Exact Reviewer) with a Q&amp;A reviewer, smart examination mode, timers, history and analytics.">
 
   <!-- Typography: system UI font stack (see --font-sans in styles.css); no external font requests -->
 
-  <link rel="stylesheet" href="styles.css?v=20261224">
-  <link rel="stylesheet" href="app.css?v=20261224">
+  <link rel="stylesheet" href="styles.css?v=20261225">
+  <link rel="stylesheet" href="app.css?v=20261225">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -25,10 +29,10 @@
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
       <button type="button" class="exam-back" id="examBack" aria-label="Leave the exam"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
-      <a class="shell-brand" href="#/" aria-label="CyberQ Study Preparation 2026 — Dashboard">
-        <svg class="brand-logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#4C7393"/><path d="M16 5.6l8.2 3.1v6.4c0 5.3-3.5 9.4-8.2 11-4.7-1.6-8.2-5.7-8.2-11V8.7z" fill="none" stroke="#F4F8FB" stroke-width="1.9" stroke-linejoin="round"/><circle cx="16" cy="15" r="3.6" fill="none" stroke="#F4F8FB" stroke-width="1.9"/><path d="M17.3 16.9l2.4 2.4" stroke="#F4F8FB" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <a class="shell-brand" href="#/" aria-label="CyberQ — Dashboard">
+        <svg class="brand-logo" viewBox="0 0 512 512" width="28" height="28" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="#1488DB"/><circle cx="248" cy="248" r="118" fill="none" stroke="#fff" stroke-width="56"/><path d="M288 288l86 86" stroke="#fff" stroke-width="56" stroke-linecap="round"/></svg>
         <span class="brand-text">
-          <span class="brand-name">CyberQ Study Preparation 2026</span>
+          <span class="brand-name">CyberQ</span>
         </span>
       </a>
       <div class="shell-actions">
@@ -156,62 +160,62 @@
   <div id="modalRoot"></div>
 
   <!-- Static question data (originals unchanged; derived sources in data/) -->
-  <script src="questions-data.js?v=20261224"></script>
-  <script src="data/ias-handouts-data.js?v=20261224"></script>
-  <script src="data/cyberq-pdf-data.js?v=20261224"></script>
-  <script src="data/cyberq-pdf-ext-1.js?v=20261224"></script>
-  <script src="data/cyberq-pdf-ext-2.js?v=20261224"></script>
-  <script src="data/cyberquotient-data.js?v=20261224"></script>
-  <script src="data/description-data.js?v=20261224"></script>
-  <script src="data/choice-definitions.js?v=20261224"></script>
-  <script src="data/choice-definitions-modules.js?v=20261224"></script>
-  <script src="data/cyberq-pdf-short.js?v=20261224"></script>
-  <script src="data/cue-picks.js?v=20261224"></script>
-  <script src="data/concept-cards.js?v=20261224"></script>
-  <script src="data/glossary-1.js?v=20261224"></script>
-  <script src="data/glossary-2.js?v=20261224"></script>
-  <script src="data/glossary-3.js?v=20261224"></script>
-  <script src="data/glossary-4.js?v=20261224"></script>
-  <script src="data/glossary-5.js?v=20261224"></script>
-  <script src="data/full-01.js?v=20261224"></script>
-  <script src="data/full-02.js?v=20261224"></script>
-  <script src="data/full-03.js?v=20261224"></script>
-  <script src="data/full-04.js?v=20261224"></script>
-  <script src="data/full-05.js?v=20261224"></script>
-  <script src="data/full-06.js?v=20261224"></script>
-  <script src="data/full-07.js?v=20261224"></script>
+  <script src="questions-data.js?v=20261225"></script>
+  <script src="data/ias-handouts-data.js?v=20261225"></script>
+  <script src="data/cyberq-pdf-data.js?v=20261225"></script>
+  <script src="data/cyberq-pdf-ext-1.js?v=20261225"></script>
+  <script src="data/cyberq-pdf-ext-2.js?v=20261225"></script>
+  <script src="data/cyberquotient-data.js?v=20261225"></script>
+  <script src="data/description-data.js?v=20261225"></script>
+  <script src="data/choice-definitions.js?v=20261225"></script>
+  <script src="data/choice-definitions-modules.js?v=20261225"></script>
+  <script src="data/cyberq-pdf-short.js?v=20261225"></script>
+  <script src="data/cue-picks.js?v=20261225"></script>
+  <script src="data/concept-cards.js?v=20261225"></script>
+  <script src="data/glossary-1.js?v=20261225"></script>
+  <script src="data/glossary-2.js?v=20261225"></script>
+  <script src="data/glossary-3.js?v=20261225"></script>
+  <script src="data/glossary-4.js?v=20261225"></script>
+  <script src="data/glossary-5.js?v=20261225"></script>
+  <script src="data/full-01.js?v=20261225"></script>
+  <script src="data/full-02.js?v=20261225"></script>
+  <script src="data/full-03.js?v=20261225"></script>
+  <script src="data/full-04.js?v=20261225"></script>
+  <script src="data/full-05.js?v=20261225"></script>
+  <script src="data/full-06.js?v=20261225"></script>
+  <script src="data/full-07.js?v=20261225"></script>
   <!-- Core: persistence, formatting, source adapter (CQData) -->
-  <script src="js/core/storage.js?v=20261224"></script>
-  <script src="js/core/format.js?v=20261224"></script>
-  <script src="js/data/sources.js?v=20261224"></script>
+  <script src="js/core/storage.js?v=20261225"></script>
+  <script src="js/core/format.js?v=20261225"></script>
+  <script src="js/data/sources.js?v=20261225"></script>
   <!-- Services: business logic, no DOM rendering -->
-  <script src="js/services/selection.js?v=20261224"></script>
-  <script src="js/services/progress.js?v=20261224"></script>
-  <script src="js/services/review-sessions.js?v=20261224"></script>
-  <script src="js/services/exam-sessions.js?v=20261224"></script>
-  <script src="js/services/concept-sessions.js?v=20261224"></script>
-  <script src="js/services/analytics.js?v=20261224"></script>
-  <script src="js/services/music.js?v=20261224"></script>
-  <script src="js/services/cues.js?v=20261224"></script>
-  <script src="js/services/connected.js?v=20261224"></script>
-  <script src="js/services/concept-deck.js?v=20261224"></script>
+  <script src="js/services/selection.js?v=20261225"></script>
+  <script src="js/services/progress.js?v=20261225"></script>
+  <script src="js/services/review-sessions.js?v=20261225"></script>
+  <script src="js/services/exam-sessions.js?v=20261225"></script>
+  <script src="js/services/concept-sessions.js?v=20261225"></script>
+  <script src="js/services/analytics.js?v=20261225"></script>
+  <script src="js/services/music.js?v=20261225"></script>
+  <script src="js/services/cues.js?v=20261225"></script>
+  <script src="js/services/connected.js?v=20261225"></script>
+  <script src="js/services/concept-deck.js?v=20261225"></script>
   <!-- UI: shared kit, router, persistent shell -->
-  <script src="js/ui/kit.js?v=20261224"></script>
-  <script src="js/ui/router.js?v=20261224"></script>
-  <script src="js/ui/shell.js?v=20261224"></script>
+  <script src="js/ui/kit.js?v=20261225"></script>
+  <script src="js/ui/router.js?v=20261225"></script>
+  <script src="js/ui/shell.js?v=20261225"></script>
   <!-- Views: one file per screen -->
-  <script src="js/views/dashboard.js?v=20261224"></script>
-  <script src="js/views/study-sources.js?v=20261224"></script>
-  <script src="js/views/reviewer.js?v=20261224"></script>
-  <script src="js/views/concept.js?v=20261224"></script>
-  <script src="js/views/prep.js?v=20261224"></script>
-  <script src="js/views/exam-setup.js?v=20261224"></script>
-  <script src="js/views/exam.js?v=20261224"></script>
-  <script src="js/views/exam-result.js?v=20261224"></script>
-  <script src="js/views/history.js?v=20261224"></script>
-  <script src="js/views/weak-areas.js?v=20261224"></script>
-  <script src="js/views/settings.js?v=20261224"></script>
-  <script src="js/app.js?v=20261224"></script>
+  <script src="js/views/dashboard.js?v=20261225"></script>
+  <script src="js/views/study-sources.js?v=20261225"></script>
+  <script src="js/views/reviewer.js?v=20261225"></script>
+  <script src="js/views/concept.js?v=20261225"></script>
+  <script src="js/views/prep.js?v=20261225"></script>
+  <script src="js/views/exam-setup.js?v=20261225"></script>
+  <script src="js/views/exam.js?v=20261225"></script>
+  <script src="js/views/exam-result.js?v=20261225"></script>
+  <script src="js/views/history.js?v=20261225"></script>
+  <script src="js/views/weak-areas.js?v=20261225"></script>
+  <script src="js/views/settings.js?v=20261225"></script>
+  <script src="js/app.js?v=20261225"></script>
   <!-- The original library (app.js + reference-data.js) is loaded on demand by js/ui/router.js -->
 </body>
 </html>

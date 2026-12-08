@@ -133,7 +133,7 @@
   }
 
   V.prep = function () {
-    document.title = 'Exam Prep · CyberQ Study Preparation 2026';
+    document.title = 'Exam Prep · CyberQ';
     if (!D.sources.cyberq_desc.available) { root.innerHTML = '<div class="page"><div class="notice notice-warn">The question set did not load.</div></div>'; return; }
     topicsPage();
     A.keepPlace('prep');

@@ -10,7 +10,7 @@
   var root = A.root;
   var libraryView = document.getElementById('viewLibrary');
   var current = { name: '', params: [] };
-  var TITLE = ' · CyberQ Study Preparation 2026';
+  var TITLE = ' · CyberQ';
 
   // route name -> nav item highlighted for it
   var NAV_FOR = { dashboard: 'dashboard', sources: 'sources', select: 'sources', review: 'review', 'exam-setup': 'exam', exam: 'exam',

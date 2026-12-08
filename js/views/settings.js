@@ -14,7 +14,7 @@
   function exam() { return A.exam.apply(this, arguments); }
   // ========================================================== SETTINGS
   function settings() {
-    document.title = 'Settings · CyberQ Study Preparation 2026';
+    document.title = 'Settings · CyberQ';
     var prefs = S.get('prefs');
     var h = '<div class="page narrow"><div class="page-head"><div><p class="eyebrow">Settings</p><h1 class="page-title">Preferences &amp; data</h1></div></div>';
     h += '<section class="panel"><h2 class="section-title">Background music</h2><div id="musicPanel"></div></section>';

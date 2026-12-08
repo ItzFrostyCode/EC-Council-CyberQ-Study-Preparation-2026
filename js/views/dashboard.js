@@ -41,7 +41,7 @@
   }
 
   function viewDashboard() {
-    document.title = 'Dashboard · CyberQ Study Preparation 2026';
+    document.title = 'Dashboard · CyberQ';
     var prog = C.getProgress();
     var total = D.all.length, reviewed = 0, mastered = 0, difficult = 0;
     D.all.forEach(function (r) { var p = prog[r.id]; if (!p) return; if (p.r) reviewed++; if (p.m) mastered++; if (p.d) difficult++; });
@@ -51,7 +51,7 @@
     var an = C.analytics();
     var activeReview = C.getActiveReview(), activeExam = C.getActiveExam();
     var h = '<div class="page">';
-    h += '<div class="page-head"><div><p class="eyebrow">Dashboard</p><h1 class="page-title">CyberQ Study Preparation 2026</h1>' +
+    h += '<div class="page-head"><div><p class="eyebrow">Dashboard</p><h1 class="page-title">CyberQ</h1>' +
       '<p class="muted">' + D.ORDER.length + ' independent question sources. Open one source, or select several for a combined practice session.</p></div></div>';
 
     // notices

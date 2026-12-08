@@ -17,7 +17,7 @@
   function weak() { return A.weak.apply(this, arguments); }
   // ========================================================= EXAM SETUP
   function examSetup() {
-    document.title = 'Exam Setup · CyberQ Study Preparation 2026';
+    document.title = 'Exam Setup · CyberQ';
     var act = C.getActiveExam();
     var p = S.get('pending');
     var h = '<div class="page narrow"><div class="page-head"><div><p class="eyebrow">Examination</p><h1 class="page-title">Exam settings</h1></div></div>';

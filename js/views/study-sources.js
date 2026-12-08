@@ -40,7 +40,7 @@
 
   // ------------------------------------------------------------ step 1
   function viewSources() {
-    document.title = 'Study Sources · CyberQ Study Preparation 2026';
+    document.title = 'Study Sources · CyberQ';
     var sel = current();
     var order = ['cyberq_desc'].concat(D.ORDER.filter(function (s) { return s !== 'cyberq_desc'; }));
     var h = '<div class="page prep"><header class="prep-heading"><h1>Study Sources</h1></header><p class="src-step">Step 1 of 2 · Choose a source</p><div class="src-grid">';
@@ -64,7 +64,7 @@
 
   // ------------------------------------------------------------ step 2
   function viewModules() {
-    document.title = 'Study Sources · CyberQ Study Preparation 2026';
+    document.title = 'Study Sources · CyberQ';
     var sel = current();
     if (!sel.sources.length) { location.replace('#/sources'); return; }
     var visible = C.visibleNumbers(sel);

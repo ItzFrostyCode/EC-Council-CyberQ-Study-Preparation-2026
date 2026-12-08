@@ -23,7 +23,7 @@
   function settings() { return A.settings.apply(this, arguments); }
   // ============================================================ EXAM
   function exam() {
-    document.title = 'Examination · CyberQ Study Preparation 2026';
+    document.title = 'Examination · CyberQ';
     var e = C.getActiveExam();
     if (!e) {
       var p = S.get('pending');

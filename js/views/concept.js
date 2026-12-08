@@ -39,7 +39,7 @@
   function idsOf(category) { return category.families.reduce(function (a, f) { return a.concat(f.concepts.map(function (c) { return c.id; })); }, []); }
 
   function viewConcept() {
-    document.title = 'Concept Reviewer · CyberQ Study Preparation 2026';
+    document.title = 'Concept Reviewer · CyberQ';
     var pending = S.get('conceptPending');
     if (pending && pending.conceptIds) return setup(pending);
     var s = K.recover(K.get());
@@ -251,7 +251,7 @@
   var STATUS = { active: 'in progress', completed: 'completed', suspended: 'suspended', interrupted: 'interrupted', abandoned: 'discarded' };
 
   function conceptHistory() {
-    document.title = 'Concept History · CyberQ Study Preparation 2026';
+    document.title = 'Concept History · CyberQ';
     var list = S.get('concepts').slice().sort(function (a, b) { return b.startedAt - a.startedAt; });
     var h = '<div class="page"><div class="page-head"><div><p class="eyebrow">History</p><h1 class="page-title">Concept sessions</h1><p class="muted">Times are shown in ' + esc(C.timeZoneName()) + '.</p></div><a class="btn btn-ghost btn-sm" href="#/history/reviews">Review sessions</a></div>';
     if (!list.length) h += '<div class="empty-state"><p class="muted">No concept sessions yet.</p><a class="btn btn-primary" href="#/concept">Choose a module</a></div>';
@@ -265,7 +265,7 @@
   }
 
   function conceptDetail(id) {
-    document.title = 'Concept Session · CyberQ Study Preparation 2026';
+    document.title = 'Concept Session · CyberQ';
     var s = S.findById('concepts', id);
     if (!s) { root.innerHTML = '<div class="page"><div class="empty-state"><h1 class="page-title">Session not found</h1><a class="btn btn-primary" href="#/history/concepts">Concept history</a></div></div>'; return; }
     s = K.recover(s);
