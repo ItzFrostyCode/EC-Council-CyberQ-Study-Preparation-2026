@@ -17,7 +17,17 @@
     if (!a.examId) return null;
     var e = S.findById('exams', a.examId);
     if (!e || e.status !== 'active') { a.examId = null; S.set('active', a); return null; }
-    return dropRemoved(e);
+    return inSequence(dropRemoved(e));
+  }
+  // exams started before numbered choices were kept in order
+  function inSequence(e) {
+    var changed = false;
+    e.questions.forEach(function (q) {
+      var order = !e.answers[q.id] && q.snap && sequenceIds(q.snap);
+      if (order && order.join() !== q.order.join()) { q.order = order; changed = true; }
+    });
+    if (changed) S.upsert('exams', e);
+    return e;
   }
   // An exam in progress keeps its own copy of the questions. Take out the ones that have since been removed from
   // the bank, unless already answered, and stay on the same place in the exam.
@@ -37,6 +47,10 @@
     e.settings.count = kept.length;
     S.upsert('exams', e);
     return e;
+  }
+  function sequenceIds(snap) {
+    var s = D.sequence(snap.choices);
+    return s ? s.map(function (c) { return c.id; }) : null;
   }
   function qSnapshot(id) {
     var q = D.byId[id];
@@ -61,7 +75,7 @@
       var snap = D.byId[id] ? qSnapshot(id) : (settings.fallbackSnapshots && settings.fallbackSnapshots[id]);
       var order = snap.choices.map(function (c) { return c.id; });
       if (settings.randomizeChoices && !(D.byId[id] && D.byId[id].original_choice_order && settings.keepPdfOrder)) order = D.shuffle(order, rnd);
-      return { id: id, snap: snap, order: order };
+      return { id: id, snap: snap, order: sequenceIds(snap) || order };
     });
     var now = Date.now();
     var e = {

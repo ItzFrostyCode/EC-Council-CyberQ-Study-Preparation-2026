@@ -173,7 +173,7 @@
     }).map(function (key) {
       var m = modules[key];
       m.categories = Object.keys(m.categories).map(function (name) {
-        return { name: name, families: families(m.categories[name], order) };
+        return { name: name, families: families(m.categories[name], order, name) };
       });
       return m;
     });
@@ -182,8 +182,28 @@
   }
 
   // Terms are grouped by how the questions relate them; other answer types form their own family.
-  function families(items, order) {
+  function families(items, order, category) {
+    // known series (kill chain, phases, layers, laws …) come first, in their real order
+    var ranked = {}, taken = {};
+    items.forEach(function (c) { var r = window.CQSequences.rank(category, c.name); if (r) (ranked[r.series] = ranked[r.series] || []).push({ c: c, r: r }); });
+    var studied = Object.keys(ranked).filter(function (k) { return ranked[k].length > 1; })
+      .sort(function (a, b) { return ranked[a][0].r.order - ranked[b][0].r.order; })
+      .map(function (k) {
+        var list = ranked[k].sort(function (a, b) { return a.r.n - b.r.n; }).map(function (o) { taken[o.c.id] = true; return o.c; });
+        return { name: k, type: 'series', concepts: list };
+      });
+    items = items.filter(function (c) { return !taken[c.id]; });
     var out = [], terms = items.filter(function (c) { return c.type === 'term'; });
+    // A numbered series (Title, Layer, Level, Tier, M1–M10, 802.11) is one family, counting up.
+    var series = {}, inSeries = {};
+    terms.forEach(function (c) { var k = D.seqKey(c.name); if (k && k.group.charAt(0) !== '#') (series[k.group] = series[k.group] || []).push(c); });
+    var numbered = Object.keys(series).filter(function (g) { return series[g].length > 1; }).map(function (g) {
+      var list = D.sequence(series[g], function (c) { return c.name; });
+      list.forEach(function (c) { inSeries[c.id] = true; });
+      var label = function (c) { return c.name.split(/\s*[—(:]/)[0].trim(); };
+      return { name: label(list[0]) + ' to ' + label(list[list.length - 1]), type: 'term', concepts: list };
+    });
+    terms = terms.filter(function (c) { return !inSeries[c.id]; });
     var lead = {};
     terms.forEach(function (c) { lead[c.questions[0].id] = c; });
     C.connectedSegments(Object.keys(lead)).forEach(function (seg) {
@@ -193,15 +213,24 @@
       if (last && last.name === name) last.concepts = last.concepts.concat(members);
       else out.push({ name: name, type: 'term', concepts: members });
     });
+    out = numbered.concat(out);
     ['number', 'order', 'statement', 'list'].forEach(function (type) {
       var same = items.filter(function (c) { return c.type === type; });
       if (same.length) out.push({ name: FAMILY_NAME[type], type: type, concepts: same });
     });
     out.sort(function (a, b) { return FAMILY_ORDER[a.type] - FAMILY_ORDER[b.type]; });
+    out = studied.concat(out);
     out.forEach(function (f, i) {
+      if (f.type === 'number') countUp(f.concepts);
       f.concepts.forEach(function (c, j) { c.family = f.name; c.familyNo = i + 1; c.familyCount = out.length; c.no = j + 1; c.familySize = f.concepts.length; order.push(c.id); });
     });
     return out;
+  }
+
+  // Number cards count up, unit by unit.
+  function countUp(list) {
+    var key = function (c) { return D.seqKey(c.name) || { group: '~', n: 0 }; };
+    list.sort(function (a, b) { var x = key(a), y = key(b); return x.group.localeCompare(y.group) || x.n - y.n; });
   }
 
   function uniq(list, max) {

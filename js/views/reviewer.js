@@ -101,11 +101,29 @@
         return { title: q.category, sub: D.sources[q.source_id].short + ' · ' + D.numberLabel(q.source_id, q.source_number) + (q.term ? ' · ' + q.term : '') + ' · Category ' + (i + 1) + ' of ' + all.length, heading: heading, ids: sg.ids };
       });
     }
+    // inside one list, a series or a numbered set counts up; its items sit together where the first one was
+    function inStudyOrder(list) {
+      var groups = {}, keys = list.map(function (id) {
+        var q = D.byId[id], r = window.CQSequences.rank(q.category, q.answer), k = r ? null : D.seqKey(q.answer);
+        var key = r ? q.category_key + '|' + r.series : k && k.group.charAt(0) !== '#' ? q.category_key + '|' + k.group : null;
+        if (key) (groups[key] = groups[key] || []).push({ id: id, n: r ? r.n : k.n });
+        return key;
+      });
+      var done = {};
+      return list.reduce(function (out, id, i) {
+        var key = keys[i];
+        if (!key || groups[key].length < 2) out.push(id);
+        else if (!done[key]) { done[key] = true; groups[key].sort(function (a, b) { return a.n - b.n; }).forEach(function (o) { out.push(o.id); }); }
+        return out;
+      }, []);
+    }
     function applyOrder() {
       var keep = r.currentId;
       if (order === 'connected') segs = C.connectedSegments(scopeIds);
       else if (order === 'random') { r.randomSeed = r.randomSeed || (Date.now() % 2147483647) || 1; segs = C.randomSegments(scopeIds, r.randomSeed); }
       else { order = 'original'; segs = categorySegments(); }
+      // "meta" lines up with the ids, so grouped views keep their own order
+      if (order !== 'random') segs.forEach(function (sg) { if (!sg.meta) sg.ids = inStudyOrder(sg.ids); });
       ids = segs.reduce(function (all, sg) { return all.concat(sg.ids); }, []);
       r.position = keep && ids.indexOf(keep) !== -1 ? ids.indexOf(keep) : Math.min(r.position, ids.length - 1);
     }

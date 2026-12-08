@@ -44,7 +44,7 @@ PCI DSS | Payment Card Industry Data Security Standard for organizations that ha
 HIPAA | US law protecting health information and setting privacy and security rules for healthcare. | health records; PHI; US; privacy rule
 FISMA | US law requiring federal agencies to run information security programs. It relies on NIST guidance. | federal agencies; security program; NIST; US government
 GDPR | The European Union regulation protecting personal data and privacy rights. It applies to organizations handling EU residents' data. | EU; personal data; consent; heavy fines
-Title III | A numbered part of a law; in Sarbanes-Oxley it covers corporate responsibility for financial reports. | SOX; corporate responsibility; officers; certification
+Title III | A numbered part of a law; in the DMCA it allows copying a program to maintain or repair a computer. | DMCA; maintenance; repair; copy of a program
 Title IX | A numbered part of a law; in Sarbanes-Oxley it increases penalties for white-collar crime. | SOX; white-collar crime; penalties; enhancement
 Data minimization | A data protection principle: collect and keep only the personal data needed for the stated purpose. | only what is necessary; purpose; GDPR principle; limit collection
 Australia | A country whose own privacy and cyber laws, such as the Privacy Act 1988, apply to information handled there. | Privacy Act 1988; jurisdiction; national law; APPs

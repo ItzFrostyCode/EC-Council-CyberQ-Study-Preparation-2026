@@ -191,8 +191,18 @@ PTES | Penetration Testing Execution Standard with seven phases from pre-engagem
 Penetration Testing Execution Standard | The full name of PTES. | PTES
 `);
 (window.CONCEPT_FULL = window.CONCEPT_FULL || []).push(`
-Title III | In the Sarbanes-Oxley Act, Title III covers corporate responsibility: senior executives must personally certify that financial reports are accurate. | SOX; executives certify reports
+Title III | In the Digital Millennium Copyright Act (DMCA), Title III is the Computer Maintenance Competition Assurance Act: the owner of a computer program may copy it while maintaining or repairing the computer. In Sarbanes-Oxley, Title III is a different thing: corporate responsibility. | DMCA; copy for maintenance or repair
 Title IX | In the Sarbanes-Oxley Act, Title IX raises the penalties for white-collar crimes, including failing to certify financial reports. | SOX; white-collar crime penalties
 Australia | In questions about laws by country, remember Australia's main privacy law is the Privacy Act 1988. | Privacy Act 1988
 Rainbow table attack | A rainbow table attack looks up a stolen hash in a huge table of precomputed hashes and their passwords, so cracking is very fast. Adding a unique salt to each password makes the tables useless. | precomputed hash table; defeated by salting
+SOX | The Sarbanes-Oxley Act (SOX) is a 2002 US law that protects stakeholders and the public from accounting errors and fraud. Public companies must keep accurate financial records and internal controls, and top executives must personally certify the reports. | accounting errors and fraud; protects investors; US 2002; executives certify reports
+Stealth virus | A virus that hides from antivirus software by intercepting the system's requests and showing a clean copy of the infected file, so it stays undetected. | hides from antivirus; intercepts system calls
+NSLookup | A command-line tool that queries DNS servers for records. In its interactive mode, ls -d domain asks for a zone transfer, which works only if the server allows it. | DNS query tool; zone transfer
+IPSEC | IPsec protects IP traffic at the network layer by authenticating and encrypting packets. It is widely used to build VPN tunnels between two devices or networks. | secure channel; VPN; network layer
+Logic tier | The middle tier of an N-tier application. It applies the business rules and moves and processes data between the presentation tier and the data tier. | business logic; middle tier
+IPv6 address resolution record | This is what a DNS AAAA record does: it maps a host name to an IPv6 address. An A record does the same for IPv4. | AAAA record; IPv6; A is IPv4
+VCloud based | Cloud-based detection: antivirus collects data from many protected computers and analyzes it on the provider's servers instead of on your own device. The question bank spells it "VCloud based". | cloud analysis; data from many systems
+A hacker prevents a legitimate user (or group of users) from accessing a service | This is how a denial-of-service attack works: the target is flooded or crashed so real users cannot use the service. Nothing needs to be stolen; availability is what is lost. | denial of service; availability lost
+You attempt every single possibility until you exhaust all possible combinations or discover the password | This is a brute-force attack: every combination is tried until one works. It always succeeds eventually but takes very long for long, complex passwords. | brute force; all combinations
+However, it is well-suited to securely negotiate keys for use with symmetric cryptography. | Asymmetric cryptography is slow, but it is good for safely agreeing on a secret key. SSL/TLS uses it for the key exchange, then switches to fast symmetric encryption for the data. | SSL/TLS handshake; key exchange then symmetric
 `);

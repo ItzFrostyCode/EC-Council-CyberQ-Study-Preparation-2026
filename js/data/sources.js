@@ -448,7 +448,7 @@
     if (!r.question_quote && t.length < 130 && /(description|scenario|figure|diagram|exhibit) above\b|\bin the (above )?scenario\b/i.test(t)) return true;
     if (/^which of the following (statements |sentences )?(is|are) (true|false|correct|incorrect)\s*\?/i.test(t)) return true;
     // read one by one: answer key wrong or only a letter, several correct answers, or a garbled table
-    return /^gh-(686|801|811|816|828|836|853|877)$/.test(r.id);
+    return /^gh-(668|686|765|801|811|816|828|836|853|877)$/.test(r.id);
   }
   // Dump leftovers: advertisements pasted into the text, and two stems that lost characters.
   var AD = /\s*The Leader of IT Certification[\s\S]*?\(503 Q&As\)(-\s*\(Exam Topic \d+\))?\s*/g;
@@ -604,7 +604,37 @@
     return ((s && s.unit) || 'Module') + ' ' + num;
   }
 
+  // Numbered things are always shown counting up: Title I, II, III · Layer 2, 3, 4 · ports · score ranges · 802.11.
+  var ROMAN = { i: 1, v: 5, x: 10, l: 50 };
+  function seqKey(text) {
+    var t = String(text).trim(), m;
+    if ((m = t.match(/^(A|LLM)0?(\d+)\s*[:–—-]/))) return { group: m[1].toLowerCase(), n: +m[2] }; // OWASP lists
+    if ((m = t.match(/^802\.(\d+)([a-z]*)$/i))) return { group: '802', n: +m[1] * 1e6 + m[2].length * 1e4 + parseInt(m[2].toLowerCase() || '0', 36) };
+    if ((m = t.match(/^(title|layer|level|phase|step|tier|class|stage|type)\s+([ivxl]+)\b/i))) {
+      var d = m[2].toLowerCase().split('').map(function (c) { return ROMAN[c]; });
+      return { group: m[1].toLowerCase(), n: d.reduce(function (a, v, i) { return a + (v < (d[i + 1] || 0) ? -v : v); }, 0) };
+    }
+    if ((m = t.match(/^(title|layer|level|phase|step|tier|class|stage|type|requirement|port|M)\s*-?\s*(\d+(\.\d+)?)\b/i))) return { group: m[1].toLowerCase(), n: +m[2] };
+    // a bare number or range: everything must share the same unit
+    if ((m = t.match(/^(\d+(?:,\d{3})*(?:\.\d+)?)(?![.\d])\s*(?:(?:to|–|—|-)\s*\d+(?:\.\d+)?)?\s*(.*)$/i)) && m[2].length <= 12 && !/\d|→|->/.test(m[2])) {
+      return { group: '#' + m[2].toLowerCase().replace(/^-/, ''), n: +m[1].replace(/,/g, '') };
+    }
+    return null;
+  }
+  // The list counting up, or null when its items are not one numbered series.
+  function sequence(list, textOf) {
+    var keys = list.map(function (x) { return seqKey(textOf ? textOf(x) : x.text); });
+    if (list.length < 2 || !keys.every(function (k) { return k && k.group === keys[0].group; })) return null;
+    return list.map(function (x, i) { return { x: x, n: keys[i].n, i: i }; }).sort(function (a, b) { return a.n - b.n || a.i - b.i; }).map(function (o) { return o.x; });
+  }
+  Object.keys(byId).forEach(function (id) {
+    var sorted = byId[id].choices && sequence(byId[id].choices);
+    if (sorted) byId[id].choices = sorted;
+  });
+
   window.CQData = {
+    seqKey: seqKey,
+    sequence: sequence,
     NO_EXPLANATION: NO_EXPLANATION,
     choiceNote: choiceNote,
     TERMS: TERMS,
