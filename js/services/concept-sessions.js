@@ -42,6 +42,17 @@
     return Math.max(0, s.remainingMs - (s.segment && s.segment.state === 'active' ? openMs(s, now) : 0));
   }
 
+  function prune(s, exists) {
+    if (s.ids.every(exists)) return true;
+    var at = s.ids.slice(0, s.index).filter(exists).length, same = exists(s.ids[s.index]);
+    var kept = s.ids.filter(exists);
+    if (!kept.length) return false;
+    s.ids = kept; s.index = Math.min(at, kept.length - 1);
+    if (!same) s.remainingMs = s.duration * 1000;
+    save(s);
+    return true;
+  }
+
   function show(s, index) {
     s.index = index;
     s.remainingMs = s.duration * 1000;
@@ -210,7 +221,7 @@
 
   C.concepts = {
     PAGE_ID: PAGE_ID, DURATIONS: [15, 20, 30, 45], expire: expire, restart: restart,
-    get: get, save: save, start: start, pause: pause, resume: resume, leave: leave, comeBack: comeBack,
+    get: get, prune: prune, save: save, start: start, pause: pause, resume: resume, leave: leave, comeBack: comeBack,
     heartbeat: heartbeat, recover: recover, suspend: suspend, reopen: reopen, close: close, step: step,
     currentId: currentId, remaining: remaining, summary: summary
   };

@@ -43,7 +43,8 @@
     var pending = S.get('conceptPending');
     if (pending && pending.conceptIds) return setup(pending);
     var s = K.recover(K.get());
-    if (s && !s.ids.every(function (id) { return deck().concepts[id]; })) { K.close(s, 'abandoned'); s = null; }
+    // cards removed from the bank are skipped; the session keeps its place
+    if (s && !K.prune(s, function (id) { return !!deck().concepts[id]; })) { K.close(s, 'abandoned'); s = null; }
     if (!s) return browse();
     if (s.status === 'active') K.suspend(s, 'Screen reloaded');
     recovery(s);
