@@ -95,7 +95,7 @@ window.CONCEPT_CARDS = {
   s: 'A technician recovers a forgotten Windows password using prepared tables.', x: 'Windows plus rainbow tables.', v: 'RainbowCrack is a general rainbow table tool.' },
 'RainbowCrack': { d: 'A tool that cracks hashes by looking them up in rainbow tables.',
   c: ['Precomputed tables', 'Time-memory trade-off', 'Generates and searches tables'], k: ['Rainbow table', 'Lookup', 'Precomputed'],
-  s: 'A tester loads tables and looks up an unsalted hash.', x: 'Named after the technique it uses.', v: 'Ophcrack focuses on Windows passwords.' },
+  s: 'A tester loads tables and looks up an unsalted hash.', x: 'Cracks hashes with precomputed rainbow tables.', v: 'Ophcrack focuses on Windows passwords.' },
 'L0phtCrack': { d: 'A password auditing and recovery tool known for Windows passwords.',
   c: ['Audits Windows account passwords', 'Reports weak passwords', 'Dictionary, hybrid and brute-force'], k: ['Audit', 'Windows', 'Reporting'],
   s: 'A company audits its Windows account passwords before a security review.', x: 'Windows password auditing.', v: 'Wireshark captures packets and does not crack hashes.' },

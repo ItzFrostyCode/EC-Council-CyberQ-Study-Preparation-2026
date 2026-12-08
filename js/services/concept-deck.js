@@ -278,10 +278,22 @@
     return found.sort(function (a, b) { return a.at - b.at; }).map(function (x) { return x.t; })
       .concat(marks.map(function (t) { return t.trim(); }).filter(function (t) { return !PLAIN.test(t) && !ORDINARY.test(t) && !/^(NOT|MUST|ANY|ALL|ONLY|FIRST|TRUE|FALSE|AND|THE|OR)$/.test(t) && skip.indexOf(termKey(t)) === -1; }));
   }
-  // The sentence that identifies it, when no clue was written.
-  function firstSentence(text) {
-    var one = String(text).split(/(?<=[a-z0-9)"'][.!?])\s+(?=[A-Z])/)[0];
-    return one.length <= 170 ? one : one.slice(0, 170).replace(/\s+\S*$/, '') + '…';
+  // The sentence that identifies it, whole, without repeating the card's name as a label.
+  function firstSentence(text, name) {
+    var t = String(text);
+    var label = name + ':';
+    if (t.toLowerCase().indexOf(label.toLowerCase()) === 0) t = t.slice(label.length).trim();
+    return t.split(/(?<=[a-z0-9)"'][.!?])\s+(?=[A-Z])/)[0];
+  }
+  // Decisive clue from the written clues. A very short one is joined with the next so it really identifies;
+  // a lone vague one gives way to the description.
+  var VAGUE = /^(benefit|avoid|unsafe|safe|target|root cause|assessment|variety|theft|misplaced|closing|records|evidence|execution|recon|change trigger|no trigger|not allowed|supplier|customer|distractor|analysis|defense practice|strategy factors|hand over|use flaws|managed items|safe deployment|OWASP A\d+)$/i;
+  function decide(clues, description, name) {
+    var list = clues.filter(function (t) { return !VAGUE.test(t); }), words = function (t) { return t.split(/\s+/).length; };
+    if (!list.length || (list.length === 1 && words(list[0]) === 1)) return firstSentence(description, name);
+    var out = list[0];
+    for (var i = 1; i < list.length && i < 3 && words(out.replace(/ · /g, ' ')) < 3; i++) out += ' · ' + list[i];
+    return out;
   }
 
   // The question bank's own explanation, when there is nothing better: never just the question again.
@@ -351,7 +363,7 @@
     return {
       sets: Object.keys(banks).length,
       name: c.name, list: c.list, description: description, clues: clues, keywords: keywords,
-      decisive: own ? own.x : detail ? detail.clues[0] : c.type === 'list' ? 'Memorize the list above.' : firstSentence(description), explained: !!(detail || own || entry), distinction: distinction, compare: compare
+      decisive: own ? own.x : c.type === 'list' ? 'Memorize the list above.' : detail ? decide(detail.clues, description, c.name) : firstSentence(description, c.name), explained: !!(detail || own || entry), distinction: distinction, compare: compare
     };
   }
 
