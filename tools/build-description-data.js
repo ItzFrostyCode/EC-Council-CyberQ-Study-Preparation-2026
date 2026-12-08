@@ -213,16 +213,21 @@ const published = new Map();
 const previous = fs.readFileSync(path.join(root, 'data', 'description-data.js'), 'utf8');
 JSON.parse(previous.slice(previous.indexOf('= {') + 2, previous.lastIndexOf(';'))).modules.forEach((m) => m.questions.forEach((q) => {
   const options = q.options.map(renamed);
-  published.set(q.stem.join(' ') + '|' + options[q.correct_index], options);
+  published.set(q.stem.join(' ') + '|' + options[q.correct_index], { options, id: q.id_options || q.options });
 }));
 const bag = (x) => norm(x).split(' ').sort().join(' ');
 added.filter((a) => a.source === 'cyberq_github').forEach((a) => {
   const answer = a.q.options[a.q.correct_index], kind = shape(answer), len = answer.length;
   const rnd = D.seeded(a.id), stem = a.q.stem[0];
   const kept = published.get(stem + '|' + answer);
-  if (kept && new Set(kept.map(bag)).size === kept.length) {
-    a.q.options = kept;
-    a.q.correct_index = kept.indexOf(answer);
+  // written wrong choices replace the published ones; the id keeps coming from the first published set
+  if (D.byId[a.id].written_choices) {
+    if (kept && kept.id.join('|') !== a.q.options.join('|')) a.q.id_options = kept.id;
+    return;
+  }
+  if (kept && new Set(kept.options.map(bag)).size === kept.options.length) {
+    a.q.options = kept.options;
+    a.q.correct_index = kept.options.indexOf(answer);
     return;
   }
   const answersIn = (list) => list.map((q) => q.options[q.correct_index]);

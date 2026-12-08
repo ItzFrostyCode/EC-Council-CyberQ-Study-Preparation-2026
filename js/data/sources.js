@@ -267,7 +267,17 @@
     if (/^(port|ports)\b|^\d+\/(tcp|udp)/i.test(s)) return 'port';
     return 'text';
   }
+  // data/gh-choices-*.js: "number|choice|choice|choice"; a pipe inside a command has spaces around it
+  function writtenChoices() {
+    var map = {};
+    String(window.GH_CHOICES || '').split('\n').forEach(function (line) {
+      var p = line.trim().split(' | ').join('\u0001').split('|').map(function (t) { return t.split('\u0001').join(' | '); });
+      if (p.length === 4) map[p[0]] = p.slice(1);
+    });
+    return map;
+  }
   function adaptGitHub(questions) {
+    var written = writtenChoices();
     var byCat = {}, bySub = {};
     questions.forEach(function (q) {
       (byCat[q.category_id] = byCat[q.category_id] || []).push(q);
@@ -305,6 +315,14 @@
       if (ans.length > MAX_LEN) {
         rec.exam_eligible = false;
         rec.reviewer_only_reason = 'Answer is a long explanation (> ' + MAX_LEN + ' characters); not converted to multiple choice.';
+        return rec;
+      }
+      var own = written[q.id], low = function (t) { return t.toLowerCase(); };
+      if (own && own.map(low).concat(low(ans)).filter(function (t, i, all) { return all.indexOf(t) === i; }).length === 4) {
+        var w = buildChoices(id, ans, own);
+        rec.choices = w.choices; rec.correct_choice_id = w.correct_choice_id;
+        rec.exam_eligible = true; rec.written_choices = true;
+        rec.choice_provenance = 'Wrong choices written for study; they are not part of the GitHub dataset.';
         return rec;
       }
       var shape = answerShape(ans), na = norm(ans), L = ans.length;
@@ -385,7 +403,7 @@
     src.modules.forEach(function (m) {
       m.questions.forEach(function (q) {
         // ID comes from the content, so renumbering or inserting questions keeps saved progress.
-        var id = prefix + '-' + m.number + '-' + hash(q.stem.join('|') + '|' + q.options.join('|'));
+        var id = prefix + '-' + m.number + '-' + hash(q.stem.join('|') + '|' + (q.id_options || q.options).join('|'));
         if (seen[id]) id += '-' + (++seen[id]); else seen[id] = 1;
         var choices = q.options.map(function (t) { return choiceObj(id, t); });
         records.push({
@@ -486,6 +504,11 @@
   function register(meta, adapted, extra) {
     adapted.records = adapted.records.filter(function (r) { return !unanswerable(r); });
     adapted.records.forEach(function (r) {
+      // the PDF lists one choice twice
+      if (r.id === 'cqpdf-163') {
+        var twice = r.choices.filter(function (c) { return c.text === 'Error-based SQL injection'; })[1];
+        if (twice) r.choices = r.choices.map(function (c) { return c === twice ? choiceObj(r.id, 'Union SQL injection') : c; });
+      }
       // the PDF asks for a "risk" but every choice is a guideline
       if (r.id === 'cqpdf-292') {
         r.question = 'Which guideline should Sam have followed to avoid this?';
