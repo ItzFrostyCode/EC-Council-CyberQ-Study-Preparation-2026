@@ -161,7 +161,7 @@
       var h = '<div class="page page-review">';
       h += '<div class="rv-bar" id="rvBar"><div class="rv-row">' +
         '<button type="button" class="rv-icon" id="rvBack" aria-label="Back">' + ICON_BACK + '</button>' +
-        '<input type="search" id="rvSearch" class="rv-search" placeholder="Search" aria-label="Search the questions in this review" autocomplete="off" value="' + esc(query) + '">' +
+        '<input type="search" id="rvSearch" class="rv-search" placeholder="Search" aria-label="Search this review" autocomplete="off" value="' + esc(query) + '">' +
         '<button type="button" class="rv-icon bar-theme" data-theme-toggle aria-label="Switch between light and dark mode" title="Light / dark mode"><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>' +
         '<button type="button" class="rv-icon" id="rvFilter" aria-expanded="' + (open === 'filter') + '" aria-controls="rvPanel" aria-label="Categories and display options" title="Categories and display options">' + ICON_FILTER + '</button>' +
         '<button type="button" class="rv-icon" id="rvMore" aria-expanded="' + (open === 'menu') + '" aria-controls="rvMenu" aria-label="Session actions" title="Session actions">' + ICON_MORE + '</button></div>' +
@@ -183,7 +183,7 @@
       });
       h += '</ol></div></div>';
       h += '<section class="rv-main"><header class="rv-head"><h1 class="rv-cat">' + esc(seg.title) + '</h1>' +
-        '<p class="rv-sub">' + esc(seg.sub) + ' · ' + seg.ids.length + ' question' + (seg.ids.length === 1 ? '' : 's') + '</p>' +
+        '<p class="rv-sub">' + esc(seg.sub) + ' · ' + seg.ids.length + ' card' + (seg.ids.length === 1 ? '' : 's') + '</p>' +
         '<p class="rv-sub"><span id="rvCount">' + countText() + '</span> · <span class="num" id="rvTimer" title="Active study time in this session">' + C.hms(r.activeMs) + '</span><span class="rv-idle" id="rvIdle" hidden> idle — paused</span></p></header>';
       h += '<ol class="rv-list">';
       seg.ids.forEach(function (id, n) {
@@ -204,7 +204,7 @@
         (si > 0 ? '<button type="button" class="btn btn-ghost" id="prevCat">‹ Previous</button>' : '') +
         (si < segs.length - 1 ? '<button type="button" class="btn btn-primary" id="nextCat">Next: ' + esc(segs[si + 1].title) + ' ›</button>'
           : '<button type="button" class="btn btn-primary" id="doneBtn">Finish review</button>') + '</nav>';
-      h += '</section><div class="rv-step" id="rvStep"><button type="button" id="prevQ" aria-label="Previous question" title="Previous question">↑</button><button type="button" id="nextQ" aria-label="Next question" title="Next question">↓</button></div></div>';
+      h += '</section><div class="rv-step" id="rvStep"><button type="button" id="prevQ" aria-label="Previous card" title="Previous card">↑</button><button type="button" id="nextQ" aria-label="Next card" title="Next card">↓</button></div></div>';
       root.innerHTML = h;
       if (showHints) seg.ids.forEach(function (id) { C.markCues(byId('rq-' + id), D.byId[id]); });
       bind();
@@ -236,7 +236,7 @@
       box.innerHTML = hits.slice(0, max).map(function (id) {
         var q = D.byId[id], parts = q.question_parts;
         return '<li><button type="button" class="rv-hit" data-hit="' + esc(id) + '"><span class="rv-hit-q">' + esc(parts && parts.length ? parts[parts.length - 1] : q.question) + '</span><span class="muted small">#' + (ids.indexOf(id) + 1) + ' · ' + esc(q.category) + '</span></button></li>';
-      }).join('') + '<li class="muted small rv-hit-count">' + (!hits.length ? 'No matching questions.' : hits.length > max ? 'Showing ' + max + ' of ' + hits.length + ' matches.' : hits.length + ' match' + (hits.length === 1 ? '' : 'es') + '.') + '</li>';
+      }).join('') + '<li class="muted small rv-hit-count">' + (!hits.length ? 'No matching cards.' : hits.length > max ? 'Showing ' + max + ' of ' + hits.length + ' matches.' : hits.length + ' match' + (hits.length === 1 ? '' : 'es') + '.') + '</li>';
       Array.prototype.forEach.call(box.querySelectorAll('[data-hit]'), function (b) {
         b.onclick = function () { query = ''; setPos(ids.indexOf(b.getAttribute('data-hit'))); };
       });
@@ -245,6 +245,26 @@
     function setPos(p, scroll) {
       if (p < 0 || p >= ids.length) return;
       r.position = p; markCurrent(); draw(scroll !== false);
+    }
+    // The arrows scroll to the card above or below what is on screen. They go by the screen, not by the
+    // saved position, so they keep working however short the cards are.
+    function step(dir) {
+      var cards = Array.prototype.slice.call(root.querySelectorAll('.rv-q'));
+      if (!cards.length) return;
+      var at = parseFloat(getComputedStyle(cards[0]).scrollMarginTop) || 0;
+      var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      var target = dir > 0
+        ? (atEnd ? null : cards.filter(function (c) { return c.getBoundingClientRect().top > at + 4; })[0])
+        : cards.filter(function (c) { return c.getBoundingClientRect().top < at - 4; }).pop();
+      if (target) { target.scrollIntoView({ block: 'start' }); queueSettle(); return; }
+      var si = curSegIndex() + dir;
+      if (dir > 0) si = segs.indexOf(segs.filter(function (sg) { return sg.ids.indexOf(cards[cards.length - 1].getAttribute('data-qid')) !== -1; })[0]) + 1;
+      if (dir < 0) si = segs.indexOf(segs.filter(function (sg) { return sg.ids.indexOf(cards[0].getAttribute('data-qid')) !== -1; })[0]) - 1;
+      if (si >= 0 && si < segs.length) {
+        // into the neighbouring category: its first card going down, its last card going up
+        var ids2 = segs[si].ids;
+        setPos(ids.indexOf(ids2[dir > 0 ? 0 : ids2.length - 1]));
+      } else window.scrollTo(0, dir > 0 ? document.documentElement.scrollHeight : 0);
     }
     function jumpSeg(delta) {
       var si = curSegIndex() + delta;
@@ -262,9 +282,8 @@
       byId('rvMore').onclick = function () { setOpen(open === 'menu' ? '' : 'menu'); };
       function setPref(key, value) { var p = S.get('prefs'); p.reviewer[key] = value; S.set('prefs', p); }
       byId('rvHide').onchange = function () { hideAnswers = this.checked; setPref('hideAnswers', hideAnswers); shown = {}; draw(false); };
-      // At the first or last question the arrows still move: to the very top, or to the Finish button.
-      byId('prevQ').onclick = function () { if (r.position > 0) setPos(r.position - 1); else window.scrollTo(0, 0); };
-      byId('nextQ').onclick = function () { if (r.position < ids.length - 1) setPos(r.position + 1); else window.scrollTo(0, document.body.scrollHeight); };
+      byId('prevQ').onclick = function () { step(-1); };
+      byId('nextQ').onclick = function () { step(1); };
       Array.prototype.forEach.call(root.querySelectorAll('[data-order]'), function (b) {
         b.onclick = function () {
           order = b.getAttribute('data-order'); setPref('order', order);
