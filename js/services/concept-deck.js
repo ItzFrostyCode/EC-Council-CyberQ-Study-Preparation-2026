@@ -96,8 +96,10 @@
   }
   // every question about the same term, from all banks
   var sameName = null;
+  // names that mean different things in different topics keep to their own questions
+  var HOMONYM = /^(dsss|service|services|security|application|presentation|community|private|secure|variation|detection|layer 2|level 2|public|network|server)$/i;
   function related(c) {
-    if (c.type !== 'term') return c.questions;
+    if (c.type !== 'term' || HOMONYM.test(c.name)) return c.questions;
     if (!sameName) {
       sameName = {};
       var d = build();
@@ -332,17 +334,17 @@
     if (c.type === 'term') others.some(function (text) {
       var long = core ? fullEntry(text) : null, short = core ? lookup(text) : null;
       var note = long ? long.info.split(/(?<=[a-z0-9)"'][.!?])\s+(?=[A-Z])/)[0] : short ? short.info : ((D.choiceNote(main.source_id, text) || {}).kind === 'about' ? D.choiceNote(main.source_id, text).text : '');
-      if (note && note.length < 260 && !/^(Which|What|Identify|In which)\b/.test(note)) compare.push({ name: text, note: note });
+      var better = (window.CARD_FIXES || []).filter(function (f) { return !f[1] && f[0].toLowerCase() === text.toLowerCase(); })[0];
+      if (text === '-R') { note = 'nbtstat -R clears the NetBIOS name cache and reloads it from the LMHOSTS file.'; better = null; }
+      if (text === '-r') { note = 'nbtstat -r shows how many names were resolved by broadcast and by WINS.'; better = null; }
+      if (better) note = better[2].split(/(?<=[a-z0-9)"'][.!?])\s+(?=[A-Z])/)[0];
+      if (note && note.length < 260 && !/^(Which|What|Identify|In which|Listed in)\b/.test(note)) compare.push({ name: text, note: note });
       return compare.length === 4;
     });
     var distinction = own ? own.v : '';
-    if (!compare.length && !distinction) {
-      if (!others.length) {
-        var d = build();
-        others = d.order.filter(function (x) { var o = d.concepts[x]; return o.id !== c.id && o.module === c.module && o.category === c.category; })
-          .map(function (x) { return d.concepts[x].name; });
-      }
-      distinction = others.length ? 'Do not confuse with: ' + others.slice(0, 5).join(' · ') : 'No similar concept in this category.';
+    // only real alternatives from the exam's own choices; never a random neighbour
+    if (!compare.length && !distinction && others.length) {
+      distinction = (c.type === 'statement' || c.type === 'order' ? 'Wrong choices in the exam: ' : 'Do not confuse with: ') + others.slice(0, 5).join(' · ');
     }
     var banks = {};
     related(c).forEach(function (q) { if (q.source_id !== 'cyberq_desc') banks[q.source_id] = true; });
