@@ -204,7 +204,7 @@
         (si > 0 ? '<button type="button" class="btn btn-ghost" id="prevCat">‹ Previous</button>' : '') +
         (si < segs.length - 1 ? '<button type="button" class="btn btn-primary" id="nextCat">Next: ' + esc(segs[si + 1].title) + ' ›</button>'
           : '<button type="button" class="btn btn-primary" id="doneBtn">Finish review</button>') + '</nav>';
-      h += '</section><div class="rv-step" id="rvStep"><button type="button" id="prevQ" aria-label="Previous question">↑</button><button type="button" id="nextQ" aria-label="Next question">↓</button></div></div>';
+      h += '</section><div class="rv-step" id="rvStep"><button type="button" id="prevQ" aria-label="Previous question" title="Previous question">↑</button><button type="button" id="nextQ" aria-label="Next question" title="Next question">↓</button></div></div>';
       root.innerHTML = h;
       if (showHints) seg.ids.forEach(function (id) { C.markCues(byId('rq-' + id), D.byId[id]); });
       bind();
@@ -262,8 +262,9 @@
       byId('rvMore').onclick = function () { setOpen(open === 'menu' ? '' : 'menu'); };
       function setPref(key, value) { var p = S.get('prefs'); p.reviewer[key] = value; S.set('prefs', p); }
       byId('rvHide').onchange = function () { hideAnswers = this.checked; setPref('hideAnswers', hideAnswers); shown = {}; draw(false); };
-      byId('prevQ').onclick = function () { setPos(r.position - 1); };
-      byId('nextQ').onclick = function () { setPos(r.position + 1); };
+      // At the first or last question the arrows still move: to the very top, or to the Finish button.
+      byId('prevQ').onclick = function () { if (r.position > 0) setPos(r.position - 1); else window.scrollTo(0, 0); };
+      byId('nextQ').onclick = function () { if (r.position < ids.length - 1) setPos(r.position + 1); else window.scrollTo(0, document.body.scrollHeight); };
       Array.prototype.forEach.call(root.querySelectorAll('[data-order]'), function (b) {
         b.onclick = function () {
           order = b.getAttribute('data-order'); setPref('order', order);
