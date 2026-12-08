@@ -448,7 +448,7 @@
     if (!r.question_quote && t.length < 130 && /(description|scenario|figure|diagram|exhibit) above\b|\bin the (above )?scenario\b/i.test(t)) return true;
     if (/^which of the following (statements |sentences )?(is|are) (true|false|correct|incorrect)\s*\?/i.test(t)) return true;
     // read one by one: answer key wrong or only a letter, several correct answers, or a garbled table
-    return /^gh-(668|686|765|801|811|816|828|836|853|877)$/.test(r.id);
+    return /^gh-(668|686|702|722|765|776|801|811|816|822|827|828|836|853|877)$/.test(r.id);
   }
   // Dump leftovers: advertisements pasted into the text, and two stems that lost characters.
   var AD = /\s*The Leader of IT Certification[\s\S]*?\(503 Q&As\)(-\s*\(Exam Topic \d+\))?\s*/g;
@@ -456,6 +456,10 @@
     return (questions || []).map(function (q) {
       var c = Object.assign({}, q);
       ['question', 'answer'].forEach(function (k) { if (typeof c[k] === 'string') c[k] = c[k].replace(AD, ' ').trim(); });
+      if (c.id === 664) c.question = c.question.replace('what river and', 'what driver and');
+      if (c.id === 676) c.answer = c.answer.replace('loTSeeker', 'IoTSeeker');
+      if (c.id === 763) c.answer = c.answer.replace('is-d ', 'ls -d ');
+      if (c.id === 770) c.answer = "sudo tshark -f 'net 192.168.8.0/24'";
       if (c.id === 814) c.question = c.question.replace('subnet to. 1.4.0/23', 'subnet 10.1.4.0/23').replace('be teased', 'be leased');
       if (c.id === 838) c.question = c.question.replace('uses a database structure instead of SQL’s structure', 'uses a ____ database structure instead of SQL’s ____ structure');
       return c;
@@ -467,7 +471,9 @@
     adapted.records = adapted.records.filter(function (r) { return !unanswerable(r); });
     adapted.records.forEach(function (r) {
       // a placeholder is not an explanation
-      if (FILLER.test(r.explanation || '')) { r.explanation = ''; r.explanation_extra = ''; r.placeholder_explanation = true; }
+      var written = r.source_id === 'cyberq_github' && (window.GH_EXPLANATIONS || {})[r.id.replace('gh-', '')];
+      if (FILLER.test(r.explanation || '')) { r.explanation = written || ''; r.explanation_extra = ''; r.placeholder_explanation = true; }
+      else if (written && (!r.explanation || /^No explanation/i.test(r.explanation))) r.explanation = written;
     });
     var s = Object.assign({}, meta, extra || {});
     s.available = true;

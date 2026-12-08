@@ -249,6 +249,12 @@
     return uniq(list.sort(function (a, b) { return b.length - a.length; }), 4);
   }
 
+  // The question bank's own explanation, when there is nothing better: never just the question again.
+  function explained(c) {
+    var q = c.questions.filter(function (x) { var e = String(x.explanation || '').trim(); return e && e !== D.NO_EXPLANATION && !/\?$/.test(e); })[0];
+    return q ? q.explanation.split(' Keywords: ')[0].trim() : '';
+  }
+
   // The text of one card: description, clues, keywords, decisive clue and distinction are always present.
   function card(id) {
     var c = build().concepts[id];
@@ -263,7 +269,7 @@
     var noted = c.questions.filter(function (q) { return q.source_id === 'cyberq_desc' && q.explanation; })[0];
 
     // One paragraph. A fully written one stands alone; otherwise the short text is completed with the handout's definition.
-    var description = detail ? detail.info : own ? own.d : entry ? entry.info : definition ? definition.explanation : noted ? noted.explanation.split(' Keywords: ')[0] : textOf(main);
+    var description = detail ? detail.info : own ? own.d : entry ? entry.info : definition ? definition.explanation : noted ? noted.explanation.split(' Keywords: ')[0] : explained(c) || textOf(main);
     if (!detail && definition && description !== definition.explanation) {
       var extra = definition.explanation.replace(/^[^:]{1,80}:\s*/, '');
       if (alike(extra, description) < 0.45) description += ' ' + extra;

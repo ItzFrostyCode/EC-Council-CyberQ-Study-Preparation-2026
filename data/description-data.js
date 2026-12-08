@@ -720,7 +720,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "No explanation available"
+     "note": "Asymmetric cryptography is slow but good for agreeing on a secret key safely. SSL/TLS uses it for the key exchange, then uses fast symmetric encryption for the data."
     },
     {
      "number": 48,
@@ -1236,7 +1236,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "No explanation available"
+     "note": "The Sarbanes-Oxley Act (SOX) protects stakeholders and the public from accounting errors and fraud: public companies need accurate financial records and internal controls."
     },
     {
      "number": 81,
@@ -7284,7 +7284,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 0,
      "origin": "description",
-     "note": "No explanation available"
+     "note": "A brute-force attack tries every possible combination until the password is found."
     },
     {
      "number": 59,
@@ -11782,7 +11782,7 @@ window.DESCRIPTION_SOURCE = {
      ],
      "correct_index": 3,
      "origin": "description",
-     "note": "No explanation available"
+     "note": "A denial-of-service attack floods or crashes a target so legitimate users cannot use the service."
     },
     {
      "number": 126,
